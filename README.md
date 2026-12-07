@@ -4,9 +4,25 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
 
 ## Quick Start
 
-1. **Sync all repositories and placeholders**:
-   - Linux / macOS: `./sync.sh`
-   - Windows PowerShell: `.\sync.ps1`
+> **Prerequisites**: `Git`, `Java 21`, and an **ASCII-only directory path** (no spaces or CJK characters). Linux/macOS also requires `python3`. GitHub CLI (`gh`) is optional; when absent, `sync` falls back to direct HTTPS download from GitHub Releases.
+
+### One-Command Setup (Clone + Sync All Mods & Shared JARs)
+
+- **Linux / macOS**:
+  ```bash
+  git clone https://github.com/Appletrain/appletrain-workspace.git && cd appletrain-workspace && ./sync.sh
+  ```
+- **Windows PowerShell**:
+  ```powershell
+  git clone https://github.com/Appletrain/appletrain-workspace.git; cd appletrain-workspace; .\sync.ps1
+  ```
+  *(Append `--build` on Linux/macOS or `-Build` on Windows to immediately run `build-all` and populate `mavenLocal()` + `./dist/`.)*
+
+### Step-by-Step Commands
+
+1. **Sync all repositories, placeholders, and `shared-libs/*.jar`**:
+   - Linux / macOS: `./sync.sh` (optional: `--build`, `--ssh`, `--configure-maven`, `--skip-vendor`)
+   - Windows PowerShell: `.\sync.ps1` (optional: `-Build`, `-UseSsh`, `-ConfigureMaven`, `-SkipVendor`)
 2. **Build & publish locally (`L1 -> L2 -> L3 -> L4` via Maven Local)**:
    - Linux / macOS: `./build-all.sh`
    - Windows PowerShell: `.\build-all.ps1`

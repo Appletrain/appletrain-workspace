@@ -2,7 +2,8 @@
 param(
     [switch]$ConfigureMaven,
     [switch]$UseSsh,
-    [switch]$SkipVendor
+    [switch]$SkipVendor,
+    [switch]$Build
 )
 
 $ErrorActionPreference = 'Stop'
@@ -47,12 +48,74 @@ if (-not $SkipVendor) {
     $sharedDir = Join-Path $RootDir 'shared-libs'
     if (-not (Test-Path -LiteralPath $sharedDir)) { New-Item -ItemType Directory -Path $sharedDir | Out-Null }
     $existingJars = Get-ChildItem -LiteralPath $sharedDir -Filter '*.jar' -ErrorAction SilentlyContinue
-    if (-not $existingJars -and (Get-Command gh -ErrorAction SilentlyContinue)) {
-        Write-Host "[vendor] attempting download from $($Manifest.vendor_release_repo) ($($Manifest.vendor_release_tag))..."
-        try {
-            & gh release download $Manifest.vendor_release_tag -R $Manifest.vendor_release_repo -D $sharedDir --clobber
-        } catch {
-            Write-Host "[vendor] release $($Manifest.vendor_release_tag) not published yet; place vendor JARs in shared-libs/"
+    if (-not $existingJars) {
+        $vendorRepo = $Manifest.vendor_release_repo
+        $vendorTag = $Manifest.vendor_release_tag
+        $vendorOk = $false
+
+        if (Get-Command gh -ErrorAction SilentlyContinue) {
+            $ghAuthed = $false
+            $prevEap = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = 'Continue'
+                & gh auth status 2>$null | Out-Null
+                $ghAuthed = ($LASTEXITCODE -eq 0)
+            } catch {
+                $ghAuthed = $false
+            } finally {
+                $ErrorActionPreference = $prevEap
+            }
+            if ($ghAuthed) {
+                Write-Host "[vendor] downloading from $vendorRepo ($vendorTag) via gh..."
+                $prevEap = $ErrorActionPreference
+                try {
+                    $ErrorActionPreference = 'Continue'
+                    & gh release download $vendorTag -R $vendorRepo -D $sharedDir --clobber
+                    $vendorOk = ($LASTEXITCODE -eq 0)
+                } catch {
+                    $vendorOk = $false
+                } finally {
+                    $ErrorActionPreference = $prevEap
+                }
+                if (-not $vendorOk) {
+                    Write-Host '[vendor] gh download failed; falling back to direct HTTPS download...'
+                }
+            }
+        }
+
+        if (-not $vendorOk) {
+            Write-Host "[vendor] downloading from $vendorRepo ($vendorTag) via GitHub Releases API..."
+            $oldProgress = $ProgressPreference
+            try {
+                try {
+                    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+                } catch {}
+                $ProgressPreference = 'SilentlyContinue'
+                $apiUrl = "https://api.github.com/repos/$vendorRepo/releases/tags/$vendorTag"
+                $release = Invoke-RestMethod -Uri $apiUrl -Headers @{ 'User-Agent' = 'appletrain-sync' }
+                $assets = @($release.assets | Where-Object { $_.name -like '*.jar' })
+                if ($assets.Count -eq 0) {
+                    throw "No .jar assets found in release $vendorRepo@$vendorTag"
+                }
+                foreach ($asset in $assets) {
+                    $destPath = Join-Path $sharedDir $asset.name
+                    $partPath = "$destPath.part"
+                    $sizeMb = [math]::Round($asset.size / 1MB, 1)
+                    Write-Host "[vendor] downloading $($asset.name) ($sizeMb MB)..."
+                    try {
+                        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $partPath -Headers @{ 'User-Agent' = 'appletrain-sync' } -UseBasicParsing
+                        Move-Item -LiteralPath $partPath -Destination $destPath -Force
+                    } catch {
+                        if (Test-Path -LiteralPath $partPath) { Remove-Item -LiteralPath $partPath -Force }
+                        throw
+                    }
+                }
+                Write-Host "[vendor] downloaded $($assets.Count) vendor JARs into $sharedDir"
+            } catch {
+                Write-Host "[vendor] warning: automatic download failed ($($_.Exception.Message)); download JARs manually from https://github.com/$vendorRepo/releases/tag/$vendorTag into shared-libs/"
+            } finally {
+                $ProgressPreference = $oldProgress
+            }
         }
     }
 }
@@ -114,4 +177,9 @@ foreach ($entry in $Manifest.mods) {
     git -C $modDir fetch origin $branch
     git -C $modDir checkout $branch
     git -C $modDir pull --ff-only origin $branch
+}
+
+if ($Build) {
+    Write-Host '[workspace] running build-all.ps1...'
+    & (Join-Path $RootDir 'build-all.ps1')
 }

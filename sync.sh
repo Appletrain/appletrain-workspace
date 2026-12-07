@@ -6,15 +6,17 @@ MANIFEST="$ROOT_DIR/workspace.manifest.json"
 CONFIGURE_MAVEN=0
 USE_SSH=0
 SKIP_VENDOR=0
+RUN_BUILD=0
 
 for arg in "$@"; do
   case "$arg" in
     --configure-maven) CONFIGURE_MAVEN=1 ;;
     --ssh) USE_SSH=1 ;;
     --skip-vendor) SKIP_VENDOR=1 ;;
+    --build) RUN_BUILD=1 ;;
     *)
       echo "Unknown option: $arg" >&2
-      echo "Usage: ./sync.sh [--configure-maven] [--ssh] [--skip-vendor]" >&2
+      echo "Usage: ./sync.sh [--configure-maven] [--ssh] [--skip-vendor] [--build]" >&2
       exit 2
       ;;
   esac
@@ -55,14 +57,69 @@ PY
   fi
 fi
 
-if [ "$SKIP_VENDOR" -eq 0 ] && command -v gh >/dev/null 2>&1; then
+if [ "$SKIP_VENDOR" -eq 0 ]; then
   mkdir -p "$ROOT_DIR/shared-libs"
   if [ -z "$(ls -A "$ROOT_DIR/shared-libs"/*.jar 2>/dev/null || true)" ]; then
-    VENDOR_REPO="$(python3 -c "import json; print(json.load(open('$MANIFEST'))['vendor_release_repo'])")"
-    VENDOR_TAG="$(python3 -c "import json; print(json.load(open('$MANIFEST'))['vendor_release_tag'])")"
-    echo "[vendor] attempting download from $VENDOR_REPO ($VENDOR_TAG)..."
-    gh release download "$VENDOR_TAG" -R "$VENDOR_REPO" -D "$ROOT_DIR/shared-libs" --clobber || \
-      echo "[vendor] release $VENDOR_TAG not published yet; place vendor JARs in shared-libs/"
+    VENDOR_REPO="$(python3 - "$MANIFEST" <<'PY'
+import json, sys
+print(json.load(open(sys.argv[1], encoding="utf-8"))["vendor_release_repo"])
+PY
+)"
+    VENDOR_TAG="$(python3 - "$MANIFEST" <<'PY'
+import json, sys
+print(json.load(open(sys.argv[1], encoding="utf-8"))["vendor_release_tag"])
+PY
+)"
+    VENDOR_OK=0
+    if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+      echo "[vendor] downloading from $VENDOR_REPO ($VENDOR_TAG) via gh..."
+      if gh release download "$VENDOR_TAG" -R "$VENDOR_REPO" -D "$ROOT_DIR/shared-libs" --clobber; then
+        VENDOR_OK=1
+      else
+        echo "[vendor] gh download failed; falling back to direct HTTPS download..."
+      fi
+    fi
+    if [ "$VENDOR_OK" -eq 0 ]; then
+      echo "[vendor] downloading from $VENDOR_REPO ($VENDOR_TAG) via GitHub Releases API..."
+      python3 - "$VENDOR_REPO" "$VENDOR_TAG" "$ROOT_DIR/shared-libs" <<'PY' || \
+        echo "[vendor] warning: automatic download failed; download JARs manually from https://github.com/$VENDOR_REPO/releases/tag/$VENDOR_TAG into shared-libs/"
+import json, os, sys, urllib.request
+from pathlib import Path
+
+repo, tag, dest_dir = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+api_url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}"
+req = urllib.request.Request(api_url, headers={"User-Agent": "appletrain-sync"})
+with urllib.request.urlopen(req, timeout=30) as resp:
+    release = json.loads(resp.read().decode("utf-8"))
+
+assets = [a for a in release.get("assets", []) if a.get("name", "").endswith(".jar")]
+if not assets:
+    raise RuntimeError(f"No .jar assets found in release {repo}@{tag}")
+
+for asset in assets:
+    name = asset["name"]
+    url = asset["browser_download_url"]
+    size_mb = asset.get("size", 0) / (1024 * 1024)
+    dest = dest_dir / name
+    part = dest_dir / (name + ".part")
+    print(f"[vendor] downloading {name} ({size_mb:.1f} MB)...", flush=True)
+    dreq = urllib.request.Request(url, headers={"User-Agent": "appletrain-sync"})
+    try:
+        with urllib.request.urlopen(dreq, timeout=120) as dresp, open(part, "wb") as out:
+            while True:
+                chunk = dresp.read(1024 * 256)
+                if not chunk:
+                    break
+                out.write(chunk)
+        os.replace(part, dest)
+    except Exception:
+        if part.exists():
+            part.unlink()
+        raise
+
+print(f"[vendor] downloaded {len(assets)} vendor JARs into {dest_dir}")
+PY
+    fi
   fi
 fi
 
@@ -132,3 +189,8 @@ for entry in manifest["mods"]:
     subprocess.run(["git", "-C", str(mod_dir), "checkout", branch], check=False)
     subprocess.run(["git", "-C", str(mod_dir), "pull", "--ff-only", "origin", branch], check=False)
 PY
+
+if [ "$RUN_BUILD" -eq 1 ]; then
+  echo "[workspace] running build-all.sh..."
+  exec "$ROOT_DIR/build-all.sh"
+fi
