@@ -124,13 +124,13 @@
       "id": "paths-role",
       "dir": "mods/paths-role",
       "layer": 4,
-      "status": "placeholder",
-      "repo": "Appletrain/Paths-Role",
+      "status": "active",
+      "repo": "Appletrain/Paths-Role-Addon",
       "branch": "main",
       "mod_id": "pathsrole",
       "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core", "habi-role-port", "train-double-kghua"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "Paths Role Addon (Appletrain/Paths-Role-Addon)."
     },
     {
       "id": "qihai",
