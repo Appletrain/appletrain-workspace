@@ -2,7 +2,7 @@
 
 External mod JARs (not maintained as source repos under `Appletrain`) live here once instead of being duplicated into each mod's `libs/` directory or committed to Git.
 
-Required for the 4 active core mods:
+Required for active workspace mods (L1–L4):
 - `architectury-13.0.11-fabric.jar`
 - `automodpack-mc1.21.1-fabric-4.0.6.jar`
 - `exposure-fabric-1.21.1-1.9.11.jar`

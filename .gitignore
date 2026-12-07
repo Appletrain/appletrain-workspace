@@ -8,3 +8,21 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Shared specs live in .trellis/spec/; keep personal Trellis runtime/tasks/journals local-only
+.trellis/*
+!.trellis/spec/
+!.trellis/spec/**
+
+# Personal AI platform hooks/configs (OS-specific python paths & tool preferences)
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.dsh/
+.gemini/
+.kiro/
+.opencode/
+.trae/
+.windsurf/
