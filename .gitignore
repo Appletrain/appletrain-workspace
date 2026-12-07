@@ -1,0 +1,10 @@
+# Workspace root ignores independent child git repos, shared binary deps, and build outputs
+mods/*
+!mods/README.md
+shared-libs/*.jar
+dist/*.jar
+.gradle/
+build/
+*.log
+.DS_Store
+Thumbs.db
