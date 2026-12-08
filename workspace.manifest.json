@@ -88,13 +88,13 @@
       "id": "pifu-mod",
       "dir": "mods/pifu-mod",
       "layer": 4,
-      "status": "placeholder",
+      "status": "active",
       "repo": "Appletrain/pifu-mod",
       "branch": "main",
       "mod_id": "pifu",
       "version": "1.21.1-1.0.0",
       "depends_on": ["habitrain-lottery"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "Repo cloned into mods/pifu-mod on 2026-12-08; libs/*.jar supplied locally; build + verifyPifu green (121/0)."
     },
     {
       "id": "vanilla-override",
