@@ -172,13 +172,13 @@
       "id": "xiaoyu",
       "dir": "mods/xiaoyu",
       "layer": 4,
-      "status": "placeholder",
-      "repo": "Appletrain/xiaoyu",
+      "status": "active",
+      "repo": "Appletrain/xiaoyu-addon",
       "branch": "main",
       "mod_id": "xiaoyu",
       "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import (must sanitize tools/sftp_*.ps1 before publishing)."
+      "notes": "Role-extension addon: 8 roles, gomoku board, tombstone/revive, traitor list, GeckoLib fox player model. LGPL-3.0; credentials scrubbed from tools/sftp_*.ps1 before publishing."
     },
     {
       "id": "tulpa-addon",

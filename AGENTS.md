@@ -30,3 +30,4 @@ Read **on demand** before modifying code:
   - `habitrain-lottery` (`common/`, `client/`, `prelaunch/`) — L3 v1.2.1 (Skin API v3 / Player v2 / Daily v2)
   - `habitrain-skins` (`common/`, `client/`) — L4 v1.1.0 (21 cosmetics + offline workbench)
   - `paths-role` (`common/`, `client/`) — L4 v1.1.0 (6 roles, `SparseRoleSlotKey`, single-branch `main`)
+  - `xiaoyu` (`common/`, `client/`) — L4 v1.1.0 (8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model)
