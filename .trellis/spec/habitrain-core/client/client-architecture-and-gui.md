@@ -24,7 +24,7 @@
 8. **透视最终通道**：`TaskOverlayDrawer.registerFinalPass()`（`START` 清队列，`LAST` 直绘）。
 9. **场景渲染与结算展板**：`WorldRenderEvents.AFTER_TRANSLUCENT` 先 `SceneRenderRuntime.render(ctx)`，**随后在其锁外**调 `SceneBuildScheduler.getInstance().pump()`（硬不变量：`render` 为 `synchronized` 且无活动场景早退，预取泵绝不进锁且无场景时仍须推进）；随后挂 `SceneToolSelectionRenderer`、`ReplayBoardRenderer`、`SceneToolHud`、`SceneOriginPlacementController`、`SceneViewDistanceWarningController`、`SceneClientTicker`、`SceneResourceReloadListener`、`BuiltinClientSceneAdapters`。
 10. **职业与扩展客户端钩子**：`HabiRoleClientHooks`、`DollTailorClient`、`IdiotClient`、`DroneOperatorClient`、`RoleClientExtensionHooks`、`RoleActionClientSession.registerTick()`。
-11. **生命周期总管**：`ClientLifecycleHandler(shaderMonitor)`、`ReplayAudioSelfTest.initIfRequested()`。
+11. **生命周期总管**：`ClientLifecycleHandler(shaderMonitor)`、`ReplayAudioSelfTest.initIfRequested()`、`RoleArchiveScreenshotSelfTest.initIfRequested()`。
 12. **被动兼容**：`InstinctCacheFixMixin` 在 `<clinit>` 将 `SREClient.cachedHighLightMap` 替换为 `ConcurrentHashMap` 防多线程 CME。
 
 ---
@@ -67,7 +67,7 @@
 
 ### 4.2 车票背包、票券商店、角色档案册与 `InventoryMenuClientApi`
 - `TicketInventoryLayer`（候车票券大厅）与 `TicketMenuTray`（局内印章册）：保留上游隐藏按钮避免破坏第三方 Mixin；`InventoryMenuEntryPatcher` 恢复 SRE 5.0.0 移除的 `map_rotation` 入口；`TaskSettingsMenuEntriesMixin` 动态注入 `InventoryMenuClientApi`（API `2.5`）的 `hubEntries()` 与 `inGameEntries()`（如 `habitrain_lottery` 衣柜入口）。
-- **星穹棱镜·乘员观测总览（`AppleRoleArchiveScreen` / `DecoArt` / `RoleArchiveBackdrop` / `RoleArchiveEdgeFx` / `RoleArchiveCatalog` / `RoleArchiveTabs`）**：在 `HabiTrainCoreClient` 注册至 L1 `RoleIntroScreenRegistry`，全面替代已移除的上游 `RoleIntroduceScreen`；采用深空靛青磨砂玻璃 + 冷铂冰青非对称 45° 斜切棱镜视觉体系与渐进式三栏折叠交互（未选定角色时右侧完全留空；选定具体角色后 `01 分类与筛选` 平滑收起至屏幕左侧并停靠 `» 筛选` 重展开钮，`02 角色列表` 跟随左移并压缩为仅保留阵营标识与角色名，最大化 `03 角色具体详情` 视口；详情页签固定按 `简介 → 故事 → 设定 → 详细介绍 → 商店 → 初始物品` 从左至右排序），并在屏幕四周边缘提供契合哈比列车阵营设定的选定动效（杀手低 SAN 血丝与双搏心跳、平民卧铺廊灯与车窗掠影、警长左轮弹巢锁定与周界雷达、独赢中立鎏金星盘齿轮、杀手方中立提线木偶与幻觉色散），原生支持 Role v2 `RoleBookPage` 与 `RoleIntroduceScreenRefreshAccess` 热刷新，并与背包共享 `F6` 简洁模式偏好。
+- **午夜卧铺·列车长机密乘务卷宗（`AppleRoleArchiveScreen` / `DecoArt` / `RoleArchiveBackdrop` / `RoleArchiveEdgeFx` / `RoleArchiveCatalog` / `RoleArchiveTabs` / `ArchiveSounds` / `RoleArchiveScreenshotSelfTest`）**：在 `HabiTrainCoreClient` 注册至 L1 `RoleIntroScreenRegistry`，全面替代已移除的上游 `RoleIntroduceScreen`；贯通 `RailArt`（午夜蓝摩洛哥皮革台账与拉丝东方黄铜）、`TicketArt`（象牙白/普尔曼勃艮第红/头等烫金打孔车票与撕票补给存根）及 `StampArt`（齿孔邮票标志性道具肖像与朱红波浪铁路邮戳/状态印章），搭配胡桃木检票桌面与黄铜阅读灯漫射暖光、浅底高对比深棕印刷油墨自动重映射（`RoleArchiveTabs.editorialInk`，保留 `\uE781` 原色金币字形）及静默阅读动效预算（仅翻阅切换 280ms 瞬态微闪，静止阅读 0 路周边动画）；保持渐进式三栏折叠交互（`01 分类与筛选` 收起停靠 `» 筛选`、`02 角色列表` 压缩跟移、详情页签按 `简介 → 故事 → 设定 → 详细介绍 → 商店 → 初始物品` 左至右排序），原生支持 Role v2 `RoleBookPage`、`RoleIntroduceScreenRefreshAccess` 热刷新与 `F6` 简洁模式偏好。
 - 休息区强置 `isGameActive=false`、`getShopEntries=[]` 并屏蔽金币 HUD 与选人控件。
 - `GuiGeo.CachedMesh` VBO 与 `StampArt` 归当前 `Screen` 所有，切简洁模式（`F6`）/翻页/重建/`removed()` 必须 `releaseResources()`；`habitrain$renderSafely` 异常时回滚 `PoseStack` 与 `RenderSystem` 并即时回退上游原生界面。
 
