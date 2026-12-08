@@ -32,14 +32,15 @@
 | **L3** | `habitrain-lottery`（`mods/habitrain-lottery`） | `com.habitrain.lottery:habitrain_lottery:1.2.1` | [common](./habitrain-lottery/common/index.md) · [client](./habitrain-lottery/client/index.md) · [prelaunch](./habitrain-lottery/prelaunch/index.md) |
 | **L4** | `habitrain-skins`（`mods/habitrain-skins`） | `com.mike.habitrainskins:habitrain_skins:1.1.0` | [common](./habitrain-skins/common/index.md) · [client](./habitrain-skins/client/index.md) |
 | **L4** | `paths-role`（`mods/paths-role`） | `org.agmas:pathsrole:1.1.0`（成品 `Paths-Role-1.1.0.jar`） | [common](./paths-role/common/index.md) · [client](./paths-role/client/index.md) |
+| **L4** | `qihai`（`mods/qihai`） | `io.qihai:qihai:2.3`（成品 `qihai3.3.5.jar`，`GPL-3.0-only`；11 角色） | [common](./qihai/common/index.md) · [client](./qihai/client/index.md) |
 | **L4** | `xiaoyu`（`mods/xiaoyu`） | `Appletrain/xiaoyu-addon` · `1.1.0`（LGPL-3.0；8 角色） | [common](./xiaoyu/common/index.md) · [client](./xiaoyu/client/index.md) |
 
 ### 待激活占位模组（`status: "placeholder"`）
 
-以下 9 个模组激活为真实 Git 仓库后，由负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
+以下 8 个模组激活为真实 Git 仓库后，由负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
 
 - **L3**：`habi-role-port`、`train-double-kghua`
-- **L4**：`pifu-mod`、`vanilla-override`、`cheese-role-pack`、`qihai`、`bing`、`fengliang`、`tulpa-addon`
+- **L4**：`pifu-mod`、`vanilla-override`、`cheese-role-pack`、`bing`、`fengliang`、`tulpa-addon`
 
 ---
 

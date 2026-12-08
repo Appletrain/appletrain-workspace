@@ -35,6 +35,7 @@ All mod repositories live as independent Git repos under `mods/<id>/` (canonical
 | `mods/habitrain-skins` | L4 | `habitrain_skins` `1.1.0` | 21 cosmetics + offline workbench |
 | `mods/paths-role` | L4 | `pathsrole` `1.1.0` | 6 roles, `SparseRoleSlotKey`, single-branch `main` |
 | `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |
+| `mods/qihai` | L4 | `qihai` `2.3` | 11 roles, custom firearms, training ground, admin panel (`Appletrain/Train-Military-Technology-Invasion-DLC`, artifact `qihai3.3.5.jar`) |
 | `mods/xiaoyu` | L4 | `xiaoyu` `1.1.0` | 8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model (`Appletrain/xiaoyu-addon`) |
 
 ## Shared Specifications (`.trellis/spec/`)
@@ -58,4 +59,5 @@ Read **on demand** before modifying code:
   - `habitrain-lottery` (`common/`, `client/`, `prelaunch/`)
   - `habitrain-skins` (`common/`, `client/`)
   - `paths-role` (`common/`, `client/`)
+  - `qihai` (`common/`, `client/`)
   - `xiaoyu` (`common/`, `client/`)

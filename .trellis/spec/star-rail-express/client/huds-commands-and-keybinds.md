@@ -12,6 +12,7 @@
   - 绘制基础 HUD（角色名、大厅人数、回合文字、倒计时、商店金币、理智、小游戏、防暴盾、安全时间、播音员）后，派发 `CommonHudRenderCallback.EVENT` 与按角色分派的 `RoleHudRenderCallback.EVENT`（单角色 HUD 抛异常会自动注销并在聊天提示，防崩屏）。
   - **`BOTTOM_RIGHT_HUD_LIFT = 34`**（Appletrain 团队版在 `56f9f89` 引入）：全局右下角 HUD 抬升偏移，已同步应用于 `CommonClientHudRenderer`、`UnifiedSkillHud`、`CommanderHudRender` 及 34 个独立角色 HUD；下游模组（如 `habitrain-core` 暴怒 HUD、`paths-role` 吉良 HUD）绘制右下角元素时需注意协同避让。
 - **`UnifiedSkillHud`**：自动为声明了 `showOnHud = true` 的 `RoleSkill` 与 `RolePassive` 渲染右下角技能面板（显式排除拥有专属 HUD 的 `MA_CHEN_XU_ID`、`EXAMPLER_ID`、`RETURN_TRAVELER_ID`）。
+- **角色介绍可插拔桥接（`RoleIntroScreenRegistry`）**：原 `RoleIntroduceScreen` 旧 UI 已从 L1 物理移除；标题页、设置页、背包菜单、角色名单、`U` 键与 `OpenIntroPayload` 全部统一派发至 `org.agmas.noellesroles.client.screen.RoleIntroScreenRegistry`，由下游（如 `habitrain-core`）在客户端初始化阶段注册替换实现（未注册时安全空转不崩溃）。
 
 ---
 

@@ -136,13 +136,14 @@
       "id": "qihai",
       "dir": "mods/qihai",
       "layer": 4,
-      "status": "placeholder",
-      "repo": "Appletrain/qihai",
+      "status": "active",
+      "repo": "Appletrain/Train-Military-Technology-Invasion-DLC",
       "branch": "main",
       "mod_id": "qihai",
-      "version": "2.4.0",
+      "version": "2.3",
+      "maven": "io.qihai:qihai:2.3",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "QiHai military-tech invasion addon (11 roles, custom firearms, training ground & admin panel; GPL-3.0; fixed release artifact qihai3.3.5.jar with stripModDepends). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2."
     },
     {
       "id": "bing",
