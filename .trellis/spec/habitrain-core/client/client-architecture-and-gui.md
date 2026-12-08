@@ -67,7 +67,7 @@
 
 ### 4.2 车票背包、票券商店、角色档案册与 `InventoryMenuClientApi`
 - `TicketInventoryLayer`（候车票券大厅）与 `TicketMenuTray`（局内印章册）：保留上游隐藏按钮避免破坏第三方 Mixin；`InventoryMenuEntryPatcher` 恢复 SRE 5.0.0 移除的 `map_rotation` 入口；`TaskSettingsMenuEntriesMixin` 动态注入 `InventoryMenuClientApi`（API `2.5`）的 `hubEntries()` 与 `inGameEntries()`（如 `habitrain_lottery` 衣柜入口）。
-- **苹果星夜·乘员档案册（`AppleRoleArchiveScreen` / `AppleEmblemArt` / `RoleArchiveBackdrop` / `RoleArchiveCatalog` / `RoleArchiveTabs`）**：在 `HabiTrainCoreClient` 注册至 L1 `RoleIntroScreenRegistry`，全面替代已移除的上游 `RoleIntroduceScreen`；融合主页 6 层切片苹果徽章（纯顶点几何自持渲染，标题页与局内均可用、不受进服释放启动图集影响）与背包星夜车票/齿孔邮票/撕票副券/盖章音效，内置车票风标签筛选弹窗，原生支持 Role v2 `RoleBookPage` 与 `RoleIntroduceScreenRefreshAccess` 热刷新，并与背包共享 `F6` 简洁模式偏好。
+- **星穹棱镜·乘员观测总览（`AppleRoleArchiveScreen` / `DecoArt` / `RoleArchiveBackdrop` / `RoleArchiveEdgeFx` / `RoleArchiveCatalog` / `RoleArchiveTabs`）**：在 `HabiTrainCoreClient` 注册至 L1 `RoleIntroScreenRegistry`，全面替代已移除的上游 `RoleIntroduceScreen`；采用深空靛青磨砂玻璃 + 冷铂冰青非对称 45° 斜切棱镜视觉体系与渐进式三栏折叠交互（未选定角色时右侧完全留空；选定具体角色后 `01 分类与筛选` 平滑收起至屏幕左侧并停靠 `» 筛选` 重展开钮，`02 角色列表` 跟随左移并压缩为仅保留阵营标识与角色名，最大化 `03 角色具体详情` 视口；详情页签固定按 `简介 → 故事 → 设定 → 详细介绍 → 商店 → 初始物品` 从左至右排序），并在屏幕四周边缘提供契合哈比列车阵营设定的选定动效（杀手低 SAN 血丝与双搏心跳、平民卧铺廊灯与车窗掠影、警长左轮弹巢锁定与周界雷达、独赢中立鎏金星盘齿轮、杀手方中立提线木偶与幻觉色散），原生支持 Role v2 `RoleBookPage` 与 `RoleIntroduceScreenRefreshAccess` 热刷新，并与背包共享 `F6` 简洁模式偏好。
 - 休息区强置 `isGameActive=false`、`getShopEntries=[]` 并屏蔽金币 HUD 与选人控件。
 - `GuiGeo.CachedMesh` VBO 与 `StampArt` 归当前 `Screen` 所有，切简洁模式（`F6`）/翻页/重建/`removed()` 必须 `releaseResources()`；`habitrain$renderSafely` 异常时回滚 `PoseStack` 与 `RenderSystem` 并即时回退上游原生界面。
 

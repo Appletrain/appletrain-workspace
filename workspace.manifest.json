@@ -143,7 +143,7 @@
       "version": "2.3",
       "maven": "io.qihai:qihai:2.3",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "QiHai military-tech invasion addon (11 roles, custom firearms, training ground & admin panel; GPL-3.0; fixed release artifact qihai3.3.5.jar with stripModDepends). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2."
+      "notes": "QiHai military-tech invasion addon (11 roles, custom firearms, training ground & admin panel; GPL-3.0; standard release artifact dist/qihai-2.3.jar with explicit fabric.mod.json depends). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2."
     },
     {
       "id": "bing",
