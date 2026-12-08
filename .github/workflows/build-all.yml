@@ -1,0 +1,263 @@
+name: Workspace Build All (Public L1-L4)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths-ignore:
+      - "**.md"
+      - ".trellis/**"
+  repository_dispatch:
+    types: [ "mod-updated" ]
+  workflow_dispatch:
+    inputs:
+      notify_private_l4:
+        description: "Trigger private L4 mod repos via repository_dispatch after release"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: appletrain-workspace-build-all
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-public-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout workspace
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Set up official Gradle & cache
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Download shared vendor libraries (vendor-libs-v1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shared-libs dist
+          gh release download vendor-libs-v1 -R Appletrain/appletrain-workspace -D shared-libs --clobber
+          ls -lh shared-libs
+
+      - name: Clone active PUBLIC mod repositories in topological order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+
+          manifest = json.loads(Path("workspace.manifest.json").read_text(encoding="utf-8"))
+          active = [m for m in manifest["mods"] if m["status"] == "active"]
+          active.sort(key=lambda m: (m["layer"], m["id"]))
+
+          cloned = []
+          skipped_private = []
+
+          for mod in active:
+              repo = mod["repo"]
+              branch = mod.get("branch", "main")
+              mod_dir = Path(mod["dir"])
+
+              # Check repo visibility with public token: private repos return 404 or private=true
+              probe = subprocess.run(
+                  ["gh", "api", f"repos/{repo}", "--jq", ".private"],
+                  capture_output=True, text=True
+              )
+              if probe.returncode != 0 or probe.stdout.strip() != "false":
+                  print(f"::notice::Skipping private repo {repo} ({mod['id']}); built in its own private workflow.")
+                  skipped_private.append(mod["id"])
+                  continue
+
+              url = f"https://github.com/{repo}.git"
+              print(f"=== [L{mod['layer']}] Cloning {repo} ({branch}) -> {mod_dir} ===")
+              mod_dir.parent.mkdir(parents=True, exist_ok=True)
+              subprocess.run(
+                  ["git", "clone", "--depth", "1", "--branch", branch, url, str(mod_dir)],
+                  check=True,
+              )
+              sha = subprocess.check_output(
+                  ["git", "-C", str(mod_dir), "rev-parse", "--short", "HEAD"], text=True
+              ).strip()
+              cloned.append({
+                  "id": mod["id"],
+                  "dir": mod["dir"],
+                  "layer": mod["layer"],
+                  "repo": repo,
+                  "mod_id": mod["mod_id"],
+                  "version": mod["version"],
+                  "sha": sha,
+              })
+
+          Path("dist/.build-plan.json").write_text(
+              json.dumps({"cloned": cloned, "skipped_private": skipped_private}, indent=2),
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Build & publishToMavenLocal in L1-L4 order
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          plan = json.loads(Path("dist/.build-plan.json").read_text(encoding="utf-8"))
+          built = []
+          skipped_missing_deps = []
+
+          for mod in plan["cloned"]:
+              mod_id = mod["id"]
+              mod_dir = Path(mod["dir"])
+              layer = mod["layer"]
+
+              # Guard for paths-role while placeholder L3 repos (habi-role-port / train-double-kghua) are not yet published
+              if mod_id == "paths-role":
+                  required_placeholders = ["habi_role_port-1.1.0.jar", "western_cowboy-3.5.0.jar"]
+                  missing = [
+                      jar for jar in required_placeholders
+                      if not (Path("shared-libs") / jar).is_file() and not (mod_dir / "libs" / jar).is_file()
+                  ]
+                  if missing:
+                      print(
+                          f"::warning::Skipping {mod_id}: placeholder L3 JAR(s) {missing} "
+                          f"are not present in shared-libs/ (vendor-libs-v1) yet."
+                      )
+                      skipped_missing_deps.append({"id": mod_id, "missing": missing})
+                      continue
+
+              print(f"=== [L{layer}] Building & publishing {mod_id} ({mod['repo']}@{mod['sha']}) ===")
+              gradlew = mod_dir / "gradlew"
+              os.chmod(gradlew, 0o755)
+              subprocess.run(
+                  ["./gradlew", "build", "publishToMavenLocal", "--no-daemon", "-Ponline"],
+                  cwd=str(mod_dir),
+                  check=True,
+              )
+              built.append(mod)
+
+          plan["built"] = built
+          plan["skipped_missing_deps"] = skipped_missing_deps
+          Path("dist/.build-plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
+          PY
+
+      - name: Package release notes & checksums
+        env:
+          TRIGGER_MOD: ${{ github.event.client_payload.mod_id || '' }}
+          TRIGGER_SHA: ${{ github.event.client_payload.sha || '' }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          plan = json.loads(Path("dist/.build-plan.json").read_text(encoding="utf-8"))
+          dist = Path("dist")
+          jars = sorted(dist.glob("*.jar"))
+          if not jars:
+              raise SystemExit("No release JARs produced in dist/")
+
+          checksums = []
+          for jar in jars:
+              digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+              checksums.append(f"{digest}  {jar.name}")
+          (dist / "SHA256SUMS.txt").write_text("\n".join(checksums) + "\n", encoding="utf-8")
+
+          event = os.environ.get("GITHUB_EVENT_NAME", "unknown")
+          trigger_mod = os.environ.get("TRIGGER_MOD", "")
+          trigger_sha = os.environ.get("TRIGGER_SHA", "")
+          now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+          lines = [
+              "Automated Plan A topological build (`L1 -> L4`, `publishToMavenLocal`) of public Appletrain mods.",
+              "",
+              f"- **Updated**: `{now}`",
+              f"- **Trigger**: `{event}`" + (f" (`{trigger_mod}@{trigger_sha}`)" if trigger_mod else ""),
+              f"- **Workflow Run**: https://github.com/Appletrain/appletrain-workspace/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}",
+              "",
+              "### Built Modules",
+          ]
+          for mod in plan["built"]:
+              lines.append(f"- **L{mod['layer']} `{mod['id']}`** (`{mod['repo']}@{mod['sha']}`) — `{mod['mod_id']}` `{mod['version']}`")
+
+          if plan.get("skipped_missing_deps"):
+              lines.append("")
+              lines.append("### Skipped (Pending Placeholder L3 JARs)")
+              for item in plan["skipped_missing_deps"]:
+                  lines.append(f"- `{item['id']}`: missing `{', '.join(item['missing'])}`")
+
+          if plan.get("skipped_private"):
+              lines.append("")
+              lines.append("### Private L4 Modules (Built in Their Own Private Releases)")
+              for pid in plan["skipped_private"]:
+                  lines.append(f"- `{pid}`")
+
+          lines.append("")
+          lines.append("### Release Artifacts")
+          for jar in jars:
+              size_mb = jar.stat().st_size / (1024 * 1024)
+              lines.append(f"- `{jar.name}` ({size_mb:.2f} MB)")
+
+          Path("release-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          (dist / ".build-plan.json").unlink(missing_ok=True)
+          PY
+          ls -lh dist
+
+      - name: Upload Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: appletrain-public-dist
+          path: dist/*
+          retention-days: 30
+
+      - name: Force-update rolling release tag (latest-build)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f latest-build
+          git push origin latest-build --force
+
+      - name: Auto-update GitHub Release (latest-build)
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest-build
+          name: "Latest Public Build (L1-L4)"
+          body_path: release-notes.md
+          draft: false
+          prerelease: true
+          make_latest: "false"
+          overwrite_files: true
+          files: |
+            dist/*.jar
+            dist/SHA256SUMS.txt
+
+      - name: Notify private L4 repositories (upstream-updated)
+        if: github.event_name != 'workflow_dispatch' || inputs.notify_private_l4 != false
+        env:
+          CI_TOKEN: ${{ secrets.APPLETRAIN_CI_TOKEN }}
+          TRIGGER_MOD: ${{ github.event.client_payload.mod_id || '' }}
+          TRIGGER_SHA: ${{ github.event.client_payload.sha || github.sha }}
+        run: |
+          if [ -z "$CI_TOKEN" ]; then
+            echo "::notice::APPLETRAIN_CI_TOKEN secret is not configured; skipping repository_dispatch to private L4 repos (pifu-mod, xiaoyu-addon)."
+            exit 0
+          fi
+          for target in Appletrain/pifu-mod Appletrain/xiaoyu-addon; do
+            echo "Dispatching upstream-updated to $target..."
+            curl -fsSL -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $CI_TOKEN" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/$target/dispatches" \
+              -d "{\"event_type\":\"upstream-updated\",\"client_payload\":{\"source\":\"appletrain-workspace\",\"mod_id\":\"${TRIGGER_MOD}\",\"sha\":\"${TRIGGER_SHA}\"}}" \
+              || echo "::warning::Failed to dispatch upstream-updated to $target (check APPLETRAIN_CI_TOKEN permissions)."
+          done
