@@ -2,12 +2,40 @@
 
 ## Hard Rules
 
-- Keep all directory paths and filenames inside this workspace ASCII-only (no spaces or CJK characters) so Gradle/Loom and Java Properties encoding never break on Windows or Linux.
-- Build every Gradle module with `./gradlew build --no-daemon` (or `.\gradlew.bat build --no-daemon` on Windows), and verify no leftover Java/Gradle daemon processes remain afterward (never batch-kill unrelated `java` processes).
+- Keep all directory paths and filenames inside this workspace ASCII-only (no spaces or CJK characters) so Gradle/Loom and Java Properties encoding never break on Windows, macOS, or Linux.
+- Never hardcode OS- or user-specific absolute paths (such as `/home/<user>/...` or `C:\Users\<user>\...`) in docs, configs, or scripts; always use workspace-relative paths (`mods/<id>`, `shared-libs/`, `dist/`) and cross-platform commands.
+- Build every Gradle module using the repo wrapper with `--no-daemon` (`./gradlew` on Linux/macOS, `.\gradlew.bat` on Windows; add `--no-watch-fs` on Windows if file watching errors occur), and verify no leftover Java/Gradle daemon processes remain afterward (never batch-kill unrelated `java` processes).
 - Build and publish upstream layers in topological order (`L1 -> L2 -> L3 -> L4`) using `publishToMavenLocal` when testing cross-layer changes locally (or run `./build-all.sh` / `.\build-all.ps1`).
 - Never commit `libs/*.jar`, `shared-libs/*.jar`, `dist/*.jar`, `build/`, `.gradle/`, `run/`, `logs/`, personal absolute paths, or server credentials/keys.
 - Never run `git push` without explicit confirmation from the user.
 - Respect multi-repo ownership in this 6-person team workspace: only modify the target mod repo(s) for the current task and never touch unrelated `mods/*` repositories unprompted.
+
+## Toolchain, Build & Verification
+
+- **Shared baseline**: Minecraft `1.21.1` (Official Mojang Mappings), Java `21` (`options.release = 21`), Fabric Loom `1.17.13`, Fabric Loader `0.18.2+`, Fabric API `0.116.13+1.21.1`.
+- **Dependency resolution (Scheme A)**:
+  - Internal upstream mods (`L1 -> L3`) resolve via Maven (`mavenLocal()` first, falling back to Appletrain GitHub Packages; `star-rail-express` publishes a `:dev` classifier for development environments).
+  - Shared third-party vendor JARs live once in workspace `shared-libs/` (populated by the sync script; overridable via `-PappletrainSharedLibs=<dir>` or `APPLETRAIN_SHARED_LIBS`) instead of being duplicated or committed under individual `mods/*/libs/`.
+- **Cross-platform commands** (Linux/macOS · Windows PowerShell):
+  - Sync repos & vendor JARs (workspace root): `./sync.sh` · `.\sync.ps1` (pass `--configure-maven` / `-ConfigureMaven` to configure GitHub Packages via `gh`).
+  - Full topological build, local Maven publish & `dist/` delivery (workspace root): `./build-all.sh` · `.\build-all.ps1`.
+  - Single-module build & tests (inside `mods/<id>`): `./gradlew build --no-daemon` · `.\gradlew.bat build --no-daemon` (append `publishToMavenLocal` for L1–L3 upstream changes; pass `-Ponline` when offline-by-default mods need remote dependency resolution).
+  - Launch dev client (inside `mods/<id>`): `./gradlew runClient --no-daemon` · `.\gradlew.bat runClient --no-daemon`.
+- **Outputs & verification**: Active mod `assemble` / `build` tasks automatically collect release JARs into workspace `dist/` (override via `-PappletrainDistDir=<dir>`; standalone builds fall back to each module's `build/release/`). Verify changes with module Gradle builds/tests plus necessary in-game runtime checks.
+
+## Workspace Layout & Active Mods
+
+All mod repositories live as independent Git repos under `mods/<id>/` (canonical 15-mod catalog and placeholder slots are declared in `workspace.manifest.json`):
+
+| Relative Path | Layer | Mod ID & Version | Role / Notes |
+| --- | :---: | --- | --- |
+| `mods/star-rail-express` | L1 | `starrailexpress` `5.0.0` | Upstream StarRailExpress team edition (`org.agmas:star_rail_express:5.0.0`, + `:dev`) |
+| `mods/habitrain-core` | L2 | `habitrain_core` `2.1.2` | Core framework, task/role extension API (`2.5` / Role `2.0`), game mode bridge, scene/vote/replay |
+| `mods/habitrain-lottery` | L3 | `habitrain_lottery` `1.2.1` | Lottery & feature extensions (Skin v3 / Player v2 / Daily v2) |
+| `mods/habitrain-skins` | L4 | `habitrain_skins` `1.1.0` | 21 cosmetics + offline workbench |
+| `mods/paths-role` | L4 | `pathsrole` `1.1.0` | 6 roles, `SparseRoleSlotKey`, single-branch `main` |
+| `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |
+| `mods/xiaoyu` | L4 | `xiaoyu` `1.1.0` | 8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model (`Appletrain/xiaoyu-addon`) |
 
 ## Shared Specifications (`.trellis/spec/`)
 
@@ -25,9 +53,9 @@ Read **on demand** before modifying code:
   - `cross-layer-thinking-guide.md` — L1→L4, S2C/C2S wire, 2-phase JSON ledger & production Mixin boundary checklist
   - `spec-contribution-guide.md` — how the 6-person team maintains `.trellis/spec/` without conflicts
 - **Active mod layered specs** (`.trellis/spec/<mod-id>/<layer>/index.md`, matching `workspace.manifest.json` IDs):
-  - `star-rail-express` (`api/`, `common/`, `client/`) — L1 v5.0.0 (`org.agmas:star_rail_express:5.0.0`, + `:dev`)
-  - `habitrain-core` (`api/`, `common/`, `client/`) — L2 v2.1.2 (Public API `2.5` / Role API `2.0`)
-  - `habitrain-lottery` (`common/`, `client/`, `prelaunch/`) — L3 v1.2.1 (Skin API v3 / Player v2 / Daily v2)
-  - `habitrain-skins` (`common/`, `client/`) — L4 v1.1.0 (21 cosmetics + offline workbench)
-  - `paths-role` (`common/`, `client/`) — L4 v1.1.0 (6 roles, `SparseRoleSlotKey`, single-branch `main`)
-  - `xiaoyu` (`common/`, `client/`) — L4 v1.1.0 (8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model)
+  - `star-rail-express` (`api/`, `common/`, `client/`)
+  - `habitrain-core` (`api/`, `common/`, `client/`)
+  - `habitrain-lottery` (`common/`, `client/`, `prelaunch/`)
+  - `habitrain-skins` (`common/`, `client/`)
+  - `paths-role` (`common/`, `client/`)
+  - `xiaoyu` (`common/`, `client/`)
