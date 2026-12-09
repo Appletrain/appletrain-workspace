@@ -37,10 +37,10 @@
 
 ### 待激活占位模组（`status: "placeholder"`）
 
-以下 8 个模组激活为真实 Git 仓库后，由负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
+以下 6 个模组激活为真实 Git 仓库后，由负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
 
 - **L3**：`habi-role-port`、`train-double-kghua`
-- **L4**：`pifu-mod`、`vanilla-override`、`cheese-role-pack`、`bing`、`fengliang`、`tulpa-addon`
+- **L4**：`vanilla-override`、`cheese-role-pack`、`bing`、`fengliang`
 
 ---
 

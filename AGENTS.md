@@ -37,6 +37,7 @@ All mod repositories live as independent Git repos under `mods/<id>/` (canonical
 | `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |
 | `mods/qihai` | L4 | `qihai` `2.3` | 11 roles, custom firearms, training ground, admin panel (`Appletrain/Train-Military-Technology-Invasion-DLC`, artifact `qihai3.3.5.jar`) |
 | `mods/xiaoyu` | L4 | `xiaoyu` `1.1.0` | 8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model (`Appletrain/xiaoyu-addon`) |
+| `mods/tulpa-addon` | L4 | `tulpaaddon` `1.0.0` | Tulpa & Devil neutral role addon (`Appletrain/TulpaAddon`, artifact `TulpaAddon-1.0.0.jar`) |
 
 ## Shared Specifications (`.trellis/spec/`)
 

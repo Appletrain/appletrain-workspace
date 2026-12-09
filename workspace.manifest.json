@@ -185,13 +185,14 @@
       "id": "tulpa-addon",
       "dir": "mods/tulpa-addon",
       "layer": 4,
-      "status": "placeholder",
-      "repo": "Appletrain/tulpa-addon",
+      "status": "active",
+      "repo": "Appletrain/TulpaAddon",
       "branch": "main",
       "mod_id": "tulpaaddon",
-      "version": "1.1.0",
+      "version": "1.0.0",
+      "maven": "org.agmas:TulpaAddon:1.0.0",
       "depends_on": ["star-rail-express"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "Tulpa & Devil neutral role addon (GPL-3.0; Appletrain/TulpaAddon). Adapted to Scheme A (SRE 5.0.0 :dev via Maven + shared-libs/ + dist/ output)."
     }
   ]
 }

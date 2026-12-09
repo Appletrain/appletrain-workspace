@@ -29,7 +29,9 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
     paths-role (pathsrole, org.agmas:pathsrole:1.1.0 / Paths-Role-1.1.0.jar)
      ├─ 强依赖 SRE (>=5.0.0) + wathe + CCA (>=6.1.3) + GeckoLib (>=4.6.3)
      ├─ 软依赖 habitrain_core (>=2.1.0, HabiCoreTargetGuardCompat)、habi_role_port、western_cowboy、voicechat、skinlayers3d
-    pifu-mod / vanilla-override / cheese-role-pack / qihai / bing / fengliang / xiaoyu / tulpa-addon [placeholder]
+    tulpa-addon (tulpaaddon, org.agmas:TulpaAddon:1.0.0 / TulpaAddon-1.0.0.jar)
+     ├─ 强依赖 SRE (>=5.0.0, `:dev` Maven) + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
+    pifu-mod / qihai / xiaoyu [active] · vanilla-override / cheese-role-pack / bing / fengliang [placeholder]
 ```
 
 依赖解析优先级统一为：**`mavenLocal()` 优先，回退至 `Appletrain` GitHub Packages**；第三方外部 JAR 统一走顶层 `shared-libs/`。
