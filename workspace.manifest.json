@@ -49,14 +49,14 @@
       "id": "habi-role-port",
       "dir": "mods/habi-role-port",
       "layer": 3,
-      "status": "placeholder",
+      "status": "active",
       "repo": "Appletrain/habi-role-port",
       "branch": "main",
       "mod_id": "habi_role_port",
       "version": "1.1.0",
       "maven": "com.habi.roleport:habi_role_port:1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "Ported standalone custom roles addon (13 roles, Scheme A Maven + shared-libs/ + dist/)."
     },
     {
       "id": "train-double-kghua",
@@ -100,13 +100,13 @@
       "id": "vanilla-override",
       "dir": "mods/vanilla-override",
       "layer": 4,
-      "status": "placeholder",
+      "status": "active",
       "repo": "Appletrain/vanilla-override",
       "branch": "main",
       "mod_id": "vanilla_override",
       "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core", "habi-role-port"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "Vanilla role overrides & enhancements addon (Scheme A Maven + shared-libs/ + dist/)."
     },
     {
       "id": "cheese-role-pack",
