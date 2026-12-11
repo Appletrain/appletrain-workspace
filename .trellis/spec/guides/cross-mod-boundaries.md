@@ -20,8 +20,8 @@ L2  habitrain-core (habitrain_core, com.habitrain.core:habitrain_core:2.1.2)
 L3  habitrain-lottery (habitrain_lottery, com.habitrain.lottery:habitrain_lottery:1.2.1)
      ├─ 消费 SRE 主 JAR + habitrain_core 2.1.2（仅 com.habitrain.core.api.*，不含 api.spi）
      ├─ 对外提供 skin_api v3 / skin_effects v1 / player_api v2 / daily_api v2
-    habi-role-port [placeholder] (habi_role_port, 1.1.0)
-    train-double-kghua [placeholder] (western_cowboy, 3.5.0)
+    habi-role-port (habi_role_port, com.habi.roleport:habi_role_port:1.1.0)
+    train-double-kghua [sync-only, pending Scheme A] (western_cowboy, 3.5.2)
      │
      ▼
 L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.1.0)
@@ -31,7 +31,7 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
      ├─ 软依赖 habitrain_core (>=2.1.0, HabiCoreTargetGuardCompat)、habi_role_port、western_cowboy、voicechat、skinlayers3d
     tulpa-addon (tulpaaddon, org.agmas:TulpaAddon:1.0.0 / TulpaAddon-1.0.0.jar)
      ├─ 强依赖 SRE (>=5.0.0, `:dev` Maven) + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
-    pifu-mod / qihai / xiaoyu [active] · vanilla-override / cheese-role-pack / bing / fengliang [placeholder]
+    pifu-mod / qihai / xiaoyu / vanilla-override [active] · cheese-role-pack / bing / fengliang [sync-only, pending Scheme A]
 ```
 
 依赖解析优先级统一为：**`mavenLocal()` 优先，回退至 `Appletrain` GitHub Packages**；第三方外部 JAR 统一走顶层 `shared-libs/`。

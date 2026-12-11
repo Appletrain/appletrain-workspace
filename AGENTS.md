@@ -33,11 +33,15 @@ All mod repositories live as independent Git repos under `mods/<id>/` (canonical
 | `mods/habitrain-core` | L2 | `habitrain_core` `2.1.2` | Core framework, task/role extension API (`2.5` / Role `2.0`), game mode bridge, scene/vote/replay |
 | `mods/habitrain-lottery` | L3 | `habitrain_lottery` `1.2.1` | Lottery & feature extensions (Skin v3 / Player v2 / Daily v2) |
 | `mods/habi-role-port` | L3 | `habi_role_port` `1.1.0` | Ported custom roles addon (`Appletrain/habi-role-port`, `com.habi.roleport:habi_role_port:1.1.0`) |
+| `mods/train-double-kghua` | L3 | `western_cowboy` `3.5.2` | Western Cowboy & NPC AI addon (`Appletrain/Train-double-kghua`; `build: false`, pending Scheme A) |
 | `mods/habitrain-skins` | L4 | `habitrain_skins` `1.1.0` | 21 cosmetics + offline workbench |
 | `mods/paths-role` | L4 | `pathsrole` `1.1.0` | 6 roles, `SparseRoleSlotKey`, single-branch `main` |
 | `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |
 | `mods/vanilla-override` | L4 | `vanilla_override` `1.1.0` | Vanilla role overrides & enhancements (`Appletrain/vanilla-override`) |
+| `mods/cheese-role-pack` | L4 | `cheeserolepack` `1.1.0` | Cheese Role Pack (`Appletrain/CheeseRolePack`, branch `master`; `build: false`, pending Scheme A) |
 | `mods/qihai` | L4 | `qihai` `2.3` | 11 roles, custom firearms, training ground, admin panel (`Appletrain/Train-Military-Technology-Invasion-DLC`, artifact `qihai3.3.5.jar`) |
+| `mods/bing` | L4 | `b_js` `1.0.1` | Ibuki Suika role addon (`Appletrain/Bing`; `build: false`, pending Scheme A) |
+| `mods/fengliang` | L4 | `noellesroles` `1.0.0` | FengLiang role & modifier addon (`Appletrain/fengliang`; `build: false`, pending Scheme A) |
 | `mods/xiaoyu` | L4 | `xiaoyu` `1.1.0` | 8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model (`Appletrain/xiaoyu-addon`) |
 | `mods/tulpa-addon` | L4 | `tulpaaddon` `1.0.0` | Tulpa & Devil neutral role addon (`Appletrain/TulpaAddon`, artifact `TulpaAddon-1.0.0.jar`) |
 

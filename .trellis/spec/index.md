@@ -35,12 +35,12 @@
 | **L4** | `qihai`（`mods/qihai`） | `io.qihai:qihai:2.3`（成品 `qihai3.3.5.jar`，`GPL-3.0-only`；11 角色） | [common](./qihai/common/index.md) · [client](./qihai/client/index.md) |
 | **L4** | `xiaoyu`（`mods/xiaoyu`） | `Appletrain/xiaoyu-addon` · `1.1.0`（LGPL-3.0；8 角色） | [common](./xiaoyu/common/index.md) · [client](./xiaoyu/client/index.md) |
 
-### 待激活占位模组（`status: "placeholder"`）
+### 已激活但待补充 `.trellis/spec/` 的模组
 
-以下 6 个模组激活为真实 Git 仓库后，由负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
+以下 8 个模组在 `workspace.manifest.json` 中已激活（`status: "active"`），尚待负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
 
-- **L3**：`habi-role-port`、`train-double-kghua`
-- **L4**：`vanilla-override`、`cheese-role-pack`、`bing`、`fengliang`
+- **L3**：`habi-role-port`、`train-double-kghua`（`build: false`，待迁移 Scheme A）
+- **L4**：`pifu-mod`、`vanilla-override`、`tulpa-addon`、`cheese-role-pack`（`build: false`，待迁移 Scheme A）、`bing`（`build: false`，待迁移 Scheme A）、`fengliang`（`build: false`，待迁移 Scheme A）
 
 ---
 

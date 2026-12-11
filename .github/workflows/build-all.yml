@@ -58,7 +58,7 @@ jobs:
           from pathlib import Path
 
           manifest = json.loads(Path("workspace.manifest.json").read_text(encoding="utf-8"))
-          active = [m for m in manifest["mods"] if m["status"] == "active"]
+          active = [m for m in manifest["mods"] if m["status"] == "active" and m.get("build", True)]
           active.sort(key=lambda m: (m["layer"], m["id"]))
 
           cloned = []
@@ -248,10 +248,10 @@ jobs:
           TRIGGER_SHA: ${{ github.event.client_payload.sha || github.sha }}
         run: |
           if [ -z "$CI_TOKEN" ]; then
-            echo "::notice::APPLETRAIN_CI_TOKEN secret is not configured; skipping repository_dispatch to private L4 repos (pifu-mod, xiaoyu-addon)."
+            echo "::notice::APPLETRAIN_CI_TOKEN secret is not configured; skipping repository_dispatch to private L4 repos (pifu-mod, xiaoyu-addon, TulpaAddon)."
             exit 0
           fi
-          for target in Appletrain/pifu-mod Appletrain/xiaoyu-addon; do
+          for target in Appletrain/pifu-mod Appletrain/xiaoyu-addon Appletrain/TulpaAddon; do
             echo "Dispatching upstream-updated to $target..."
             curl -fsSL -X POST \
               -H "Accept: application/vnd.github+json" \

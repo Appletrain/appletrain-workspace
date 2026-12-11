@@ -62,14 +62,15 @@
       "id": "train-double-kghua",
       "dir": "mods/train-double-kghua",
       "layer": 3,
-      "status": "placeholder",
+      "status": "active",
+      "build": false,
       "repo": "Appletrain/Train-double-kghua",
       "branch": "main",
       "mod_id": "western_cowboy",
-      "version": "3.5.0",
-      "maven": "com.kghua.doubletrain:western_cowboy:3.5.0",
+      "version": "3.5.2",
+      "maven": "com.kghua.doubletrain:western_cowboy:3.5.2",
       "depends_on": ["star-rail-express", "habitrain-core", "habitrain-lottery"],
-      "notes": "Placeholder for standalone clean snapshot repo under Appletrain (v3.5.0)."
+      "notes": "Western Cowboy role & NPC AI addon (GPL-3.0; Appletrain/Train-double-kghua). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
     },
     {
       "id": "habitrain-skins",
@@ -112,13 +113,14 @@
       "id": "cheese-role-pack",
       "dir": "mods/cheese-role-pack",
       "layer": 4,
-      "status": "placeholder",
+      "status": "active",
+      "build": false,
       "repo": "Appletrain/CheeseRolePack",
-      "branch": "main",
+      "branch": "master",
       "mod_id": "cheeserolepack",
       "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core", "train-double-kghua"],
-      "notes": "Placeholder for standalone clean snapshot repo under Appletrain (v1.1.0)."
+      "notes": "Cheese Role Pack addon (GPL-3.0; Appletrain/CheeseRolePack, branch master). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
     },
     {
       "id": "paths-role",
@@ -149,25 +151,27 @@
       "id": "bing",
       "dir": "mods/bing",
       "layer": 4,
-      "status": "placeholder",
-      "repo": "Appletrain/bing",
+      "status": "active",
+      "build": false,
+      "repo": "Appletrain/Bing",
       "branch": "main",
       "mod_id": "b_js",
       "version": "1.0.1",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "Ibuki Suika standalone role addon (GPL-3.0; Appletrain/Bing). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
     },
     {
       "id": "fengliang",
       "dir": "mods/fengliang",
       "layer": 4,
-      "status": "placeholder",
+      "status": "active",
+      "build": false,
       "repo": "Appletrain/fengliang",
       "branch": "main",
       "mod_id": "noellesroles",
-      "version": "1.1.0",
+      "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Placeholder pending GitHub repo creation & clean snapshot import."
+      "notes": "FengLiang role, modifier & voice-channel addon (MIT; Appletrain/fengliang). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/ + maven-publish) migration for build-all."
     },
     {
       "id": "xiaoyu",

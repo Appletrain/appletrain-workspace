@@ -9,7 +9,7 @@ $Manifest = Get-Content -LiteralPath (Join-Path $RootDir 'workspace.manifest.jso
 $DistDir = Join-Path $RootDir 'dist'
 if (-not (Test-Path -LiteralPath $DistDir)) { New-Item -ItemType Directory -Path $DistDir | Out-Null }
 
-$activeMods = $Manifest.mods | Where-Object { $_.status -eq 'active' } | Sort-Object layer, id
+$activeMods = $Manifest.mods | Where-Object { $_.status -eq 'active' -and $_.build -ne $false } | Sort-Object layer, id
 foreach ($mod in $activeMods) {
     $modPath = Join-Path $RootDir ($mod.dir -replace '/', '\')
     Write-Host "=== [L$($mod.layer)] Building & publishing $($mod.id) ($($mod.dir)) ==="

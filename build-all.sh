@@ -13,7 +13,7 @@ while IFS= read -r line; do
 done < <(python3 - "$MANIFEST" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
-mods = [x for x in m["mods"] if x["status"] == "active"]
+mods = [x for x in m["mods"] if x["status"] == "active" and x.get("build", True)]
 mods.sort(key=lambda x: (x["layer"], x["id"]))
 for x in mods:
     print(f"{x['id']}|{x['dir']}|{x['layer']}")
