@@ -165,13 +165,12 @@
       "dir": "mods/fengliang",
       "layer": 4,
       "status": "active",
-      "build": false,
       "repo": "Appletrain/fengliang",
       "branch": "main",
       "mod_id": "noellesroles",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "FengLiang role, modifier & voice-channel addon (MIT; Appletrain/fengliang). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/ + maven-publish) migration for build-all."
+      "notes": "FengLiang role, modifier & voice-channel addon (MIT; Appletrain/fengliang; 12 roles incl. Better Dream + 3 modifiers). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2; L4 leaf build -> dist/fengliang-1.1.0.jar."
     },
     {
       "id": "xiaoyu",

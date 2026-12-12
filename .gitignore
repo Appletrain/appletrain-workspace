@@ -26,3 +26,6 @@ Thumbs.db
 .opencode/
 .trae/
 .windsurf/
+
+# Local MCP edit snapshots/trash (e.g., GemLatch)
+.mcp-trash/

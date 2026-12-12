@@ -1,0 +1,31 @@
+# `habi-role-port` — Common / Server Layer Index
+
+> **模块**：`habi-role-port`（Mod ID：`habi_role_port`）· 层级 **L3** · 目录 `mods/habi-role-port` · 版本 `1.1.0` · Maven `com.habi.roleport:habi_role_port:1.1.0` · 许可证 `GPL-3.0-only`
+> **仓库**：`Appletrain/habi-role-port`（分支 `main`）
+> **依赖**：强依赖 `starrailexpress >= 5.0.0`（Maven `:dev`）、`habitrain_core >= 2.1.0`、`cardinal-components >= 6.1.3`、`wathe`、`ratatouille`；可选 `voicechat`
+
+---
+
+## 模块概览
+
+- **职责**：将旧版哈比列车完全自制角色与词条移植到 StarRailExpress 5.0.0 的独立扩展包（12 个自定义角色 + 词条；修改原版角色留给上游 / `vanilla-override`）。
+- **入口点**：
+  - `main`: `com.habi.roleport.HabiRolePort`（注册音效、网络包、`PortRoles`、`PortModifiers`，并在 `SERVER_STARTING` 兜底调用 `ForeignRoleCleanup.stripFromRegistry()`）
+  - `client`: `com.habi.roleport.HabiRolePortClient`
+  - `voicechat`: `com.habi.roleport.voice.HabiRolePortVoicePlugin`
+  - `cardinal-components`: `PortComponents`（12 项玩家组件）+ `MoonDuelWorldComponent$Registrar`（世界组件）
+- **构建与验证**：
+  ```bash
+  cd mods/habi-role-port
+  ./gradlew build publishToMavenLocal --no-daemon
+  ```
+  - `check` 自动执行 `validateResources`（校验 `LICENSE`、无 BOM、`zh_cn`/`en_us` 键与占位符完全一致、`habi_role_port.mixins.json` `defaultRequire == 1`、声明的 Mixin 文件存在）以及 5 组 JUnit 5 测试。
+  - `assemble` / `build` 自动归集 `dist/habi_role_port-1.1.0.jar`。
+
+---
+
+## 文档导航
+
+| 文档 | 内容摘要 | 何时阅读 |
+| --- | --- | --- |
+| [Role Contracts, Mixins & Guard Tests](./role-contracts.md) | AI 移植/修改红线、12 角色机制与数值契约表（重点锁定黑警常驻消音器/禁手铐、饕餮消化 +60s）、Mixin 红线（禁 `@Redirect(ordinal=...)`）与 5 套守卫测试 | **改动任何移植角色逻辑、商店价格、翻译键或 Mixin 前必读** |

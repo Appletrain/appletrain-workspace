@@ -21,6 +21,7 @@
 
 ### 动手改代码前（Pre-Modification）
 - [ ] 确认本次任务归属的模组目录（`mods/<id>`），先打开对应 `.trellis/spec/<id>/<layer>/index.md`
+- [ ] **门禁 #1（角色契约表与冲突停步）**：改动角色机制、商店商品/价格、加减时、按键触发或禁令前，先查阅对应角色契约表（如 [habi-role-port/common/role-contracts.md](../habi-role-port/common/role-contracts.md)）；若口头需求与源码/旧设计冲突，**必须停下来向用户确认，禁止脑补或缝合两套机制**
 - [ ] 在目标子仓库执行 `git status`，绝不覆盖、reset 或误提交与本次任务无关的改动
 - [ ] 修改常量、配置项、Payload 字段、公开 API 签名、Mixin 目标或翻译键前，先全工作区检索上下游引用
 - [ ] 改动 L1（`star-rail-express`）→ 检查 L2–L4 下游 Mixin 与 API 兼容，执行 `publishToMavenLocal`
@@ -38,6 +39,10 @@
 ## Quality Check
 
 - [ ] 受影响的每个子模组均已按拓扑顺序执行 `./gradlew build --no-daemon`（上游变更额外加 `publishToMavenLocal`）且单测/守卫全绿
+- [ ] **门禁 #2（核心玩法契约单测）**：涉及商店清单、按键绑定链路、角色加减时/禁令/冷却等高回归风险改动，已补纯 JUnit / ASM 契约测试（无需启动 MC 即可随 `build` 拦截漂移）
+- [ ] **门禁 #3（代码 + 多语言 + 删死代码原子闭环）**：改动机制后已同步更新 `zh_cn` / `en_us`（及 SRE `zh_tw`）文本，并彻底清理废弃代码分支与废弃翻译键
+- [ ] **门禁 #4（Manifest ↔ `dist/` 发布对账）**：交付或全量构建后运行 `python3 scripts/verify-dist.py`，确认 `workspace.manifest.json` 与 `dist/*.jar` 的 `mod_id`/版本一一对应且无漏打/残留旧包
+- [ ] **门禁 #5（上游升级高危热点审计）**：涉及 L1 `star-rail-express` 或跨模组 Mixin 改动时运行 `python3 scripts/check-upgrade-hotspots.py`，拦截受保护模组的 `@Redirect`/`ordinal=` 回潮、`defaultRequire < 1` 与 `build: false` 漂移
 - [ ] 未向任何 Git 仓库提交 `libs/*.jar`、`shared-libs/*.jar`、`dist/*.jar`、`build/`、`.gradle/`、`run/`、`logs/`、个人绝对路径或凭据密钥
 - [ ] 本次命令触发的 Gradle / Java 进程已退出，未留下孤立进程且未误杀无关 Java 进程
 - [ ] 改动若涉及跨模组契约、新踩坑或版本升级，已同步更新对应 `.trellis/spec/` 文档

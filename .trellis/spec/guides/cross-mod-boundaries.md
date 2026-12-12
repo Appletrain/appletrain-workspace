@@ -31,7 +31,7 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
      ├─ 软依赖 habitrain_core (>=2.1.0, HabiCoreTargetGuardCompat)、habi_role_port、western_cowboy、voicechat、skinlayers3d
     tulpa-addon (tulpaaddon, org.agmas:TulpaAddon:1.0.0 / TulpaAddon-1.0.0.jar)
      ├─ 强依赖 SRE (>=5.0.0, `:dev` Maven) + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
-    pifu-mod / qihai / xiaoyu / vanilla-override [active] · cheese-role-pack / bing / fengliang [sync-only, pending Scheme A]
+    pifu-mod / qihai / xiaoyu / vanilla-override / fengliang [active, L4 leaf] · cheese-role-pack / bing [sync-only, pending Scheme A]
 ```
 
 依赖解析优先级统一为：**`mavenLocal()` 优先，回退至 `Appletrain` GitHub Packages**；第三方外部 JAR 统一走顶层 `shared-libs/`。
@@ -58,6 +58,9 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
    - 不要擅自修改模组版本号（尤其是 `star-rail-express`），版本号变更由维护者确认。
 4. **网络协议同步升级**：
    - 改动自定义 Payload 编解码格式、`SceneProtocol`、回放帧结构、`HBRC v1` 或分页协议时，客户端与服务端必须向后兼容或同步升级，并在变更说明中显式标注双端更新要求。
+5. **工作区级自动化门禁脚本（`scripts/`）**：
+   - **发布包对账（门禁 #4）**：`python3 scripts/verify-dist.py`（亦已集成到 `./build-all.sh` / `.\build-all.ps1` 末尾）——校验 `workspace.manifest.json` 全部可构建活跃模组与 `dist/*.jar` 内嵌 `fabric.mod.json` 的 `id`/`version` 一一匹配，拦截漏打、残留旧版本 JAR、`maven-publish` 缺失及过期 `build: false` 漂移。
+   - **上游升级热点审计（门禁 #5）**：`python3 scripts/check-upgrade-hotspots.py`——盘点跨模组 `@Redirect` / `ordinal=` 脆弱注入与高变动 SRE Mixin 目标（`GunShootPayload`、`ShopComponent`、`LimitedInventoryScreen`、`HandCuffsItem`、`SniperRifleItem`），校验受保护模组零 `@Redirect`、`defaultRequire >= 1` 与关键客户端按键接线。
 
 ---
 

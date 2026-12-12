@@ -8,7 +8,7 @@
 
 | 配置文件 | Package | Compat | Plugin | 数量（Common / Client） | 关键作用域 |
 | --- | --- | :---: | --- | :---: | --- |
-| `starrailexpress.mixins.json` | `io.wifi.starrailexpress.mixin` | `JAVA_21` | `SREMixinPlugin` | 46 / 55 | `CCASyncSatMixin`（网络统计）、空间/实体区块快速路径、登录版本与白名单、箱庭剔除与 Sodium/SodiumExtra/Carpet 兼容、11 项客户端操作/调试限制、真黑夜光照 |
+| `starrailexpress.mixins.json` | `io.wifi.starrailexpress.mixin` | `JAVA_21` | `SREMixinPlugin` | 44 / 59 | `NetworkStatisticsMixin`（只读组件发送统计）、空间/实体区块快速路径、登录版本与白名单、箱庭剔除与 Sodium/SodiumExtra/Carpet 兼容、11 项客户端操作/调试限制、真黑夜光照 |
 | `noellesroles.mixins.json` | `org.agmas.noellesroles.mixin` | `JAVA_21` | `NRMixinPlugin` | 69 / 75 | 角色专属 Mixin、时停（`time_stop.*`）、词条、皮肤覆写、`LamBugFix`（LambDynLights）、Exposure 兼容 |
 | `stupid_express.mixins.json` | `pro.fazeclan.river.stupid_express.mixin` | `JAVA_21` | *(无)* | 5 / 7 | 过敏者、亡命徒、守密人、任务大师（目标 `RoleMethodDispatcher`）、双重人格输入阻断与客户端视角 |
 | `harpymodloader.mixins.json` | `org.agmas.harpymodloader.mixin` | `JAVA_21` | *(无)* | 1 / 0 | `PlayerWeightResetMixin`（`PlayerList` 断线清理） |
@@ -16,6 +16,12 @@
 | `wathe_blocker.mixins.json` | `io.wifi.mixins` | `JAVA_17` | *(无)* | 6 / 7 | Wathe 类/组件/模型层屏蔽、`/kill` 权限覆写、`CCAHttpBlocker`（拦截 `datasync` HTTP 请求）、`CCAWatheBlockMixin`、基于 MixinSquared `@TargetHandler` 的实体 CCA 条件 tick 抑制（`CCAManager`） |
 
 ---
+
+### CCA 发送与统计边界
+
+`ComponentKey.syncWith` 必须由原生 CCA 执行。旧 `CCASyncSatMixin` 已移除，不得在 `HEAD` 取消后重做判断、写包、断连或释放。CCA 6.1.1 缺必选通道立即断连；6.1.3 经 `MinecraftServer.tell` 调度。缺可选通道、空载荷和拒绝同步均不计组件发送；零字节有效包计 1 包 0 字节。
+
+`NetworkStatisticsMixin` 在 `Connection.sendPacket(Packet, PacketSendListener, boolean)`（1.21.1 intermediary `method_10764`）用非取消的 `require=0` 观察 `ComponentUpdatePayload`。只在统计开启时读取 `buf().readableBytes()`，通用二参 `send` 跳过该载荷。统计异常或采集点失配只能丢明细，不能改动缓冲区、回调或原生同步。`ComponentSyncGameTest` 用内存连接核对接收者、字节、一次释放、统计开关、统计异常与断连时机；两版均跑 `runServer -PlifecycleGameTest`，Core 联调用 `-Pcca_version=6.1.3`。
 
 ## 2. 冲突阻断器与条件 Mixin 插件（排查启动/兼容冲突必查）
 

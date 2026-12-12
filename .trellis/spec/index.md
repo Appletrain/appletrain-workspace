@@ -30,6 +30,7 @@
 | **L1** | `star-rail-express`（`mods/star-rail-express`） | `org.agmas:star_rail_express:5.0.0`（含 `:dev`） | [api](./star-rail-express/api/index.md) · [common](./star-rail-express/common/index.md) · [client](./star-rail-express/client/index.md) |
 | **L2** | `habitrain-core`（`mods/habitrain-core`） | `com.habitrain.core:habitrain_core:2.1.2`（API `2.5` / Role `2.0`） | [api](./habitrain-core/api/index.md) · [common](./habitrain-core/common/index.md) · [client](./habitrain-core/client/index.md) |
 | **L3** | `habitrain-lottery`（`mods/habitrain-lottery`） | `com.habitrain.lottery:habitrain_lottery:1.2.1` | [common](./habitrain-lottery/common/index.md) · [client](./habitrain-lottery/client/index.md) · [prelaunch](./habitrain-lottery/prelaunch/index.md) |
+| **L3** | `habi-role-port`（`mods/habi-role-port`） | `com.habi.roleport:habi_role_port:1.1.0`（12 移植角色 + 契约单测） | [common](./habi-role-port/common/index.md) |
 | **L4** | `habitrain-skins`（`mods/habitrain-skins`） | `com.mike.habitrainskins:habitrain_skins:1.1.0` | [common](./habitrain-skins/common/index.md) · [client](./habitrain-skins/client/index.md) |
 | **L4** | `paths-role`（`mods/paths-role`） | `org.agmas:pathsrole:1.1.0`（成品 `Paths-Role-1.1.0.jar`） | [common](./paths-role/common/index.md) · [client](./paths-role/client/index.md) |
 | **L4** | `qihai`（`mods/qihai`） | `io.qihai:qihai:2.3`（成品 `qihai3.3.5.jar`，`GPL-3.0-only`；11 角色） | [common](./qihai/common/index.md) · [client](./qihai/client/index.md) |
@@ -37,10 +38,10 @@
 
 ### 已激活但待补充 `.trellis/spec/` 的模组
 
-以下 8 个模组在 `workspace.manifest.json` 中已激活（`status: "active"`），尚待负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
+以下 7 个模组在 `workspace.manifest.json` 中已激活（`status: "active"`），尚待负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
 
-- **L3**：`habi-role-port`、`train-double-kghua`（`build: false`，待迁移 Scheme A）
-- **L4**：`pifu-mod`、`vanilla-override`、`tulpa-addon`、`cheese-role-pack`（`build: false`，待迁移 Scheme A）、`bing`（`build: false`，待迁移 Scheme A）、`fengliang`（`build: false`，待迁移 Scheme A）
+- **L3**：`train-double-kghua`（`build: false`，待迁移 Scheme A）
+- **L4**：`pifu-mod`、`vanilla-override`、`tulpa-addon`、`fengliang`（`1.1.0`，已纳入 `build-all`）、`cheese-role-pack`（`build: false`，待迁移 Scheme A）、`bing`（`build: false`，待迁移 Scheme A）
 
 ---
 

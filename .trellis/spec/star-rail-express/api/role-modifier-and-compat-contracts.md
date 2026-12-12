@@ -41,10 +41,34 @@
 
 ## 3. 统一技能/被动系统与 4.x 兼容桥
 
-- **`RoleSkill`（`io.wifi.starrailexpress.api.RoleSkill`）**：
+- **`RoleSkill`（`io.wifi.starrailexpress.api.RoleSkill`）**
   - 使用 `RoleSkill.skill(id, nameKey, handler)` 构建 `Definition`（支持 `cooldownTicks`/`cooldownSeconds`、`charges`、`continuous`、`toggleable`、`shifted`、`modeSwitch`、`showOnHud`、`withTarget`、`announceToSelf`）。
   - `beginUse(...)` 统一校验旁观限制（`SKILL_FREEZED`、`SKILL_BANED`、`TIME_STOP`、`canUseSkillWhileSpectator`）、`SAFE_TIME`、`SpellbreakerPlayerComponent`，并按序派发 `OnRoleSkillUse.BEFORE` → handler → `SREAbilityPlayerComponent.markSkillUsed` → 播报 → `OnRoleSkillUse.AFTER`。
-  - 未注册统一 `Definition` 时按序回退：`LEGACY_SKILLS` → `AbilityHandler.handlerWithTarget` → `RoleMethodDispatcher.callOnAbilityUse` → `AbilityHandler.handler`。
+  - 无 `Definition` 时仅 `PRESS` 进入旧处理器。`SkillExecutionService` 依次尝试已注册处理器、`SkillExtensions` 中按职业 ID 匹配的非空目标处理器、`RoleMethodDispatcher.callOnAbilityUseResult` 和有序后备处理器。只有 `UNHANDLED` 继续路由。`SRERole.onAbilityUseResult(ServerPlayer)` 默认将旧 `onAbilityUse` 的 `false` 映射到 `UNHANDLED`。需要明确拒绝时返回 `REJECTED`。
+  - 保持 `beginUse(ServerPlayer, UUID, int, Phase, boolean, boolean)` 与 `handlerWithTarget(ServerPlayer, UUID, boolean)` 的原描述符。Core 在这两个入口过滤目标，并在 `useUnified` 内包裹 `Handler.use` 记录回放。业务调用应从 `RoleSkill.beginUse` 进入。
+
+### 3.1 旧技能迁移与验证
+
+`RoleSkill.registerLegacy(ResourceLocation, Handler)` 和 `registerLegacy(SRERole, Handler)` 适用于自管资源的旧技能。`Handler.use(RoleSkillContext)` 在实际操作成功后返回 `true`。旧版上下文无 `Definition`，不自动扣充能或加冷却。
+
+| 请求 | `beginUse` | 成功事件与后备行为 |
+| --- | --- | --- |
+| `BEFORE` 否决或前置校验失败 | `false` | 不执行技能，不发 `AFTER` |
+| 布尔处理器拒绝，例如目标无效、余额不足 | `false` | 不发 `AFTER`，不回退 |
+| 原 `register` / `tryRegister` 的 `Consumer` | `false` | 回调运行一次，结果未知，不发 `AFTER`，不回退 |
+| `COOLDOWN`、`INVALID_TARGET`、`BLOCKED`、`INSUFFICIENT_RESOURCES` | `false` | 禁止继续路由。`BEFORE` 返回后复核世界、职业、技能状态和显式目标 |
+| `RELEASED` | `false` | 即使被冻结也应结束持续施放，不扣充能、不播报 |
+| 已确认成功 | `true` | 触发一次 `AFTER`，沿用 4.x 事件桥 |
+
+把 `context -> tryUse(context)` 传给原 `register` 会丢弃返回值。改用 `registerLegacy` 传回实际结果。注册时 ID 已占用会抛出 `IllegalStateException`，迁移时先替换原注册代码。`LifecycleGameTest.skillEvents` 覆盖事件数、冷却、无效目标、拒绝不回退、持续技能和切换模式，`OnRoleSkillUseCompatTest` 检查旧桥签名。
+
+`SkillExecutionGameTest` 验证拒绝、未处理、无返回值、监听器改变冷却与冻结松键。`BuiltinSkillGameTest` 检查实际扣款、材料、目标、感染写入和切换行为。禁止在有提前返回分支的 `void` 调用后无条件返回成功，应让业务处理器返回实际结果并保留旧签名作为适配入口。
+
+**专用技能包**　`InsaneKillerAbilityC2SPacket` 由独立的收包回调处理。`BEFORE` 返回后再次核对世界、职业及技能限制，冷却中禁止开启。保留 `toggleAbility()V`，收包端按 `tryToggleAbility()Z` 的实际切换结果触发 `AFTER`，同步由组件完成。`BuiltinSkillGameTest.insaneToggleOnlyReportsStateChanges` 通过 Fabric 收包入口验证濒死、冷却、前置回调换职时成功通知均为零，开启和关闭时 5.0 事件与 4.x 桥各收到一次。
+
+**下游注入**　迁移时检查原方法体中的调用点。Core `WrathNoisemakerKnockbackMixin` 要求 `NoiseMakerPlayerComponent.useAbility()V` 内保留 `Player.push(DDD)V`、`markShockwavePushed` 各一次。让 `tryUseAbility()` 先复用校验再调用原方法。仅保留空壳并搬走调用会导致联合服启动失败。用 `RoleAssignmentContractTest.noiseMakerKeepsCoreRedirectsInTheOriginalAbility` 和 Core 联合测试验证。
+
+### 3.2 被动与旧版桥接
 - **`RolePassive`**：`RolePassive.register(role, RolePassive.passive(id, nameKey, intervalTicks, tickHandler))`，按 `gameTime % intervalTicks == 0` 执行并自动渲染于 `UnifiedSkillHud`。
 - **SRE 4.x `OnRoleSkillUse` 兼容桥（Appletrain 团队版维护，`OnRoleSkillUseCompatTest` 守卫）**：
   - 规范 5.0 事件：`io.wifi.starrailexpress.event.OnRoleSkillUse`（`BEFORE` / `AFTER`，`UseSkillEventInterface#onUse(Player, SRERole)`）。
@@ -52,12 +76,34 @@
 
 ---
 
+### 3.3 技能和对局收尾扩展
+
+- **注册**：公共 `onInitialize()` 按表调用 `SkillExtensions.registerRestrictions(id, rules)`、`registerTarget(roleId, handler)`、`registerFallback(id, handler)` 或 `RoundCleanup.register(id, listener)`。同表重复 ID 抛 `IllegalArgumentException`，缺可选目标继续分发，SRE 检查缺必需注册时抛 `IllegalStateException`。不在服务器启动或回调中写注册表，不缓存玩家或世界。内置 NoellesRoles、Harpy 入口先于 SRE；不改变 `SREGameModes` 的 `put` 语义。
+- **限制**：`blocksInput`、`blocksCast` 在 `BEFORE` 前后均可运行，不得扣资源。`consumeFailure` 只在原先可消耗的按下点执行。禁止把破法者消耗塞进纯检查，或让 `RELEASE` 经技能禁用门控。核心不得硬编码职业类或重复调用 `AbilityHandler`。
+- **收尾**：`RoundCleanup.Listener.onWorld` 各阶段与 `onPlayerReset` 分开，后者仅通知该玩家。`BEFORE_SETTLEMENT` 先于 `OnGameEnd`，不可清除个人判胜依赖；`FINISH_WORLD` 才清空并同步 Harpy 词条。保留独立的状态变更与回滚路径。
+- **回归**：`ContentExtensionTest` 守卫重复/缺失、后备短路及类依赖；`SkillExecutionGameTest` 核对附身、时停、一次性失败和松键。`LifecycleGameTest` 的停后结算、直接结算、淡入回滚分别为每人 6、4、1 个停止通知，直接结算的排除玩家为 3 个。详见 `mods/star-rail-express/docs/phase3-compatibility.md`。
+
 ## 4. HarpyModLoader 词条、商店同步与核心事件
 
 ### 4.1 词条修饰符（`org.agmas.harpymodloader`）
 - `SREModifier` 支持 `cannotBeAppliedTo`、`canOnlyBeAppliedTo`、`killerOnly`、`civilianOnly`、`notVigilante`、`spawnInfo`、`setHidden(bool)`（写 `"inner.hidden"` 标记）及双端 tick 回调。
 - 通过 `HMLModifiers.register(...)` 注册，世界存储位于 `WorldModifierComponent.KEY.get(level)`（`harpymodloader:modifier`）。
 - 关键事件（`org.agmas.harpymodloader.events`）：`ModdedRoleAssigned`、`ModdedRoleRemoved`、`ModifierAssigned`、`ModifierRemoved`、`GameInitializeEvent`、`OnGamePlayerRolesConfirm`、`ResetPlayerEvent`。
+- **分配顺序** 先写新职业映射，再触发一次 `ModdedRoleAssigned.EVENT.invoker().assignModdedRole(player, role)`。`RoleAssignmentService` 依次发物品、重置通用能力、写初始冷却和余额，然后分发职业 `onInit`、`RoleData`、自动重置的稀疏槽位或 CCA，最后才调用事件监听器。通用 `SREAbilityPlayerComponent.KEY` 即便同时挂为职业组件也只初始化一次。
+- **监听器边界** 监听器保留职业特例与同步。重复 `init()` 会抹掉职业已写入的状态，雇佣兵等自动槽位由分发器独占初始化。`setAutoReset(false)` 的槽位由职业维护。`RoleAssignmentContractTest` 检查调用点与次数，`LifecycleGameTest.roleAssignment` 检查物品、能力、余额、数据和移除。
+
+#### 分配、复活与恢复的边界
+
+| 入口 | 必须保持的行为 |
+| --- | --- |
+| `RoleUtils.changeRole(player, role, record, addStats, clearOldItems, noEventCall)` | 原角色存在时先处理可选回放、清物品和移除事件，再计可选统计、写新映射、分配。`noEventCall=true` 跳过移除与分配事件，不等于禁止写映射。自动槽位随移除释放，手动槽位由职业管理。 |
+| `GameUtils.revivePlayer` / `revivePlayerToItsRoom` | 复活本身不是分配。同实体保留原有余额、冷却、充能和职业数据。改变职业的复活由调用方先执行一次转职，例如 `RevivalSelectionHandler`，不可在复活入口再发一次物品。 |
+| 同 UUID 换实体 | 非大厅的普通 `ACTIVE` 局，`PlayerJoinUtils` 将新实体置为旁观者，NoellesRoles 的 `DecServerJoinPlayer` 清包。世界职业映射仍可读取；通用能力和余额只写同步 NBT，不从磁盘恢复，不能靠重发分配事件补齐。附属的专项恢复逻辑另计。 |
+| `SRERoleWorldComponent.readFromNbt` | 仅恢复 UUID → 职业映射，不创建职业槽位。`SRERoleDataPlayerComponent.restoreServerSnapshot` 是独立的显式快照恢复，使用已有检查点回填进度，不是自动读档。 |
+| 傀儡师 `returnToBody` / `onBodyDeath` | 当前临时职业的自动槽位由移除事件清理，手动槽位或不再是当前职业的组件才额外处理。不得重复初始化通用能力。`RoleRecoveryGameTest.puppeteerRetainsProgressAcrossTemporaryRole` 检查本体进度及临时职业仅清理一次。 |
+| 赌徒 `GamblerPlayerComponent.init()` | 自动槽位首次初始化时按模式选取 300 或 2400 刻，监听器能读到最终间隔。分配结束后再调 `initWithDrawInterval` 会丢掉计时和候选。首抽留到 `SREGamblerGameMode.gameStarted`，仅处理候选为空且仍符合抽取条件的赌徒。`InitializationGameTest.gamblerKeepsAssignmentAndDrawsOnStart` 验证监听器写入保留、只首抽一次及普通模式默认间隔。 |
+
+**反例**：全局按 UUID 或相同职业去重会拦截下一局合法分配和显式调试重放。应在调用方区分是否真的分配。`LifecycleGameTest.roleChangesAndReassignment` 检查两局、回放及统计，`RoleRecoveryGameTest` 检查两类复活、同 UUID 换实体和映射/快照往返。重连时仅检查背包为空不足以排除重复发奖，还需检查生成次数与事件次数。
 
 ### 4.2 商店与价格表哈希同步
 - `ShopContent#getShopEntries(ResourceLocation role)` 解析顺序：`sreRole.getShopEntries()` → `ShopContent.customEntries.get(role)` → 杀手默认刀店。
@@ -65,7 +111,7 @@
 - 价格同步（`io.wifi.starrailexpress.shop`）：`ShopPriceTable` 生成确定性 SHA-256 哈希，玩家加入时通过 `ShopPriceHandshakeS2CPayload` →（未命中缓存则）`ShopPriceRequestC2SPayload` → `ShopPriceDataS2CPayload` 同步。
 
 ### 4.3 游戏模式、6 步击杀管线与核心事件总表
-- **游戏模式生命周期（`SREGameModes` / `GameMode` / `GameUtils`）**：`beforeInitializeGame` → `initializeGame` → `afterInitializeGame` → `gameStarted`（安全时间 + 执行函数 `harpymodloader:start_game_<mapName>`）→ `tickServerGameLoop`（安全时间结束触发 `OnGameTrueStarted`）→ `finalizeGame` → `recordWinStats`/`showReplay` → `stopGame`。
+- **开局与结算** `beforeInitializeGame` → `initializeGame` → `afterInitializeGame` → `recordPlayerStats` → `gameStarted` → `tickServerGameLoop`。选角模式在 `isRoleSelectionPending()` 期间推迟统计。正常结算先 `OnGameEnd` → `GameMode.recordWinStats` → `RoleMethodDispatcher.onEndGame`，再清人数、调用模式 `finalizeGame`、结束回放、写战绩、展示回放。取消开局不走正常结算。
 - **`GameMode#killPlayer` 6 步管线**（`forceDeath=true` 时跳过第 1 步拦截与第 3–5 步护盾/否决）：
   1. `EarlyKillPlayer.FIND_KILLER_EVENT` → `OnKillPlayerTriggered`
   2. `OnPlayerKilledPlayer` / `OnPlayerKilledPlayerIdentifier` + Derringer 装填检查（`ShouldReloadDerringer`）

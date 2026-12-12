@@ -83,3 +83,18 @@
 - **`OptionVoteManager`**（按维度隔离，每维最多 1 场）：`start` 先校验参数；`cast` 不立即广播，由 1Hz `tickSecond` 统一同步最新 `stateVersion`；`resolve` 前 `pruneIneligibleVotes`；`cancel`/`reset` 必回调 `VoteResult.cancelled`。
 - **`ModeMapVoteOrchestrator`**：`IDLE → MODE_VOTING → MAP_VOTING → SWITCHING_MAP → STARTING_MODE`，受 `ServerMatchContext.GATE` 排他保护；仅 `usesSreLoadCoordinator` 为真时启用 `MapVoteLoadCoordinator` 遮罩（防止纯自定义模式卡 0% 黑屏）。
 - **`MapVoteProfileStore` & `MapFileMonitor`**：档案存 `<world>/train_maps/map_vote/`，PNG 上传校验 knownMap、`<= 128 KiB`、魔数 + IHDR `<= 1024x1024`；`MapFileMonitor` 每 5s 后台扫描带 `EPOCH` 防过期回写与二次广播循环。
+
+### 3.3 原生投票开局收尾
+
+`MapVoteLoadCoordinator.beginLoad` 绑定 `SingleMatchGate.Snapshot`。`trueStartGame` 返回成功只确认进入 `STARTING`，不等于初始化完成。`MatchEventBridge.finalizeNativeRound` 在进入 `SETTLING` 前捕获本轮预约和 `GameUtils.isGameStarted`；只允许服务器、局号、维度一致的持有者清名单和调用 `finishNativeRound(level, aborted)`。阶段变化不换局，移除加载须匹配原对象，释放预约放在 `finally`。
+
+| 路径 | 判定与验收 |
+| --- | --- |
+| 确认前被拒 | 走 `onGameStartConfirmed(level, false)`，不发确认；只有显式 Core 模式才调用模式停止逻辑。 |
+| 确认后回滚 | 入口仍在 `STARTING` 且未完成初始化，未收到 `OnGameEnd`。每次独立触发 `CLEANUP(false)`，撤销预加载和扫描任务，等待中的连接各收一次中止；无正常结算或迟到转场。非投票局不发投票包。 |
+| 成功或正常速结 | 正常启动等环境就绪才转场；首个 Core tick 前正常结束也只结算一次，静默取消尚未发出的转场。`onAfterRecordWinStats` 派发后仍须保留结束信号直到收尾。 |
+| 结算异常 | 初始化完成后，即便 `OnGameEnd` 之前抛错也不是启动中止。保留原异常，清理失败作为 suppressed，不重复派发已处理的结算。 |
+
+**易错点**：不能只看锁回到 `LOBBY`、是否曾到 `ACTIVE`、`CLEANUP(false)` 或按维度去重；初始化后段仍能失败，同一维度可以连续回滚。用 `apiRuntimeRegressionTest` 检查换局隔离，再按 [联合测试说明](../../../../mods/habitrain-core/verification/lifecycle/README.md) 跑 `corevoteprobe.*`，核对等待与迟到连接的发包次数。默认 SRE 测试不加载 Core。
+
+**投票结果与读图失败**　`OptionVoteManager.resolve` 先广播地图结果，后执行 `ModeMapVoteOrchestrator.onMapResolved`。客户端收到结果就开始等待。`loadMap` 失败时还没有 `MapVoteLoadCoordinator`，此时由投票会话发送 `MapVoteLaunchAbortPayload`。`clearSession` 必须成功移除原会话、已有获胜地图、当前预约与原 `VOTING` 快照完全相同。这里只检查服务器和局号会在移交 `LOADING` 后误发中止。先释放投票预约再通知。未决票取消不发开局中止。用 `CoreVoteProbe.voteResolvedMapAbortsOnce` 检查包数，再用 `CoreVoteClientProbe` 检查客户端退出等待和连续重试。

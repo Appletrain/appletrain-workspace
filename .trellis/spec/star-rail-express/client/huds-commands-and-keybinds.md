@@ -17,7 +17,7 @@
 
 ---
 
-## 2. 已注册按键总表（共 19 项，防冲突速查）
+## 2. 已注册按键总表（共 20 项，防冲突速查）
 
 遵守仓内 `CLAUDE.md` 铁律：**按键绑定必须声明为静态常量（禁止运行期动态注册）；优先复用语义相近按键，冷门功能使用小键盘或客户端命令打开 UI。**
 
@@ -31,6 +31,7 @@
 | `InputHandler` | `key.starrailexpress.open_voting_screen` | `M` | 投票界面 |
 | `InputHandler` | `key.starrailexpress.open_command_macro_screen` | `UNKNOWN` | 命令宏界面 |
 | `InputHandler` | `key.starrailexpress.open_clue_archive` | `J` | 线索档案 |
+| `InputHandler` | `key.starrailexpress.sniper_reload` | `R` | 特警狙击枪装弹（需手持狙击枪且背包含马格南子弹，双端统一 `120` tick 冷却） |
 | `MeetingClientHandler` | `key.starrailexpress.meeting_report_and_speak` | `SEMICOLON` | 会议报告/发言 |
 | `NoellesrolesClient` | `key.noellesroles.role_intro` | `U` | 角色图鉴 |
 | `NoellesrolesClient` | `key.noellesroles.map_intro` | `COMMA` | 地图图鉴 |

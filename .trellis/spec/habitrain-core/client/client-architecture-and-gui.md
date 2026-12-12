@@ -49,6 +49,12 @@
 
 ---
 
+### 2.3 投票开局遮罩
+
+`OptionVoteState.update` 收到地图结果后开启 `VoteLaunchSession`，确认进入 `STARTING` 才显示 `VoteLaunchTransitionScreen`。收到中止包时，即使尚未开屏也要清空等待。`VoteLaunchOverlayState.clear()` 同时释放活动标志、相机和环境音的宽限期，允许重复执行。`scheduleGrace(0L)` 只处理相机和活动标志，不能独自完成中止清理。成功转场保留相机 7 秒、环境音 500 毫秒的独立宽限期。
+
+用 `SceneAmbientLifecycleTest` 校验两种屏蔽均解除。按 [客户端联调说明](../../../../mods/habitrain-core/verification/lifecycle/README.md#客户端投票和重试) 运行真实界面与集成服，检查收到中止后的首个客户端 tick 和下一轮投票。单独检查服务端 `LOBBY` 或客户端 `screen == null` 都会漏掉残留会话。
+
 ## 3. `ShaderMonitor` 与 `ClientVisualPreferences`
 
 - **`ShaderMonitor`**：零编译期 Iris 依赖；用 `FabricLoader.isModLoaded("iris")` + 纯反射缓存 `net.irisshaders.iris.Iris` 至 `ClientStateHolder`。**必避陷阱**：Iris 关闭光影后 `getShaderPackName()` 仍返回上次包名，必须先验 `areShadersEnabled()`，为 `false` 一律报 `""`。JOIN 上报、600t 轮询、响应 `ShaderReportRequestPayload`。
@@ -76,16 +82,24 @@
 - 休息区强置 `isGameActive=false`、`getShopEntries=[]` 并屏蔽金币 HUD 与选人控件。
 - **对局背包 20% 纯黑中性压暗底幕（`InGameInventoryBackdrop` + `LimitedInventoryTicketMixin`）**：因 1.21.1 `Screen#renderTransparentBackground` 改读资源包 `inworld_menu_background.png`（SRE 资源包近乎全透 ~1.8%），且 15+ 职业选人 Mixin 在 `LimitedInventoryScreen#render` `@At("HEAD")` 早于 `renderBackground` 绘制分页文字，`LimitedInventoryTicketMixin` 通过 `@WrapMethod(method = "render")` 在最外层入口先调用 `InGameInventoryBackdrop.render` 绘制不写深度缓冲的 `20.0%` 纯黑中性遮罩（`0x33000000`，`alpha = 51/255`，常规模式 `110ms` `easeOutCubic` 过渡，`F6` 简洁/低动效模式即时 `0x33000000`），并覆写 `renderTransparentBackground` 屏蔽默认贴图遮罩防第三方资源包叠加双倍压暗，确保 3D 车厢场景与被动背景 HUD 柔和退后 20%，而左侧翼联单、中央票条与快捷栏物品、票券商店、全部职业选人分页文字及右下角邮票册均保持 100% 锐利无压暗。
 - **对局背包左缘斜角微露式「乘员身份密笺」（`AppleInventoryCrewDocket` + `HabiUpstreamUiMixinCanceller`）**：在 `fabric.mod.json` 注册 MixinSquared `entrypoints.mixinsquared`（`com.habitrain.core.mixin.HabiUpstreamUiMixinCanceller`，位于非受管插件包且零 `@Mixin` 类直接引用）并在 `HabiTrainCoreClient` 同步置位 `RoleIntroScreenRegistry.setSuppressDefaultInventoryIntroOverlay(true)`，彻底停用上游左上/左下割裂纯黑框 `InventoryIntroductionRenderer`。`AppleInventoryCrewDocket` 挂载于 `LimitedInventoryTicketMixin` 对局视图（`habitrain$gameView()`，候车大厅与淘汰休息区自动隐藏），摒弃深色厚方框与侧边突兀抽屉把手按钮，改用一体式棉浆身份信笺（`DOSSIER_SHEET` + 微错位茶褐底衬副页 + 右上角拉丝黄铜回形曲别针与立体阵营火漆印鉴）：通过纯函数 `solveUiScale`（`[0.75, 1.55]`）与 `solveDocketBounds` 在**全分辨率与全 UI 缩放档位下默认将整张身份纸以 `22.5°..28°` 顺时针斜插于屏幕左边缘后方**（`countCornersInsideScreen == 1`，屏幕内严格仅斜露右上单角纸边、曲别针与阵营火漆印鉴，零遮挡快捷栏、票券商店、18+ 宽排职业选人头像、右下 `TicketMenuTray` 及左上心情 HUD / 左下语音图标）；仅当鼠标指针精确移上斜露纸角（`isPointOnPaper` 逆旋转精确多边形命中）时，由固定 `<= 2ms` 子步进的二阶柔顺临界阻尼弹簧 `stepSlideSpring`（抽出 `ω=9.4, ζ=0.96`，收纳 `ω=8.1, ζ=1.04` 配 `185ms` 离区迟滞）驱动整张身份纸沿微抬手腕弧线缓缓抽出并自然旋转扶正至 `0°` 锐利阅读位姿（支持半途平滑连续动量折返与单调扫掠热区走廊防抖）；左键点击信笺或任意随身词条签条（或按 `U` 键）经 `78ms` 按压反馈直达 `AppleRoleArchiveScreen` 对应详情页（右键固定/取消固定信笺，超出视口词条支持滚轮与滚动条拖拽，截断简介与词条在右侧浮现棉浆纸详述卡），`isClickOutsideBounds` 在旋转纸面热区内返回 `false` 防误丢弃手持物品。
+  - **信笺阅读灯**由 `AppleInventoryCrewDocket.stepReadingLight` 控制。露角、抽出途中和回收时保持关灯，展开扶正并停稳后渐亮，低动效模式直接切换。`ArchiveMaterial.DocketLight` 让纸面与火漆共享信笺局部坐标，独立于档案页的整屏台灯和车窗光。`AppleInventoryCrewDocketTest` 覆盖开关时机。
 - **对局背包四段单向垂直流、「午夜餐车·黄铜补给票匣」与「星夜快车·乘员坐席滑轨」（`TicketShopLayout` + `TicketShopRenderer` + `AppleInventoryPlayerStrip` + `InventoryShopLayoutAccess` + `PlayerSelectionShopLayoutMixin` + `RoleScreenHelperLayoutMixin`）**：
   - **四段零碰撞垂直预算（`TicketShopLayout`）**：严格按 `TopMargin (20px) -> ShopBox -> Gap (8px) -> HotbarStrip (32px) -> Gap (8px) -> PlayerStrip (50px, 存在选人时) -> BottomMargin (8px)` 单向排布（下方总预算由旧 `140px` 降至 `90px`）；采用均衡列数收敛 `columns = (count + totalRows - 1) / totalRows`（如 11 件商品由 `7+4` 自动收敛为 `6+5`，9 件由 `7+2` 收敛为 `5+4`）消除末行大面积不对称死区；超出屏幕可容纳行数（`1..3` 行）时绝不退回无底板裸图标，改为固定最大可见行数并在 `ShopBox` 内启用 `2px` 纵向黄铜细轨与平滑滚轮滚动（上方滚商店、下方滚选人，热区严格隔离）。
-  - **三层材质与明度海拔票匣（`TicketShopRenderer`）**：Level 0 深摩洛哥皮革切角主匣（`0xF2111A30 -> 0xF5090E1C` + `4px` 切角双线拉丝黄铜边框与四角铆钉 + `22px` 暗色铭牌横梁内嵌实时 `1.0f` 整数像素金币/代币余额徽章）→ Level -1 内缩 `5px` 丝绒凹槽（`TicketArt` 低透明度正弦防伪钞纹 + 末行差 1 格两侧黄铜导轨暗纹）→ Level +1 `48×52` 竖版撕票存根卡（顶部 `12px` 低饱和度 `WEAPON`/`TOOL`/`POISON` 类型色带、中部内凹圆环衬托 `16×16` 物品、左右真 `2px` 半圆打孔缺口与虚线、底部严格 `1.0f` 原生整数像素标价彻底杜绝 `0.85f` 笔画断裂，余额不足/冷却态降饱和度配柔和珊瑚红标价）。
+  - **三层材质与明度海拔票匣（`TicketShopRenderer`）**。Level 0 深摩洛哥皮革切角主匣（`0xF2111A30 -> 0xF5090E1C` + `4px` 切角双线拉丝黄铜边框与四角铆钉 + `22px` 暗色铭牌横梁）。标题居中，不显示金币或代币余额，标题单侧留白不足 `18px` 时隐藏左侧菱形。Level -1 内缩 `5px` 丝绒凹槽（`TicketArt` 低透明度正弦防伪钞纹 + 末行差 1 格两侧黄铜导轨暗纹）。Level +1 `48×52` 竖版撕票存根卡（顶部 `12px` 低饱和度 `WEAPON`/`TOOL`/`POISON` 类型色带、中部内凹圆环衬托 `16×16` 物品、左右真 `2px` 半圆打孔缺口与虚线、底部严格 `1.0f` 原生整数像素标价彻底杜绝 `0.85f` 笔画断裂，余额不足/冷却态降饱和度配柔和珊瑚红标价）。
   - **跨模组零耦合横向滚轮乘员坐席条（`AppleInventoryPlayerStrip`）**：彻底淘汰各模组 `30×30` 绿毒药底框与 `上一页 / 下一页` 原版翻页按钮，自动扫描收编 `noellesroles`、`habitrain-core`、`habi-role-port`、`paths-role`、`xiaoyu` 等全部选人/选死因 `Button`（保留 100% 原 `onPress` 与 `mouseClicked` 左/右键发包语义，含吉良右键 `90` 引爆）并将 `extraDrawer` 提示文本收拢至坐席条顶栏；重绘为 `28×34` 切角黄铜铭牌（上部 `18×18` 黄铜镶边头像 + 下部紧凑状态签 `同伙` / `已标` / `已选` / `淘汰` / 冷却 / 缝合进度条，悬停上浮 `-2px` 并在裁切区外上方浮现完整玩家名车票签）；溢出时 `enableScissor` 严格暴露 `N + 0.5`（默认 `7.5`）张铭牌宽度作为自然半露暗示，配左右 `14px` 午夜蓝渐变遮罩、可点击微黄铜箭头 `‹ / ›`、底边 `2px` 比例滑轨、`-scrollY + scrollX` 指数阻尼（`rate = 18`）与停滚 `120ms` 近邻吸附，支持鼠标拖拽与键盘 `← / → / Enter` 操作，并与左缘 `AppleInventoryCrewDocket` 及右下 `TicketMenuTray` 全分辨率零重叠。
 - `GuiGeo.CachedMesh`、`ArchiveLamp`、`ArchiveHardware3D`、`ArchiveItemModel3D` VBO 与 `StampArt` 归当前 `Screen` 生命周期管理，切简洁模式（`F6`）/重建/`removed()` 必须调用 `releaseResources()` 统一释放；`habitrain$renderSafely` 异常时回滚 `PoseStack` 与 `RenderSystem` 并即时回退上游原生界面。
 
-### 4.3 `RoundWelcomeHud` 两大硬约束（及零水印约束）
-1. 上游 `OptimizedTextRenderer` 仅对 `FillAction`/`TextAction` 捕获 `PoseStack` 矩阵（`hLine`/`vLine` 不捕获），所有几何装饰必须用 `FakeGuiGraphics#fill(...)` 绘制。
-2. 原版 `Font` 在 `alphaInt < 4` 时会把透明字当 `0xFF` 实色渲染导致闪烁；`withAlpha(rgb, alpha)` 在 `alphaInt < 4` 时返回哨兵 `0` 并跳过绘制。
-3. `RoundWelcomeHudMixin` 保留对上游 `RoundTextRenderer` `copyright`/`copyrightWidth` 的 `@Shadow` 兼容声明但恒传 `null, 0`，`RoundWelcomeHudRenderer` 不再绘制底部旧团队版权水印。
+### 4.3 `RoundWelcomeHud` 登车报幕
+1. `RoundWelcomeHudMixin` 读取上游本局公布的 `RoleAnnouncementText`，保留亡命徒分支与地图介绍，禁止回查隐藏身份。职责优先使用 `hud.habitrain_core.boarding.goal.<path>` 短译文，带参数的动态目标保留原值。按当前字体排至两行，完整目标仍在角色档案内。旧水印字段只保留 `@Shadow` 兼容声明。
+2. `OptimizedTextRenderer` 会为 `FillAction`、`TextAction` 和 `BlitAction` 记录矩阵。黄铜装饰用 `FakeGuiGraphics.fill`，渐变贴图用 `innerBlit`，避免使用不记录矩阵的 `hLine` 和 `vLine`。原版 `Font` 会将 `alphaInt < 4` 视为不透明，`withAlpha` 返回 `0` 时跳过文字绘制。
+3. `RoundTextRenderer.tick()` 在 `welcomeTime == 200` 触发 `UI_RISER` 后才递减计时。`RoundWelcomeAudio` 只用报幕公布的职业 ID，经 `SreRoleResolver` 和 `RoleFactionDisplay` 选择七个阵营各自的 `round_boarding_<faction>.ogg`。亡命徒模式、缺失或无法解析的职业统一播放 `round_boarding.ogg`。每次只播放一条预加载的 7 秒立体声混音，拦截开局钢琴和尾音；胜负钢琴单独由结算转场门控。`RoundWelcomeHudRenderer` 以 `200 - welcomeTime` 计算已播放的 tick，职业、职责、人数、跳跃规则和收扣分别从第 14、21、56、98、127 tick 起显示或收回，第 140 tick 结束。保留上游剩余 60 tick，其他监听者仍依赖 `OnRoundStartWelcomeTimmer`。重开、结算和断线时停止旧报幕。
+4. 上游先画报幕，再画时钟与安全时间。地图跳跃规则通过 `CommonHudRenderCallback` 在安全时间后绘制，推进并提交 `TrainHudChrome` 顶部游标，给事件进度条留位。`RoundWelcomeHudRendererTest` 覆盖音轨解码、揭晓顺序、低动效、长文本与透明度。
+
+### 4.4 `GameEndTransitionScreen` 结算配乐
+
+- `GameEndAudio` 在第一个结算包确定音轨，只读公开的 `winStatusName` / `customWinnerId`，不能按本地胜负、MVP、标题或颜色选曲。`PASSENGERS` / `TIME` 共用乘客版；`KILLERS`、`GAMBLER`、`RECORDER`、`NIAN_SHOU` 各有对应主题；`CUSTOM` 识别 `recorder`、`sin_greed`、`sin_sloth` 及其规范命名空间，未匹配时播放通用版。
+- 结算屏只播放一次 `last_stop.intro`，胜方盖章时启动 `last_stop.theme.*`。MVP 开始浮现时才从胜方主题交叉淡入站钟和金属摩擦；双心跳与完全显形后的两次红脉冲共用时点。退场先淡出配乐，点燃时显式停止剩余配乐，只播一次短促、无混响的点火纸响；此后余灰阶段不播放结算音效。游戏走 `MASTER`（上游静音了 `MUSIC`）；屏幕移除、连接重置或新局开始停止所有结算声音。`OnGameFinishedClient` 仍负责正常交还，不提前切断片尾。
+- `RoundWelcomeHudMixin` 只在当前结算屏已接管音频时拦截 `UI_PIANO_WIN` / `UI_PIANO_LOSE`；未打开该屏时保留上游行为。结算包更新不能重播；仅有环境就绪包时不重新启动本局声音。资源以 `assets/habitrain_core/sounds/last_stop/` 为准，重制方法见模组内 `tools/last_stop_audio/README.md`。
 
 ---
 
