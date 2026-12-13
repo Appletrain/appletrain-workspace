@@ -56,7 +56,7 @@
       "version": "1.1.0",
       "maven": "com.habi.roleport:habi_role_port:1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Ported standalone custom roles addon (13 roles, Scheme A Maven + shared-libs/ + dist/)."
+      "notes": "Ported standalone custom roles addon (12 roles, Scheme A Maven + shared-libs/ + dist/)."
     },
     {
       "id": "train-double-kghua",
@@ -145,7 +145,7 @@
       "version": "2.3",
       "maven": "io.qihai:qihai:2.3",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "QiHai military-tech invasion addon (11 roles, custom firearms, training ground & admin panel; GPL-3.0; standard release artifact dist/qihai-2.3.jar with explicit fabric.mod.json depends). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2."
+      "notes": "QiHai military-tech invasion addon (11 roles, custom firearms, training ground & admin panel; GPL-3.0; release artifact dist/qihai3.4.1.jar with explicit fabric.mod.json depends). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2."
     },
     {
       "id": "bing",
@@ -156,7 +156,7 @@
       "repo": "Appletrain/Bing",
       "branch": "main",
       "mod_id": "b_js",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "Ibuki Suika standalone role addon (GPL-3.0; Appletrain/Bing). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
     },

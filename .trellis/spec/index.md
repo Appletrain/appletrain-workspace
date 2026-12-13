@@ -33,7 +33,7 @@
 | **L3** | `habi-role-port`（`mods/habi-role-port`） | `com.habi.roleport:habi_role_port:1.1.0`（12 移植角色 + 契约单测） | [common](./habi-role-port/common/index.md) |
 | **L4** | `habitrain-skins`（`mods/habitrain-skins`） | `com.mike.habitrainskins:habitrain_skins:1.1.0` | [common](./habitrain-skins/common/index.md) · [client](./habitrain-skins/client/index.md) |
 | **L4** | `paths-role`（`mods/paths-role`） | `org.agmas:pathsrole:1.1.0`（成品 `Paths-Role-1.1.0.jar`） | [common](./paths-role/common/index.md) · [client](./paths-role/client/index.md) |
-| **L4** | `qihai`（`mods/qihai`） | `io.qihai:qihai:2.3`（成品 `qihai3.3.5.jar`，`GPL-3.0-only`；11 角色） | [common](./qihai/common/index.md) · [client](./qihai/client/index.md) |
+| **L4** | `qihai`（`mods/qihai`） | `io.qihai:qihai:2.3`（成品 `qihai3.4.1.jar`，`GPL-3.0-only`；11 角色） | [common](./qihai/common/index.md) · [client](./qihai/client/index.md) |
 | **L4** | `xiaoyu`（`mods/xiaoyu`） | `Appletrain/xiaoyu-addon` · `1.1.0`（LGPL-3.0；8 角色） | [common](./xiaoyu/common/index.md) · [client](./xiaoyu/client/index.md) |
 
 ### 已激活但待补充 `.trellis/spec/` 的模组

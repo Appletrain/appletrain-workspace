@@ -1,6 +1,6 @@
 # `qihai` — Common / Server Layer Index
 
-> **模块**：`qihai`（Mod ID：`qihai`）· 目录 `mods/qihai` · 版本 `2.3`（固定发布产物 `qihai3.3.5.jar`）· 许可证 `GPL-3.0-only`
+> **模块**：`qihai`（Mod ID：`qihai`）· 目录 `mods/qihai` · 版本 `2.3`（固定发布产物 `qihai3.4.1.jar`）· 许可证 `GPL-3.0-only`
 > **仓库**：`Appletrain/Train-Military-Technology-Invasion-DLC`（`main`）
 > **上游依赖**：`star-rail-express` `5.0.0`（Scheme A `:dev` classifier）、`habitrain-core` `2.1.2`（Role Extension API `2.0` + `SkillTargetGuardApi`）、`shared-libs/`（`wathe`、`sre-lib`、`ratatouille`、`voicechat`）
 
@@ -31,7 +31,7 @@
   - `AdminPanelPrebookForceMixin` 仅注入 `SREMurderGameMode#assignRole`（SRE 5.0.0 已移除 `SREHideAndSeekGameMode`）。
   - 角色池过滤（`AdminPanelPrebookHandler`、`RandomInnocentCivilianPicker`、`AndersonEmployeeSpawnHandler`）以 `!role.isOtherModeRole()` 为准（SRE 5.0.0 已移除 `RepairRole`）。
 - **产物与 `stripModDepends` 约定**：
-  - 不擅自修改 `gradle.properties` 中的 `mod_version`（当前 `2.3`）与 `remapJar` 固定产物名 `qihai3.3.5.jar`。
+  - 不擅自修改 `gradle.properties` 中的 `mod_version`（当前 `2.3`）与 `remapJar` 固定产物名 `qihai3.4.1.jar`。
   - `stripModDepends` 清除最终 JAR 内 `fabric.mod.json` 的 `depends`/`suggests`/`recommends`/`breaks`/`conflicts`，`copyReleaseJar` 在其后将最终成品复制到工作区 `dist/`。
 - **验收命令**（在 `mods/qihai` 目录执行）：
   ```bash

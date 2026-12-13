@@ -39,8 +39,8 @@ All mod repositories live as independent Git repos under `mods/<id>/` (canonical
 | `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |
 | `mods/vanilla-override` | L4 | `vanilla_override` `1.1.0` | Vanilla role overrides & enhancements (`Appletrain/vanilla-override`) |
 | `mods/cheese-role-pack` | L4 | `cheeserolepack` `1.1.0` | Cheese Role Pack (`Appletrain/CheeseRolePack`, branch `master`; `build: false`, pending Scheme A) |
-| `mods/qihai` | L4 | `qihai` `2.3` | 11 roles, custom firearms, training ground, admin panel (`Appletrain/Train-Military-Technology-Invasion-DLC`, artifact `qihai3.3.5.jar`) |
-| `mods/bing` | L4 | `b_js` `1.0.1` | Ibuki Suika role addon (`Appletrain/Bing`; `build: false`, pending Scheme A) |
+| `mods/qihai` | L4 | `qihai` `2.3` | 11 roles, custom firearms, training ground, admin panel (`Appletrain/Train-Military-Technology-Invasion-DLC`, artifact `qihai3.4.1.jar`) |
+| `mods/bing` | L4 | `b_js` `1.0.2` | Ibuki Suika role addon (`Appletrain/Bing`; `build: false`, pending Scheme A) |
 | `mods/fengliang` | L4 | `noellesroles` `1.1.0` | FengLiang role & modifier addon (`Appletrain/fengliang`; 12 roles incl. Better Dream + 3 modifiers, L4 leaf build -> `dist/fengliang-1.1.0.jar`) |
 | `mods/xiaoyu` | L4 | `xiaoyu` `1.1.0` | 8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model (`Appletrain/xiaoyu-addon`) |
 | `mods/tulpa-addon` | L4 | `tulpaaddon` `1.0.0` | Tulpa & Devil neutral role addon (`Appletrain/TulpaAddon`, artifact `TulpaAddon-1.0.0.jar`) |
