@@ -6,7 +6,7 @@
 
 ## 1. 网络层与 C2S 校验矩阵
 
-### 1.1 全部 102 项 `PayloadTypeRegistry` 注册（40 C2S + 62 S2C）
+### 1.1 全部 103 项 `PayloadTypeRegistry` 注册（40 C2S + 63 S2C）
 - **`NetworkRegistrar.init()`（82 项）**：
   - 回放与展板设置：`ReplayPackets`（17）、`ReplayBoardSettingsPackets`（4）。
   - 配置/光影/门控/维修/休息区/转场/自定义方块：`FullConfigSyncPayload`、`TaskConfigPayload`（兼容旧读）、`ConfigUpdatePayload`、`ConfigResultPayload`、`ShaderConfigPayload`、`ShaderReportRequestPayload`、`ShaderInfoPayload`、`MenuGatePayload`、`RepairModeSyncPayload`、`EliminatedRestPromptPayload`、`GameEndTransitionPayload`、`CustomTaskBlockPayload`、`TemperanceStateSyncPayload` 等。
@@ -15,8 +15,8 @@
   - 角色 v2：`RoleAction{C2S,S2C}Payload`、`RoleStateSyncPayload`、`RoleManifestPayload`、`RoleConfigUpdatePayload`、`RoleSnapshotPayload`、`RoleHandshakeReportPayload`（7 项）。
   - 角色玩法：`AppleShopBuyPayload`、`Sloth*`、`LustActionPayload`、`Drone*`（10 项）。
   - 移动场景（`scene/network/*`）：21 项（8 C2S + 13 S2C）。
-- **模块化外部注册（20 项）**：
-  - `ReplayArchiveService.register()`：`ReplayArchivePackets`（12 项，含冷归档配置/状态/放行）+ `VisualPackets`（4 项）。
+- **模块化外部注册（21 项）**：
+  - `ReplayArchiveService.register()`：`ReplayArchivePackets`（12 项，含冷归档配置/状态/放行）+ `VisualPackets`（5 项，含跨维度离开的 S2C `visual_pause`）。
   - `DollTailorService.init()`：`DollTailorActionPayload`、`DollTailorStatePayload`、`DollProtectionPayload`（3 项）。
   - `IdiotService.init()`：`IdiotEffectPayload`（1 项）。
 

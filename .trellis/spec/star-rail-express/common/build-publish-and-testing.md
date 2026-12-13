@@ -94,3 +94,19 @@ cd mods/star-rail-express
 在 `mods/star-rail-express` 运行 `./gradlew runServer -PlifecycleGameTest --no-daemon --offline --max-workers=1`，再按 `mods/habitrain-core/verification/lifecycle/README.md` 复跑带 Core 的套件，分别核对 `build/lifecycle-world/reports/lifecycle.xml` 与 `build/lifecycle-core-world/reports/core-lifecycle.xml`。普通 `build` 不包含这两组 GameTest。
 
 **战绩落盘**　SRE 默认 `MatchRecordStore.isAvailable()` 返回 `false`。按依赖顺序生成 Core、奖池的开发包后，在上述 Core 联合命令末尾追加 `-I src/gametest/lottery.init.gradle`，将测试世界和报告隔离到 `build/lifecycle-lottery-world/`。它为本次测试设置 `sre.testLotteryRecords=true`。`LifecycleGameTest.patchedWinnersDriveStats` 使用 `listWindowAsync` 查询索引、`loadAsync` 读回文件，要求本次随机 UUID 组合只出现一次，个人胜负与补判结果一致。检查 `reports/lottery-lifecycle.xml`。单独执行 `MatchRecord.fromJson(record.toJson())` 只能覆盖编解码。
+
+## 6. 地图编辑与玩法等价回归
+
+**范围和接口**　分时复制、局部复位和任务点索引共享地图内容版本。玩家编辑与原版 `/setblock`、`/fill`、`/clone` 通过 `MapContentVersion.markAreaBlockEdited` 或 `markAreaEdited` 通知失效。批量命令按受影响的维度合并通知，重置引擎自己的写入不算改图。
+
+| 输入或时序 | 要求 | 回归入口 |
+| --- | --- | --- |
+| 同名同版本，世界、维度、模板场地和实际粘贴范围一致 | `MapResetManager` 只接纳与 `MapScannerManager.buildContext` 相等的缓存，热启动可复用 | `MapEditRegressionGameTest`、`MapResetPerformanceGameTest` |
+| 旧版仅含复位点、版本变化、坐标变化或文件损坏 | 清空旧点，正常开局回退到完整复制。联合扫描时先执行会递增代次的任务扫描，再保存复位点 | 变更粘贴位置、增加通风口后检查新旧点均已复位 |
+| 已持有模板或刚完成最后一次写入时发生编辑 | 每次推进前检查当前地图、范围和编辑代次，发布前复核内容版本。相同地图的开局任务交给一次新的完整重置，切图或已取消的请求不得迟到开局 | 断言旧租约不写入，重试后索引与全扫一致，开局所有权唯一 |
+| 旁观、区段重入、概率条件、同 Tick 动作 | 候选遵循 `EntitySelector.NO_SPECTATORS`。多个候选用原版实体查询顺序，概率条件保留逐人随机数消耗 | `S3GameplayAndNetworkGameTest` |
+| 淘汰者在主世界执行 `/rest` | 胜负与 `VIGILANTE` 被动收入沿用 `GameUtils.isPlayerEliminated`，存活检查走 `GameUtils.isPlayerAliveAndSurvival`，保留 Core 注入 | 联合测试 `CoreRestAreaGameTest` 断言剩余杀手获胜 |
+
+**易错点**　模板租约只保证引用可用。若拿当前地图版本标记旧模板的扫描结果，后续完整重置也可能读到错误的空索引。复位点、模板、任务扫描须在相同的编辑边界失效。
+
+**交互耗时抽测**　在 L1 单独执行 `./gradlew runServer -PlifecycleGameTest -I src/gametest/benchmark/interaction.init.gradle --no-daemon --offline --max-workers=1`。该入口只装载一个基准用例，目录为 `build/interaction-benchmark/`。比较旧版时用 `-I` 和 `-PinteractionBenchDir` 指向同一份脚本和基准目录。每个 `[S3-BATCH]` 样本覆盖 50 个方块的条件评估，不能代替常规 GameTest 或整服 Tick 采样。

@@ -42,11 +42,24 @@
 - **服务端权威音效（`GlobalMatchSoundRecorder`）**：捕获全图音效，ThreadLocal 防重录；含 `"train.horn"` / `"piano_win"` / `"blackout"` / `"psycho"` 的音效（含 `habitrain_core:swift_wind_psycho`）强制归类为全局全图录制。
 - **视觉录像（`MatchVisualRecorder` + `VisualTape`）**：魔数 `"HVT1"`，单流上限 `16 MiB`、单局上限 `64 MiB`；同 tick 广播仅编码 1 次供全部收件人共享；剥离手持容器/书本/方块实体 NBT。
 
-### 2.2 归档存储、并发限流、语音授权隔离与 37 个回放包
+#### 第一人称上传会话
+
+**范围和接口**　`MatchVisualRecorder.leave` 处理离开录制维度。原有 `VisualPackets.Session(UUID round, boolean active)` 编码保持不变。新增 `VisualPackets.Pause(UUID round)` 仅传输一个 UUID，由客户端主线程处理。
+
+| 场景 | 服务端行为 | 客户端断言 |
+| --- | --- | --- |
+| 正常进入和返回 | 对可写且未关闭的玩家发送 `Session(true)` | 开始采集，重新建立画面状态 |
+| 暂时离开 | 先写入待处理帧和 `END_VIEW`。支持新通道时发 `Pause`，旧客户端回退到停止 | 仅匹配当前局的暂停生效，清空采集缓冲，允许新客户端同局恢复 |
+| 触顶或结束 | 触顶时只发一次 `Session(false)`，服务端拒绝已关闭流重入 | 暂停期间收到结束同样封锁本局。迟到的暂停不能解除封锁，也不能停止其他局 |
+| 断线 | 清理旧连接状态 | 重连后重新服从服务端的可写性判定 |
+
+**易错点及验证**　若把普通离开发成永久停止，玩家同局返回时会失去第一人称录像。运行 `VisualUploadCapTest` 和 `ReplayVisualClientCapTest` 验证普通重入、单流与整局上限、迟到包和下一局。联合客户端 `VisualDimensionProbe` 经真实维度传送调用录制器，验证主世界开始、下界暂停、主世界恢复、结束停传。
+
+### 2.2 归档存储、并发限流、语音授权隔离与 38 个回放包
 - **热区布局（`ReplayArchive`）**：`<world>/habitrain/replay-archive/{rounds/<uuid>.round, maps/<sha>.map, voice/<uuid>.voice, quarantine/, limit-bytes.txt, record-voice.txt, .writer.lock}`；魔数 `HRP1`/`HRP2`（含视觉）；默认热区 `5 GiB`（`[1 MiB .. 1024 GiB]`）；坏文件移入 `quarantine/` 防 LRU 卡死；写入配额不足时依次剥离视觉流与语音以保底保留 3D 回放；启动通过 `loadLatest()` 恢复最新局至 `ReplayBoardService.latest`。
 - **隐私与会话授权（`ReplayVoiceDelivery` / `ReplayBoardService` / `ExportMatchSessions`）**：
   - `admin` = OP4 或单人房主（修改设置额外过 `MenuGateService`）；`ReplayVoiceDelivery.forRecipient()` 对管理员发原始语音，对非管理员逐句经 `ReplayVoiceAudibilityResolver` 裁切为本人当时合法可听片段。
-  - 37 个回放网络包：`ReplayPackets`（17，含 `HRV2` gzip 尾块）、`ReplayArchivePackets`（12，含热配额 CAS 与冷归档同步/配置/放行）、`ReplayBoardSettingsPackets`（4，含乐观锁）、`VisualPackets`（4）。
+  - 38 个回放网络包：`ReplayPackets`（17，含 `HRV2` gzip 尾块）、`ReplayArchivePackets`（12，含热配额 CAS 与冷归档同步/配置/放行）、`ReplayBoardSettingsPackets`（4，含乐观锁）、`VisualPackets`（5）。
 
 ### 2.3 热/冷分层归档与 `HBRC v1` 端口复用外传（`game/sre/replay/cold/`）
 - **双池布局**：

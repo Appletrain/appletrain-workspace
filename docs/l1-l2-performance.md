@@ -1,6 +1,6 @@
 # Appletrain｜L1 与 L2 性能分析及推进计划
 
-**评审日期** 2026-12-13　·　**当前阶段** S1～S6 优化实施、全量整合构建与实机性能对照补采已完成（详见 [交付与实测记录](./l1-l2-delivery-record.md)）　·　**执行进度** 16 / 16 项验收
+**评审日期** 2026-12-13　·　**当前阶段** 已修复审核发现的 7 个问题并复跑 91 模组长窗口对照。**14 / 16 项已验收**，S5-01 的 Tab 帧时间和 S5-03 的移动场景渲染仍待验证。详见[交付记录](./l1-l2-delivery-record.md)。
 
 | 分层 | 仓库 | 评审版本 | 重点 |
 |---|---|---|---|
@@ -164,6 +164,10 @@
 | 开局与扫描 | `GameStartRollbackTest`、`RoundLifecycleContractTest`、`CustomTaskBlockScannerTest`、`CustomTaskBlockDiskCacheTest`、`MapResetProgressPercentTest` | 开局取消、失败重试、同名改图、投票进度、不同维度 |
 | 回放与录制 | `MatchReplayRecorderTest`、`ReplayPerformanceOptimizationsTest` | 达到限制、迟到包、断线重连、快速连局、时间线、保存失败 |
 | 客户端与权限 | `ApplePassengerManifestLogicTest` | Tab 速览与交互切换、复活、旁观、附身、单机和独立服重连 |
+
+### 审核后新增的正式回归
+
+L1 原有服务端入口自动加载 `MapEditRegressionGameTest` 和扩展后的 `S3GameplayAndNetworkGameTest`。联合套件增加 `CoreRestAreaGameTest`，联合客户端在投票前执行跨维度第一人称会话测试。L2 的 `VisualUploadCapTest`、`ReplayVisualClientCapTest` 随常规测试运行。执行命令和覆盖范围见[交付记录第 3 节](./l1-l2-delivery-record.md#3-自动化回归与整合验证)。耗时基准单独启动，避免影响功能测试。
 
 ### 进度维护
 

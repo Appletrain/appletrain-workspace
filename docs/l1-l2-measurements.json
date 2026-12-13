@@ -1,0 +1,1775 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "base": [
+    "4c43eef",
+    "a372598"
+  ],
+  "current": [
+    "8e00d60 + working tree",
+    "50e0606 + working tree"
+  ],
+  "protocol": {
+    "server": "Each JVM: three 600-tick warmups followed by 6000 ticks of ACTIVE gameplay per cohort. Windows are separate rounds. No artificial TPS acceleration. 20 players = 3 killers + 17 civilians. 40 players = 5 killers + 35 civilians. Effects last 9600 ticks. Statistics dirtied every 100 ticks in peak windows. Simulated activity at most 600 ticks apart.",
+    "frames": "HudRenderCallback consecutive frame intervals. 3 alternating peek + screen windows in one match. Warm up each mode for 100 ticks, observe 1200 ticks. No Iris.",
+    "timing": "ServerTickEvents START to END before probe. avgTps is legacy estimate from clipped tick durations. wallTps is sample count divided by measured wall seconds. percentile index = floor(q * n) zero-based. Values in ms.",
+    "gc": "jdk.GarbageCollection.longestPause, excluding explicit System.gc and events without pauses. Full-JVM JFR including startup, not a distribution of per-tick times.",
+    "spikes": "JFR Server thread events with MinecraftServer.method_39218 (saveEverything) within +/-2s of each tick over 50ms. Approximate local time in UTC+8 from the final 6000-tick log time minus 50ms per remaining tick. Stack samples or blocking events >=45ms, park >=75ms. Temporal correlation only.",
+    "network": "Server send hooks including Carpet fake listeners estimate uncompressed effect packet bytes by field sizes. Visual frame uploads count the camera, HUD and outline arrays constructed on the render thread. Neither measures actual link traffic."
+  },
+  "interactionBenchmark": {
+    "base": [
+      {
+        "players": 20,
+        "window": 1,
+        "mean": 61.901,
+        "p95": 94.663,
+        "p99": 142.991
+      },
+      {
+        "players": 20,
+        "window": 2,
+        "mean": 44.937,
+        "p95": 56.037,
+        "p99": 88.824
+      },
+      {
+        "players": 20,
+        "window": 3,
+        "mean": 47.87,
+        "p95": 79.984,
+        "p99": 102.201
+      },
+      {
+        "players": 40,
+        "window": 1,
+        "mean": 129.365,
+        "p95": 145.456,
+        "p99": 218.076
+      },
+      {
+        "players": 40,
+        "window": 2,
+        "mean": 128.328,
+        "p95": 144.01,
+        "p99": 243.74
+      },
+      {
+        "players": 40,
+        "window": 3,
+        "mean": 125.808,
+        "p95": 139.516,
+        "p99": 182.398
+      }
+    ],
+    "current": [
+      {
+        "players": 20,
+        "window": 1,
+        "mean": 7.552,
+        "p95": 10.607,
+        "p99": 19.009
+      },
+      {
+        "players": 20,
+        "window": 2,
+        "mean": 7.046,
+        "p95": 8.636,
+        "p99": 14.333
+      },
+      {
+        "players": 20,
+        "window": 3,
+        "mean": 7.059,
+        "p95": 7.346,
+        "p99": 12.912
+      },
+      {
+        "players": 40,
+        "window": 1,
+        "mean": 13.958,
+        "p95": 21.561,
+        "p99": 24.904
+      },
+      {
+        "players": 40,
+        "window": 2,
+        "mean": 12.725,
+        "p95": 13.687,
+        "p99": 23.014
+      },
+      {
+        "players": 40,
+        "window": 3,
+        "mean": 15.108,
+        "p95": 21.953,
+        "p99": 30.178
+      }
+    ]
+  },
+  "runs": {
+    "base-full": {
+      "report": {
+        "label": "base-full",
+        "world": "PerfBenchWorld",
+        "javaVersion": "21.0.12",
+        "os": "Linux amd64",
+        "availableProcessors": 24,
+        "maxHeapMiB": 4096,
+        "loadedMods": 91,
+        "phase1TargetPlayers": 20,
+        "phase2TargetPlayers": 40,
+        "sampleTicksPerRound": 6000,
+        "rounds": 3,
+        "warmupTicks": 600,
+        "tabTicks": 1200,
+        "phase1OnlinePlayers": 20,
+        "s102": {
+          "emptyColdFullScans": 2,
+          "emptyWarmFullScans": 2,
+          "largeColdFullScans": 1,
+          "largeWarmFullScans": 0,
+          "largeTaskBlocksFound": 4,
+          "postEditRescans": 0,
+          "postEditTaskBlocksFound": 4
+        },
+        "s103": {
+          "playersDirtied": 20,
+          "totalSerializations": 41,
+          "avgSerializationsPerPlayer": 2.05,
+          "hostSerializationsInclSyncTo": 3,
+          "diskFilesPresent": 20
+        },
+        "s201": {
+          "coldStartGameCallMs": 30.813,
+          "coldMaxTickMs": 68.009,
+          "coldStartToActiveSec": 3.573,
+          "coldParityOk": true,
+          "voteProgressMonotonic": true,
+          "voteProgressSampleCount": 80,
+          "warmStartGameCallMs": 4.006,
+          "warmMaxTickMs": 20.324,
+          "warmStartToActiveSec": 1.062,
+          "warmParityOk": true,
+          "crossOffsetParityOk": true,
+          "switch6HasByteCap": false,
+          "switch6PeakBytes": 936480,
+          "switch6PeakMiB": 0.893,
+          "switch6FinalEntries": 6,
+          "cancelCleanNoLateStart": true,
+          "retryAfterCancelSucceeded": true
+        },
+        "s105": {
+          "visualRecordingActiveAtCap": true,
+          "preCapFrames1_5s": 30,
+          "preCapBytesPerSec": 7527,
+          "capTriggered": true,
+          "postCapFrames2s": 39,
+          "postCapBytes2s": 14330,
+          "postCapBytesPerSec": 7165,
+          "nextRoundResumedFrames": 6586,
+          "nextRoundResumed": true
+        },
+        "s101Rounds": [
+          {
+            "round": 1,
+            "players": 20,
+            "startMaxTickMs": 8.699,
+            "startWallSec": 1.449,
+            "enterActiveWorldSyncs": 7,
+            "visualRecordingActive": true,
+            "serverTicks": {
+              "samples": 6000,
+              "avgMspt": 3.741,
+              "p50Mspt": 2.826,
+              "p95Mspt": 8.705,
+              "p99Mspt": 10.996,
+              "maxMspt": 527.86,
+              "avgTps": 19.997,
+              "wallTps": 20.003,
+              "over50ms": 1
+            },
+            "wallSeconds": 299.957857436,
+            "clientFrames": {
+              "frames": 6692,
+              "avgFrameMs": 44.813,
+              "p99FrameMs": 53.807,
+              "maxFrameMs": 69.429,
+              "avgFps": 22.32,
+              "onePercentLowFps": 17.08
+            },
+            "settleMaxTickMs": 190.869,
+            "finalizeGameWallMs": 188.028
+          },
+          {
+            "round": 2,
+            "players": 20,
+            "startMaxTickMs": 84.554,
+            "startWallSec": 3.473,
+            "enterActiveWorldSyncs": 7,
+            "visualRecordingActive": true,
+            "serverTicks": {
+              "samples": 6000,
+              "avgMspt": 3.414,
+              "p50Mspt": 2.579,
+              "p95Mspt": 8.44,
+              "p99Mspt": 11.307,
+              "maxMspt": 401.338,
+              "avgTps": 19.997,
+              "wallTps": 20.0,
+              "over50ms": 1
+            },
+            "wallSeconds": 300.001258719,
+            "clientFrames": {
+              "frames": 7073,
+              "avgFrameMs": 42.404,
+              "p99FrameMs": 50.67,
+              "maxFrameMs": 75.961,
+              "avgFps": 23.58,
+              "onePercentLowFps": 18.16
+            },
+            "settleMaxTickMs": 180.333,
+            "finalizeGameWallMs": 176.316
+          },
+          {
+            "round": 3,
+            "players": 20,
+            "startMaxTickMs": 73.551,
+            "startWallSec": 3.462,
+            "enterActiveWorldSyncs": 7,
+            "visualRecordingActive": true,
+            "serverTicks": {
+              "samples": 6000,
+              "avgMspt": 3.385,
+              "p50Mspt": 2.576,
+              "p95Mspt": 8.439,
+              "p99Mspt": 10.042,
+              "maxMspt": 428.9,
+              "avgTps": 19.997,
+              "wallTps": 20.001,
+              "over50ms": 1
+            },
+            "wallSeconds": 299.989768841,
+            "clientFrames": {
+              "frames": 6782,
+              "avgFrameMs": 44.225,
+              "p99FrameMs": 51.627,
+              "maxFrameMs": 74.69,
+              "avgFps": 22.61,
+              "onePercentLowFps": 17.5
+            },
+            "settleMaxTickMs": 176.339,
+            "finalizeGameWallMs": 166.64
+          }
+        ],
+        "s101Median": {
+          "medianAvgMspt": 3.414,
+          "medianP95Mspt": 8.44,
+          "medianP99Mspt": 10.996,
+          "medianAvgTps": 19.997,
+          "medianAvgFps": 22.61,
+          "medianOnePercentLowFps": 17.5,
+          "medianP99FrameMs": 51.627,
+          "medianSettleMaxTickMs": 180.333,
+          "enterActiveWorldSyncsPerRound": [
+            7,
+            7,
+            7
+          ]
+        },
+        "phase2OnlinePlayers": 40,
+        "s301": {
+          "interactionBlocksPlaced": 50,
+          "players": 40,
+          "sampleTicks": 100,
+          "totalRangeQueries": 44580,
+          "queriesPerTick": 445.8,
+          "blockTickEvaluations": 9650,
+          "avgInteractionMsPerServerTick": 1.58
+        },
+        "s302": {
+          "affectedPlayers": 40,
+          "sampleTicks": 100,
+          "steadyUpdatePackets": 58122,
+          "steadyRemovePackets": 0,
+          "steadyPacketsPerSec": 11624.4,
+          "steadyDownlinkBytesTotal": 368234,
+          "steadyDownlinkBytesPerSec": 73646.8,
+          "removalPacketsObserved": 3165,
+          "removalPromptlyDelivered": true
+        },
+        "s303": {
+          "players": 40,
+          "sampleTicks": 200,
+          "roleDispatcherMsPerTick": 0.006,
+          "sreGameWorldMsPerTick": 0.081,
+          "murderLoopMsPerTick": 0.191,
+          "combinedCallbackMsPerTick": 0.279
+        },
+        "s401": {
+          "players": 40,
+          "visualSampleTicks": 200,
+          "visualDeltaBytes": 119389,
+          "visualWriteRateKiBps": 11.659,
+          "visualTapeSnapshot": {
+            "logicalSizeBytes": 386554,
+            "streamCount": 41,
+            "backingCapacityBytes": 0,
+            "backingCapacityKiB": 0.0
+          },
+          "voiceRetention20Min40p": {
+            "players": 40,
+            "simulatedTicks": 24000,
+            "feedWallMs": 124,
+            "heapDeltaBytes": 18946128,
+            "heapDeltaMiB": 18.068,
+            "structuralBytes": 16625664,
+            "structuralMiB": 15.855
+          }
+        },
+        "s402": {
+          "roundAEventsPopulated": 400,
+          "roundBEventsPopulated": 400,
+          "players": 40,
+          "roundASettleMaxTickMs": 135.511,
+          "roundAFinalizeWallMs": 131.898,
+          "roundBSettleMaxTickMs": 104.469,
+          "roundBFinalizeWallMs": 79.707,
+          "consecutiveSettleMaxTickMs": 135.511,
+          "consecutiveFinalizeMaxMs": 131.898,
+          "roundBDiskIntactNoOverwrite": true
+        },
+        "s501": {
+          "takeoverAllowedWhileEliminated": true,
+          "players": 40,
+          "peekElapsedSec": 60.002,
+          "peekRebuildsTotal": 1240,
+          "peekRebuildsPerSec": 20.67,
+          "peekFrames": {
+            "frames": 1239,
+            "avgFrameMs": 48.351,
+            "p99FrameMs": 62.571,
+            "maxFrameMs": 84.454,
+            "avgFps": 20.68,
+            "onePercentLowFps": 14.36
+          },
+          "screenElapsedSec": 60.001,
+          "screenRebuildsTotal": 1282,
+          "screenRebuildsPerSec": 21.37,
+          "screenFrames": {
+            "frames": 1281,
+            "avgFrameMs": 46.802,
+            "p99FrameMs": 58.013,
+            "maxFrameMs": 79.07,
+            "avgFps": 21.37,
+            "onePercentLowFps": 16.2
+          },
+          "takeoverRevokedAfterRevive": true
+        },
+        "tabWindows": [
+          {
+            "takeoverAllowedWhileEliminated": true,
+            "players": 40,
+            "peekElapsedSec": 60.007,
+            "peekRebuildsTotal": 1239,
+            "peekRebuildsPerSec": 20.65,
+            "peekFrames": {
+              "frames": 1238,
+              "avgFrameMs": 48.413,
+              "p99FrameMs": 59.868,
+              "maxFrameMs": 74.796,
+              "avgFps": 20.66,
+              "onePercentLowFps": 15.69
+            },
+            "screenElapsedSec": 59.998,
+            "screenRebuildsTotal": 1214,
+            "screenRebuildsPerSec": 20.23,
+            "screenFrames": {
+              "frames": 1213,
+              "avgFrameMs": 49.415,
+              "p99FrameMs": 62.101,
+              "maxFrameMs": 75.266,
+              "avgFps": 20.24,
+              "onePercentLowFps": 15.1
+            }
+          },
+          {
+            "takeoverAllowedWhileEliminated": true,
+            "players": 40,
+            "peekElapsedSec": 60.006,
+            "peekRebuildsTotal": 1230,
+            "peekRebuildsPerSec": 20.5,
+            "peekFrames": {
+              "frames": 1229,
+              "avgFrameMs": 48.805,
+              "p99FrameMs": 62.477,
+              "maxFrameMs": 71.67,
+              "avgFps": 20.49,
+              "onePercentLowFps": 15.19
+            },
+            "screenElapsedSec": 60.001,
+            "screenRebuildsTotal": 1269,
+            "screenRebuildsPerSec": 21.15,
+            "screenFrames": {
+              "frames": 1268,
+              "avgFrameMs": 47.278,
+              "p99FrameMs": 54.851,
+              "maxFrameMs": 67.099,
+              "avgFps": 21.15,
+              "onePercentLowFps": 17.0
+            }
+          },
+          {
+            "takeoverAllowedWhileEliminated": true,
+            "players": 40,
+            "peekElapsedSec": 60.002,
+            "peekRebuildsTotal": 1240,
+            "peekRebuildsPerSec": 20.67,
+            "peekFrames": {
+              "frames": 1239,
+              "avgFrameMs": 48.351,
+              "p99FrameMs": 62.571,
+              "maxFrameMs": 84.454,
+              "avgFps": 20.68,
+              "onePercentLowFps": 14.36
+            },
+            "screenElapsedSec": 60.001,
+            "screenRebuildsTotal": 1282,
+            "screenRebuildsPerSec": 21.37,
+            "screenFrames": {
+              "frames": 1281,
+              "avgFrameMs": 46.802,
+              "p99FrameMs": 58.013,
+              "maxFrameMs": 79.07,
+              "avgFps": 21.37,
+              "onePercentLowFps": 16.2
+            }
+          }
+        ],
+        "s502": {
+          "players": 40,
+          "mirrorsPlaced": 12,
+          "corpsesSpawned": 30,
+          "clientFullEntityScansTotal": 100,
+          "clientEntitiesInspectedTotal": 28500,
+          "clientEntitiesInspectedPerTick": 285.0,
+          "bloodAvgTickMs": 0.02,
+          "mirrorAvgTickMs": 0.193,
+          "frames": {
+            "frames": 105,
+            "avgFrameMs": 46.773,
+            "p99FrameMs": 60.263,
+            "maxFrameMs": 76.188,
+            "avgFps": 21.38,
+            "onePercentLowFps": 14.66
+          },
+          "mirrorStatsDuringSample": {
+            "activeReflectionsCount": 3
+          },
+          "postCleanupActiveReflections": 0
+        },
+        "s503": {
+          "activeSceneBackgrounds": 3,
+          "allMeshesReady": true,
+          "uploadWaitTicks": 125,
+          "uploadStats": {
+            "uploadFrames": 8,
+            "stepUploadCalls": 8,
+            "totalUploadMs": 102.149,
+            "peakFrameUploadMs": 52.434,
+            "avgFrameUploadMs": 12.769,
+            "p95FrameUploadMs": 52.434,
+            "p99FrameUploadMs": 52.434
+          },
+          "renderFrames": {
+            "frames": 28,
+            "avgFrameMs": 169.917,
+            "p99FrameMs": 201.125,
+            "maxFrameMs": 201.125,
+            "avgFps": 5.89,
+            "onePercentLowFps": 4.97
+          },
+          "runtimeTelemetry": {
+            "lastTotalBatches": 0,
+            "lastDrawnBatches": 0,
+            "lastCulledBatchBytes": 0,
+            "totalMeshBytes": 55175168,
+            "totalMeshMiB": 52.619
+          }
+        },
+        "s601": {
+          "roundsCompleted": 10,
+          "players": 40,
+          "elapsedWallSec": 96.172,
+          "totalAllocatedMiB": 6812.5,
+          "allocRateMiBps": 70.836,
+          "naturalGc": {
+            "gcCount": 17,
+            "avgMs": 3.294,
+            "p50Ms": 4.0,
+            "p95Ms": 7.0,
+            "p99Ms": 7.0,
+            "maxMs": 7.0
+          },
+          "tenRoundPostGcHeapMiB": [
+            578.62,
+            578.2,
+            580.25,
+            580.41,
+            581.17,
+            582.63,
+            578.81,
+            578.86,
+            579.0,
+            581.7
+          ],
+          "postGcHeapRound1MiB": 578.62,
+          "postGcHeapRound10MiB": 581.7,
+          "postGcHeapDeltaR10MinusR1MiB": 3.08,
+          "postGcHeapSpreadMiB": 4.43
+        },
+        "s602": {
+          "players": 40,
+          "loadedMods": 91,
+          "peakServerTicks": {
+            "samples": 600,
+            "avgMspt": 5.762,
+            "p50Mspt": 4.728,
+            "p95Mspt": 8.198,
+            "p99Mspt": 15.67,
+            "maxMspt": 400.364,
+            "avgTps": 19.971
+          },
+          "tenRoundStartMaxTickMs": [
+            37.82,
+            16.577,
+            9.758,
+            9.591,
+            11.315,
+            9.61,
+            12.605,
+            11.719,
+            10.043,
+            9.023
+          ]
+        },
+        "completed": true
+      },
+      "reportSha256": "f6b29af0e4a0d8ca08414887ae431f48b588d4838bec441d745cee0d64e3844e",
+      "jfr": {
+        "file": "base-full.jfr",
+        "sha256": "620fe23823001def8039cf10952d9cefba8f07551ea38c181eb1c3e82cb33308",
+        "size": 38344406,
+        "nonExplicitGcCountWithPauses": 277,
+        "p99LongestPauseMs": 31.118,
+        "maxPauseMs": 36.206,
+        "spikesByRound": [
+          {
+            "round": 1,
+            "logEndTime": "20:14:06",
+            "over50ms": [
+              {
+                "tick": 4909,
+                "durationMs": 527.86,
+                "approxTime": "20:13:11.450",
+                "saveEventsWithin2s": 5,
+                "firstSaveEvent": "20:13:12.519",
+                "lastSaveEvent": "20:13:12.862"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "logEndTime": "20:19:41",
+            "over50ms": [
+              {
+                "tick": 4215,
+                "durationMs": 401.338,
+                "approxTime": "20:18:11.750",
+                "saveEventsWithin2s": 5,
+                "firstSaveEvent": "20:18:12.355",
+                "lastSaveEvent": "20:18:12.644"
+              }
+            ]
+          },
+          {
+            "round": 3,
+            "logEndTime": "20:25:20",
+            "over50ms": [
+              {
+                "tick": 3436,
+                "durationMs": 428.9,
+                "approxTime": "20:23:11.800",
+                "saveEventsWithin2s": 6,
+                "firstSaveEvent": "20:23:12.461",
+                "lastSaveEvent": "20:23:12.742"
+              }
+            ]
+          }
+        ]
+      },
+      "modsSha256": {
+        "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+        "Paths-Role-1.1.0.jar": "3f1185a3b0899b4545526e90fb73049f5085453b9996496bd35fd129634668ee",
+        "TulpaAddon-1.0.0.jar": "35716a4007bd88d6c76cd76602dcb2a7bc695c1a19fb462191d10f4a952aba93",
+        "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+        "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+        "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+        "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+        "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+        "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+        "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+        "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+        "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+        "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+        "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+        "habi_role_port-1.1.0.jar": "3e3a876e569a6dc8455461c256049ffb11c4b9f94cb66dad2b3952c778824b0e",
+        "habitrain_core-2.1.2.jar": "0272ca729f039ebfb4baa5530286a3fb95447f041ce66affdb3b669ec81cd182",
+        "habitrain_lottery-1.2.1.jar": "51305c62b48ed643aae1a20ec9497fcf2229adc721f897f6a49965f57c10f932",
+        "habitrain_skins-1.1.0.jar": "01fb24856b086831fd0ad6677b9b86252aa1af5585a2a57e0cbd489afb8e2a9c",
+        "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+        "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+        "perf_bench_probe.jar": "ef4e21dbae4560ce38ffea357baa6139a93ee76b3306e3c25790efafb78f749a",
+        "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+        "qihai-2.3.jar": "528c9313f6859bf79168c14281e3713c87d05d986823698e084ae4cd515bd8d2",
+        "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+        "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+        "star_rail_express-5.0.0.jar": "2678cb0f2d72755236fdb12ec7f9721f014b503405256376f6aee8778bf3652b",
+        "vanilla_override-1.1.0.jar": "fc7a0d76d9e3770548d61a3cc2d598ae3fe6fc3a1bec82f0b35c78a72735f98e",
+        "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+        "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241",
+        "xiaoyu-1.1.0.jar": "76805b6ee9f821be0b72f99a261d9fb0e1e3b307e54babb70553d8549e780273"
+      },
+      "replayWriteOrder": [
+        {
+          "time": "2026-12-13T20:26:16.534437",
+          "size": 144140,
+          "roundA": 134,
+          "roundB": 0,
+          "sha256": "27fcfefee20dd22f8998c35cca0554ce1bd92a48112352fb215e86b94df97500"
+        },
+        {
+          "time": "2026-12-13T20:26:20.542404",
+          "size": 134317,
+          "roundA": 0,
+          "roundB": 134,
+          "sha256": "8aa70e61d81e85dad1d7a4ccf51fe1110d7fd105e280add2568105b5a5b2fd07"
+        }
+      ]
+    },
+    "current-full": {
+      "report": {
+        "label": "current-full",
+        "world": "PerfBenchWorld",
+        "javaVersion": "21.0.12",
+        "os": "Linux amd64",
+        "availableProcessors": 24,
+        "maxHeapMiB": 4096,
+        "loadedMods": 91,
+        "phase1TargetPlayers": 20,
+        "phase2TargetPlayers": 40,
+        "sampleTicksPerRound": 6000,
+        "rounds": 3,
+        "warmupTicks": 600,
+        "tabTicks": 1200,
+        "phase1OnlinePlayers": 20,
+        "s102": {
+          "emptyColdFullScans": 1,
+          "emptyWarmFullScans": 0,
+          "largeColdFullScans": 1,
+          "largeWarmFullScans": 0,
+          "largeTaskBlocksFound": 4,
+          "postEditRescans": 1,
+          "postEditTaskBlocksFound": 5
+        },
+        "s103": {
+          "playersDirtied": 20,
+          "totalSerializations": 20,
+          "avgSerializationsPerPlayer": 1.0,
+          "hostSerializationsInclSyncTo": 1,
+          "diskFilesPresent": 20
+        },
+        "s201": {
+          "coldStartGameCallMs": 15.249,
+          "coldMaxTickMs": 17.643,
+          "coldStartToActiveSec": 4.213,
+          "coldParityOk": true,
+          "voteProgressMonotonic": true,
+          "voteProgressSampleCount": 80,
+          "warmStartGameCallMs": 11.462,
+          "warmMaxTickMs": 18.368,
+          "warmStartToActiveSec": 1.204,
+          "warmParityOk": true,
+          "crossOffsetParityOk": true,
+          "switch6HasByteCap": true,
+          "switch6PeakBytes": 156080,
+          "switch6PeakMiB": 0.149,
+          "switch6FinalEntries": 1,
+          "cancelCleanNoLateStart": true,
+          "retryAfterCancelSucceeded": true
+        },
+        "s105": {
+          "visualRecordingActiveAtCap": true,
+          "preCapFrames1_5s": 28,
+          "preCapBytesPerSec": 7086,
+          "capTriggered": true,
+          "postCapFrames2s": 0,
+          "postCapBytes2s": 0,
+          "postCapBytesPerSec": 0,
+          "nextRoundResumedFrames": 6588,
+          "nextRoundResumed": true
+        },
+        "s101Rounds": [
+          {
+            "round": 1,
+            "players": 20,
+            "startMaxTickMs": 12.024,
+            "startWallSec": 1.471,
+            "enterActiveWorldSyncs": 6,
+            "visualRecordingActive": true,
+            "serverTicks": {
+              "samples": 6000,
+              "avgMspt": 4.19,
+              "p50Mspt": 3.078,
+              "p95Mspt": 9.51,
+              "p99Mspt": 14.845,
+              "maxMspt": 572.604,
+              "avgTps": 19.997,
+              "wallTps": 20.002,
+              "over50ms": 1
+            },
+            "wallSeconds": 299.964393339,
+            "clientFrames": {
+              "frames": 6491,
+              "avgFrameMs": 46.198,
+              "p99FrameMs": 58.455,
+              "maxFrameMs": 112.925,
+              "avgFps": 21.65,
+              "onePercentLowFps": 15.79
+            },
+            "settleMaxTickMs": 262.422,
+            "finalizeGameWallMs": 258.79
+          },
+          {
+            "round": 2,
+            "players": 20,
+            "startMaxTickMs": 58.125,
+            "startWallSec": 3.862,
+            "enterActiveWorldSyncs": 6,
+            "visualRecordingActive": true,
+            "serverTicks": {
+              "samples": 6000,
+              "avgMspt": 3.579,
+              "p50Mspt": 2.782,
+              "p95Mspt": 8.475,
+              "p99Mspt": 10.803,
+              "maxMspt": 457.105,
+              "avgTps": 19.997,
+              "wallTps": 20.0,
+              "over50ms": 1
+            },
+            "wallSeconds": 299.996171218,
+            "clientFrames": {
+              "frames": 6544,
+              "avgFrameMs": 45.835,
+              "p99FrameMs": 58.096,
+              "maxFrameMs": 86.108,
+              "avgFps": 21.82,
+              "onePercentLowFps": 16.23
+            },
+            "settleMaxTickMs": 217.778,
+            "finalizeGameWallMs": 215.242
+          },
+          {
+            "round": 3,
+            "players": 20,
+            "startMaxTickMs": 44.523,
+            "startWallSec": 3.828,
+            "enterActiveWorldSyncs": 6,
+            "visualRecordingActive": true,
+            "serverTicks": {
+              "samples": 6000,
+              "avgMspt": 3.548,
+              "p50Mspt": 2.729,
+              "p95Mspt": 8.542,
+              "p99Mspt": 10.898,
+              "maxMspt": 375.774,
+              "avgTps": 19.997,
+              "wallTps": 20.0,
+              "over50ms": 1
+            },
+            "wallSeconds": 299.993987414,
+            "clientFrames": {
+              "frames": 6795,
+              "avgFrameMs": 44.141,
+              "p99FrameMs": 52.704,
+              "maxFrameMs": 79.019,
+              "avgFps": 22.65,
+              "onePercentLowFps": 17.2
+            },
+            "settleMaxTickMs": 68.314,
+            "finalizeGameWallMs": 63.434
+          }
+        ],
+        "s101Median": {
+          "medianAvgMspt": 3.579,
+          "medianP95Mspt": 8.542,
+          "medianP99Mspt": 10.898,
+          "medianAvgTps": 19.997,
+          "medianAvgFps": 21.82,
+          "medianOnePercentLowFps": 16.23,
+          "medianP99FrameMs": 58.096,
+          "medianSettleMaxTickMs": 217.778,
+          "enterActiveWorldSyncsPerRound": [
+            6,
+            6,
+            6
+          ]
+        },
+        "phase2OnlinePlayers": 40,
+        "s301": {
+          "interactionBlocksPlaced": 50,
+          "players": 40,
+          "sampleTicks": 100,
+          "totalRangeQueries": 3900,
+          "queriesPerTick": 39.0,
+          "blockTickEvaluations": 9800,
+          "avgInteractionMsPerServerTick": 0.525,
+          "optDiagnostics": {
+            "tickEvaluations": 5000,
+            "skippedPrecheckCount": 2000,
+            "narrowedSearchCount": 2000,
+            "fullRangeSearchCount": 1000,
+            "candidateChecks": 58936,
+            "entityCountQueries": 1010,
+            "reusedGlobalCheckCount": 85339,
+            "midTickExpansions": 0
+          }
+        },
+        "s302": {
+          "affectedPlayers": 40,
+          "sampleTicks": 100,
+          "steadyUpdatePackets": 103,
+          "steadyRemovePackets": 0,
+          "steadyPacketsPerSec": 20.6,
+          "steadyDownlinkBytesTotal": 621,
+          "steadyDownlinkBytesPerSec": 124.2,
+          "optStats": {
+            "VOICE": "CategoryStats[updatePackets=0, renewalPackets=0, removePackets=0, trackingResyncPackets=0, estimatedBytes=0]",
+            "DISGUISE": "CategoryStats[updatePackets=0, renewalPackets=0, removePackets=0, trackingResyncPackets=0, estimatedBytes=0]",
+            "FOOTSTEP_VANISH": "CategoryStats[updatePackets=0, renewalPackets=0, removePackets=0, trackingResyncPackets=0, estimatedBytes=0]",
+            "NOSTALGIST_BACKWORLD": "CategoryStats[updatePackets=0, renewalPackets=0, removePackets=0, trackingResyncPackets=0, estimatedBytes=0]",
+            "BACKWORLD_OUTLINE": "CategoryStats[updatePackets=0, renewalPackets=0, removePackets=0, trackingResyncPackets=0, estimatedBytes=0]",
+            "WRAITH_DIMENSION": "CategoryStats[updatePackets=0, renewalPackets=0, removePackets=0, trackingResyncPackets=0, estimatedBytes=0]"
+          },
+          "removalPacketsObserved": 3201,
+          "removalPromptlyDelivered": true
+        },
+        "s303": {
+          "players": 40,
+          "sampleTicks": 200,
+          "roleDispatcherMsPerTick": 0.005,
+          "sreGameWorldMsPerTick": 0.068,
+          "murderLoopMsPerTick": 0.156,
+          "combinedCallbackMsPerTick": 0.23
+        },
+        "s401": {
+          "players": 40,
+          "visualSampleTicks": 200,
+          "visualDeltaBytes": 161824,
+          "visualWriteRateKiBps": 15.803,
+          "visualTapeSnapshot": {
+            "logicalSizeBytes": 501460,
+            "streamCount": 41,
+            "backingCapacityBytes": 943104,
+            "backingCapacityKiB": 921.0,
+            "optMetrics": {
+              "totalBytes": 501460,
+              "totalEvents": 6678,
+              "worldStreamBytes": 56708,
+              "playerStreamBytes": 444752,
+              "cameraBytes": 246561,
+              "hudBytes": 68517,
+              "outlinesBytes": 76664,
+              "particleBytes": 0,
+              "worldEventBytes": 56708,
+              "playerStateBytes": 53010,
+              "hudDiffSavedBytes": 295904
+            }
+          },
+          "voiceRetention20Min40p": {
+            "players": 40,
+            "simulatedTicks": 24000,
+            "feedWallMs": 87,
+            "heapDeltaBytes": 8503296,
+            "heapDeltaMiB": 8.109,
+            "structuralBytes": 1291904,
+            "structuralMiB": 1.232,
+            "optRetentionMetrics": {
+              "stateSpanCount": 0,
+              "utteranceCount": 0,
+              "currentPosHistoryBytes": 4237120,
+              "peakPosHistoryBytes": 4237120,
+              "utteranceAdpcmBytes": 0,
+              "totalPosSamples": 239620,
+              "totalPosSegments": 960,
+              "playerTracks": 40
+            }
+          }
+        },
+        "s402": {
+          "roundAEventsPopulated": 400,
+          "roundBEventsPopulated": 400,
+          "players": 40,
+          "roundASettleMaxTickMs": 88.464,
+          "roundAFinalizeWallMs": 84.328,
+          "roundBSettleMaxTickMs": 102.064,
+          "roundBFinalizeWallMs": 81.601,
+          "consecutiveSettleMaxTickMs": 102.064,
+          "consecutiveFinalizeMaxMs": 84.328,
+          "roundBDiskIntactNoOverwrite": true
+        },
+        "s501": {
+          "takeoverAllowedWhileEliminated": true,
+          "players": 40,
+          "peekElapsedSec": 60.002,
+          "peekRebuildsTotal": 0,
+          "peekRebuildsPerSec": 0.0,
+          "peekFrames": {
+            "frames": 1214,
+            "avgFrameMs": 49.412,
+            "p99FrameMs": 56.281,
+            "maxFrameMs": 68.596,
+            "avgFps": 20.24,
+            "onePercentLowFps": 16.35
+          },
+          "screenElapsedSec": 60.0,
+          "screenRebuildsTotal": 0,
+          "screenRebuildsPerSec": 0.0,
+          "screenFrames": {
+            "frames": 1228,
+            "avgFrameMs": 48.857,
+            "p99FrameMs": 58.007,
+            "maxFrameMs": 71.041,
+            "avgFps": 20.47,
+            "onePercentLowFps": 16.29
+          },
+          "optPerfStats": "PerfStats[refreshRequests=3936, fullRebuilds=1, filterOnlyRebuilds=0, cacheHits=3935, permissionClears=0, renderFrames=2635]",
+          "takeoverRevokedAfterRevive": true
+        },
+        "tabWindows": [
+          {
+            "takeoverAllowedWhileEliminated": true,
+            "players": 40,
+            "peekElapsedSec": 60.005,
+            "peekRebuildsTotal": 0,
+            "peekRebuildsPerSec": 0.0,
+            "peekFrames": {
+              "frames": 1180,
+              "avgFrameMs": 50.826,
+              "p99FrameMs": 62.376,
+              "maxFrameMs": 74.128,
+              "avgFps": 19.67,
+              "onePercentLowFps": 15.36
+            },
+            "screenElapsedSec": 59.996,
+            "screenRebuildsTotal": 0,
+            "screenRebuildsPerSec": 0.0,
+            "screenFrames": {
+              "frames": 1188,
+              "avgFrameMs": 50.47,
+              "p99FrameMs": 60.55,
+              "maxFrameMs": 68.339,
+              "avgFps": 19.81,
+              "onePercentLowFps": 15.69
+            },
+            "optPerfStats": "PerfStats[refreshRequests=3840, fullRebuilds=1, filterOnlyRebuilds=0, cacheHits=3839, permissionClears=0, renderFrames=2539]"
+          },
+          {
+            "takeoverAllowedWhileEliminated": true,
+            "players": 40,
+            "peekElapsedSec": 60.0,
+            "peekRebuildsTotal": 0,
+            "peekRebuildsPerSec": 0.0,
+            "peekFrames": {
+              "frames": 1210,
+              "avgFrameMs": 49.567,
+              "p99FrameMs": 59.268,
+              "maxFrameMs": 75.405,
+              "avgFps": 20.17,
+              "onePercentLowFps": 15.27
+            },
+            "screenElapsedSec": 60.006,
+            "screenRebuildsTotal": 0,
+            "screenRebuildsPerSec": 0.0,
+            "screenFrames": {
+              "frames": 1225,
+              "avgFrameMs": 48.927,
+              "p99FrameMs": 58.905,
+              "maxFrameMs": 67.892,
+              "avgFps": 20.44,
+              "onePercentLowFps": 15.86
+            },
+            "optPerfStats": "PerfStats[refreshRequests=3931, fullRebuilds=1, filterOnlyRebuilds=0, cacheHits=3930, permissionClears=0, renderFrames=2630]"
+          },
+          {
+            "takeoverAllowedWhileEliminated": true,
+            "players": 40,
+            "peekElapsedSec": 60.002,
+            "peekRebuildsTotal": 0,
+            "peekRebuildsPerSec": 0.0,
+            "peekFrames": {
+              "frames": 1214,
+              "avgFrameMs": 49.412,
+              "p99FrameMs": 56.281,
+              "maxFrameMs": 68.596,
+              "avgFps": 20.24,
+              "onePercentLowFps": 16.35
+            },
+            "screenElapsedSec": 60.0,
+            "screenRebuildsTotal": 0,
+            "screenRebuildsPerSec": 0.0,
+            "screenFrames": {
+              "frames": 1228,
+              "avgFrameMs": 48.857,
+              "p99FrameMs": 58.007,
+              "maxFrameMs": 71.041,
+              "avgFps": 20.47,
+              "onePercentLowFps": 16.29
+            },
+            "optPerfStats": "PerfStats[refreshRequests=3936, fullRebuilds=1, filterOnlyRebuilds=0, cacheHits=3935, permissionClears=0, renderFrames=2635]"
+          }
+        ],
+        "s502": {
+          "players": 40,
+          "mirrorsPlaced": 12,
+          "corpsesSpawned": 30,
+          "clientFullEntityScansTotal": 100,
+          "clientEntitiesInspectedTotal": 28500,
+          "clientEntitiesInspectedPerTick": 285.0,
+          "bloodAvgTickMs": 0.028,
+          "mirrorAvgTickMs": 0.141,
+          "frames": {
+            "frames": 100,
+            "avgFrameMs": 49.42,
+            "p99FrameMs": 56.516,
+            "maxFrameMs": 56.516,
+            "avgFps": 20.23,
+            "onePercentLowFps": 17.69
+          },
+          "mirrorStatsDuringSample": {
+            "activeReflectionsCount": 3,
+            "indexedMirrors": 12,
+            "trackedReflectableEntities": 79,
+            "totalEntityChecks": 37844,
+            "totalBlockChecks": 4200,
+            "totalBlockWrites": 0,
+            "totalTopologyRebuilds": 1,
+            "totalFullSyncs": 6,
+            "totalIncrementalSyncs": 0,
+            "activeMirrors": 3,
+            "activeCopies": 206
+          },
+          "postCleanupActiveReflections": 0
+        },
+        "s503": {
+          "activeSceneBackgrounds": 3,
+          "allMeshesReady": true,
+          "uploadWaitTicks": 99,
+          "uploadStats": {
+            "uploadFrames": 8,
+            "stepUploadCalls": 11,
+            "totalUploadMs": 56.048,
+            "peakFrameUploadMs": 19.692,
+            "avgFrameUploadMs": 7.006,
+            "p95FrameUploadMs": 19.692,
+            "p99FrameUploadMs": 19.692
+          },
+          "renderFrames": {
+            "frames": 26,
+            "avgFrameMs": 184.325,
+            "p99FrameMs": 189.062,
+            "maxFrameMs": 189.062,
+            "avgFps": 5.43,
+            "onePercentLowFps": 5.29
+          },
+          "runtimeTelemetry": {
+            "lastTotalBatches": 0,
+            "lastDrawnBatches": 0,
+            "lastCulledBatchBytes": 0,
+            "totalMeshBytes": 55175168,
+            "totalMeshMiB": 52.619,
+            "optTelemetry": {
+              "peakFrameRenderMs": 167.589753,
+              "currentMeshMiB": 52.619140625,
+              "peakMeshMiB": 52.619140625,
+              "lastFrameRenderMs": 153.720794,
+              "peakFrameUploadMs": 19.672128,
+              "lastDrawnBatches": 0,
+              "lastTotalBatches": 0,
+              "lastCulledBatchBytes": 0,
+              "lastCulledBatches": 0,
+              "lastSubmissions": 6,
+              "lastTranslucentSubmissions": 6,
+              "lastFrameRenderNanos": 153720794,
+              "peakFrameRenderNanos": 167589753,
+              "lastFrameTranslucentSorts": 6,
+              "lastFrameTranslucentIndexUploads": 6,
+              "lastFrameTranslucentSortNanos": 8940797,
+              "totalTranslucentSorts": 246,
+              "totalTranslucentSortCacheHits": 0,
+              "totalTranslucentIndexUploads": 246,
+              "lastFrameUploadNanos": 0,
+              "peakFrameUploadNanos": 19672128,
+              "lastFrameUploadedBuffers": 0,
+              "lastFrameUploadedBytes": 0,
+              "totalUploadNanos": 54788622,
+              "totalUploadedBuffers": 9,
+              "totalUploadedBytes": 55175168,
+              "lastPumpNanos": 227126,
+              "peakPumpNanos": 41852328,
+              "budgetOverrunFrames": 156,
+              "currentMeshBytes": 55175168,
+              "peakMeshBytes": 55175168,
+              "lastFrameTranslucentSortCacheHits": 0,
+              "lastFrameUploadMs": 0.0
+            }
+          }
+        },
+        "s601": {
+          "roundsCompleted": 10,
+          "players": 40,
+          "elapsedWallSec": 96.515,
+          "totalAllocatedMiB": 6135.1,
+          "allocRateMiBps": 63.567,
+          "naturalGc": {
+            "gcCount": 16,
+            "avgMs": 2.875,
+            "p50Ms": 4.0,
+            "p95Ms": 6.0,
+            "p99Ms": 6.0,
+            "maxMs": 6.0
+          },
+          "tenRoundPostGcHeapMiB": [
+            579.47,
+            574.86,
+            574.91,
+            579.1,
+            580.04,
+            579.28,
+            579.38,
+            579.57,
+            579.78,
+            580.6
+          ],
+          "postGcHeapRound1MiB": 579.47,
+          "postGcHeapRound10MiB": 580.6,
+          "postGcHeapDeltaR10MinusR1MiB": 1.13,
+          "postGcHeapSpreadMiB": 5.74
+        },
+        "s602": {
+          "players": 40,
+          "loadedMods": 91,
+          "peakServerTicks": {
+            "samples": 600,
+            "avgMspt": 5.018,
+            "p50Mspt": 3.823,
+            "p95Mspt": 6.826,
+            "p99Mspt": 10.833,
+            "maxMspt": 404.272,
+            "avgTps": 19.971
+          },
+          "tenRoundStartMaxTickMs": [
+            18.853,
+            14.078,
+            6.232,
+            6.142,
+            8.402,
+            7.815,
+            8.377,
+            7.393,
+            5.891,
+            6.359
+          ]
+        },
+        "completed": true
+      },
+      "reportSha256": "ef46ca72e891b462b6b011119f8233603d95634e264766face038f5bb502a492",
+      "jfr": {
+        "file": "current-full.jfr",
+        "sha256": "e68b7c85cde55ea1afa9bbf7409b57f25ce89422ae50b2b2feeca66028083a80",
+        "size": 38080006,
+        "nonExplicitGcCountWithPauses": 269,
+        "p99LongestPauseMs": 26.324,
+        "maxPauseMs": 28.385,
+        "spikesByRound": [
+          {
+            "round": 1,
+            "logEndTime": "20:41:33",
+            "over50ms": [
+              {
+                "tick": 4834,
+                "durationMs": 572.604,
+                "approxTime": "20:40:34.700",
+                "saveEventsWithin2s": 6,
+                "firstSaveEvent": "20:40:35.285",
+                "lastSaveEvent": "20:40:35.648"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "logEndTime": "20:47:08",
+            "over50ms": [
+              {
+                "tick": 4132,
+                "durationMs": 457.105,
+                "approxTime": "20:45:34.600",
+                "saveEventsWithin2s": 3,
+                "firstSaveEvent": "20:45:35.247",
+                "lastSaveEvent": "20:45:35.445"
+              }
+            ]
+          },
+          {
+            "round": 3,
+            "logEndTime": "20:52:47",
+            "over50ms": [
+              {
+                "tick": 3346,
+                "durationMs": 375.774,
+                "approxTime": "20:50:34.300",
+                "saveEventsWithin2s": 3,
+                "firstSaveEvent": "20:50:35.233",
+                "lastSaveEvent": "20:50:35.395"
+              }
+            ]
+          }
+        ]
+      },
+      "modsSha256": {
+        "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+        "Paths-Role-1.1.0.jar": "3f1185a3b0899b4545526e90fb73049f5085453b9996496bd35fd129634668ee",
+        "TulpaAddon-1.0.0.jar": "35716a4007bd88d6c76cd76602dcb2a7bc695c1a19fb462191d10f4a952aba93",
+        "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+        "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+        "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+        "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+        "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+        "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+        "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+        "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+        "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+        "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+        "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+        "habi_role_port-1.1.0.jar": "3e3a876e569a6dc8455461c256049ffb11c4b9f94cb66dad2b3952c778824b0e",
+        "habitrain_core-2.1.2.jar": "43f7b917bcee97d7881a73e6461ff6adbcaa726fac21e1cc755d6373b481ada8",
+        "habitrain_lottery-1.2.1.jar": "51305c62b48ed643aae1a20ec9497fcf2229adc721f897f6a49965f57c10f932",
+        "habitrain_skins-1.1.0.jar": "01fb24856b086831fd0ad6677b9b86252aa1af5585a2a57e0cbd489afb8e2a9c",
+        "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+        "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+        "perf_bench_probe.jar": "ef4e21dbae4560ce38ffea357baa6139a93ee76b3306e3c25790efafb78f749a",
+        "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+        "qihai-2.3.jar": "528c9313f6859bf79168c14281e3713c87d05d986823698e084ae4cd515bd8d2",
+        "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+        "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+        "star_rail_express-5.0.0.jar": "447aca5691bfa866f38f08def39bd9af4f873868b80dc50a69083210f540ca4d",
+        "vanilla_override-1.1.0.jar": "fc7a0d76d9e3770548d61a3cc2d598ae3fe6fc3a1bec82f0b35c78a72735f98e",
+        "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+        "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241",
+        "xiaoyu-1.1.0.jar": "76805b6ee9f821be0b72f99a261d9fb0e1e3b307e54babb70553d8549e780273"
+      },
+      "replayWriteOrder": [
+        {
+          "time": "2026-12-13T20:53:39.998819",
+          "size": 143250,
+          "roundA": 134,
+          "roundB": 0,
+          "sha256": "7e721b73cc9c3c91c9568bcc612f1cdf4d61787c957fee9b949b128ac1bdbd06"
+        },
+        {
+          "time": "2026-12-13T20:53:44.009252",
+          "size": 134945,
+          "roundA": 0,
+          "roundB": 134,
+          "sha256": "d7273a40483bee57c9bc31d568b3912e87f995316672fb5e9c07a94787cef13f"
+        }
+      ]
+    },
+    "base-supplement": {
+      "report": {
+        "label": "base-supplement",
+        "world": "PerfBenchWorld",
+        "javaVersion": "21.0.12",
+        "os": "Linux amd64",
+        "availableProcessors": 24,
+        "maxHeapMiB": 4096,
+        "loadedMods": 91,
+        "phase1TargetPlayers": 20,
+        "phase2TargetPlayers": 40,
+        "sampleTicksPerRound": 6000,
+        "rounds": 3,
+        "warmupTicks": 600,
+        "tabTicks": 1200,
+        "onlinePlayers": 40,
+        "s502BloodExact": {
+          "players": 40,
+          "bloodOptMetrics": {},
+          "mirrorStats": {
+            "activeReflectionsCount": 3
+          },
+          "baseEntitiesInspectedPerTick": 279.27
+        },
+        "s503Batched": {
+          "activeSceneBackgrounds": 3,
+          "allMeshesReady": true,
+          "uploadWaitTicks": 32,
+          "uploadStats": {
+            "uploadFrames": 7,
+            "stepUploadCalls": 7,
+            "totalUploadMs": 41.633,
+            "peakFrameUploadMs": 20.456,
+            "avgFrameUploadMs": 5.948,
+            "p95FrameUploadMs": 20.456,
+            "p99FrameUploadMs": 20.456
+          },
+          "renderFrames": {
+            "frames": 140,
+            "avgFrameMs": 42.453,
+            "p99FrameMs": 52.984,
+            "maxFrameMs": 55.085,
+            "avgFps": 23.56,
+            "onePercentLowFps": 18.51
+          },
+          "runtimeTelemetry": {
+            "lastTotalBatches": 10,
+            "lastDrawnBatches": 4,
+            "lastCulledBatchBytes": 20348928,
+            "totalMeshBytes": 21316608,
+            "totalMeshMiB": 20.329
+          }
+        },
+        "s6PeakStress40p": {
+          "players": 40,
+          "loadedMods": 91,
+          "elapsedWallSec": 1003.717,
+          "serverThreadAllocRateMiBps": 44.848,
+          "totalJvmAllocRateMiBps": 66.5,
+          "naturalGc": {
+            "gcCount": 331,
+            "avgMs": 4.429,
+            "p50Ms": 5.0,
+            "p95Ms": 8.0,
+            "p99Ms": 13.0,
+            "maxMs": 18.0
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "ticks": {
+                "samples": 6000,
+                "avgMspt": 6.421,
+                "p50Mspt": 5.957,
+                "p95Mspt": 9.327,
+                "p99Mspt": 12.383,
+                "maxMspt": 1010.924,
+                "avgTps": 19.997,
+                "wallTps": 20.005,
+                "over50ms": 1
+              },
+              "wallSeconds": 299.922047594
+            },
+            {
+              "round": 2,
+              "ticks": {
+                "samples": 6000,
+                "avgMspt": 6.874,
+                "p50Mspt": 6.386,
+                "p95Mspt": 10.364,
+                "p99Mspt": 13.336,
+                "maxMspt": 587.153,
+                "avgTps": 19.997,
+                "wallTps": 20.002,
+                "over50ms": 1
+              },
+              "wallSeconds": 299.973112778
+            },
+            {
+              "round": 3,
+              "ticks": {
+                "samples": 6000,
+                "avgMspt": 6.651,
+                "p50Mspt": 6.315,
+                "p95Mspt": 9.182,
+                "p99Mspt": 11.59,
+                "maxMspt": 491.424,
+                "avgTps": 19.997,
+                "wallTps": 20.001,
+                "over50ms": 1
+              },
+              "wallSeconds": 299.977568344
+            }
+          ],
+          "combinedPeakTicks": {
+            "samples": 18000,
+            "avgMspt": 6.648,
+            "p50Mspt": 6.236,
+            "p95Mspt": 9.632,
+            "p99Mspt": 12.618,
+            "maxMspt": 1010.924,
+            "avgTps": 19.997
+          }
+        },
+        "completed": true
+      },
+      "reportSha256": "885c225819c79755751a6aef0131823fbdd749caecf6e054c1641c4f0e026bf4",
+      "jfr": {
+        "file": "base-supplement.jfr",
+        "sha256": "f4d842eaa56680ee0b0c790e191a9c86dfb8c72512b819b5c4fabdd5de2f90d4",
+        "size": 31864929,
+        "nonExplicitGcCountWithPauses": 327,
+        "p99LongestPauseMs": 15.248,
+        "maxPauseMs": 28.056,
+        "spikesByRound": [
+          {
+            "round": 1,
+            "logEndTime": "21:08:59",
+            "over50ms": [
+              {
+                "tick": 4705,
+                "durationMs": 1010.924,
+                "approxTime": "21:07:54.250",
+                "saveEventsWithin2s": 16,
+                "firstSaveEvent": "21:07:54.385",
+                "lastSaveEvent": "21:07:55.294"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "logEndTime": "21:14:33",
+            "over50ms": [
+              {
+                "tick": 4013,
+                "durationMs": 587.153,
+                "approxTime": "21:12:53.650",
+                "saveEventsWithin2s": 7,
+                "firstSaveEvent": "21:12:54.405",
+                "lastSaveEvent": "21:12:54.661"
+              }
+            ]
+          },
+          {
+            "round": 3,
+            "logEndTime": "21:20:08",
+            "over50ms": [
+              {
+                "tick": 3321,
+                "durationMs": 491.424,
+                "approxTime": "21:17:54.050",
+                "saveEventsWithin2s": 7,
+                "firstSaveEvent": "21:17:54.358",
+                "lastSaveEvent": "21:17:54.607"
+              }
+            ]
+          }
+        ]
+      },
+      "modsSha256": {
+        "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+        "Paths-Role-1.1.0.jar": "3f1185a3b0899b4545526e90fb73049f5085453b9996496bd35fd129634668ee",
+        "TulpaAddon-1.0.0.jar": "35716a4007bd88d6c76cd76602dcb2a7bc695c1a19fb462191d10f4a952aba93",
+        "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+        "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+        "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+        "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+        "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+        "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+        "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+        "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+        "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+        "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+        "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+        "habi_role_port-1.1.0.jar": "3e3a876e569a6dc8455461c256049ffb11c4b9f94cb66dad2b3952c778824b0e",
+        "habitrain_core-2.1.2.jar": "0272ca729f039ebfb4baa5530286a3fb95447f041ce66affdb3b669ec81cd182",
+        "habitrain_lottery-1.2.1.jar": "51305c62b48ed643aae1a20ec9497fcf2229adc721f897f6a49965f57c10f932",
+        "habitrain_skins-1.1.0.jar": "01fb24856b086831fd0ad6677b9b86252aa1af5585a2a57e0cbd489afb8e2a9c",
+        "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+        "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+        "perf_bench_probe.jar": "ef4e21dbae4560ce38ffea357baa6139a93ee76b3306e3c25790efafb78f749a",
+        "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+        "qihai-2.3.jar": "528c9313f6859bf79168c14281e3713c87d05d986823698e084ae4cd515bd8d2",
+        "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+        "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+        "star_rail_express-5.0.0.jar": "2678cb0f2d72755236fdb12ec7f9721f014b503405256376f6aee8778bf3652b",
+        "vanilla_override-1.1.0.jar": "fc7a0d76d9e3770548d61a3cc2d598ae3fe6fc3a1bec82f0b35c78a72735f98e",
+        "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+        "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241",
+        "xiaoyu-1.1.0.jar": "76805b6ee9f821be0b72f99a261d9fb0e1e3b307e54babb70553d8549e780273"
+      }
+    },
+    "current-supplement": {
+      "report": {
+        "label": "current-supplement",
+        "world": "PerfBenchWorld",
+        "javaVersion": "21.0.12",
+        "os": "Linux amd64",
+        "availableProcessors": 24,
+        "maxHeapMiB": 4096,
+        "loadedMods": 91,
+        "phase1TargetPlayers": 20,
+        "phase2TargetPlayers": 40,
+        "sampleTicksPerRound": 6000,
+        "rounds": 3,
+        "warmupTicks": 600,
+        "tabTicks": 1200,
+        "onlinePlayers": 40,
+        "s502BloodExact": {
+          "players": 40,
+          "bloodOptMetrics": {
+            "getTotalEntitiesChecked": 10230,
+            "getLastTickEntitiesChecked": 93,
+            "getSeedScanCount": 0,
+            "getTrackedBodyCount": 93,
+            "getTrackedGrenadeCount": 0
+          },
+          "mirrorStats": {
+            "activeReflectionsCount": 3,
+            "indexedMirrors": 12,
+            "activeCopies": 203,
+            "trackedReflectableEntities": 81,
+            "totalEntityChecks": 38139,
+            "totalBlockChecks": 4200,
+            "totalBlockWrites": 0,
+            "totalTopologyRebuilds": 1,
+            "totalFullSyncs": 6,
+            "totalIncrementalSyncs": 0,
+            "activeMirrors": 3
+          },
+          "baseEntitiesInspectedPerTick": 284.46
+        },
+        "s503Batched": {
+          "activeSceneBackgrounds": 3,
+          "allMeshesReady": true,
+          "uploadWaitTicks": 35,
+          "uploadStats": {
+            "uploadFrames": 9,
+            "stepUploadCalls": 14,
+            "totalUploadMs": 40.869,
+            "peakFrameUploadMs": 20.276,
+            "avgFrameUploadMs": 4.541,
+            "p95FrameUploadMs": 20.276,
+            "p99FrameUploadMs": 20.276
+          },
+          "renderFrames": {
+            "frames": 121,
+            "avgFrameMs": 48.787,
+            "p99FrameMs": 67.077,
+            "maxFrameMs": 75.655,
+            "avgFps": 20.5,
+            "onePercentLowFps": 14.01
+          },
+          "runtimeTelemetry": {
+            "lastTotalBatches": 10,
+            "lastDrawnBatches": 4,
+            "lastCulledBatchBytes": 20348928,
+            "totalMeshBytes": 21316608,
+            "totalMeshMiB": 20.329,
+            "optTelemetry": {
+              "lastFrameUploadMs": 2.873903,
+              "lastFrameRenderMs": 12.076822,
+              "peakFrameRenderMs": 23.206333,
+              "lastCulledBatches": 6,
+              "lastSubmissions": 5,
+              "lastTranslucentSubmissions": 5,
+              "lastFrameRenderNanos": 12076822,
+              "peakFrameRenderNanos": 23206333,
+              "lastFrameTranslucentSorts": 0,
+              "lastFrameTranslucentIndexUploads": 4,
+              "lastFrameTranslucentSortNanos": 41733,
+              "totalTranslucentSorts": 17,
+              "totalTranslucentSortCacheHits": 492,
+              "totalTranslucentIndexUploads": 509,
+              "lastFrameUploadNanos": 2873903,
+              "peakFrameUploadNanos": 20258016,
+              "lastFrameUploadedBuffers": 4,
+              "lastFrameUploadedBytes": 3861504,
+              "totalUploadNanos": 39038923,
+              "totalUploadedBuffers": 15,
+              "totalUploadedBytes": 21316608,
+              "lastPumpNanos": 3161131,
+              "peakPumpNanos": 21992787,
+              "budgetOverrunFrames": 61,
+              "currentMeshBytes": 21316608,
+              "peakMeshBytes": 21316608,
+              "lastFrameTranslucentSortCacheHits": 4,
+              "lastCulledBatchBytes": 20348928,
+              "peakFrameUploadMs": 20.258016,
+              "lastDrawnBatches": 4,
+              "lastTotalBatches": 10,
+              "currentMeshMiB": 20.3291015625,
+              "peakMeshMiB": 20.3291015625
+            }
+          }
+        },
+        "s6PeakStress40p": {
+          "players": 40,
+          "loadedMods": 91,
+          "elapsedWallSec": 1004.814,
+          "serverThreadAllocRateMiBps": 22.511,
+          "totalJvmAllocRateMiBps": 42.892,
+          "naturalGc": {
+            "gcCount": 138,
+            "avgMs": 4.913,
+            "p50Ms": 5.0,
+            "p95Ms": 10.0,
+            "p99Ms": 16.0,
+            "maxMs": 18.0
+          },
+          "rounds": [
+            {
+              "round": 1,
+              "ticks": {
+                "samples": 6000,
+                "avgMspt": 5.928,
+                "p50Mspt": 5.507,
+                "p95Mspt": 8.532,
+                "p99Mspt": 10.481,
+                "maxMspt": 779.956,
+                "avgTps": 19.997,
+                "wallTps": 20.006,
+                "over50ms": 1
+              },
+              "wallSeconds": 299.908178697
+            },
+            {
+              "round": 2,
+              "ticks": {
+                "samples": 6000,
+                "avgMspt": 5.913,
+                "p50Mspt": 5.451,
+                "p95Mspt": 9.018,
+                "p99Mspt": 11.954,
+                "maxMspt": 580.805,
+                "avgTps": 19.997,
+                "wallTps": 20.002,
+                "over50ms": 1
+              },
+              "wallSeconds": 299.973347659
+            },
+            {
+              "round": 3,
+              "ticks": {
+                "samples": 6000,
+                "avgMspt": 5.689,
+                "p50Mspt": 5.191,
+                "p95Mspt": 8.696,
+                "p99Mspt": 11.057,
+                "maxMspt": 743.097,
+                "avgTps": 19.997,
+                "wallTps": 20.002,
+                "over50ms": 1
+              },
+              "wallSeconds": 299.970835068
+            }
+          ],
+          "combinedPeakTicks": {
+            "samples": 18000,
+            "avgMspt": 5.844,
+            "p50Mspt": 5.386,
+            "p95Mspt": 8.746,
+            "p99Mspt": 11.184,
+            "maxMspt": 779.956,
+            "avgTps": 19.997
+          }
+        },
+        "completed": true
+      },
+      "reportSha256": "a148c629d19950df15c39c97d063a973589bc9aacc7862fde8fac5ac7095517f",
+      "jfr": {
+        "file": "current-supplement.jfr",
+        "sha256": "57ddbac51f25b455448d241d9c524a91b6891cc6e7c6a2abcaf798156cc85d64",
+        "size": 29756600,
+        "nonExplicitGcCountWithPauses": 169,
+        "p99LongestPauseMs": 32.722,
+        "maxPauseMs": 41.005,
+        "spikesByRound": [
+          {
+            "round": 1,
+            "logEndTime": "21:27:03",
+            "over50ms": [
+              {
+                "tick": 4774,
+                "durationMs": 779.956,
+                "approxTime": "21:26:01.700",
+                "saveEventsWithin2s": 13,
+                "firstSaveEvent": "21:26:02.420",
+                "lastSaveEvent": "21:26:03.167"
+              }
+            ]
+          },
+          {
+            "round": 2,
+            "logEndTime": "21:32:38",
+            "over50ms": [
+              {
+                "tick": 4075,
+                "durationMs": 580.805,
+                "approxTime": "21:31:01.750",
+                "saveEventsWithin2s": 6,
+                "firstSaveEvent": "21:31:02.422",
+                "lastSaveEvent": "21:31:02.850"
+              }
+            ]
+          },
+          {
+            "round": 3,
+            "logEndTime": "21:38:13",
+            "over50ms": [
+              {
+                "tick": 3376,
+                "durationMs": 743.097,
+                "approxTime": "21:36:01.800",
+                "saveEventsWithin2s": 12,
+                "firstSaveEvent": "21:36:02.438",
+                "lastSaveEvent": "21:36:03.094"
+              }
+            ]
+          }
+        ]
+      },
+      "modsSha256": {
+        "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+        "Paths-Role-1.1.0.jar": "3f1185a3b0899b4545526e90fb73049f5085453b9996496bd35fd129634668ee",
+        "TulpaAddon-1.0.0.jar": "35716a4007bd88d6c76cd76602dcb2a7bc695c1a19fb462191d10f4a952aba93",
+        "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+        "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+        "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+        "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+        "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+        "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+        "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+        "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+        "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+        "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+        "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+        "habi_role_port-1.1.0.jar": "3e3a876e569a6dc8455461c256049ffb11c4b9f94cb66dad2b3952c778824b0e",
+        "habitrain_core-2.1.2.jar": "43f7b917bcee97d7881a73e6461ff6adbcaa726fac21e1cc755d6373b481ada8",
+        "habitrain_lottery-1.2.1.jar": "51305c62b48ed643aae1a20ec9497fcf2229adc721f897f6a49965f57c10f932",
+        "habitrain_skins-1.1.0.jar": "01fb24856b086831fd0ad6677b9b86252aa1af5585a2a57e0cbd489afb8e2a9c",
+        "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+        "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+        "perf_bench_probe.jar": "ef4e21dbae4560ce38ffea357baa6139a93ee76b3306e3c25790efafb78f749a",
+        "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+        "qihai-2.3.jar": "528c9313f6859bf79168c14281e3713c87d05d986823698e084ae4cd515bd8d2",
+        "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+        "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+        "star_rail_express-5.0.0.jar": "447aca5691bfa866f38f08def39bd9af4f873868b80dc50a69083210f540ca4d",
+        "vanilla_override-1.1.0.jar": "fc7a0d76d9e3770548d61a3cc2d598ae3fe6fc3a1bec82f0b35c78a72735f98e",
+        "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+        "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241",
+        "xiaoyu-1.1.0.jar": "76805b6ee9f821be0b72f99a261d9fb0e1e3b307e54babb70553d8549e780273"
+      }
+    }
+  }
+}
