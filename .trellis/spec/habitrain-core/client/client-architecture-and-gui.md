@@ -92,14 +92,14 @@
 ### 4.3 `RoundWelcomeHud` 登车报幕
 1. `RoundWelcomeHudMixin` 读取上游本局公布的 `RoleAnnouncementText`，保留亡命徒分支与地图介绍，禁止回查隐藏身份。职责优先使用 `hud.habitrain_core.boarding.goal.<path>` 短译文，带参数的动态目标保留原值。按当前字体排至两行，完整目标仍在角色档案内。旧水印字段只保留 `@Shadow` 兼容声明。
 2. `OptimizedTextRenderer` 会为 `FillAction`、`TextAction` 和 `BlitAction` 记录矩阵。黄铜装饰用 `FakeGuiGraphics.fill`，渐变贴图用 `innerBlit`，避免使用不记录矩阵的 `hLine` 和 `vLine`。原版 `Font` 会将 `alphaInt < 4` 视为不透明，`withAlpha` 返回 `0` 时跳过文字绘制。
-3. `RoundTextRenderer.tick()` 在 `welcomeTime == 200` 触发 `UI_RISER` 后才递减计时。`RoundWelcomeAudio` 只用报幕公布的职业 ID，经 `SreRoleResolver` 和 `RoleFactionDisplay` 选择七个阵营各自的 `round_boarding_<faction>.ogg`。亡命徒模式、缺失或无法解析的职业统一播放 `round_boarding.ogg`。每次只播放一条预加载的 7 秒立体声混音，拦截开局钢琴和尾音；胜负钢琴单独由结算转场门控。`RoundWelcomeHudRenderer` 以 `200 - welcomeTime` 计算已播放的 tick，职业、职责、人数、跳跃规则和收扣分别从第 14、21、56、98、127 tick 起显示或收回，第 140 tick 结束。保留上游剩余 60 tick，其他监听者仍依赖 `OnRoundStartWelcomeTimmer`。重开、结算和断线时停止旧报幕。
-4. 上游先画报幕，再画时钟与安全时间。地图跳跃规则通过 `CommonHudRenderCallback` 在安全时间后绘制，推进并提交 `TrainHudChrome` 顶部游标，给事件进度条留位。`RoundWelcomeHudRendererTest` 覆盖音轨解码、揭晓顺序、低动效、长文本与透明度。
+3. `RoundTextRenderer.tick()` 在 `welcomeTime == 200` 触发 `UI_RISER` 后才递减计时。`RoundWelcomeAudio` 只用报幕公布的职业 ID 选择阵营事件，亡命徒模式、缺失或无法解析的职业回退到通用事件。八个事件默认共用预加载的 4 秒钢琴 `round_boarding.ogg`，拦截上游开局钢琴和尾音。重开、结算和断线时停播。
+4. `RoundWelcomeHudRenderer` 在首个递减后以 `199 - welcomeTime + partialTick` 插值。第 0.052、0.70、1.05、1.818 秒依次点亮黄铜扣、揭晓职业、展开职责、显示人数和跳跃规则。第 2.72 秒端钉光晕消退，第 4 秒钢琴结束。报幕内容保持完整亮度到第 5.4 秒，随后文字和黄铜装饰依次淡出，第 6 秒报幕结束。上游 200 tick 与 `OnRoundStartWelcomeTimmer` 维持原样。地图跳跃规则和人数在底栏同时显现，提前预留整行宽度。`RoundWelcomeHudRendererTest` 覆盖音轨解码、延音、揭晓顺序、低动效、长文本与透明度。
 
 ### 4.4 `GameEndTransitionScreen` 结算配乐
 
-- `GameEndAudio` 在第一个结算包确定音轨，只读公开的 `winStatusName` / `customWinnerId`，不能按本地胜负、MVP、标题或颜色选曲。`PASSENGERS` / `TIME` 共用乘客版；`KILLERS`、`GAMBLER`、`RECORDER`、`NIAN_SHOU` 各有对应主题；`CUSTOM` 识别 `recorder`、`sin_greed`、`sin_sloth` 及其规范命名空间，未匹配时播放通用版。
-- 结算屏只播放一次 `last_stop.intro`，胜方盖章时启动 `last_stop.theme.*`。MVP 开始浮现时才从胜方主题交叉淡入站钟和金属摩擦；双心跳与完全显形后的两次红脉冲共用时点。退场先淡出配乐，点燃时显式停止剩余配乐，只播一次短促、无混响的点火纸响；此后余灰阶段不播放结算音效。游戏走 `MASTER`（上游静音了 `MUSIC`）；屏幕移除、连接重置或新局开始停止所有结算声音。`OnGameFinishedClient` 仍负责正常交还，不提前切断片尾。
-- `RoundWelcomeHudMixin` 只在当前结算屏已接管音频时拦截 `UI_PIANO_WIN` / `UI_PIANO_LOSE`；未打开该屏时保留上游行为。结算包更新不能重播；仅有环境就绪包时不重新启动本局声音。资源以 `assets/habitrain_core/sounds/last_stop/` 为准，重制方法见模组内 `tools/last_stop_audio/README.md`。
+- `GameEndAudio` 按首包公开的 `winStatusName` / `customWinnerId` 选择盖章事件，保留 `last_stop.theme.*` 的八个资源包入口。默认共用 `stamp.ogg`，不读取本地胜负、隐藏身份或画面颜色。
+- 结算屏打开时播放一次 `last_stop.intro`，第 3.75 秒盖章时叠加盖章和弦。若此时没有 MVP 数据，启动 `last_stop.no_mvp`。MVP 开始打字时才启动 `last_stop.mvp`，最早在第 4.65 秒。数据晚到时仅淡出短尾奏，开场和盖章均不重播。双心跳跟随显形后的两次红脉冲。点火前淡出，点燃时停止剩余声音，只播一次短纸火声，余灰阶段留白。
+- 游戏走 `MASTER`。屏幕移除、连接重置或新局开始时停止结算声音。`OnGameFinishedClient` 负责正常交还，不提前切断片尾。`RoundWelcomeHudMixin` 只在结算屏接管音频时拦截 `UI_PIANO_WIN` / `UI_PIANO_LOSE`。仅有环境就绪包时不启动音频。分轨说明见模组内 `tools/last_stop_audio/README.md`。
 
 ---
 
