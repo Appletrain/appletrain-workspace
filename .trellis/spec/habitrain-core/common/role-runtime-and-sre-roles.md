@@ -53,6 +53,7 @@
   - 杀手：`sin_envy`；杀手方中立：`sin_wrath`；好人：`sin_gluttony`；独立中立：`sin_pride`、`sin_greed`（`GreedPouchItem`）、`sin_lust`（`LustPolicy.MIN_PLAYERS`）、`sin_sloth`（嗜睡 30s）。
   - 贪婪收纳和收藏计数共用 `GreedPouchItem.canStore`。记者便签的文字保存在玩家的 `SREPlayerNoteComponent` 中，普通便签（`trainmurdermystery:note`、`wathe:note`）无需盗窃标记即可入袋。尊名便签和巨大便签也继承 `NoteItem`，不适用此例外。
 - `MatchLifecycleHooks` 通过 `SETTLEMENT_ORDER` 把色欲排在其他玩家之后，`AFTER_WIN_STATS` 先应用待处理的胜负补判，再通知 `MatchEventBridge`。`PENALTY_HANDLED`、`PENALTY_CLEARED` 和 `AFTER_REVIVE` 分别衔接色欲死亡惩罚、管理员清除和复活逻辑。
+- 色欲遮蔽使用 `habitrain_core:lust_identity_hidden`，死亡序号仅在服务端记录。进入休息区、重连、切换镜头和重新判罚保留本次死亡的豁免。真正复活后再死亡才递增序号。角色变化、离线、重连与复活触发更新，每刻扫描继续核对，局末记录 `recoveredDeaths` 和 `repairedFlags`。上游计时、镜头和其他来源独立解除。
 - **四大硬约束**：
   1. 11 个带 CCA `componentKey` 的角色必须调用 `disableUpstreamAutoReset`（`setAutoReset(false)`，`CoreRoleAutoResetRegressionTest` 守卫），防止上游 `RoleMethodDispatcher.onInit` 与 v2 `onAssigned` 双重 `init()`。
   2. `SevenSinsMutex`（挂 `OnGamePlayerRolesConfirm`）：每局最多 1 名七宗罪（强指角色优先，尊重 `RoleAssignmentProtectionApi`）；降级替换 `fallbackNonSin` 从 v2 `RoleCatalogConsumer.visiblePool()` 选同阵营非七宗罪角色，**严禁**回退 `TMMRoles.LOOSE_END`。

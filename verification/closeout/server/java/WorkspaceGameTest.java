@@ -1,5 +1,6 @@
 package io.wifi.starrailexpress.game;
 
+import com.cheese.rolepack.role.GigantismProbe;
 import io.wifi.starrailexpress.SRE;
 import io.wifi.starrailexpress.SREConfig;
 import io.wifi.starrailexpress.api.RoleSkill;
@@ -19,7 +20,11 @@ import io.wifi.starrailexpress.game.LifecycleGameTest.TestPlayer;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.world.level.GameType;
+import org.agmas.harpymodloader.component.WorldModifierComponent;
+import org.agmas.harpymodloader.modifiers.HMLModifiers;
+import org.ladysnake.cca.internal.base.ComponentUpdatePayload;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,6 +35,35 @@ public final class WorkspaceGameTest implements FabricGameTest {
     private static final int[] SIZES = {2, 4, 8, 12, 20, 40};
     private static boolean active;
 
+    private static long modifierPackets(TestPlayer player) {
+        player.channel.runPendingTasks();
+        player.channel.flushOutbound();
+        return player.channel.outboundMessages().stream().filter(packet ->
+                packet instanceof ClientboundCustomPayloadPacket custom
+                        && custom.payload() instanceof ComponentUpdatePayload<?> update
+                        && update.componentKeyId().equals(WorldModifierComponent.KEY.getId())).count();
+    }
+
+    private static void verifyModifierSync(GameTestHelper helper, TestPlayer player) {
+        var world = WorldModifierComponent.getInstance(player.level());
+        var giant = HMLModifiers.getModifier(net.minecraft.resources.ResourceLocation.parse("western_cowboy:gigantism"));
+        var uuid = player.getUUID();
+        var provider = SRE.id("probe");
+        var grant = java.util.UUID.randomUUID();
+        long before = modifierPackets(player);
+        world.addModifier(uuid, giant);
+        world.claimModifier(uuid, giant, provider, grant);
+        world.claimModifier(uuid, giant, provider, grant);
+        world.removeModifier(uuid, giant);
+        helper.assertTrue(world.isModifier(player, giant) && modifierPackets(player) == before + 1,
+                "Duplicate or missing effective grant sync");
+        world.releaseModifier(uuid, giant, provider, grant);
+        world.releaseModifier(uuid, giant, provider, grant);
+        helper.assertTrue(!world.isModifier(player, giant) && modifierPackets(player) == before + 2,
+                "Duplicate or missing final release sync");
+        SRE.LOGGER.info("[acceptance] T17 both release orders, repeated claims and exactly two syncs passed");
+    }
+
     @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
     public void rosterAndLoad(GameTestHelper helper) {
         var world = helper.getLevel();
@@ -39,6 +73,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
         boolean production = profile == SREConfig.BalanceProfile.PRODUCTION_V5;
         helper.assertTrue((ProductionBalance.preset() != null) == production, "Unexpected production preset");
         var actors = new ArrayList<TestPlayer>();
+        var rounds = new RoundProbe(helper);
         var mode = new SREMurderGameMode(SRE.id("acceptance"), 6000, 1);
         boolean available = game.isSkillAvailable;
         GameLifecycleEvents.ALLOW_GAME_END.register((level, winner, loose) -> !active);
@@ -127,6 +162,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                         for (var actor : actors) actor.setGameMode(GameType.ADVENTURE);
                         var areas = AreasWorldComponent.KEY.get(world);
                         areas.setRoomCount(40);
+                        if (group < 2) rounds.prepare();
                         GameUtils.setForcedReadyPlayers(actors.stream().map(TestPlayer::getUUID).toList());
                         GameUtils.trueStartGame(world, mode, 6000);
                         GameUtils.initializeGame(world);
@@ -136,12 +172,17 @@ public final class WorkspaceGameTest implements FabricGameTest {
                             verifyRoles();
                             StepOneProbe.verify(helper, actors.getFirst(), actors.get(1));
                             com.cheese.rolepack.role.OtakuProbe.verify(helper, actors.getFirst(), true);
+                            GigantismProbe.verify(helper, actors.getFirst(), actors.get(1));
+                            verifyModifierSync(helper, actors.getFirst());
                         }
                         game.isSkillAvailable = true;
                         for (int i = 0; i < actors.size(); i++) {
                             game.addRole(actors.get(i), i % 4 == 0 ? TMMRoles.KILLER : TMMRoles.CIVILIAN, false);
                         }
                     }
+                    if (tick == 1 && group < 2) rounds.running(actors.getFirst());
+                    if (tick == 2 && group < 2) rounds.checkAsync();
+                    if (tick == 3 && group == 1) RestrictionProbe.verify(helper, actors);
                     helper.assertTrue(game.getGameStatus() == SREGameWorldComponent.GameStatus.ACTIVE,
                             "Round stopped at " + SIZES[group] + " tick " + tick);
                     helper.assertTrue(world.getServer().getPlayerList().getPlayerCount() == SIZES[group],
@@ -168,6 +209,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                     SRE.LOGGER.info("[acceptance] synthetic={} n={} p50_us={} p95_us={} max_us={}",
                             SIZES[group], times.length, times[49] / 1000, times[94] / 1000, times[99] / 1000);
                     GameUtils.finalizeGame(world);
+                    if (group < 2) rounds.afterSettlement();
                     helper.assertTrue(!game.isRunning(), "Round failed to settle");
                     if (group + 1 < SIZES.length) {
                         helper.runAfterDelay(1, () -> sample(group + 1, -3, times));

@@ -98,6 +98,7 @@
 ### 4.1 词条修饰符（`org.agmas.harpymodloader`）
 - `SREModifier` 支持 `cannotBeAppliedTo`、`canOnlyBeAppliedTo`、`killerOnly`、`civilianOnly`、`notVigilante`、`spawnInfo`、`setHidden(bool)`（写 `"inner.hidden"` 标记）及双端 tick 回调。
 - 通过 `HMLModifiers.register(...)` 注册，世界存储位于 `WorldModifierComponent.KEY.get(level)`（`harpymodloader:modifier`）。
+- 巨化的写入必须在服务器线程调用组件。`claimModifier` 与 `releaseModifier` 使用同一提供者和授予 UUID，首次生效与最后移除才同步。普通 `addModifier`、`setModifiers` 与旧 NBT 表示兼容来源。随机分配走 `beginRandomAssignment`、`assignRandomModifier` 与批末同步，管理命令走 `setAdminModifier`，独占规则或强制清空才用 `clearModifier`。直接写集合会绕开来源表。
 - 关键事件（`org.agmas.harpymodloader.events`）：`ModdedRoleAssigned`、`ModdedRoleRemoved`、`ModifierAssigned`、`ModifierRemoved`、`GameInitializeEvent`、`OnGamePlayerRolesConfirm`、`ResetPlayerEvent`。
 - **分配顺序** 先写新职业映射，再触发一次 `ModdedRoleAssigned.EVENT.invoker().assignModdedRole(player, role)`。`RoleAssignmentService` 依次发物品、重置通用能力、写初始冷却和余额，然后分发职业 `onInit`、`RoleData`、自动重置的稀疏槽位或 CCA，最后才调用事件监听器。通用 `SREAbilityPlayerComponent.KEY` 即便同时挂为职业组件也只初始化一次。
 - **监听器边界** 监听器保留职业特例与同步。重复 `init()` 会抹掉职业已写入的状态，雇佣兵等自动槽位由分发器独占初始化。`setAutoReset(false)` 的槽位由职业维护。`RoleAssignmentContractTest` 检查调用点与次数，`LifecycleGameTest.roleAssignment` 检查物品、能力、余额、数据和移除。

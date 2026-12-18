@@ -62,7 +62,8 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
 
 - SRE `:role-api` 的 `RoleChangeGuard.BEFORE_CHANGE` 接收服务端玩家、原角色与目标 ID、操作和原因。移除时目标为空。监听器只读，返回首条非空拒绝理由即停止。原生最终重载与 Core 事务入口各检查一次，Core 拒绝返回 `SAFETY_CHECK`。SRE、Core、七海须按同一批产物部署或回退。
 - Core `RoleArchiveVisibility` 只过滤玩家档案，先过滤再搜索和计数，直达和置顶也须检查。管理目录由各扩展按服务端授权建立。
-- 奶酪只编译依赖 SRE、Core。牛仔自行注册 `western_cowboy:gigantism`，奶酪在服务端启动后按 ID 查询。职业数据只释放自身新增的巨化。后续来源叠加仍待按来源管理。
+- 奶酪只编译依赖 SRE、Core。牛仔自行注册 `western_cowboy:gigantism`，奶酪在服务端启动后按 ID 查询。每次肥宅分配持有独立授予 UUID，锻炼和换角只释放这次授予。牛仔命令、原生命令和七海面板共用管理员来源。管理员撤销查询该来源，不能依据最终生效状态推断归属。
+- Core 从 `SingleMatchGate` 派生局次，通过 `CoreRoundRules.modifierRound` 提供给 SRE。纯 SRE 按世界实例与清局代次隔离。服务端来源表只存内存，客户端和 NBT 沿用最终状态。升级或回退前先结束当前局，将 SRE、Core、原版覆盖、奶酪、牛仔和七海按同一批次切换。
 - `verification/closeout/run.py` 同时覆盖无牛仔和全模组场景。前者仅加载 SRE、Core、奶酪和第三方依赖，后者额外验证身份锁、救赎、训练假人存档和巨化归属。
 
 ## 2. 跨层强约束

@@ -39,6 +39,9 @@ def cases(path):
 
 
 def server_result(log, profile):
+    step_two = sorted(re.findall(r"\[acceptance\] (T1[3-9]|T20) .+ passed(?: twice)?$", log, re.MULTILINE))
+    if step_two != [f"T{i}" for i in range(13, 21)]:
+        raise ValueError(f"Missing or duplicate step 2 checks for {profile}: {step_two}")
     roster = re.search(rf"\[acceptance\] profile={profile} roles=(\d+) blocked_checks=(\d+)", log)
     ticks = re.findall(r"\[acceptance\] synthetic=(\d+) n=(\d+) p50_us=(\d+) p95_us=(\d+) max_us=(\d+)", log)
     if not roster or [int(t[0]) for t in ticks] != [2, 4, 8, 12, 20, 40] or any(t[1] != "100" for t in ticks):
@@ -46,7 +49,7 @@ def server_result(log, profile):
     ids = re.findall(r"\[acceptance\] role=(\S+) selectable=", log)
     if len(ids) != len(set(ids)) or len(ids) != int(roster[1]):
         raise ValueError(f"Missing or duplicate roles for {profile}")
-    return {"roles": len(ids), "blocked_checks": int(roster[2]),
+    return {"roles": len(ids), "blocked_checks": int(roster[2]), "step_two": step_two,
             "synthetic": [dict(zip(("players", "samples", "p50_us", "p95_us", "max_us"), map(int, t))) for t in ticks]}
 
 

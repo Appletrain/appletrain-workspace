@@ -108,6 +108,8 @@
   - **注册键 vs 短 ID**：`register(modId, modeId, mode)` 以 `"modId:modeId"` 为注册键（如 `"habitrain_core:sre:murder"`），而 `GameMode#getId()` 返回短 ID（`"sre:murder"`）；`start(fullId, level)` **必须传注册键**。
   - **启动与停止事务**：校验非重入 → 已注册 → `CoreSpi.isSreGameBlocking`（fail-closed）→ 原生模式走 `startNativeMode` → `reserveMatch` → `onPreStart`/`onStart`（失败回滚 + `onCleanup` + `releaseMatch`）。`stop` 在 `try/finally` 必跑 `onCleanup`、`MatchEvents.ROUND_ENDED` 与 `releaseMatch`。
   - **切勿**用 `GameMode#isActive` 判定大厅状态，统一使用 `MatchStateApi.phase(level)`。
+  - 服务端线程调用 `MatchStateApi.round(level)` 查询服务器 UUID、局次序号与维度。投票至结算共享同一键，大厅和非对局维度返回空。`stage(level)` 区分投票、加载、启动、战斗、结算等阶段。`RoleSnapshotId` 仍只表示职业配置版本。
+  - 延迟职业操作在调度前捕获 `MatchStateApi.assignment(player)`，完成时通过 `executeIfRunning(server, action)` 重新获取在线玩家。回调必须使用传入的玩家。静默分配、换回同一职业和重新开局均可令旧令牌失效。跨局资产继续按业务键结算。
 - **`GameModeIds`**：`BLACKOUT = "habitrain:blackout"`（虽已退役本地停电模式实现，仍保留常量供上游/历史 ID 归一）、`MURDER = "sre:murder"`、`REPAIR = "sre:repair"`、`LOOSE_ENDS = "wathe:loose_ends"`；需区分未知 ID 时用 `canonicalOrEmpty` / `canonicalOrNull`（`canonical` 对 null/空白回落 `"sre:murder"`）。
 
 ### 5.3 投票、回收、门控、效果归属与客户端菜单扩展
