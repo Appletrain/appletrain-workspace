@@ -36,7 +36,7 @@
 | 口径 | 实现 | 位置 | 当前语义 |
 | --- | --- | --- | --- |
 | **胜负判定** | `TraitorFactionMixin`（`@WrapMethod` 改写 `SREGameWorldComponent`）：`canIncreaseSurvivingInnocents`→false、`canIncreaseSurvivingKillers`→true、`isKillerTeam(UUID/Player/static)`→true、`isInnocent(...)`→false | `mixin/TraitorFactionMixin.java` | 倒戈者按**杀手侧**结算胜利 |
-| **身份展示** | `TraitorDisplayRoleMixin` + `TraitorDisplayRole`（复制原 role，`isInnocent=false`、`canUseKiller=false` → 中立） | `mixin/client/` + `role/behavior/TraitorDisplayRole.java` | 圆桌/HUD 显示**中立**（「杀手中立」） |
+| **身份展示** | 客户端的五个 `Traitor*Mixin` 调用 `TraitorDisplayRole.copyOf`（复制原 role，`isInnocent=false`、`canUseKiller=false` → 中立） | `mixin/client/` + `client/TraitorDisplayRole.java` | 圆桌/HUD 显示**中立**（「杀手中立」） |
 | **名单** | `TraitorListS2C` + `Traitors`（静态集合，开局清空） | `network/` + `role/behavior/Traitors.java` | 聊天栏「X 加入杀手侧」 |
 
 **已知不一致（有意保留，2026-12-03 拍板）**：判定走杀手侧、展示走中立——用户明确要「杀手中立」；改判定前先确认展示与名单同步改，否则会出现「名单说中立、结算按杀手」。

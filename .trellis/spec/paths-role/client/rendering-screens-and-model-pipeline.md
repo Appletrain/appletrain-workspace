@@ -11,13 +11,14 @@
   - **警惕 `@Environment(EnvType.CLIENT)` Lambda 陷阱**：方法上的 `@Environment` 不会继承给编译器生成的 `lambda$...` 合成方法；公共类中引用客户端符号会直接被 `PathsRoleAuditTest` 拦截并在专用服引发 `NoClassDefFoundError`。
 - **退服清理（`ClientPlayConnectionEvents.DISCONNECT`）**：清空 `hiddenPlayerUuids`、`SkinCache`、`BanListResponsePayload` 缓存、`DollCraftScreen` 持久化草稿、`ReimuStabilizationHud` 缓存与 `ReimuShieldBreakNotifier`。
 - **可选软依赖适配**：
-  - `HabiCoreClientGuardCompat`：若装有 `habitrain_core`，注册客户端 `SkillTargetGuardApi` 守卫。
+  - `HabiCoreClientGuardCompat`：注册客户端 `SkillTargetGuardApi` 守卫。
   - `SkinLayers3DIntegration`：反射对接 `skinlayers3d`（`dev.tr7zw.skinlayers.api.SkinLayersAPI`）；`94b2793` 已修复为在返回接口类型上查找 `create3DMesh` 而非具体实现类。
 
 ---
 
 ## 2. 渲染器、HUD 与界面总览
 
+- **原版渲染成员**由 `src/main/resources/pathsrole.accesswidener` 开放。`LivingEntityFeatureRendererRegistrationCallback` 注册帽子图层，`PigFormRenderer` 直接调用 `LivingEntityRenderer.getAttackAnim` 并读取 `QuadrupedModel.head`。修改映射时同步核对这三处签名。
 - **世界渲染（`WorldRenderEvents.AFTER_TRANSLUCENT`）**：
   - `BarrierRenderer`（64 段红色半透明圆柱，Iris/Sodium 安全）、`DonationBoxRenderer`（灵梦本能透视自身赛钱箱）、`ShrineDonationBoxTextRenderer`（每 10t 或位移 >4 格刷新，3 个及以上聚合为单标签并调用 `endLastBatch()`）。
 - **实体与方块实体渲染**：
@@ -26,7 +27,7 @@
     - `SheerHeartEntityRenderer` + `SheerHeartEntityModel`（`MODEL_SCALE = 0.20F`、`Y_OFFSET = 0.045F`、`shadowRadius = 0.0F`、`geo/sheer_heart.geo.json`、`textures/entity/sheer_heart.png`）。
     - `DollBlockRenderer` / `DollItemRenderer`（`geo/steve.geo.json`，配合 `SkinCache`、`SkinTextureManager` 64 项 LRU 动态纹理与 `SkinLayers3DIntegration`）。
 - **5 组 HUD**：灵梦好人/杀手计数、`ReimuStabilizationHud`（顶部 500t 进度条）、`BountyHunterClientHandler`（左下狩猎状态）、`KiraHudRenderer`（右下击杀进度 `{3,7,12,15}`、败者食尘次数、锚点与冷却）、`JosukeHudRenderer`（底部中央技能按键提示）。
-- **客户端界面**：`BanListScreen`、`ShrineShopScreen`、`ShrineFactionSelectScreen`、`WantedPosterScreen`、`BeggingScreen`、`DollCraftScreen`、`QuickDollScreen` 及 `KiraScreenMixin` 注入到 `LimitedInventoryScreen` 的分页 `KiraPlayerWidget`。
+- **客户端界面**：`BanListScreen`、`ShrineShopScreen`、`ShrineFactionSelectScreen`、`WantedPosterScreen`、`BeggingScreen`、`DollCraftScreen`、`QuickDollScreen` 及 `RoleInventoryPanelSpec` 注册到 `LimitedInventoryScreen` 的分页 `KiraPlayerWidget`。
 
 ---
 

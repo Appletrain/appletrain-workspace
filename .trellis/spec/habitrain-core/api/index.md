@@ -1,10 +1,16 @@
 # `habitrain-core` — Public API Layer Index
 
-> **模块**：`habitrain-core`（Mod ID：`habitrain_core`，provides `habitrain_taskapi`）· 目录 `mods/habitrain-core` · 版本 `2.1.2`
-> **稳定契约**：公开 API `2.5` · 角色扩展 API `2.0` · Maven `com.habitrain.core:habitrain_core:2.1.2`
+> **模块**：`habitrain-core`（Mod ID：`habitrain_core`，provides `habitrain_taskapi`）· 目录 `mods/habitrain-core` · 版本 `2.2.0`
+> **稳定契约**：公开 API `2.5` · 角色扩展 API `2.0` · Maven `com.habitrain.core:habitrain_core:2.2.0`
 > **适用范围**：修改 `com.habitrain.core.api.*`、升级上游公开能力，或在 `habitrain-lottery` / 其他下游附属模组中消费 `habitrain_core` API 时阅读。
 
 ---
+
+## 编译边界
+
+`modCompileOnly("com.habitrain.core:habitrain_core:2.2.0:api")` 提供 `src/api/java` 公开类型。涉及旧 SRE 类型签名仍需完整 SRE 依赖。Core 主包内置同一套类。测试与开发运行时让 API 与实现从同一位置加载，以保留生命周期装配校验。
+
+RoleDefinition.fromRole 保留已有 SRERole 实例。ClientInputLockApi 在全局禁用判断后分发 START_ATTACK，鼠标按钮和滚轮按首个消费者截断。自定义头像工厂通过 RoleInventoryPanelSpec 注册，座位刷新由 LiveAvatar 接收。客户端通过 ClientRestStateApi 读取本地休息提示与玩家名单。
 
 ## 文档导航
 

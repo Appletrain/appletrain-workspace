@@ -13,8 +13,9 @@
       "repo": "Appletrain/star-rail-express",
       "branch": "main",
       "mod_id": "starrailexpress",
-      "version": "5.0.0",
-      "maven": "org.agmas:star_rail_express:5.0.0",
+      "version": "5.1.0",
+      "maven": "org.agmas:star_rail_express:5.1.0",
+      "publishes_api_classifier": true,
       "publishes_dev_classifier": true,
       "depends_on": [],
       "notes": "Modified team edition based on upstream Catmoon Train Team StarRailExpress (GPL-3.0-only)."
@@ -27,8 +28,9 @@
       "repo": "Appletrain/StarRail-Express-Further-modifications",
       "branch": "main",
       "mod_id": "habitrain_core",
-      "version": "2.1.2",
-      "maven": "com.habitrain.core:habitrain_core:2.1.2",
+      "version": "2.2.0",
+      "maven": "com.habitrain.core:habitrain_core:2.2.0",
+      "publishes_api_classifier": true,
       "depends_on": ["star-rail-express"],
       "notes": "Transferred from Mike5321-working/StarRail-Express-Further-modifications."
     },
@@ -40,8 +42,8 @@
       "repo": "Appletrain/More-miscellaneous-modifications-for-the-Train",
       "branch": "main",
       "mod_id": "habitrain_lottery",
-      "version": "1.2.1",
-      "maven": "com.habitrain.lottery:habitrain_lottery:1.2.1",
+      "version": "1.3.0",
+      "maven": "com.habitrain.lottery:habitrain_lottery:1.3.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "Transferred from Mike5321-working/More-miscellaneous-modifications-for-the-Train."
     },
@@ -63,14 +65,13 @@
       "dir": "mods/train-double-kghua",
       "layer": 3,
       "status": "active",
-      "build": false,
       "repo": "Appletrain/Train-double-kghua",
       "branch": "main",
       "mod_id": "western_cowboy",
       "version": "3.5.2",
       "maven": "com.kghua.doubletrain:western_cowboy:3.5.2",
       "depends_on": ["star-rail-express", "habitrain-core", "habitrain-lottery"],
-      "notes": "Western Cowboy role & NPC AI addon (GPL-3.0; Appletrain/Train-double-kghua). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
+      "notes": "Western Cowboy role & NPC AI addon (GPL-3.0; Appletrain/Train-double-kghua). Scheme A, SRE 5.0.0."
     },
     {
       "id": "habitrain-skins",
@@ -95,7 +96,7 @@
       "mod_id": "pifu",
       "version": "1.21.1-1.0.0",
       "depends_on": ["habitrain-lottery"],
-      "notes": "Repo cloned into mods/pifu-mod on 2026-12-08; libs/*.jar supplied locally; build + verifyPifu green (121/0)."
+      "notes": "Pifu cosmetics addon (Maven dependency on habitrain-lottery, optional habitrain-skins integration)."
     },
     {
       "id": "vanilla-override",
@@ -114,13 +115,12 @@
       "dir": "mods/cheese-role-pack",
       "layer": 4,
       "status": "active",
-      "build": false,
       "repo": "Appletrain/CheeseRolePack",
       "branch": "master",
       "mod_id": "cheeserolepack",
       "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core", "train-double-kghua"],
-      "notes": "Cheese Role Pack addon (GPL-3.0; Appletrain/CheeseRolePack, branch master). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
+      "notes": "Cheese Role Pack addon (GPL-3.0; Appletrain/CheeseRolePack, branch master). Scheme A, SRE 5.0.0."
     },
     {
       "id": "paths-role",
@@ -131,7 +131,7 @@
       "branch": "main",
       "mod_id": "pathsrole",
       "version": "1.1.0",
-      "depends_on": ["star-rail-express", "habitrain-core", "habi-role-port", "train-double-kghua"],
+      "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "Paths Role Addon (Appletrain/Paths-Role-Addon)."
     },
     {
@@ -152,13 +152,12 @@
       "dir": "mods/bing",
       "layer": 4,
       "status": "active",
-      "build": false,
       "repo": "Appletrain/Bing",
       "branch": "main",
       "mod_id": "b_js",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Ibuki Suika standalone role addon (GPL-3.0; Appletrain/Bing). Synced via workspace; pending Scheme A (Maven + shared-libs/ + dist/) migration for build-all."
+      "notes": "Ibuki Suika standalone role addon (GPL-3.0; Appletrain/Bing). Scheme A, SRE 5.0.0."
     },
     {
       "id": "fengliang",
@@ -167,7 +166,7 @@
       "status": "active",
       "repo": "Appletrain/fengliang",
       "branch": "main",
-      "mod_id": "noellesroles",
+      "mod_id": "fengliang",
       "version": "1.1.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "FengLiang role, modifier & voice-channel addon (MIT; Appletrain/fengliang; 12 roles incl. Better Dream + 3 modifiers). Adapted to SRE 5.0.0 & Habitrain Core 2.1.2; L4 leaf build -> dist/fengliang-1.1.0.jar."
@@ -194,8 +193,56 @@
       "mod_id": "tulpaaddon",
       "version": "1.0.0",
       "maven": "org.agmas:TulpaAddon:1.0.0",
-      "depends_on": ["star-rail-express"],
+      "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "Tulpa & Devil neutral role addon (GPL-3.0; Appletrain/TulpaAddon). Adapted to Scheme A (SRE 5.0.0 :dev via Maven + shared-libs/ + dist/ output)."
+    },
+    {
+      "id": "wofen",
+      "dir": "mods/wofen",
+      "layer": 4,
+      "status": "active",
+      "repo": "Appletrain/wofen",
+      "branch": "master",
+      "mod_id": "wofen",
+      "version": "1.0.0",
+      "depends_on": ["star-rail-express", "habitrain-core", "habitrain-lottery"],
+      "notes": "Wofen killer role & TaCZ-style weapons addon (MIT; Appletrain/wofen, branch master, private). SRE 5.1.0 and Lottery skin API."
+    },
+    {
+      "id": "projektred",
+      "dir": "mods/projektred",
+      "layer": 4,
+      "status": "active",
+      "repo": "Appletrain/projektred",
+      "branch": "master",
+      "mod_id": "projektred",
+      "version": "1.0.0",
+      "depends_on": ["star-rail-express", "habitrain-core"],
+      "notes": "Projekt Red killer role addon with hidden blade & wolf pack (GPL-3.0; Appletrain/projektred, branch master, private). Scheme A, SRE 5.0.0."
+    },
+    {
+      "id": "legion",
+      "dir": "mods/legion",
+      "layer": 4,
+      "status": "active",
+      "repo": "Appletrain/legion",
+      "branch": "master",
+      "mod_id": "legion",
+      "version": "1.0.0",
+      "depends_on": ["star-rail-express", "habitrain-core"],
+      "notes": "Legion & Fake Magical Girl role addon (GPL-3.0; Appletrain/legion, branch master, private). Scheme A, SRE 5.0.0."
+    },
+    {
+      "id": "morpheus",
+      "dir": "mods/morpheus",
+      "layer": 4,
+      "status": "active",
+      "repo": "Appletrain/morpheus",
+      "branch": "main",
+      "mod_id": "morpheus",
+      "version": "1.0.0",
+      "depends_on": ["star-rail-express", "habitrain-core"],
+      "notes": "Morpheus dream-puppeteer killer role addon (GPL-3.0; Appletrain/morpheus, branch main, private). Scheme A, SRE 5.0.0."
     }
   ]
 }

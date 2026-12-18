@@ -34,7 +34,7 @@
 | `knife/astral_wand` | `AstralWandSkin` | `RED` | 4 部件拆分渲染 + `motion/astral_wand.json` + 服务端确认击杀星环演出 |
 | `knife/emerald_claw` | `EmeraldClawSkin` | `RED` | `ClawMeshModel` + `motion/emerald_claw.json` + 镜头微动 + 服务端确认命中碎晶迸发 |
 | `bat/baguette` | `BaguetteSkin` | `RED` | 6 阶段破损模型（`baguette_stage_0..5`）+ `CUSTOM_DATA` 磨损计数 + 客户端面包屑预算 |
-| `back/elytra` | `ElytraBackSkin` | `WHITE` | 复用 `habitrain_lottery` 背部同步；`ElytraBackLayerMixin` + `ElytraBackCapeMixin` |
+| `back/elytra` | `ElytraBackSkin` | `WHITE` | 复用 `habitrain_lottery` 背部同步；`CustomSkinRenderPipeline.registerBackRenderer` + `SkinVisualAttributes.suppressCapeWhenEquipped` |
 | `back/awp`、`back/awp_dragon_lore`、`back/awp_fade` | `AwpBackSkins` | `RED` | `SkinCardText`；双图集静模 `geometry/back/*.json` + `StandaloneMeshRenderDispatcher` |
 | 7 款导入皮肤（`grenade/{astro_grenade,tech_core}`、`revolver/{dark_spear,plasma_lance_gun,sci_fi_pistol}`、`knife/{lava_blade,scimitar}`） | `ImportedSkins` | `BLUE` | 目录来源 `tools/blockbench-skins/catalog.json`；几何按翠影爪刃长度对齐 |
 

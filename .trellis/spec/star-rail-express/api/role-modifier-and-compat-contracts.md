@@ -1,5 +1,15 @@
 # Role, Modifier, Skill & Compatibility Contracts (`star-rail-express`)
 
+### 3.4 附属仓读取伪装、复位语音和迁移生成配置
+
+| 调用场景 | 接口与输入 | 结果和异常边界 |
+| --- | --- | --- |
+| Lottery 在服务端解析阿蒙的显示身份 | `AmonPlayerComponent.KEY.getNullable(subject)` 后调用 `UUID getDisguiseTarget()` | 组件缺失或返回 `null` 表示没有该伪装。禁止反射读取私有字段或为只读查询分配状态。 |
+| 复活后退出观战语音组 | `TrainVoicePlugin.resetPlayerVoiceState(ServerPlayer player)` | 传入实际复活玩家。语音 API 未就绪或玩家无连接时直接返回。有连接时清空语音组。将语音作为软依赖的调用方应先检查 `isModLoaded("voicechat")`，再通过独立类调用。 |
+| 附属仓更名后载入旧生成配置 | 在 `fabric.mod.json` 的 `custom` 下声明 `"starrailexpress:legacy_spawn_ids": {"roles":["noellesroles:nun"],"modifiers":[]}` | `RoleSpawnInfoEntriesAdapter` 只迁移明确列出的旧 ID，目标由声明方模组 ID 和原路径组成。旧 ID 仍注册时保留原归属，目标未注册时忽略。 |
+
+例如仅安装新角色时，`noellesroles:nun` 的历史生成上限可迁至 `fengliang:nun`。两键并存时，无论读取顺序如何，显式的新配置均优先。用 `RoleSpawnInfoEntriesAdapterTest` 覆盖缺失目标、旧键仍注册和两种顺序。联调另验伪装启停后的皮肤归属、复活后的语音组与无连接分支。
+
 > 源码与测试依据：`mods/star-rail-express/src/main/java/io/wifi/starrailexpress/{api,event,game,shop}/**`、`org/agmas/harpymodloader/**`、`org/agmas/noellesroles/{init/RoleShopHandler,events/OnRoleSkillUse}.java`、`src/test/java/io/wifi/starrailexpress/{Overhaul500VerificationTest,RoleReviewWaveFixesRegressionTest}.java`、`src/test/java/org/agmas/noellesroles/events/OnRoleSkillUseCompatTest.java`。
 
 ---
@@ -110,13 +120,22 @@
 - `RoleShopHandler#shopRegister()` 会在 `Noellesroles#onInitialize()` 与 `SERVER_STARTED` 执行两次，每次先填充内置商店再触发 **`io.wifi.starrailexpress.event.OnShopRegister.EVENT`**。下游自定义商店必须覆写 `SRERole#getShopEntries()` 或在 `OnShopRegister.EVENT` 注册，防止被 `customEntries.clear()` 清空。
 - 价格同步（`io.wifi.starrailexpress.shop`）：`ShopPriceTable` 生成确定性 SHA-256 哈希，玩家加入时通过 `ShopPriceHandshakeS2CPayload` →（未命中缓存则）`ShopPriceRequestC2SPayload` → `ShopPriceDataS2CPayload` 同步。
 
+#### 局内金币显示与转移
+
+消费端在 `fabric.mod.json` 的 `depends` 声明 `"starrailexpress_coin_api": "*"`。旧版同为 5.0.0 的 SRE 未提供该能力，部署时同步更新 SRE、Core 和牛仔附属。
+
+- **客户端** 在客户端入口注册 `CoinDisplayApi.registerMask`，按玩家当前状态求值，任一规则命中即遮蔽。主 HUD、背包、售票处和售货机统一调用 `TrainHudChrome.walletBalance(player)`，命中时立即清除共享滚动数字。文字提示用 `CoinDisplayApi.getDisplayedBalance`（空值表示隐藏或不可用）或 `isMasked`，同时隐藏购后余额及可反推余额的精确差额。保留职业显示权限、真实购买力判断与小游戏代币。
+- **服务端** 在目标校验后、读取余额反馈及移动任一侧物品或金币前调用一次 `CoinOperationApi.isBlocked(operation, owner, initiator)`。首个阻止者负责拒绝反馈。小偷、强盗、存折存入、敛财和强制交易分别对应 `THEFT`、`LOOT`、`DEPOSIT`、`FORCED_DEBIT`、`FORCED_EXCHANGE`。付款者为 owner，敛财场景是击杀者。主动消费、技能费、奖励及代币不经过该拦截。存折取款入账且物品消耗后派发一次 `AFTER_WITHDRAWAL`，强运只排除实取金额。
+- **回归** `CoinDisplayContractTest` 检查钱包入口和动画清除，`BuiltinSkillGameTest` 验证双人转移、敛财与存折，牛仔 `gameplayAndAssetsSelfTest` 检查强运和已退役的 Mixin。新增界面或扣款入口须复用相应策略，避免下游再次针对私有渲染方法或字段序号注入。
+
 ### 4.3 游戏模式、6 步击杀管线与核心事件总表
+- **强制答题状态** 附属用 `ServerPacketPreconditions.hasPendingForcedProblemSet(uuid, gameTime)` 只读查询。SRE 的 `ModPacketsReciever` 独占 `ProblemSetEventC2SPacket` 接收器，交卷时消费状态。重复注册会受 Fabric 初始化顺序影响，可能在类型尚未注册时中止启动。过期、交卷与重复查询由 `Overhaul500VerificationTest` 覆盖。
 - **开局与结算** `beforeInitializeGame` → `initializeGame` → `afterInitializeGame` → `recordPlayerStats` → `gameStarted` → `tickServerGameLoop`。选角模式在 `isRoleSelectionPending()` 期间推迟统计。正常结算先 `OnGameEnd` → `GameMode.recordWinStats` → `RoleMethodDispatcher.onEndGame`，再清人数、调用模式 `finalizeGame`、结束回放、写战绩、展示回放。取消开局不走正常结算。
 - **`GameMode#killPlayer` 6 步管线**（`forceDeath=true` 时跳过第 1 步拦截与第 3–5 步护盾/否决）：
   1. `EarlyKillPlayer.FIND_KILLER_EVENT` → `OnKillPlayerTriggered`
   2. `OnPlayerKilledPlayer` / `OnPlayerKilledPlayerIdentifier` + Derringer 装填检查（`ShouldReloadDerringer`）
   3. 盾前否决：`role.allowDeath` → `AllowPlayerDeath` → `AllowPlayerDeathWithKiller`
-  4. 护盾消耗：`SREArmorPlayerComponent`（`ArmorRules.matchesCanStickArmor`）→ `SREWeakArmorPlayerComponent` → `SREPlayerPsychoComponent`（触发 `OnShieldBroken`、`BreakArmorPayload`）
+  4. 护盾消耗：`SREArmorPlayerComponent`（`ArmorRules.matchesCanStickArmor`）→ `SREWeakArmorPlayerComponent` → `SREPlayerPsychoComponent`（触发 `OnShieldBroken`、`BreakArmorPayload`）。`ArmorRules.isShieldPiercingShot` 命中时跳过三类盾，保留盾前和盾后否决。改版雇佣兵的独立盾也复用此判定。刽子手射击按 `psychoTicks > 0` 判定疯魔，普通悬赏确认会临时设置 `inFrenzy`。愚者须持处刑者手枪，以 `EXECUTE` 命中本人当前的异端。
   5. 盾后否决：`role.afterShieldAllowDeath` → `AfterShieldAllowPlayerDeath` → `AfterShieldAllowPlayerDeathWithKiller`
   6. 击杀落定：统计 + `killerRole.onKill` + `OnTeammateKilledTeammate` + `victimRole.onDeath` + 尸体生成（`OnDeathWithBody`）+ 切 `SPECTATOR` + `PlayerDeathPayload` + `OnPlayerDeath*` + 杀手赏金（`ShouldGiveKillerBalance`/`OnGiveKillerBalance`）+ 掉落（`ShouldDropOnDeath`）+ 观战语音组（`TrainVoicePlugin.addPlayer`）。
 - **其他高频事件（`io.wifi.starrailexpress.event`）**：

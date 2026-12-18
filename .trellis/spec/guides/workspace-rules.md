@@ -20,9 +20,9 @@
 | --- | --- | --- |
 | Minecraft | `1.21.1` | Official Mojang Mappings（`loom.officialMojangMappings()`） |
 | Java | `21` | `options.release = 21` |
-| Fabric Loom | `1.17.13` | 全部 5 个活跃模组统一（含 `star-rail-express`） |
-| Fabric Loader | `0.18.2+` | L1 `star-rail-express` 为 `0.19.3`，其余 4 个活跃模组编译基线 `0.18.2` |
-| Fabric API | `0.116.13+1.21.1` | 全部 5 个活跃模组统一 |
+| Fabric Loom | `1.17.13` | 全部 19 个活跃模组统一（含 `star-rail-express`） |
+| Fabric Loader | `0.18.2+` | L1 `star-rail-express` 为 `0.19.3`，各仓按自身 gradle.properties 选择兼容版本 |
+| Fabric API | `0.116.13+1.21.1` | 全部 19 个活跃模组统一 |
 
 ---
 
@@ -40,7 +40,8 @@
 
 - 顶层仓库与子仓库均采用**脏工作树保护**：本地有未提交改动时，`sync` 会跳过该仓库的 `git pull --ff-only`。
 - 外部第三方 JAR（`wathe`、`voicechat`、`TACZ`、`sodium`、`sre-lib`、`automodpack`、`exposure`、`fabric-carpet`、`ratatouille`、`architectury`、`ForgeConfigAPIPort`、`lambdynamiclights-api`）统一存放在顶层 `shared-libs/`（由 GitHub Release `vendor-libs-v1` 分发），**不再**在各子仓库 `libs/` 中重复提交。
-- 尚未激活的占位 L3 软依赖 JAR（如 `paths-role` 编译期可选消费的 `habi_role_port-1.1.0.jar`、`western_cowboy-3.5.0.jar`）目前可暂放于本地 `mods/paths-role/libs/` 或 `shared-libs/`（均被 `.gitignore` 忽略，**严禁提交到 Git**）。
+- `paths-role` 通过 Maven 获取 `com.habi.roleport:habi_role_port:1.1.0`、`com.kghua.doubletrain:western_cowboy:3.5.2`。两个构建入口都以 `depends_on` 排序，L1–L3 发布后只清理直接下游的对应 Loom 映射缓存。
+- 全量构建需要 Python 3.9+，非 Windows 环境还需 `pwsh` 执行 pifu 校验。`sync` 会从 Gradle 缓存或上游 Maven 补齐 GeckoLib 4.9.2 并校验 SHA-256。
 - 如不想本地编译 L1–L3，可通过 `--configure-maven` / `-ConfigureMaven` 或在 `~/.gradle/gradle.properties` 配置 `gpr.user` 与 `gpr.key`（含 `read:packages` 权限的 GitHub PAT），直接从 `Appletrain` GitHub Packages 拉取上游包。
 
 ### 3.2 本地构建与发布
@@ -59,7 +60,7 @@ cd mods/<mod-id>
 
 - **离线/联网开关**：`habitrain-core` 与 `habitrain-lottery` 的 `settings.gradle` 在检测到完整本地 Loom 缓存时默认开启离线模式，需拉取新远程依赖时传 `-Ponline`；`habitrain-skins` 需离线时显式加 `--offline`。
 - **Windows 补充**：在 Windows 上遇到文件系统监听偶发报错时，附加 `--no-watch-fs`（例如 `.\gradlew.bat build --no-daemon --no-watch-fs`）。
-- **成品归集**：5 个活跃模组在 `assemble` / `build` 时均会自动将发布主 JAR 复制到顶层 `dist/`（可通过 `-PappletrainDistDir=<dir>` 覆盖，独立构建时回退到模块内 `build/release/`）。
+- **成品归集**：19 个活跃模组在 `assemble` / `build` 时均会自动将发布主 JAR 复制到顶层 `dist/`（可通过 `-PappletrainDistDir=<dir>` 覆盖，独立构建时回退到模块内 `build/release/`）。
 - **失败如实报告**：构建或测试失败时直接保留并报告失败退出码与日志，不得用后续命令掩盖原始失败。
 
 ---

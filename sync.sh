@@ -59,7 +59,15 @@ fi
 
 if [ "$SKIP_VENDOR" -eq 0 ]; then
   mkdir -p "$ROOT_DIR/shared-libs"
-  if [ -z "$(ls -A "$ROOT_DIR/shared-libs"/*.jar 2>/dev/null || true)" ]; then
+  # GeckoLib can be present even when the vendor release download failed.
+  have_vendor=0
+  for vendor_jar in "$ROOT_DIR/shared-libs"/*.jar; do
+    if [[ -f "$vendor_jar" && "${vendor_jar##*/}" != geckolib-*.jar ]]; then
+      have_vendor=1
+      break
+    fi
+  done
+  if [ "$have_vendor" -eq 0 ]; then
     VENDOR_REPO="$(python3 - "$MANIFEST" <<'PY'
 import json, sys
 print(json.load(open(sys.argv[1], encoding="utf-8"))["vendor_release_repo"])
@@ -121,6 +129,7 @@ print(f"[vendor] downloaded {len(assets)} vendor JARs into {dest_dir}")
 PY
     fi
   fi
+  python3 "$ROOT_DIR/scripts/sync_geckolib.py" "$ROOT_DIR/shared-libs"
 fi
 
 python3 - "$ROOT_DIR" "$MANIFEST" "$USE_SSH" <<'PY'

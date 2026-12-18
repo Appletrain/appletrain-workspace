@@ -47,7 +47,7 @@ if ($ConfigureMaven) {
 if (-not $SkipVendor) {
     $sharedDir = Join-Path $RootDir 'shared-libs'
     if (-not (Test-Path -LiteralPath $sharedDir)) { New-Item -ItemType Directory -Path $sharedDir | Out-Null }
-    $existingJars = Get-ChildItem -LiteralPath $sharedDir -Filter '*.jar' -ErrorAction SilentlyContinue
+    $existingJars = Get-ChildItem -LiteralPath $sharedDir -Filter '*.jar' | Where-Object { $_.Name -notlike 'geckolib-*.jar' }
     if (-not $existingJars) {
         $vendorRepo = $Manifest.vendor_release_repo
         $vendorTag = $Manifest.vendor_release_tag
@@ -118,6 +118,10 @@ if (-not $SkipVendor) {
             }
         }
     }
+    $pyCmd = Get-Command python -ErrorAction SilentlyContinue
+    if (-not $pyCmd) { $pyCmd = Get-Command python3 }
+    & $pyCmd.Source (Join-Path $RootDir 'scripts/sync_geckolib.py') $sharedDir
+    if ($LASTEXITCODE -ne 0) { throw "Unable to verify shared GeckoLib" }
 }
 
 foreach ($entry in $Manifest.mods) {

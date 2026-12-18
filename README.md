@@ -4,7 +4,7 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
 
 ## Quick Start
 
-> **Prerequisites**: `Git`, `Java 21`, and an **ASCII-only directory path** (no spaces or CJK characters). Linux/macOS also requires `python3`. GitHub CLI (`gh`) is optional; when absent, `sync` falls back to direct HTTPS download from GitHub Releases.
+> **Prerequisites**: `Git`, `Java 21`, and an **ASCII-only directory path** (no spaces or CJK characters). Use Python 3.9+ on all platforms. On Linux and macOS install PowerShell 7 (`pwsh`) for the `pifu-mod` verification tasks. GitHub CLI (`gh`) is optional; when absent, `sync` falls back to direct HTTPS download from GitHub Releases.
 
 ### One-Command Setup (Clone + Sync All Mods & Shared JARs)
 
@@ -20,7 +20,7 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
 
 ### Step-by-Step Commands
 
-1. **Sync all repositories, placeholders, and `shared-libs/*.jar`**:
+1. **Sync all repositories and `shared-libs/*.jar`**:
    - Linux / macOS: `./sync.sh` (optional: `--build`, `--ssh`, `--configure-maven`, `--skip-vendor`)
    - Windows PowerShell: `.\sync.ps1` (optional: `-Build`, `-UseSsh`, `-ConfigureMaven`, `-SkipVendor`)
 2. **Build & publish locally (`L1 -> L2 -> L3 -> L4` via Maven Local)**:
@@ -30,6 +30,21 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
 
 ## Dependency Resolution (Scheme A: Maven)
 
-- Internal upstream mods (`star_rail_express`, `habitrain_core`, `habitrain_lottery`) are consumed via Maven (`mavenLocal()` first, falling back to `Appletrain` GitHub Packages).
-- External third-party JARs live once in `./shared-libs/` instead of being duplicated across 15 Git repositories.
+- Internal upstream mods (`star_rail_express`, `habitrain_core`, `habitrain_lottery`, `habi_role_port`, `western_cowboy`) are consumed via Maven (`mavenLocal()` first, falling back to `Appletrain` GitHub Packages).
+- External third-party JARs live once in `./shared-libs/` instead of being duplicated across 19 Git repositories.
 - To fetch prebuilt upstream packages from GitHub Packages without building L1-L3 locally, configure `gpr.user` and `gpr.key` (GitHub PAT with `read:packages`) in `~/.gradle/gradle.properties`, or pass `-ConfigureMaven` to `sync.ps1` / `--configure-maven` to `sync.sh` when `gh` is logged in.
+
+## Phase 1 checks
+
+Install SRE 5.1.0 and Core 2.2.0 together. Both main JARs include their public contracts. Use the `:api` classifiers for compilation only. The [Phase 1 verification record](docs/phase1/verification.md) lists the mixed-version checks and rollback pair.
+
+Both build scripts use `workspace.manifest.json` to order all 19 modules, including same-layer dependencies. After each L1–L3 local publish they invalidate the matching Loom remaps in direct downstream workspaces. To preview the affected directories run `python3 scripts/purge_loom_cache.py --workspace . --dry-run`.
+
+```bash
+python3 scripts/verify-dist.py --strict-drift
+python3 scripts/check-upgrade-hotspots.py --all --strict
+python3 scripts/check_mixin_ratchet.py --workspace . --phase 1 --all
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Use `--report-only` for inventory or `--phase 1 --mod <id>` for a single module. See the [Phase 0 verification record](docs/phase0/verification.md) for the release groups, local baseline and open checks.

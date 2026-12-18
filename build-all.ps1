@@ -5,29 +5,35 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Manifest = Get-Content -LiteralPath (Join-Path $RootDir 'workspace.manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$pyCmd = Get-Command python -ErrorAction SilentlyContinue
+if (-not $pyCmd) { $pyCmd = Get-Command python3 }
+$plan = & $pyCmd.Source (Join-Path $RootDir 'scripts/build_order.py') (Join-Path $RootDir 'workspace.manifest.json')
+if ($LASTEXITCODE -ne 0) { throw "Invalid workspace build order" }
 $DistDir = Join-Path $RootDir 'dist'
 if (-not (Test-Path -LiteralPath $DistDir)) { New-Item -ItemType Directory -Path $DistDir | Out-Null }
 
-$activeMods = $Manifest.mods | Where-Object { $_.status -eq 'active' -and $_.build -ne $false } | Sort-Object layer, id
-foreach ($mod in $activeMods) {
-    $modPath = Join-Path $RootDir ($mod.dir -replace '/', '\')
-    $hasMaven = [bool]$mod.PSObject.Properties['maven'] -and -not [string]::IsNullOrWhiteSpace($mod.maven)
-    if ($hasMaven) {
-        Write-Host "=== [L$($mod.layer)] Building & publishing $($mod.id) ($($mod.dir)) ==="
+foreach ($row in $plan) {
+    $modId, $modDir, $layer, $hasMaven = $row -split '\|'
+    $modPath = Join-Path $RootDir $modDir
+    if ($hasMaven -eq '1') {
+        Write-Host "=== [L$layer] Building & publishing $modId ($modDir) ==="
         $gradleTasks = @('build', 'publishToMavenLocal')
     } else {
-        Write-Host "=== [L$($mod.layer)] Building $($mod.id) ($($mod.dir)) (L4 leaf, no maven-publish) ==="
+        Write-Host "=== [L$layer] Building $modId ($modDir) (L4 leaf, no maven-publish) ==="
         $gradleTasks = @('build')
     }
     Push-Location $modPath
     try {
         & .\gradlew.bat @gradleTasks --no-daemon @GradleArgs
         if ($LASTEXITCODE -ne 0) {
-            throw "Build failed for $($mod.id) with exit code $LASTEXITCODE"
+            throw "Build failed for $modId with exit code $LASTEXITCODE"
         }
     } finally {
         Pop-Location
+    }
+    if ($hasMaven -eq '1' -and [int]$layer -le 3) {
+        & $pyCmd.Source (Join-Path $RootDir 'scripts/purge_loom_cache.py') --workspace $RootDir --published $modId
+        if ($LASTEXITCODE -ne 0) { throw "Loom cache cleanup failed for $modId" }
     }
 }
 
@@ -37,14 +43,6 @@ Get-ChildItem -LiteralPath $DistDir -Filter '*.jar' | Select-Object Name, Length
 $VerifyScript = Join-Path $RootDir 'scripts\verify-dist.py'
 if (Test-Path -LiteralPath $VerifyScript) {
     Write-Host "=== Verifying workspace.manifest.json <-> dist/ release JARs ==="
-    $pyCmd = Get-Command python -ErrorAction SilentlyContinue
-    if (-not $pyCmd) { $pyCmd = Get-Command python3 -ErrorAction SilentlyContinue }
-    if ($pyCmd) {
-        & $pyCmd.Source $VerifyScript
-        if ($LASTEXITCODE -ne 0) {
-            throw "dist verification failed with exit code $LASTEXITCODE"
-        }
-    } else {
-        Write-Warning "Python not found on PATH; skipping scripts/verify-dist.py."
-    }
+    & $pyCmd.Source $VerifyScript
+    if ($LASTEXITCODE -ne 0) { throw "dist verification failed with exit code $LASTEXITCODE" }
 }

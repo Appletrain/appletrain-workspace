@@ -6,24 +6,27 @@
 
 ## 1. 工具链、依赖与 `shared-libs/` 解析
 
-- **坐标与版本**：`org.agmas:star_rail_express:5.0.0`（`rootProject.name = 'star_rail_express'`）。
+- **坐标与版本**：`org.agmas:star_rail_express:5.1.0`（`rootProject.name = 'star_rail_express'`）。
 - **工具链**：Fabric Loom `1.17.13`、Java `21`、Minecraft `1.21.1`（Official Mojang Mappings）、Fabric Loader `0.19.3`、Fabric API `0.116.13+1.21.1`、`org.gradle.jvmargs=-Xmx4G`、`configuration-cache=false`、`caching=true`、`parallel=true`。
+- **CCA** 使用 `cca_version=6.1.3`，覆盖 base、entity、world 和 scoreboard。
 - **内嵌 JiJ（`include`）**：`mixinsquared-fabric:0.3.7-beta.1`、`tinypinyin:2.0.3`。
 - **第三方外部 JAR（`resolveVendorJar`）**：按 `-PappletrainSharedLibs` → `$APPLETRAIN_SHARED_LIBS` → `libs/` → `../../shared-libs/` 解析 5 个 JAR：`ratatouille-1.4.3-1.21.1.jar`、`wathe-1.3.2.jar`、`sre-lib-1.0.3.jar`、`fabric-carpet-1.21-1.4.147+v240613.jar`、`exposure-fabric-1.21.1-1.9.11.jar`。
 - **注意**：`gradle.properties` 中遗留的 `midnightlib_version`、`yacl_version`、`janksonVersion`、`ratatouille_version` 均未被 `build.gradle` 引用（Ratatouille 文件名在 `build.gradle` 中显式指定）。
 
 ---
 
-## 2. 构建、双成品发布与 CI
+## 2. 构建、契约制品发布与 CI
 
 ```bash
 cd mods/star-rail-express
 ./gradlew build publishToMavenLocal --no-daemon
 ```
 
-- **Maven 双制品发布（`mavenJava`）**：
+- **Maven 发布与运行时安装**（`mavenJava`）
+  - `gradle/api-sourceset-isolation.gradle` 让 `compileApiJava` 使用外部依赖，`main`、`test` 单向使用 API 输出。`check` 包含 `verifyApiSourcePurity`，禁止契约引用 Mixin、内部实现和内置角色包。
+  - `apiRawJar` 是本地中间产物，`remapApiJar` 发布 `org.agmas:star_rail_express:5.1.0:api`。它只含独立契约，供 Loom 映射签名并编译。完整主 JAR 已包含 API，运行服与客户端只安装主 JAR。Core `2.2.0` 与 SRE `5.1.0` 配套升级，回退时同时恢复旧版本。
   - 同时发布重映射成品 JAR + `sourcesJar` **以及**未重映射的 named `:dev` classifier JAR（`artifact(tasks.named("jar")) { classifier = "dev" }`）。
-  - 凡修改 L1 代码且需本地联调 L2–L4，**必须**执行 `publishToMavenLocal`，确保 `habitrain-core`、`habitrain-skins`、`paths-role` 消费的 `:dev` 与 `habitrain-lottery` 消费的主 JAR 同步更新。
+  - 修改 L1 后本地联调须执行 `publishToMavenLocal`。Core 2.2.0 使用 `5.1.0:dev`。仍固定旧坐标的 L3/L4 不会自动切换版本，例如 `habitrain-skins` 和 `paths-role` 的 `5.0.0:dev`、`habitrain-lottery` 的 `5.0.0` 主 JAR。验证二进制兼容时，将旧附属包与新 SRE、Core 主 JAR 一起放入隔离运行环境。
 - **成品归集与校验和**：
   - `copyDistJar`（挂载 `assemble`）：复制 `remapJar` 到 `-PappletrainDistDir` → `../../dist`（若存在）→ `build/release`。
   - `generateSha256`（`build.finalizedBy`）：输出 `<jar>.sha256` 并滚动维护最近 20 条哈希至 `hashes/hash-list.txt`（上限 `max-hashes-caches=20`）。
@@ -31,20 +34,27 @@ cd mods/star-rail-express
 
 ---
 
-## 3. 10 个单测与字节码回归套件（`src/test/java`，JUnit 5）
+## 3. 关键单测与字节码回归套件（`src/test/java`，JUnit 5）
+
+5.1.0 的 Step 2 构建报告共 292 项测试，全部通过。下列 GameTest、客户端切档和重映射生产验收另行执行。
 
 | 测试类 | 守卫范围 |
 | --- | --- |
+| `guardrails/HeadlessClinitPurityTest` | `test` 依赖独立 JVM 任务 `headlessClinitTest`，在 Minecraft 引导前初始化 `client.gui`、`client.render`、存在时的 `contract` 包，以及 AFK、Sans、模型加载、模型层和 HUD 入口 |
+| `guardrails/MixinPackagePurityTest` | 按 `fabric.mod.json` 遍历五份 Mixin 配置，核对声明类存在、`defaultRequire >= 1`、受管包无未声明的顶层类 |
+| `RoleSpawnInfoEntriesAdapterTest` | 旧角色与词条配置只迁移到已注册的同路径新 ID，已有新配置优先 |
 | `Overhaul500VerificationTest` | 5.0.0 架构不变量：单次令牌、限流、`SparseRoleSlotKey` 注册、无损画板、`ShopPriceTable` 确定性 SHA-256、已删 MySQL/旧冗余类缺席确认 |
 | `SREDlcCodeReviewRegressionTest` | JSON 无 BOM 校验、`fabric.mod.json` 与 Mixin 双端隔离、ASM 专用服无客户端描述符检查、C2S 解码边界、`modPacketVersion == "5.0.0"` |
 | `RoleAuditFixesRegressionTest` | 语言文件 BOM/占位符、Voodoo 同步、已删 CCA 缺席、稀疏槽位预加载、公告文本查表 |
-| `RoleReviewWaveFixesRegressionTest` | `SRERole` 占位/杀手缓存、`RoleSkill.unregister` 清理、血迹距离、专用服/日志字节码与强杀 Mixin 一致性 |
+| `RoleReviewWaveFixesRegressionTest` | `SRERole` 占位/杀手缓存、`RoleSkill.unregister` 清理、血迹距离、专用服/日志字节码与强杀行为 |
 | `CollisionPerformanceOptimizationTest` | ASM 校验热点碰撞/规则类零 `Stream#anyMatch`、尸体不推动、`TrackedRuleList` 缓存与空间 AABB 等价性 |
 | `CreativeGunShootingRegressionTest` | 创造模式开枪防护字节码回归 |
 | `SniperReloadContractTest` | 特警狙击枪装弹按键绑定（`key.starrailexpress.sniper_reload` / `R`）、客户端→服务端 `120` tick 冷却契约与 `zh_cn`/`en_us`/`zh_tw` 翻译一致 |
 | `org/agmas/noellesroles/events/OnRoleSkillUseCompatTest` | 4.x `org.agmas.noellesroles.events.OnRoleSkillUse` 接口二进制签名与 5.0 事件转发 |
 | `org/agmas/noellesroles/client/ClientDisguiseSkinSyncTest` | 伪装皮肤优先级（`role/psycho > jeb > insane/split/morphling`） |
 | `org/agmas/noellesroles/game/roles/innocence/singer/SingerMusicTest` | 歌手音乐包编解码与距离衰减 |
+
+单跑无头检查用 `./gradlew headlessClinitTest --no-daemon`。静态纹理 ID 直接用 `ResourceLocation.fromNamespaceAndPath("wathe", "hud/hotbar")`，避免 `SRE.watheId(...)` 触发 Fabric 查询。模型表在构造插件时读取物品注册表，角色公告由客户端入口初始化，小游戏道具在创建界面时实例化。
 
 ## 4. 投票与换档回归（单客户端、集成服共用 JVM）
 
@@ -62,7 +72,7 @@ cd mods/star-rail-express
 
 ## 5. 对局生命周期、任务回滚与结算重入
 
-- **触发与入口**：修改 `GameUtils.startGame`、`trueStartGame`、`initializeGame`、`finalizeGame`、内部 `GameSession` 或两条任务队列时，需检查 Core 的 `SRETrueStartGameMixin`、`SRERepairModeProtectMixin` 和 `MatchEventBridge`。保留 `trueStartGame` 取消返回、`initializeGame` 第一个 `ServerPlayer.setGameMode` 和 `finalizeGame` 内的统计调用点。
+- **触发与入口**：修改 `GameUtils.startGame`、`trueStartGame`、`initializeGame`、`finalizeGame`、内部 `GameSession` 或两条任务队列时，核对 Core 的 `MatchLifecycleHooks` 与 `MatchEventBridge`。`GameLifecycleEvents.START_CONFIRMED` 区分接受与取消，异常走 `START_FAILED`。初始化和重置均在改变模式前执行 `PlayerParticipationFilter.isExcluded`。
 - **归属**：服务端单局，按 `ServerLevel` 实例与请求对象身份校验，不能只比较维度 ID、模式和时长。`GameStatus.ACTIVE` 先于部分启动回调；只有回调链返回后 `isGameStarted` 才标记完成。选角仍可对外显示 `ACTIVE`。
 - **状态转换**：`GameLifecycleManager` 持有内部 `GameSession`。`SELECTING` 在职业和词条分配完成后才转 `ACTIVE`；中途回调可能重开同一模式，要在回调返回后重新核对原会话。`STOPPING` 可以进入 `SETTLING` 一次，直接结算也可从选角或正式对局进入。`SETTLING` 和 `CLEANING` 均拒绝重入，在清场结束后释放。没有内存会话的外部 `ACTIVE` 仍可正常结算。
 
@@ -87,15 +97,19 @@ cd mods/star-rail-express
 
 **回调归属**　服务端在分配开始时捕获 `GameLifecycleManager.assignmentGuard(Level)`，每个监听器执行前以及模式继续写入前检查 `getAsBoolean()`。重开后重新获取守卫会绑定新局，无法识别旧调用。只检查外层循环也会漏掉当前事件的后续监听器。初始化回滚先将会话标记为 `CANCELLED`，用 `Cleanup.run` 隔离模式重置、组件同步和逐人恢复，最后在 `finally` 释放原会话。
 
-**结果契约**　保留 `GameUtils.finalizeGame` 中的 `GameMode.recordWinStats`、`RoleMethodDispatcher.onEndGame` 及 `MatchRecordService.recordFinishedMatch` 调用点。`RoundSettlementService.commit` 在前两者之间读取补判后的个人行，冻结 `Map<UUID, Boolean>`。`GameReplayData.setPlayerResults` 先于 `finalizeReplay`，战绩从回放取值。旧回放缺字段返回空表，`MatchRecord.MatchPlayer.won` 缺值为 `null`。禁止把缺值记为失败。`RoundLifecycleContractTest` 守卫顺序及 Core、小鱼依赖的调用点。
+**结果契约**　`GameUtils.finalizeGame` 通过 `GameLifecycleEvents.FINALIZE_ROUND` 开启 `FinalizationScope`。保留其内部 `GameMode.recordWinStats`、`RoleMethodDispatcher.onEndGame` 及 `MatchRecordService.recordFinishedMatch` 调用点。`RoundSettlementService.commit` 在前两者之间读取补判后的个人行，冻结 `Map<UUID, Boolean>`。`GameReplayData.setPlayerResults` 先于 `finalizeReplay`，战绩从回放取值。旧回放缺字段返回空表，`MatchRecord.MatchPlayer.won` 缺值为 `null`。禁止把缺值记为失败。`RoundLifecycleContractTest` 守卫顺序及 Core、小鱼依赖的调用点。
 
-不要在 `OnGameEnd` 前释放会话，或把 `recordWinStats` 搬进 lambda。前者让独立服能重复结算，后者会改变 Core 的字节码注入目标。应在 `GameUtils.finalizeGame(ServerLevel)` 内保持原调用点，清场只做剩余清理，不重放事件、统计或战绩。
+`OnGameEnd` 前释放会话会让独立服重复结算。`MatchEventBridge.beginNativeFinalization` 在防重入通过后挂接作用域退出清理，异常也会释放预约。将统计保留在 `GameUtils.finalizeGame`，紧随其后的 `AFTER_WIN_STATS` 负责通知 Core。清场只做剩余清理，不重放事件、统计或战绩。
 
 在 `mods/star-rail-express` 运行 `./gradlew runServer -PlifecycleGameTest --no-daemon --offline --max-workers=1`，再按 `mods/habitrain-core/verification/lifecycle/README.md` 复跑带 Core 的套件，分别核对 `build/lifecycle-world/reports/lifecycle.xml` 与 `build/lifecycle-core-world/reports/core-lifecycle.xml`。普通 `build` 不包含这两组 GameTest。
 
 **战绩落盘**　SRE 默认 `MatchRecordStore.isAvailable()` 返回 `false`。按依赖顺序生成 Core、奖池的开发包后，在上述 Core 联合命令末尾追加 `-I src/gametest/lottery.init.gradle`，将测试世界和报告隔离到 `build/lifecycle-lottery-world/`。它为本次测试设置 `sre.testLotteryRecords=true`。`LifecycleGameTest.patchedWinnersDriveStats` 使用 `listWindowAsync` 查询索引、`loadAsync` 读回文件，要求本次随机 UUID 组合只出现一次，个人胜负与补判结果一致。检查 `reports/lottery-lifecycle.xml`。单独执行 `MatchRecord.fromJson(record.toJson())` 只能覆盖编解码。
 
 ## 6. 地图编辑与玩法等价回归
+
+**地图工具**　`MapEditRegressionGameTest` 通过实际命令验证 `create_new [mapName]`、无出生点时的覆盖保护、房间编号 `1..roomCount` 和初始物品读写。`set initialItems` 接收原始 JSON 数组，每项为 `id;count`，不能再给整个数组加引号。修改输入格式时一并运行 `MapInitialItemsTest`。
+
+**界面同步**　`AreasWorldComponent` 的同步会替换 `areasSettings` 对象。同名新建或重新载入通过同步 NBT 的 `mapRevision` 区分，普通设置同步应保留选点。此计数仅供工具识别配置替换，地图内容缓存仍由 `MapContentVersion` 管理。第 4 节的客户端流程在首次进服时运行 `MapHelperClientTest`，覆盖选点隔离、设置刷新、物品按钮和滚动裁剪。
 
 **范围和接口**　分时复制、局部复位和任务点索引共享地图内容版本。玩家编辑与原版 `/setblock`、`/fill`、`/clone` 通过 `MapContentVersion.markAreaBlockEdited` 或 `markAreaEdited` 通知失效。批量命令按受影响的维度合并通知，重置引擎自己的写入不算改图。
 
@@ -105,7 +119,7 @@ cd mods/star-rail-express
 | 旧版仅含复位点、版本变化、坐标变化或文件损坏 | 清空旧点，正常开局回退到完整复制。联合扫描时先执行会递增代次的任务扫描，再保存复位点 | 变更粘贴位置、增加通风口后检查新旧点均已复位 |
 | 已持有模板或刚完成最后一次写入时发生编辑 | 每次推进前检查当前地图、范围和编辑代次，发布前复核内容版本。相同地图的开局任务交给一次新的完整重置，切图或已取消的请求不得迟到开局 | 断言旧租约不写入，重试后索引与全扫一致，开局所有权唯一 |
 | 旁观、区段重入、概率条件、同 Tick 动作 | 候选遵循 `EntitySelector.NO_SPECTATORS`。多个候选用原版实体查询顺序，概率条件保留逐人随机数消耗 | `S3GameplayAndNetworkGameTest` |
-| 淘汰者在主世界执行 `/rest` | 胜负与 `VIGILANTE` 被动收入沿用 `GameUtils.isPlayerEliminated`，存活检查走 `GameUtils.isPlayerAliveAndSurvival`，保留 Core 注入 | 联合测试 `CoreRestAreaGameTest` 断言剩余杀手获胜 |
+| 淘汰者在主世界执行 `/rest` | 胜负与 `VIGILANTE` 被动收入沿用 `GameUtils.isPlayerEliminated`，存活检查走 `GameUtils.isPlayerAliveAndSurvival`，通过 `PlayerEliminationEvents.IS_RESTING` 查询 Core | 联合测试 `CoreRestAreaGameTest` 断言剩余杀手获胜 |
 
 **易错点**　模板租约只保证引用可用。若拿当前地图版本标记旧模板的扫描结果，后续完整重置也可能读到错误的空索引。复位点、模板、任务扫描须在相同的编辑边界失效。
 

@@ -8,7 +8,7 @@
 
 | 包 | 职责 |
 | --- | --- |
-| `api/` | 对外公开稳定契约（API `2.5` / Role API `2.0`），受 `ApiLayerDependencyGuardTest` 保护，见 [../api/index.md](../api/index.md) |
+| `api/` | 位于 `src/api/java/com/habitrain/core/api/` 的公开稳定契约（API `2.5` / Role API `2.0`），受 `ApiLayerDependencyGuardTest` 保护，见 [../api/index.md](../api/index.md) |
 | `internal/` | 内部特权边界：`CoreLifecycleScope`、`CoreSpiRegistrar`、`FailurePolicy`、`ServerFileTasks`（16 容量单线程后台文件队列） |
 | `game/sre/` | SRE 模式桥接（`mode/`）、16 个内置职业与 14 个 CCA（`role/`）、七美德修饰符（`modifier/`）、地图/维修（`map/`）、对局/MVP（`match/`）、回放录制/归档/热冷分层与 `HBRC v1`（`replay/`）、淘汰休息区（`rest/`）、环境/天气（`environment/`）、语音群组（`voice/`）、服务端 Mixin（`mixin/`） |
 | `role/` | 角色扩展 v2 运行时：`extension/`、`snapshot/`、`catalog/`、`behavior/`、`action/`、`capability/`、`state/`、`change/`、`config/`、`diag/`、`force/`、`legacy/`、`book/`、`client/` |
@@ -18,7 +18,7 @@
 | `config/` | 主配置 `ConfigManager`/`ConfigStore`、门控 `MenuGateService`、草稿补丁 `ConfigPatch`、`ShaderRuleRevalidation` |
 | `network/` | `CustomPacketPayload` + `StreamCodec` 定义（显式 UTF-8）、`C2SRateLimiter`、`ConfigSubmissionService`、`network/replay/` |
 | `client/` | 物理客户端专属代码（客户端 Mixin、配置中心、车票背包、动效启动/三幕进服、无人机/人偶裁缝），严禁被 common/server 直接加载 |
-| `mixin/` | `HabiMixinPlugin`（独立于受管 Mixin 包）与 `mixin/rest/RestAreaServerPlayerMixin` |
+| `mixin/` | 受管包外的 `HabiMixinPlugin`，以及 `mixin/rest/` 下的玩家状态与玩家信息包改写 |
 | `persist/` / `misc/` | `AtomicJsonFiles`（分段锁 + fsync + `.bak` 原子写盘）、`EffectOwnershipTracker`/`EffectOwnershipBridgeImpl`、`FakePlayerGuards` |
 
 > 历史提示：早期文档中的 `betel/`、`game/blackout/` 与 `assets/habitrain_taskapi/` 均已从源码移除；唯一资源根是 `src/main/resources/assets/habitrain_core/`（另加仓库根目录 `assets/starrailexpress/` 上游语言覆写）。
@@ -27,7 +27,9 @@
 
 ## 2. Fabric Entrypoints 与 `HabiTrainCore#onInitialize()` 五阶段顺序
 
-`fabric.mod.json` 声明 6 类入口（8 个类）：`main`（`HabiTrainCore`）、`client`（`HabiTrainCoreClient`）、`modmenu`（`ModMenuIntegration`）、`cardinal-components`（`HabiComponents`，14 个组件）、`voicechat`（`SlothVoicePlugin`、`RoleVoiceCapabilityPlugin`、`ReplayVoicePlugin`）、`habitrain:role_extensions`（`CoreRoleExtensionProvider`）。
+`fabric.mod.json` 声明 6 类入口（8 个类），包括 `main`（`HabiTrainCore`）、`client`（`HabiTrainCoreClient`）、`modmenu`（`ModMenuIntegration`）、`cardinal-components`（`HabiComponents`，14 个组件）、`voicechat`（`SlothVoicePlugin`、`RoleVoiceCapabilityPlugin`、`ReplayVoicePlugin`）、`habitrain:role_extensions`（`CoreRoleExtensionProvider`）。
+
+Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 入口。客户端由 `HabiTrainCoreClient` 调用 `ClientUiFeatureFlags.setBuiltinIntroOverlayEnabled(false)` 关闭 SRE 默认介绍层。专用服不初始化客户端入口。
 
 `HabiTrainCore#onInitialize()` 的先后顺序为硬依赖，**禁止随意重排**：
 
@@ -36,11 +38,11 @@
 2. **游戏模式注册（早于 `SERVER_STARTED` 冻结）**：
    - 注册 `habitrain_core:sre:murder`（`SREMurderMode`）及代理桥接。
 3. **角色扩展 v2 平台装配（严格早于 `HabiRoles.init()`）**：
-   - `RoleExtensionRegistry.init()` → `CoreLifecycleScope.run(() -> RoleExtensionApi.instance().loadProviders())` → 绑定 `RoleRuntimeOverlayApplier`、`RoleHookRegistry`、`RoleEventDispatcher`、`RoleChatCapabilityHooks`、`RoleStateServiceImpl`（`CcaRoleStateStore` + **ROLE-RT-13** `RecipientProvider`）、`RoleChangeServiceImpl`、`RoleActionServiceImpl`（sender + `RoleHandshakeGate`）。
+   - `RoleExtensionRegistry.init()` → `RoleExtensionServiceImpl.install()`（角色目录与技能目标守卫）→ `MatchLifecycleHooks.register()` → `SREPlayerTaskComponent.installGenerationPolicy(new CoreTaskGeneration())` → `CoreLifecycleScope.run(() -> RoleExtensionApi.instance().loadProviders())` → 绑定 `RoleRuntimeOverlayApplier`、`RoleHookRegistry`、`RoleEventDispatcher`、`RoleChatCapabilityHooks`、`RoleStateServiceImpl`（`CcaRoleStateStore` + **ROLE-RT-13** `RecipientProvider`）、`RoleChangeServiceImpl`、`RoleActionServiceImpl`（sender + `RoleHandshakeGate`）。
 4. **内置角色、词条与任务桥接**：
-   - `HabiRoles.init()` → `HabiModifiers.init()`（必须在 `HabiRoles.init()` 后，因 `lust_charmed` 关联 `SevenSins.LUST`）→ `TaskManager.setGameStateProvider(SREGameStateProvider.INSTANCE)`。
+   - `HabiRoles.init()` → `HabiModifiers.init()`（必须在 `HabiRoles.init()` 后，因 `lust_charmed` 关联 `SevenSins.LUST`）→ `RoleCommerceHooks.register()` → `RoleWeaponHooks.register()` → `TaskManager.getInstance().setGameStateProvider(SREGameStateProvider.INSTANCE)`。
 5. **网络 / 命令 / 生命周期 / 服务 / 音效注册**：
-   - `NetworkRegistrar.init()` → `CommandRegistrar.init()` → `LifecycleEventsRegistrar.init()` → `MvpScoreTracker` / `MatchEventBridge` / `EnvironmentController` / `RepairModeManager` / `ReplayBoardService` / `ReplayArchiveService` / `CustomTaskBlockScanner` → `C2SReceiverRegistrar.init()` → `EliminatedRestAreaService.init()` → `SlownessReapplyManager` → `BuiltinTaskRegistrar` → `ModTickHandler.register()` → Scene 服务（`SceneRuntimeCoordinator`、`SceneInstanceService`、`BuiltinSceneAdapters.registerCommon()`）与 `HabiAdminItems` → 4 个自定义音效（`look_my_eyes`、`backpack_search`、`mike_code_edit`、`swift_wind_psycho`）→ `BackpackQuestState` / `BackpackSearchHandler`。
+   - `NetworkRegistrar.init()` → `CommandRegistrar.init()` → `LifecycleEventsRegistrar.init()` → `MvpScoreTracker` / `MatchEventBridge` / `EnvironmentController` / `RepairModeManager` / `ReplayTelemetry` / `ReplayBoardService` / `ReplayArchiveService` / `CustomTaskBlockScanner` → `C2SReceiverRegistrar.init()` → `EliminatedRestAreaService.init()` → `SlownessReapplyManager` → `BuiltinTaskRegistrar` → `ModTickHandler.register()` → Scene 服务（`SceneRuntimeCoordinator`、`SceneInstanceService`、`BuiltinSceneAdapters.registerCommon()`）与 `HabiAdminItems` → 4 个自定义音效（`look_my_eyes`、`backpack_search`、`mike_code_edit`、`swift_wind_psycho`）→ `BackpackQuestState` / `BackpackSearchHandler`。
 
 ---
 

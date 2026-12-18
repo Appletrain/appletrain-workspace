@@ -1,17 +1,14 @@
 # Architecture, Roles & Mixins (`paths-role`)
 
-> 源码与测试依据：`mods/paths-role/src/main/java/org/agmas/pathsrole/PathsRoleMod.java`、`init/*`、`cca/PathsroleComponents.java`、`compat/HabiCoreTargetGuardCompat.java`、`game/roles/paths/**`、`network/*`、`src/main/resources/{fabric.mod.json,pathsrole*.mixins.json}`、`src/test/java/org/agmas/pathsrole/PathsRoleAuditTest.java`。
+> 源码与测试依据：`mods/paths-role/src/main/java/org/agmas/pathsrole/PathsRoleMod.java`、`init/*`、`cca/PathsroleComponents.java`、`compat/HabiCoreTargetGuardCompat.java`、`game/roles/paths/**`、`network/*`、`src/main/resources/fabric.mod.json`、`src/test/java/org/agmas/pathsrole/PathsRoleAuditTest.java`。
 
 ---
 
 ## 1. 架构概览、无独立 CCA 约束与跨模组桥接
 
-- **入口点**：仅 `main`（`PathsRoleMod`）与 `client`（`PathsRoleModClient`）；**刻意不声明 `cardinal-components` 与 `voicechat` entrypoint**（`PathsRoleAuditTest` 强守卫）。
-- **全部 6 个职业组件走 SRE 5.0.0 `SparseRoleSlotKey`（`cca/PathsroleComponents`）**：
-  - `pathsrole:{reimu,kira,bounty_hunter,shion,josuke,pig}_player`；服务端与客户端初始化期均调用 `PathsroleComponents.init()` 预加载注册表。
-  - 读取必须使用 `getActiveOrRoleSlot(...)`（客户端绝不隐式创建槽位）。
-- **软依赖隔离桥（`compat/HabiCoreTargetGuardCompat`）**：
-  - 通过 `FabricLoader.isModLoaded("habitrain_core")` + 嵌套 `Impl` 类懒加载接入 `habitrain_core` 的 `SkillTargetGuardApi`，保护灵梦结界内玩家、灵梦本人与坐碗紫苑，未装 `habitrain_core` 时零 `ClassNotFoundException`。
+- 通过 habitrain:role_extensions 的 RoleProvider 提交六个角色，main 和 client 分别安装游戏规则与客户端展示。没有独立 CCA 和语音入口。
+- PathsroleComponents 使用 SparseRoleSlotKey.registerSafe 为六个原有同步 ID 建立 SafeSparseRoleSlotKey。HUD、渲染和物品查询调用 peek。服务器主线程写入才用 getOrCreate。角色绑定和发包通过 registered 找回同一底层键，灵梦自定义数据保留接收人过滤。
+- Core 是必需依赖。HabiCoreTargetGuardCompat 为灵梦结界和坐碗紫苑注册目标守卫。
 - **冲突告警**：`SPARKITEM_LOADED = isModLoaded("litte_huaitem")` 会在 `JOIN` 时向玩家发送兼容告警。
 - **公共内容注册规模**：6 个方块（`donation_box`、`shrine_donation_box`、`flower_doll`、`bowl_block`、`cane_block`、`player_doll`）、4 个 BlockEntity、20 个物品（`target_revolver` 登记在 `guns.json`/`cooldown_guns.json` 标签）、3 个实体（`yin_yang_orb`、`thrown_flower_doll`、`sheer_heart`）、1 个词条（`pathsrole:reimu_curse`）、4 个音效。
 
@@ -23,12 +20,12 @@
 
 | 角色 | ID & 基类 | 阵营与上限 | `enableChance` | 核心机制要点 |
 | --- | --- | --- | :---: | --- |
-| **灵梦 `REIMU`** | `pathsrole:reimu` (`NormalRole`) | 均衡特殊中立 · 上限 `1` | `1` | 开局发御币/符卡/黑名单/+1 护甲、自动附 `FEATHER`+40% `MAGNATE`、免疫 `LOVERS`/鹈鹕/饕餮/牛仔决斗；`RoleSkill` 放赛钱箱（最多 3 个，1 金/s）/结界（100 金、r=35、12s 无敌显隐）/飞行（30s）；神社（`ShrineItem`）按阵营发 `SHRINE_DONATION_BOX` 并收 20% 税；达成金币与好人==杀手人数存活 25s 独立胜利；`RoleMethodDispatcherMixin` 固定任务奖励 `60` 金 |
+| **灵梦 `REIMU`** | `pathsrole:reimu` (`NormalRole`) | 均衡特殊中立 · 上限 `1` | `1` | 开局发御币/符卡/黑名单/+1 护甲、自动附 `FEATHER`+40% `MAGNATE`、免疫 `LOVERS`/鹈鹕/饕餮/牛仔决斗；`RoleSkill` 放赛钱箱（最多 3 个，1 金/s）/结界（100 金、r=35、12s 无敌显隐）/飞行（30s）；神社（`ShrineItem`）按阵营发 `SHRINE_DONATION_BOX` 并收 20% 税；达成金币与好人==杀手人数存活 25s 独立胜利；`QuestEvents.MODIFY_QUEST_REWARD` 固定任务奖励 `60` 金 |
 | **赏金猎人 `BOUNTY_HUNTER`** | `pathsrole:bounty_hunter` (`NormalRole`) | 杀手方中立 · `>=10` 人 · 上限 `1` | `10000` | 开局左轮+100 金+常驻夜视；`WANTED_POSTER` 由杀手花 50 金签发目标，猎人激活后赠目标 4 耐久 `TARGET_REVOLVER`（仅能射该猎人）；只能击杀当前主目标或破盾反击 `forcedTarget`；持 `HUNT_TEMP_SHIELD` 狩猎自动换 1 临时护甲 |
-| **紫苑 `SHION`** | `pathsrole:shion` (`CustomWinnerRole`) | 虚无独立胜利 · 占 0 位 · 上限 `1` | `6000` | 开局讨饭碗+`CURSED`/`FEATHER`/`TAXED`、禁常规正金币入账（`ShionGoldRestrictionMixin`）；乞讨可让施舍者负债至 `-100`（1% 概率庇护免死一次）；Shift 技能坐碗（免疫大部分伤害、锁移动）；每 60s 厄运光环吸周围 4 格金币；债务达 `playerCount * 50 / 3` 触发独立胜利 |
+| **紫苑 `SHION`** | `pathsrole:shion` (`CustomWinnerRole`) | 虚无独立胜利 · 占 0 位 · 上限 `1` | `6000` | 开局讨饭碗+`CURSED`/`FEATHER`/`TAXED`、禁常规正金币入账（`EconomyEvents.MODIFY_BALANCE_MUTATION`）；乞讨可让施舍者负债至 `-100`（1% 概率庇护免死一次）；Shift 技能坐碗（免疫大部分伤害、锁移动）；每 60s 厄运光环吸周围 4 格金币；债务达 `playerCount * 50 / 3` 触发独立胜利 |
 | **吉良吉影 `KIRA`** | `pathsrole:kira` (`NormalRole`) | 欢愉杀手 · `>=12` 人 · 占 2 位 · 上限 `1` | `-1` | 绑定占位生成仗助（`RoleAssignmentManager.addOccupationRole`）；空手/背包标记炸弹（最多 3 人，附静音与 10s 后 `JEB_`），90 金引爆（被挡退款保留标记）；击杀 `{3,7,12,15}` 解锁败者食尘（致死回溯锚点+全员回房+加 30s）；**枯萎穿心 `SheerHeartEntity` 在非对局状态会自动自毁（设计行为）** |
-| **仗助 `JOSUKE`** | `pathsrole:josuke` (`NormalRole`) | 丰饶义警 · 上限 `0`（随吉良出现） | `-1` | 1 护甲+急迫 II+6 格内吉良雷达；空手 3 拳击杀；10s 内右键尸体复活玩家（120s 冷却，反射调用 `TrainVoicePlugin.resetPlayer`）；G 键净化炸弹标记/静音/`JEB_` |
-| **丰饶猪 `PIG`** | `pathsrole:pig` (`NormalRole`) | 丰饶特殊中立 · 占 0 位 · 上限 `1` | `1` | 5 护甲、不可拾取任何物品、仅刷新吃喝睡任务、`PigEntityMixin` 眼高 `0.765F`；飞天（200s CD）与冲撞破门（42s CD）；他人生食/饮品投喂完成任务并每 4 次 +1 护甲；破盾掉 1 生猪排+反胃，累计破盾 5 次诅咒成猪；免疫外部角色覆盖 |
+| **仗助 `JOSUKE`** | `pathsrole:josuke` (`NormalRole`) | 丰饶义警 · 上限 `0`（随吉良出现） | `-1` | 1 护甲+急迫 II+6 格内吉良雷达；空手 3 拳击杀；10s 内右键尸体复活玩家（120s 冷却，装有 `voicechat` 时经嵌套类 `JosukeSkillHandler.VoiceChat` 调用 `TrainVoicePlugin.resetPlayerVoiceState(ServerPlayer)`）；G 键净化炸弹标记/静音/`JEB_` |
+| **丰饶猪 `PIG`** | `pathsrole:pig` (`NormalRole`) | 丰饶特殊中立 · 占 0 位 · 上限 `1` | `1` | 5 护甲、不可拾取任何物品、仅刷新吃喝睡任务、`PlayerDimensionsAndRenderApi` 眼高 `0.765F`；飞天（200s CD）与冲撞破门（42s CD）；他人生食/饮品投喂完成任务并每 4 次 +1 护甲；破盾掉 1 生猪排+反胃，累计破盾 5 次诅咒成猪；免疫外部角色覆盖 |
 
 - **隐私同步约定**：`ReimuPlayerComponent` 与 `ShionPlayerComponent` 均在 `writeSyncPacket` 中分离公开字段与仅发给角色本人的私有字段。
 - **装饰/娱乐内容**：
@@ -46,17 +43,11 @@
 
 ---
 
-## 4. 三份 Mixin 清单（共 24 项，无 Mixin Plugin）
+## 4. 公共回调与兼容
 
-| 清单 | `required` | 数量 | 覆盖范围 |
-| --- | :---: | :---: | --- |
-| `pathsrole.mixins.json` | **`true`** | 7 Common + 13 Client | Common：`CupidPlayerComponent`、`FlowerDollForceKillImmunity`、`PelicanPlayerComponent`、`PigEntity`、`RoleMethodDispatcher`（priority 1500 `@WrapOperation`）、`ShionGoldRestriction`、`TargetRevolverGunShoot`；Client：输入锁/飞行跳跃、理智图标、紫苑坐碗/蝴蝶结、负债红字、吉良背包网格（priority 500）、尸体渲染、猪形态玩家渲染 |
-| `pathsrole.cowboy.mixins.json` | `false` | 2 Common | 软兼容 `western_cowboy`：`CowboyDuelPacketMixin`、`WesternCowboyComponentMixin`（禁止对灵梦发起决斗） |
-| `pathsrole.habi_role_port.mixins.json` | `false` | 2 Common | 软兼容 `habi_role_port`：`TaotiePlayerComponentMixin`、`PortWinEventsMixin`（饕餮禁吞灵梦、胜利人数扣除灵梦） |
+PathsRules 登记灵梦的决斗、吞噬、丘比特和越界免疫以及胜利人数过滤。花花玩偶保护按死亡原因判定。赏金左轮通过开火前事件核对目标。命途不编译依赖牛仔或移植仓，不再声明 Mixin 清单。
 
-- **`pathsrole.mixins.json` 为 `required: true`**：任何注入失效均导致启动崩溃，改动 Mixin 后必须跑全套审计测试并做真实服务端启动验证。
-
----
+PathsPresentation 接入心情、余额、选人面板、姿势和输入锁。吉良使用自定义头像部件处理右键引爆。修改后核对正常点击、右键、座位刷新、死亡和换角清理。
 
 ## 5. 已删除功能（勿再去代码库寻找或复活）
 

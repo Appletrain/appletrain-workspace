@@ -72,11 +72,12 @@
 ## 3. 任务与投票子系统契约
 
 ### 3.1 任务子系统（`task/*`、`game/sre/task/*`、`BuiltinTaskRegistrar`）
+- **任务派发**　Core 在启动时向 `SREPlayerTaskComponent` 安装 `CoreTaskGeneration`。主任务和并行任务先判断怠惰强制睡眠，普通派发由 `TaskWeightCalculator` 与 `DlcTaskPoolBuilder` 合并候选，统一经 `TaskSelector.weightedSelect` 抽取。两类权重都经过 `QuestEvents.MODIFY_TASK_WEIGHT`，原版镜像只计一次。重置时取消已跟踪任务，玩家 tick 继续走 `PerPlayerTaskTicker`。
 - **原版任务单一真相表（`SreTaskMirrors`）**：22 个原版 SRE 任务以 `poolEligible(false)` 登记，派发排除、UI 分组与比例计数全从此派生。
 - **3 个内置 DLC 任务**：`habitrain_core:pet_cat`（`yuushya` 9 种猫方块）、`habitrain_core:search_backpack`（`decocraft:backpack_red` + 单次 `BackpackQuestState` + `onReclaim`）、`habitrain_core:look_my_eyes`（7s 互相凝视、3 格内、排旁观/隐身/休息区 + `hasLineOfSight`）。
 - **`TaskPoolBuilder`**：按 `(modeId, mapName, categoryId, sortedBuiltinIds)` 缓存；`CUSTOM` 分类不绕过模式白名单；空池不跨模式兜底；强校验 `GameMode#filterAvailableTasks` 返回值为原候选子集。
 - **`TaskManager`**：`settleTask` 先 `instance.claimCompletion()` 防重入，再按 `(uuid, instance)` 身份精准摘槽后回调；局终离线玩家任务写入世界存储 `pendingReclaim`，下次 `JOIN` 经 `flushPendingReclaim` 补做 `onRemove` 与 `ItemReclaimHelper.reclaimForTask`；`DISCONNECT` 仅 `unbindOwner` 不删任务槽。
-- **`CustomTaskBlockScanner`**：先异步查磁盘缓存（`disk-v2`），未命中主线程限额 `2ms / 8 sections/tick` 扫描并管理区块票据，结束后异步构建快照广播。
+- **`CustomTaskBlockScanner`**：`CoreTaskGeneration.mapLoaded` 接收地图加载结果，`taskBlocksReady` 在扫描或读缓存完成后调用 `ensureCurrent`。先异步查磁盘缓存（`disk-v2`），未命中主线程限额 `2ms / 8 sections/tick` 扫描并管理区块票据，结束后异步构建快照广播。
 - **`SlownessReapplyManager`**：每 tick 续期缓慢并通过 `EffectOwnershipTracker` / `EffectOwnershipApi` 记归属，仅全部来源释放且当前等级不高于自身时移除。
 
 ### 3.2 投票子系统（`vote/*`）
@@ -86,7 +87,7 @@
 
 ### 3.3 原生投票开局收尾
 
-`MapVoteLoadCoordinator.beginLoad` 绑定 `SingleMatchGate.Snapshot`。`trueStartGame` 返回成功只确认进入 `STARTING`，不等于初始化完成。`MatchEventBridge.finalizeNativeRound` 在进入 `SETTLING` 前捕获本轮预约和 `GameUtils.isGameStarted`；只允许服务器、局号、维度一致的持有者清名单和调用 `finishNativeRound(level, aborted)`。阶段变化不换局，移除加载须匹配原对象，释放预约放在 `finally`。
+`MatchLifecycleHooks` 订阅 `GameLifecycleEvents.ALLOW_START`、`START_CONFIRMED` 和 `START_FAILED`，分别处理预约、确认和异常回滚。`MapVoteLoadCoordinator.beginLoad` 绑定 `SingleMatchGate.Snapshot`。`trueStartGame` 返回成功只确认进入 `STARTING`，不等于初始化完成。`MatchEventBridge.beginNativeFinalization` 在进入 `SETTLING` 前捕获本轮预约和 `GameUtils.isGameStarted`；只允许服务器、局号、维度一致的持有者清名单和调用 `finishNativeRound(level, aborted)`。阶段变化不换局，移除加载须匹配原对象，释放预约放在 `finally`。
 
 | 路径 | 判定与验收 |
 | --- | --- |

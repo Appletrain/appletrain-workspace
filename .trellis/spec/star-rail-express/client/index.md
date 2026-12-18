@@ -1,6 +1,6 @@
 # `star-rail-express` — Client Layer Index
 
-> **模块**：`star-rail-express`（Mod ID：`starrailexpress`）· 目录 `mods/star-rail-express` · 版本 `5.0.0`
+> **模块**：`star-rail-express`（Mod ID：`starrailexpress`）· 目录 `mods/star-rail-express` · 版本 `5.1.0`
 > **适用范围**：修改 L1 客户端缓存、HUD 排版与偏移、按键绑定、客户端命令或排查上下游 HUD/按键冲突时阅读。
 
 ---

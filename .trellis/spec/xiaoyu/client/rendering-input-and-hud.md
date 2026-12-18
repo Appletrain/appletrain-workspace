@@ -5,8 +5,8 @@
 ## 1. 按键：复用官方绑定，不要新建 KeyMapping
 
 - 官方把「技能键」绑在 `noellesroles` 的 `abilityBind`（默认 **G**），「切换技能」绑在 `nextAbilityBind`（默认 **Y**）。
-- 本工程通过 `mixin.client.KeyMappingAccessor`（`@Accessor("clickCount")`）读取/清零连击计数，避免和官方按键抢 `consumeClick()`。
-- 新技能/新按键流程：**先加进角色技能列表**（服务端 `JiuhuSkills` 等），客户端只负责「用哪一刻的按键触发哪个包」；需要跳过「被禁用的技能键」时用官方 `consumeAbilityBindBypassingBan(...)` 一类入口，别自己判 debuff。
+- `src/main/resources/xiaoyu.accesswidener` 仅开放 `KeyMapping.clickCount`。`TaiyuanControlKeys` 的私有方法 `consumeAbilityBindBypassingBan` 读取并一次清零本 tick 的点击数，再用 `while (abilityBind.consumeClick())` 清空多键绑定可能维护的独立队列。这样可以绕过里世界的技能键屏蔽，单次按键只发一个包。
+- 新技能先加入服务端角色技能列表（如 `JiuhuSkills`），客户端负责按键触发与发包。
 - 去抖：一次按压只发一个包（`lastSendTick` 间隔 ≥ 4 tick），否则会出现「G 一次触发两次脱离/两次进里世界」——这类双触发是 2026-12 修过的真实 bug。
 
 ## 2. HUD
@@ -49,19 +49,20 @@ HUD 只读客户端镜像状态（`SREClient` / `RoleData.getNullable`），**�
 - `/xiaoyu jiuhu voice <1-5|off>` 可实时试听；档位存在服务端 `JiuhuRoleData.voiceLevel`，跨端同步。
 - 变声只改音高，**不**改音色；要实现「换台词/换音色」需要另做，别在客户端塞音频文件。
 
-## 6. 客户端 Mixin（12 项）
+## 6. 客户端 Mixin（`xiaoyu.client.mixins.json` 共 14 项）
 
 | Mixin | 作用 |
 | --- | --- |
 | `JiuhuFoxRenderMixin` | 酒狐用 GeckoLib 假实体替代原版玩家模型 |
-| `KeyMappingAccessor` / `ScreenInvoker` | 访问器（clickCount / Screen 内部） |
 | `PossessingNotSpectatorClientMixin` / `SpectatorVisionWhilePossessingMixin` | 附身中不被当旁观者、不看全场身份 |
 | `MarkedHighlightMixin` | 太渊标记的深绿框 |
 | `NoShopWhilePossessingMixin` | 附身中禁开商店 |
 | `BlockedActionMixin` / `ForceHiddenMixin` | 里世界/隐身期间屏蔽动作与名牌 |
-| `InventoryPlayerGridMixin` | 背包里插入酒狐/太渊头像格子 |
+| `InventoryPlayerGridMixin` | 继承 `LimitedHandledScreen<InventoryMenu>`，直接调用受保护的 `addRenderableWidget` 插入酒狐和太渊头像格子 |
 | `AnimalDisguiseRenderMixin` | 动物形态渲染 |
-| `TraitorDisplayRoleMixin` | 倒戈者的「中立」展示 |
-| `JiuhuEyeHeightMixin`（common 配置里） | 酒狐眼高 1.4 |
+| `TraitorHudRoleMixin` / `TraitorTimeRoleMixin` / `TraitorTrainHudMixin` | 倒戈者在 HUD、时间和列车界面的身份展示 |
+| `TraitorSREClientMixin` / `TraitorNightVisionMixin` | 倒戈者的本能与夜视判定 |
+
+`JiuhuEyeHeightMixin` 位于公共配置 `xiaoyu.mixins.json`，不计入客户端清单。
 
 新增客户端 Mixin 必须有「事件/API 为什么做不到」的理由，且 `required: true` 下任何注入失败都会崩客户端——优先用事件。

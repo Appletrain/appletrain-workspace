@@ -1,6 +1,6 @@
 # HUDs, Commands & Keybinds (`star-rail-express`)
 
-> 源码依据：`mods/star-rail-express/src/main/java/io/wifi/starrailexpress/client/SREClient.java`、`org/agmas/noellesroles/client/NoellesrolesClient.java`、`org/agmas/noellesroles/client/hud/{CommonClientHudRenderer,UnifiedSkillHud}.java`、`org/agmas/noellesroles/client/commands/SREClientCommand.java`、`CLAUDE.md`。
+> 源码依据：`mods/star-rail-express/src/main/java/io/wifi/starrailexpress/client/SREClient.java`、`org/agmas/noellesroles/client/NoellesrolesClient.java`、`org/agmas/noellesroles/client/hud/{CommonClientHudRenderer,UnifiedSkillHud,SkillHudPanel}.java`、`org/agmas/noellesroles/client/commands/SREClientCommand.java`、`CLAUDE.md`。
 
 ---
 
@@ -8,12 +8,15 @@
 
 - **`SREClient`**：维护客户端热缓存（`gameComponent`、`modifierComponent`、`areaComponent`、`trainComponent`、`moodComponent`、`cachedPlayerRole`、`cachedKiller`、`cachedPlayerAliveAndInSurvival`、`cachedHighLightMap`），注册全局 HUD 覆盖层（监控摄像头、瞄准镜、路标、AFK、高级镜头、字幕、定时手雷、地图状态栏）、输入处理、命令宏与流式皮肤（`assets/<ns>/player_skins.json`，见仓内 `CUSTOM_STREAMING_SKIN.md`）。
 - **`CommonClientHudRenderer`**：
+  - **左上角心情与任务**采用 14×17 图标、无框任务文字和细进度条。`HudMoodRenderer#renderCivilian` 和 `renderKiller` 各自直接调用一次 `FakeGuiGraphics.blitSprite(ResourceLocation, int, int, int, int)`。`paths-role` 和 `fengliang` 在此替换图标参数。箭头单独绘制，避免被替换成职业图标。
+  - **准星下的玩家名字**由 `RoleNameRenderer` 按 `SREClient.playerHUDScale` 绘制无框文字，角色与同伴信息沿用 `OnRenderRoleName` 可见性判断。傀儡和纸条保留 `renderTagStackPlaque`，`fengliang` 依赖傀儡分支的调用点。
   - 使用按 tick 缓存的 `FakeHudRenderCallback` / `FakeGuiGraphics` / `OptimizedTextRenderer`（注意：对几何线条请用 `fill()`，详见 `habitrain-core` 客户端规范）。
   - 绘制基础 HUD（角色名、大厅人数、回合文字、倒计时、商店金币、理智、小游戏、防暴盾、安全时间、播音员）后，派发 `CommonHudRenderCallback.EVENT` 与按角色分派的 `RoleHudRenderCallback.EVENT`（单角色 HUD 抛异常会自动注销并在聊天提示，防崩屏）。
   - **顶部正中无底框纯净倒计时（`TimeRenderer`）与右上角局内无底框纯净金币及按键提示 HUD（`TrainHudChrome` + `HudStoreRenderer` + `StoreRenderer` + `StatusEffectRenderer`）**：对局正上方倒计时（`TimeRenderer#renderHud`）已去除悬挂发车钟装饰底牌（`TrainHudChrome#drawHangingDepartureClock`），仅保留带文字阴影与垂直滚动裁剪的纯净滚动时间数字（`MM:SS` / 冻结态前缀）并推进 `markTopClockRendered(20)` 流式锚点以避让下方安全时间胶囊与事件进度牌。对局游玩过程中（`client.screen == null`）由 `HudStoreRenderer#renderHud` 将代币与共用滚动票币状态（`TrainHudChrome.SHARED_COIN_BALANCE`，初始默认含个位 `0` 滚轮防止 `0` 金币漏绘数字）暂存至 `TrainHudChrome#stageTopRightHudBalance`，由 `TrainHudChrome#renderUnifiedTopRightStatusStrip` 在 `(guiWidth - 8, 6)` **渲染无装饰底框的纯净金币（及小游戏代币）与默认展开的按键提示**，不展示对局模式/地图名称、不绘制切角装饰底框（默认展开任务点透视、杀手直觉切换、语音设置及按 `H` 折叠帮助提示，按 `H` 折叠后显示按 `H` 展开帮助提示并触发 `OptimizedTextRenderer.INSTANCE.markTickDirty()`；高优异常/技能禁用/死亡惩罚/已开启任务透视同样以无底框右对齐阴影文字排布于金币下方，不显示出局 `/vt_mode` 与 `/rest`）；仅在打开背包（`LimitedInventoryScreen` → `StoreRenderer#renderHud` → `TrainHudChrome#renderInventoryTopRightPlaque`）时，才在右上角绘制切角装饰底框并完整展示 `模式 · 地图 | 代币 + 滚动金币`。`CommonClientHudRenderer.creditText` 与 `RoundTextRenderer.copyright` 旧团队水印已全面清除；`StatusEffectRenderer` 采用同色系轻薄暗蓝切角微底衬（`0x820D1526`）紧随 `effectStartY` 下方右对齐排布；所有 `FakeGuiGraphics` 文字绘制前严格校验 `(argb >>> 24) >= 8`。
-  - **`BOTTOM_RIGHT_HUD_LIFT = 34`**（Appletrain 团队版在 `56f9f89` 引入）：全局右下角 HUD 抬升偏移，已同步应用于 `CommonClientHudRenderer`、`UnifiedSkillHud`、`CommanderHudRender` 及 34 个独立角色 HUD；下游模组（如 `habitrain-core` 暴怒 HUD、`paths-role` 吉良 HUD）绘制右下角元素时需注意协同避让。
-- **`UnifiedSkillHud`**：自动为声明了 `showOnHud = true` 的 `RoleSkill` 与 `RolePassive` 渲染右下角技能面板（显式排除拥有专属 HUD 的 `MA_CHEN_XU_ID`、`EXAMPLER_ID`、`RETURN_TRAVELER_ID`）。
-- **角色介绍可插拔桥接（`RoleIntroScreenRegistry`）**：原 `RoleIntroduceScreen` 旧 UI 已从 L1 物理移除；标题页、设置页、背包菜单、角色名单、`U` 键与 `OpenIntroPayload` 全部统一派发至 `org.agmas.noellesroles.client.screen.RoleIntroScreenRegistry`，由下游（如 `habitrain-core`）在客户端初始化阶段注册替换实现（未注册时安全空转不崩溃），并提供 `setSuppressDefaultInventoryIntroOverlay(boolean)` 供下游与 MixinSquared 双重屏蔽旧版 `InventoryIntroductionRenderer` 黑框。
+  - **右下角技能面板**由 `SkillHudPanel.SKILLS` 统一排版。角色回调使用 `line(text, color)` 追加一行，使用 `above(text, color)` 在本角色已有行上方插入，可传入玩家头像纹理。保留原有冷却数据源，例如鹈鹕使用 `PelicanPlayerComponent.cooldownTicks`。不要为加边框重复注册技能或手算屏幕坐标。
+  - `CommonClientHudRenderer` 依次派发通用和角色回调，共享一块 `TrainHudChrome.drawChamferPlaque` 底板，每次绘制后在 `finally` 清空行。面板右边距为 6，底边距为 `18 + BOTTOM_RIGHT_HUD_LIFT`，其中全局抬升量仍为 34。其他模组独立渲染的 HUD 需继续避让。
+- **`UnifiedSkillHud`** 为 `showOnHud = true` 的 `RoleSkill` 和已注册被动提交自动行，排除 `MA_CHEN_XU_ID`、`EXAMPLER_ID`、`RETURN_TRAVELER_ID`。无人机等模式通过 `HudVisibilityGate` 控制可见性。
+- **角色介绍可插拔桥接（`RoleIntroScreenRegistry`）**：原 `RoleIntroduceScreen` 旧 UI 已从 L1 物理移除；标题页、设置页、背包菜单、角色名单、`U` 键与 `OpenIntroPayload` 全部统一派发至 `org.agmas.noellesroles.client.screen.RoleIntroScreenRegistry`，由下游（如 `habitrain-core`）在客户端初始化阶段注册替换实现（未注册时安全空转不崩溃），保留 `setSuppressDefaultInventoryIntroOverlay(boolean)` 兼容旧入口。内置介绍由 `ClientUiFeatureFlags` 控制，角色面板使用 `LimitedInventoryScreen.registerPanelAdapter`。
 
 ---
 

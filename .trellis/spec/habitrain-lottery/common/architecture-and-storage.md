@@ -11,10 +11,11 @@
 | `api/player/` | 玩家资产公开 API v2：`HabiLotteryApi`、`HabiCardApi`、`HabiCardKind`（6 种：`civilian`/`neutral`/`neutral_for_killer`/`killer`/虚拟 `self_select`/虚拟 `limit_break`）、`HabiMailApi`、`HabiTitleApi`、`HabiSkinPlayerApi`、`HabiSystemItemApi`、`ApiGuards` |
 | `api/skin/` | 独立皮肤目录 API v3（`HabiSkinApi`、`SkinDefinition`、`SkinQuality`、`SkinItems`、`SkinRegistrar`、`SkinRegistrationTransaction`）与特效/音效/卡片文字 API v1（`SkinEffects`、`SkinSounds`、`SkinCardText`），**零上游引用** |
 | `api/daily/` | 每日任务公开 API v2（`HabiDailyTaskApi`） |
+| `api/bridge/` | `LotteryPublicQueryAndSkinApi` 提供开箱与每日任务快照、每日商店购买和[客户端衣柜控件注册](../client/state-isolation-and-ui.md)。沿用现有 `fabric.mod.json` 能力键 |
 | `storage/` | 世界数据路径（`WorldLotteryPaths`、`MetaFeaturePaths`）与 `PlayerLotteryStore` / `PlayerLotteryData`（`version = 2`）主账本 |
 | `mail/` / `crate/` / `backpack/` / `warehouse/` / `card/` / `title/` / `daily/` / `grant/` | 邮箱、开箱与周/月品质配额（WHITE/BLUE/PURPLE/GOLD/RED）、背包预约、账户仓库、阵营卡/自选卡/破限卡、称号、14 种每日任务与每日商店 |
 | `record/` | 对局详情录制（`MatchDetailRecorder`）与本地对局记录索引（`LocalMatchRecordStore`） |
-| `bridge/` | 与 SRE / Core 的隔离桥接：`SkinStateCoordinator`、`InventorySkinApplier`、`SkinEffectRuntime`、`DisguiseIdentityBridge`、`RestAreaStateBridge`（fail-closed 反射探测 Core `MatchRestStateApi`） |
+| `bridge/` | `LotteryQueryBackend` 提供查询实现。`SkinStateCoordinator`、`InventorySkinApplier`、`SkinEffectRuntime`、`DisguiseIdentityBridge`、`RestAreaStateBridge` 负责与 SRE / Core 交互 |
 | `skin/` | 独立皮肤引导（`SkinContentBootstrap` 按扩展 mod ID 字典序注册 + 事务回滚）、`SkinComponents`（`habitrain_lottery:skin` / `skin_custom_sound`）与网络同步（受 `verifyIndependentSkins` 保护） |
 | `network/` | 服务端/双端网络包与分页协议（`LotteryNetwork`、`MailboxPages`、`CrateNetwork`、`MatchRecordNetwork`、`SelfSelectAdminNetwork`、`DailyTaskAdminNetwork`、`DailyShopNetwork`） |
 | `mixin/` & `mixinplugin/` | Mixin 类（纯净受管包）与独立插件包 `mixinplugin/HabiLotteryMixinPlugin` |
@@ -24,7 +25,16 @@
 ### 跨模组调用边界与已退役功能（不可回流）
 
 - **只消费 `habitrain_core` 公开 API**：仅允许引用 `com.habitrain.core.api.*`（**不含 `api.spi`**）；`MatchDetailRecordMixinsTargetTest` 字节码校验 `record` / `client.record` 严禁引用 `com/habitrain/core/{game,config}/`；`RolePoolVisibility` 必须委托 `RoleVisibilityApi.filterVisible`。
+- `RestAreaStateBridge` 直接调用 Core 的 `MatchRestStateApi`。查询出现运行时异常或链接错误时，邮件与用卡按休息中拒绝，铭牌显示先用 `isAvailable()` 判断，接口不可用时按非休息处理。服务端 `DisguiseIdentityBridge` 通过 SRE 的 `AmonPlayerComponent.getDisguiseTarget()` 读取可空的目标 UUID。
 - **已退役功能**：旧金币、抽数、兑换、奖池和抽奖终端已移除，严禁回写或折算绿苹果；上游账户金币本模组加载后只减不增（保留维修模式解锁扣费）；仓库仅展示账户奖励；本模组不内置皮肤内容（全由 `habitrain_lottery_skins` 扩展提供）。
+
+### 开箱与每日商店接口
+
+`HabiLotteryMod.onInitialize()` 只安装一次 `LotteryQueryBackend`。`LotteryPublicQueryAndSkinApi.available()` 只表明后端已注册。服务端查询还需满足 `ApiGuards.isServerThreadAndReady()`，涉及玩家时要求该玩家在当前服务器在线。条件不满足时查询返回空集合或空 `Optional`，后端不跨存档保留玩家对象。
+
+- `getCrateQuotas(crateId)` 按品质返回只读快照，跳过无限额项，保留上限为零的项。已用量包含已产出量与待结算预留量，`allows` 表示还能否再分配一份。`nextRefreshEpochSecond` 按 `LotteryDayClock` 时区计算下一周或下月起点。`getCratePool(crateId)` 返回奖池设置和额外奖励快照。
+- `getDailyBoard(uuid)` 提供绿苹果、角色卡和任务进度。`getDailyOffers(uuid)` 提供商店商品、价格、限购及对局锁定状态，展示依据是文本与奖励类型，当前 `displayIcon` 为 `ItemStack.EMPTY`。
+- `isDailyShopOpen()` 可用于展示。已向玩家报价的购买必须调用 `tryBuyDailyOffer(player, offerId, expectedPrice)`，由 `DailyShopService.buy` 重新核价并返回原状态码（含 `price_changed`）。两参数重载只适合按当前价格即时执行的服务端操作。
 
 ---
 

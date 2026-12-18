@@ -1,20 +1,30 @@
 # `star-rail-express` — API & Extension Contracts Index
 
-> **模块**：`star-rail-express`（Mod ID：`starrailexpress`，短 ID `sre`）· 目录 `mods/star-rail-express` · 版本 `5.0.0` · Maven `org.agmas:star_rail_express:5.0.0`（含 `:dev` classifier）· 许可证 `GPL-3.0-only`
+> **模块**：`star-rail-express`（Mod ID：`starrailexpress`，短 ID `sre`）· 目录 `mods/star-rail-express` · 版本 `5.1.0` · Maven `org.agmas:star_rail_express:5.1.0`（含 `:api` 和 `:dev` classifier）· 许可证 `GPL-3.0-only`
 > **适用范围**：在 L1 本体内或 L2–L4 下游模组中注册/扩展 `SRERole`、`RoleData` / `SparseRoleSlotKey`、`RoleSkill` / `RolePassive`、`SREModifier`、商店、击杀管线事件或兼容旧 4.x 桥接时阅读。
 
 ---
+
+## 5.1.0 契约包
+
+`src/api/java/io/wifi/starrailexpress/contract` 提供战斗与击杀、经济与任务、角色与目标验证、生命周期与回放、客户端展示等事件和服务接口。编译时可用 `modCompileOnly("org.agmas:star_rail_express:5.1.0:api")`。完整角色实现与旧 `api` 包仍随主包和 `:dev` 提供。
+
+- 金额变动走 `mutateBalance`，按来源传 `LedgerCategory`。以实际提交的差额记账。旧 `setBalance` 和 `addToBalance` 仍可调用。
+- 战斗守卫在结算前返回否决，命中统计与回放订阅结算后事件。角色目标先过 `RoleCatalogBridgeSpi`，客户端判断只用于显示。
+- 新槽位读操作使用 `SafeSparseRoleSlotKey.peek` 或 `getOrDefault`，写操作限服务端主线程。现有 `SparseRoleSlotKey` 新增 `peek(Player)`。
+
+SafeSparseRoleSlotKey.forRegistered 仅用于已注册的玩家绑定槽位，没有通用默认实例。查询用 peek，服务器写入用 getOrCreate。PlayerRuleEvents 提供拾取、目标与体力倍率回调。QuestEvents.TASK_FULFILLED 在服务端确认任务完成时触发。GameLifecycleEvents.ALLOW_STOP 在提交自定义胜利信息前检查，直接停局时胜者 ID 为空。
 
 ## 文档导航
 
 | 文档 | 内容摘要 | 何时阅读 |
 | --- | --- | --- |
-| [Role, Modifier, Skill & Compat Contracts](./role-modifier-and-compat-contracts.md) | 角色类继承树与 `TMMRoles`、`RoleData`/`SimpleRoleData`（真实包名 `api.impl`）与 `SparseRoleSlotKey` 读写陷阱、`RoleSkill`/`RolePassive` 与 4.x `OnRoleSkillUse` 兼容桥、HarpyModLoader 词条、击杀 6 步管线、商店 `OnShopRegister.EVENT` 与价格哈希同步、核心事件总表 | 新增角色/技能/词条/商店或修改 L1 公开契约前必读 |
+| [Role, Modifier, Skill & Compat Contracts](./role-modifier-and-compat-contracts.md) | 角色类继承树与 `TMMRoles`、`RoleData`/`SimpleRoleData`（真实包名 `api.impl`）与 `SparseRoleSlotKey` 读写陷阱、`RoleSkill`/`RolePassive` 与 4.x `OnRoleSkillUse` 兼容桥、伪装身份查询、复活语音复位、旧生成配置迁移、HarpyModLoader 词条、击杀 6 步管线、商店 `OnShopRegister.EVENT` 与价格哈希同步、核心事件总表 | 新增角色/技能/词条/商店或修改 L1 公开契约前必读 |
 
 ---
 
 ## 核心红线速览
 
-1. **优先 `RoleData` / `SparseRoleSlotKey`，禁止滥增独立 CCA**：新单职业状态绑定 `role.setRoleData(MyRoleData::new)`（`SimpleRoleData` 在 **`io.wifi.starrailexpress.api.impl.SimpleRoleData`**，非 `api.data`）；只读查询 `SparseRoleSlotKey` 必须用 `getNullable` / `maybePeek`，禁止调用会隐式分配槽位的 `get` / `maybeGet`。
+1. **优先 `RoleData` / `SparseRoleSlotKey`，禁止滥增独立 CCA**：新单职业状态绑定 `role.setRoleData(MyRoleData::new)`（`SimpleRoleData` 在 **`io.wifi.starrailexpress.api.impl.SimpleRoleData`**，非 `api.data`）；只读查询 `SparseRoleSlotKey` 必须用 `peek` / `getNullable` / `maybePeek`，禁止调用会隐式分配槽位的 `get` / `maybeGet`。
 2. **自定义角色商店必须抗 `customEntries.clear()`**：`RoleShopHandler#shopRegister()` 在 `onInitialize` 与 `SERVER_STARTED` 均会执行；下游须覆写 `SRERole#getShopEntries()` 或订阅 `io.wifi.starrailexpress.event.OnShopRegister.EVENT`。
 3. **保护 L2–L4 兼容桥接**：修改或移除公开签名（含团队版保留的 `org.agmas.noellesroles.events.OnRoleSkillUse`）前，必须全工作区检索下游调用并执行 `publishToMavenLocal` 联调验证。

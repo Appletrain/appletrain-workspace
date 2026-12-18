@@ -6,13 +6,11 @@
 
 ## 1. 工具链、混合依赖解析与构建命令
 
-- **坐标与产物**：`maven_group = org.agmas`、`archives_base_name = Paths-Role`、`mod_version = 1.1.0` → 成品主 JAR 为 `build/libs/Paths-Role-1.1.0.jar`（`workspace.manifest.json` 登记坐标为 `org.agmas:pathsrole:1.1.0`；当前仓库无 `.github/workflows/` CI）。
+- **产物**为 `build/libs/Paths-Role-1.1.0.jar`，Maven 坐标为 `org.agmas:Paths-Role:1.1.0`。`.github/workflows/ci.yml` 在构建命途前按层发布 L1、L2、`habi-role-port`、`habitrain-lottery` 和 `train-double-kghua` 到本地 Maven 仓库。
 - **工具链**：Java `21`（`options.release = 21`）、Minecraft `1.21.1`（Official Mojang Mappings）、Fabric Loom `1.17.13`、Fabric Loader `0.18.2`、Fabric API `0.116.13+1.21.1`、CCA `6.1.3`、GeckoLib `4.9.2`（MixinExtras 由 Loader 0.18.2 传递提供）、`org.gradle.jvmargs=-Xmx4G`。
-- **混合依赖解析策略（`build.gradle` `resolveLocalJar` 先查 `libs/` 再回退 `../../shared-libs/`）**：
-  - `star_rail_express`：若 `libs/star_rail_express-5.0.0.jar` 存在则用本地文件，否则走 `mavenLocal()` 的 `implementation("org.agmas:star_rail_express:5.0.0:dev")`；
-  - `habitrain_core`：若 `libs/habitrain_core-2.1.2.jar` 存在则用本地文件，否则走 `mavenLocal()` 的 `modCompileOnly("com.habitrain.core:habitrain_core:2.1.2")`；
-  - 第三方 JAR：`wathe-1.3.2.jar`、`voicechat-fabric-1.21.1-2.6.18.jar` 从顶层 `../../shared-libs/` 解析；
-  - **占位 L3 依赖过渡说明**：`habi_role_port-1.1.0.jar` 与 `western_cowboy-3.5.0.jar` 目前所属仓库尚为 `placeholder`，构建时需存在于 `mods/paths-role/libs/` 或顶层 `shared-libs/`（均被 `.gitignore` 忽略，**严禁提交到 Git**）。
+- **内部依赖**先从 `mavenLocal()` 解析，配置凭据后可回退到 Appletrain GitHub Packages。本地联编先按层执行 `publishToMavenLocal`。
+  - 编译依赖 SRE 5.1.0 的 :api 和过渡签名 :legacy-api、Core 2.2.0 的 :api。运行时加载两个主包。命途不再编译依赖 L3。
+- **第三方文件**由 `resolveLocalJar` 解析 `wathe-1.3.2.jar` 和 `voicechat-fabric-1.21.1-2.6.18.jar`。优先查找 `-PappletrainSharedLibs` 指定的目录（未指定时取 `APPLETRAIN_SHARED_LIBS`），然后依次查找 `libs/` 和 `../../shared-libs/`。本地 JAR 不入库。
 
 ```bash
 cd mods/paths-role
@@ -24,17 +22,19 @@ cd mods/paths-role
 .\gradlew.bat build --no-daemon --no-watch-fs
 ```
 
-- `assemble` 挂载 `copyDistJar`，当工作区顶层 `../../dist` 目录存在时自动复制 `Paths-Role-1.1.0.jar` 到 `dist/`。
+- `assemble` 挂载 `copyDistJar`，将 `Paths-Role-1.1.0.jar` 复制到已有的工作区 `dist/`，否则写入 `build/release/`。可用 `-PappletrainDistDir` 覆盖。
 - `stageTestRuntime`（`Sync`）将测试类与依赖暂存到 `~/.gradle/pathsrole-test-runtime-<pathHash>` 并注入 `-Dpathsrole.projectDir=<projectDir>`。
 
 ---
 
-## 2. 12 项必过审计单测（`gradlew test`）
+## 2. 13 项必过审计单测（`./gradlew test --no-daemon`）
 
 | 测试类 | 用例数 | 校验范围 |
 | --- | :---: | --- |
-| `PathsRoleAuditTest` | **9** | `SkinUrlValidator` SSRF 与超限拦截；**专用服字节码隔离**（扫描全部公共 `.class` 及 Lambda 合成方法零 `net/minecraft/client/*` 引用）；Mixin 配置与资源完整性（含确认 `fabric.mod.json` 无独立 CCA 块）；中英文语言文件合法与玩法对齐；`RoleMethodDispatcherMixin` 签名；`PigEntityMixin` 眼高；`PigPlayerComponent` 客户端 tick 与回退；花花玩偶 42 次彩蛋循环与膨胀挤压数学 |
+| `PathsRoleAuditTest` | **10** | 仗助复活的可选语音重置接口、皮肤 URL 的 SSRF 与响应大小限制、专用服公共字节码隔离（含 Lambda）、无 Mixin 声明与 Access Widener 资源、无独立 CCA 注册、中英文文案、角色分派签名、猪形态眼高与客户端回退、花花玩偶 42 次彩蛋循环及缩放动画 |
 | `SheerHeartModelAuditTest` | **3** | GeckoLib 反序列化加载 `sheer_heart.geo.json`；骨骼树与方块数结构核验；贴图/客户端资源与 `SheerHeartEntityRenderer` 装配核验 |
+
+单独验证仗助复活的语音调用可运行 `./gradlew test --tests '*PathsRoleAuditTest.josukeUsesTheOptionalVoiceResetApiWithoutReflectiveLookup' --no-daemon`。
 
 ---
 

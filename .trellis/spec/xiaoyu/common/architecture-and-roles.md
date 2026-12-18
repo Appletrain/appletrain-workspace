@@ -34,7 +34,7 @@
 | `event` | 事件总线注册（死亡拦截、伤害接管、右键、tick、会话） | `register()` 在 `XiaoyuAddon` 里调一次 |
 | `network` | 14 个 C2S/S2C | 见 §6 |
 | `admin` / `compat` | 装填终端（两阶段账本）、跨模组兼容桥 | `DispatchTerminalAdmin` 有 revision 冲突检测 |
-| `mixin` / `mixin.client` | 16 + 12 个 Mixin | 受管包只放 `@Mixin`/`@Accessor`；插件类 `XiaoyuMixinPlugin` 决定是否加载 |
+| `mixin` / `mixin.client` | 22 个公共 Mixin + 14 个客户端 Mixin | `XiaoyuMixinPlugin` 仅在可选语音接口可用时加载 `VoiceIsolationMixin` |
 
 ---
 

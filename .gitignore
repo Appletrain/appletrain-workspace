@@ -29,3 +29,4 @@ Thumbs.db
 
 # Local MCP edit snapshots/trash (e.g., GemLatch)
 .mcp-trash/
+dist-baseline-phase0/

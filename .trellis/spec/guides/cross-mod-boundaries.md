@@ -1,27 +1,27 @@
 # Cross-Mod Boundaries（跨模组依赖链与隔离铁律）
 
-> `Appletrain` 的 15 个模组按 **L1 → L2 → L3 → L4** 构成严格单向有向无环图（DAG）。严禁循环依赖、越层引用实现包或跨端静态状态污染。
+> `Appletrain` 的 19 个模组按 **L1 → L2 → L3 → L4** 构成严格单向有向无环图（DAG）。严禁循环依赖、越层引用实现包或跨端静态状态污染。
 
 ---
 
 ## 1. 四层依赖拓扑（Scheme A: Maven）
 
 ```text
-L1  star-rail-express (starrailexpress, org.agmas:star_rail_express:5.0.0)
-     ├─ 发布重映射主 JAR + `:dev` (named 映射) classifier + sourcesJar
+L1  star-rail-express (starrailexpress, org.agmas:star_rail_express:5.1.0)
+     ├─ 发布重映射主 JAR + `:api` + `:dev` (named 映射) classifier + sourcesJar
      ├─ 聚合 SRE / HarpyModLoader / NoellesRoles / StupidExpress / Exmo / WatheBlocker
      │
      ▼
-L2  habitrain-core (habitrain_core, com.habitrain.core:habitrain_core:2.1.2)
+L2  habitrain-core (habitrain_core, com.habitrain.core:habitrain_core:2.2.0)
      ├─ 公开 API 2.5（17 项能力键）/ Role Extension API 2.0
      ├─ 消费 SRE `:dev` classifier（implementation）
      │
      ▼
-L3  habitrain-lottery (habitrain_lottery, com.habitrain.lottery:habitrain_lottery:1.2.1)
+L3  habitrain-lottery (habitrain_lottery, com.habitrain.lottery:habitrain_lottery:1.3.0)
      ├─ 消费 SRE 主 JAR + habitrain_core 2.1.2（仅 com.habitrain.core.api.*，不含 api.spi）
      ├─ 对外提供 skin_api v3 / skin_effects v1 / player_api v2 / daily_api v2
     habi-role-port (habi_role_port, com.habi.roleport:habi_role_port:1.1.0)
-    train-double-kghua [sync-only, pending Scheme A] (western_cowboy, 3.5.2)
+    train-double-kghua (com.kghua.doubletrain:western_cowboy:3.5.2) ← habitrain-lottery
      │
      ▼
 L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.1.0)
@@ -31,12 +31,30 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
      ├─ 软依赖 habitrain_core (>=2.1.0, HabiCoreTargetGuardCompat)、habi_role_port、western_cowboy、voicechat、skinlayers3d
     tulpa-addon (tulpaaddon, org.agmas:TulpaAddon:1.0.0 / TulpaAddon-1.0.0.jar)
      ├─ 强依赖 SRE (>=5.0.0, `:dev` Maven) + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
-    pifu-mod / qihai / xiaoyu / vanilla-override / fengliang [active, L4 leaf] · cheese-role-pack / bing [sync-only, pending Scheme A]
+    pifu-mod / qihai / xiaoyu / vanilla-override / fengliang / cheese-role-pack / bing
+    wofen / projektred / legion / morpheus
 ```
 
 依赖解析优先级统一为：**`mavenLocal()` 优先，回退至 `Appletrain` GitHub Packages**；第三方外部 JAR 统一走顶层 `shared-libs/`。
 
 ---
+
+### Phase 0 跨仓兼容
+
+- L1 提供 `noellesroles`、`stupid_express`、`starrailexpress_coin_api` 别名。风凉的模组 ID、组件和自有资源使用 `fengliang`。旧出生配置通过 `starrailexpress:legacy_spawn_ids` 迁移 12 个角色和 3 个词条，保留 L1 原生 ID。L1 和风凉同批升级和回退。
+- 命途调用 L1 的 `TrainVoicePlugin.resetPlayerVoiceState(ServerPlayer)`。牛仔通过 Lottery 的 `LotteryPublicQueryAndSkinApi` 获取箱子、配额、每日任务与商店快照，提交购买时仍由服务端校验报价。衣柜动作通过客户端工厂注册。更新这些仓时先重新发布同版本上游，再构建使用新方法的附属包。
+
+### Phase 1 兼容边界
+
+- 运行时同步升级或回退 SRE 5.1.0 和 Core 2.2.0。17 个旧附属包继续使用既有成品与编译坐标。SRE 网络协议标记仍为 5.0.0。
+- 两仓 `src/api/java` 独立编译，主 JAR 含同一套类。`:api` 只供 Loom `modCompileOnly`，清单保留 `Fabric-Loom-Remap: true`。不要另装接口包。SRE 旧版角色类、组件和具体实现仍从完整依赖获取。
+- 改动结算须保留 `GameUtils.finalizeGame` 中 `RoleMethodDispatcher.onEndGame` 先于 `MatchRecordService.recordFinishedMatch` 的直接调用。Lottery 在角色重置前冻结账本，由战绩存储提供者补齐玩家摘要。参见 [Phase 1 验收](../../../docs/phase1/verification.md)。
+
+### Phase 2 兼容边界
+
+- SRE 5.1.0 与 Core 2.2.0 保持原坐标，第三步增加了运行时入口。按拓扑顺序发布本地 Maven，更新下游 Loom 缓存后再构建。部署时核对整组制品校验值。
+- Lottery 1.3.0 的皮肤 API 和客户端渲染管线由两个皮肤包共用。升级和回退均保持 Lottery、habitrain-skins 与 pifu-mod 同批，复核调用新接口的牛仔仓。
+- SRE、Lottery 的 :legacy-api 是迁移期旧签名，供 modCompileOnly 使用。运行时加载完整模组，禁止分发签名包。新增扩展点写入 :api。
 
 ## 2. 跨层强约束
 

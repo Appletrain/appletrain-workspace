@@ -2,7 +2,7 @@
 
 > **模块**：`qihai`（Mod ID：`qihai`）· 目录 `mods/qihai` · 版本 `2.3`（固定发布产物 `qihai3.4.1.jar`）· 许可证 `GPL-3.0-only`
 > **仓库**：`Appletrain/Train-Military-Technology-Invasion-DLC`（`main`）
-> **上游依赖**：`star-rail-express` `5.0.0`（Scheme A `:dev` classifier）、`habitrain-core` `2.1.2`（Role Extension API `2.0` + `SkillTargetGuardApi`）、`shared-libs/`（`wathe`、`sre-lib`、`ratatouille`、`voicechat`）
+> **上游依赖**：`star-rail-express` `5.1.0`（编译使用 :api 与过渡 :legacy-api）、`habitrain-core` `2.2.0`（Role Extension API `2.0` + `SkillTargetGuardApi`）、`shared-libs/`（`wathe`、`sre-lib`、`ratatouille`、`voicechat`）
 
 ---
 
@@ -17,7 +17,8 @@
 - **11 个角色与机制归属**：
   - 安德森体系：`anderson_employee`（`EggRole`，中立独立胜）、`anderson_lurking_disguise_robot`、AR 猎鹰五职业（`ar_falcon_{assault,deadshot,thunder,blitz,recon}`）
   - 其他中立/杀手：`goc_agent`、`eleven_merchant`、`last_hope`（由「最后的希望？」修饰符复活登场）、`older_trapper`（杀手，覆写 `SRERole#getShopEntries()` 复用默认刀店）
-- **Habitrain Core 2.1.2 原生能力对接**：
+- **Habitrain Core 2.2.0 原生能力对接**：
+  - 最后的希望通过 GameLifecycleEvents.ALLOW_STOP 审核直接停局及自定义胜者，常规结算仍通过 AllowGameEnd 判断希望时刻。
   - **禁止自选卡**：`anderson_employee` 与 `last_hope` 通过 `RoleCompatibilityProfile.builder().canBeSelfSelected(false)` 原生拦截（替代旧版侵入 `RoleForceServiceImpl` 的私有 Mixin，且自动在抽奖自选卡 UI 中隐藏）。
   - **技能目标免疫**：`LastHopeSkillImmunityHandler` 通过 `SkillTargetGuardApi.registerServerGuard(...)` 接入核心统一守卫（替代 11 个重复服务端目标拦截 Mixin，自动继承核心 `8e97218` 非定向技能防误吞修复）。
   - **稀疏组件读写边界**：`AndersonSpectatorIdentityRestrict#clearAndersonPenalties` 使用 `ModComponents.DEATH_PENALTY.getNullable(spectator)` 只读判空，避免为无惩罚旁观者隐式分配稀疏槽位。
@@ -26,15 +27,11 @@
 
 ## 2. Mixin 与构建交付红线
 
-- **服务端/公共 Mixin（`qihai.mixins.json` `mixins[]`，20 项，`required: true`）**：
+- 公共配置 qihai.mixins.json 只保留 PlayerListTrainingDummyMixin，负责假人初始位置和跳过存档。
   - 严禁针对 `com.habitrain.core.*` 私有实现类写 Mixin（由 `QihaiAdaptationAuditTest` 守卫）。
-  - `AdminPanelPrebookForceMixin` 仅注入 `SREMurderGameMode#assignRole`（SRE 5.0.0 已移除 `SREHideAndSeekGameMode`）。
+  - SREMurderGameMode.registerBeforeAssignment 在分配前接入管理员预约，RoleForceApi.applyReservation 只处理已授权的预约。失败时保留预约。
   - 角色池过滤（`AdminPanelPrebookHandler`、`RandomInnocentCivilianPicker`、`AndersonEmployeeSpawnHandler`）以 `!role.isOtherModeRole()` 为准（SRE 5.0.0 已移除 `RepairRole`）。
-- **产物与 `stripModDepends` 约定**：
-  - 不擅自修改 `gradle.properties` 中的 `mod_version`（当前 `2.3`）与 `remapJar` 固定产物名 `qihai3.4.1.jar`。
-  - `stripModDepends` 清除最终 JAR 内 `fabric.mod.json` 的 `depends`/`suggests`/`recommends`/`breaks`/`conflicts`，`copyReleaseJar` 在其后将最终成品复制到工作区 `dist/`。
-- **验收命令**（在 `mods/qihai` 目录执行）：
-  ```bash
-  ./gradlew build publishToMavenLocal --no-daemon
-  ```
-  - 自动化守卫：`io.qihai.QihaiAdaptationAuditTest`（校验全部 Mixin 目标类与字节码注入点、无 `habitrain_core` 私有 Mixin、生产 JAR 去 `depends` / 无 `com/habitrain` 桩残留 / 无明文 Mojang Mixin 描述符、专用服公共字节码零客户端类泄漏、三语 JSON 完整）。
+- **训练假人**通过 `src/main/resources/qihai.accesswidener` 开放 `Connection.channel` 与 `ServerCommonPacketListenerImpl.connection`。修改 `DummyClientConnection`、`DummyPlayPacketListener` 或 `TrainingDummyFakePlayer` 时同步检查这两项字段映射。
+- **发布 JAR 保留依赖声明**。Fabric Loader 读取 `fabric.mod.json` 的 `depends`，其中包括 `fabricloader >=0.18.2`、`minecraft ~1.21.1`、`java >=21`、`fabric-api *`、`starrailexpress >=5.1.0`、`habitrain_core >=2.2.0`。已移除 `stripModDepends`。
+- **交付**时保留 `mod_version=2.3` 与固定文件名 `qihai3.4.1.jar`。`assemble` 通过 `copyReleaseJar` 直接复制 `remapJar` 产物，优先使用 `-PappletrainDistDir` 指定的目录，默认写入已有的工作区 `dist/`，否则写入 `build/release/`。
+- 在 `mods/qihai` 执行 `./gradlew clean build --no-daemon`。`test` 依赖 `stageTestRuntime` 和 `remapJar`，共 5 个测试类、21 项用例。`QihaiAdaptationAuditTest#releaseJarDeclaresRequiredDependsEnforcesMixinPackagePurityAndRemapsDescriptors` 检查发布包的六项依赖、Access Widener 文件、Mixin 包内容与描述符重映射，并拒绝残留的 `com/habitrain/` 桩。

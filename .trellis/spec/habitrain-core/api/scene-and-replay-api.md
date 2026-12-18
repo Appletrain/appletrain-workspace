@@ -1,6 +1,6 @@
 # Scene, Match & Replay Public API (`habitrain-core`)
 
-> 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/api/scene/**`、`api/match/**`、`api/client/{scene,replay}/**`、`src/test/java/com/habitrain/core/api/scene/{SceneInstanceSpecTest,asset/SceneReadBudgetTest}.java`、`src/test/java/com/habitrain/core/api/match/MatchEventsIsolationTest.java`、`src/test/java/com/habitrain/core/api/CoreApi24RollbackAndOwnershipTest.java`。
+> 源码与测试依据：`mods/habitrain-core/src/api/java/com/habitrain/core/api/scene/**`、`api/match/**`、`api/client/{scene,replay}/**`、`src/test/java/com/habitrain/core/api/scene/{SceneInstanceSpecTest,asset/SceneReadBudgetTest}.java`、`src/test/java/com/habitrain/core/api/match/MatchEventsIsolationTest.java`、`src/test/java/com/habitrain/core/api/CoreApi24RollbackAndOwnershipTest.java`。
 
 ---
 

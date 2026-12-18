@@ -1,12 +1,12 @@
 # Public API Contracts (`habitrain-core`)
 
-> 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/api/CoreApi.java`、`api/spi/*`、`internal/{CoreLifecycleScope,CoreSpiRegistrar,FailurePolicy}.java`、`src/test/java/com/habitrain/core/api/{ApiLayerDependencyGuardTest,VersionConstantsConsistencyTest,CoreApi24RollbackAndOwnershipTest,GameModeRegistryTest,TaskLifecycleTest,ItemGrantOwnershipTest,ApiValueObjectTest}.java`、`api/spi/CoreSpiWiringTest.java`。
+> 源码与测试依据：`mods/habitrain-core/src/api/java/com/habitrain/core/api/CoreApi.java`、`api/spi/*`、`internal/{CoreLifecycleScope,CoreSpiRegistrar,FailurePolicy}.java`、`src/test/java/com/habitrain/core/api/{ApiLayerDependencyGuardTest,VersionConstantsConsistencyTest,CoreApi24RollbackAndOwnershipTest,GameModeRegistryTest,TaskLifecycleTest,ItemGrantOwnershipTest,ApiValueObjectTest}.java`、`api/spi/CoreSpiWiringTest.java`。
 
 ---
 
 ## 1. 公开边界分层
 
-仅以下子包对外部模组提供公开兼容承诺（共 247 个源文件，含内部 `api.spi` 18 个）：
+仅以下子包对外部模组提供公开兼容承诺（共 257 个源文件，含内部 `api.spi` 19 个）：
 
 | 子包 | 职责 | 典型公开入口 |
 | --- | --- | --- |
@@ -14,8 +14,16 @@
 | `com.habitrain.core.api.role.v2` | 完整角色扩展 API v2（详见 [role-extension-api-v2.md](./role-extension-api-v2.md)） | `RoleExtensionApi`、`RoleCatalogApi`、`RoleVisibilityApi`、`RoleChangeApi`、`RoleForceApi`、`RoleDiagnostics`、`RoleAssignmentProtectionApi`、`SkillTargetGuardApi`、`C2SValidationGuards` 及 `definition`/`behavior`/`state`/`action`/`capability`/`book`/`patch`/`skill`/`client` 子包 |
 | `com.habitrain.core.api.scene` | 移动场景 v2/v3 门面、上限常量、值对象、资产编解码与适配器（详见 [scene-and-replay-api.md](./scene-and-replay-api.md)） | `SceneApi`、`SceneMotionApi`、`SceneLimits`、`api.scene.{asset,model,client,compat}.*` |
 | `com.habitrain.core.api.match` | 对局阶段、结算事件、回滚事件与回放记录契约 | `MatchPhase`、`MatchStateApi`、`MatchEvents`、`MatchRollbackEvents`、`MatchSettlement`、`api.match.replay.*` |
+| `com.habitrain.core.api.item` | 物品绑定、临时绑定和转移限制 | `BoundItemApi` |
+| `com.habitrain.core.api.network` | 限速、对局和训练区、已加载方块与距离校验 | `GuardedC2SRegistrar`、`C2SPolicy` |
 | `com.habitrain.core.api.menu` | 服务端 ModMenu 门控查询 | `MenuGateApi` |
 | `com.habitrain.core.api.client` | 物理客户端专用公开查询与菜单/回放/场景桥接 | `api.client.menu.{MenuGateClientApi,InventoryMenuClientApi}`、`api.client.scene.compat.*`、`api.client.replay.MatchReplayClientApi` |
+
+### 2.2.0 扩展约定
+
+- `BoundItemApi` 在 Core 注册后使用。临时绑定在服务端主线程以主世界游戏刻计时，同一物品多次绑定仅延长有效期，永久绑定优先。服务端统一控制丢弃、容器、收纳袋与偷取。
+- 注册 C2S 先声明载荷编解码器，再用 `GuardedC2SRegistrar.register`。每个通道指定每秒速率与 `REQUIRE_ALIVE_IN_MATCH` 或 `ALLOW_IN_PLAY_ZONE`。方块操作必须同时提供坐标提取器和正的距离平方，非空间操作填 0。接收器仍需检查物品、角色、所有权和具体技能条件。
+- `RoleInventoryPanelSpec.Registry` 提供头像选择与操作栏。`ClientInputLockApi` 汇总输入限制。`ClientSessionLifecycle` 分发连接初始化、局末、断连、回放进入与退出。异步任务校验连接代次，单机客户端清理须避开服务端状态。
 
 ### 明确非公开区域（禁止下游依赖）
 
@@ -26,7 +34,7 @@
 
 ## 2. `CoreApi` 版本与 17 项能力探测契约
 
-来源：`src/main/java/com/habitrain/core/api/CoreApi.java`，由 `VersionConstantsConsistencyTest` 与 `CoreApi24RollbackAndOwnershipTest` 强守卫：
+来源：`src/api/java/com/habitrain/core/api/CoreApi.java`，由 `VersionConstantsConsistencyTest` 与 `CoreApi24RollbackAndOwnershipTest` 强守卫：
 
 - **三版本严格分离**：
   - `CoreApi.API_VERSION = "2.5"`（`major.minor`）：仅同大版本发生向后兼容语义能力新增时递增；必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:api_version`。
@@ -46,7 +54,7 @@
     - `scene.instances` → `CoreSpi.isSceneInstancesInstalled()`
     - `effect.ownership`（2.4 新增）→ `CoreSpi.isEffectOwnershipInstalled()`
 - **安全敏感能力须直读探针**：`menu.gate`、`match.rest` 等安全门禁不应只在启动期查一次 `supports(...)`，须每次判定读取装配状态，未装配/异常按 fail-closed 处理。
-- > **仓内文档漂移提示**：`mods/habitrain-core/docs/API参考手册.md` 与 `docs/角色扩展API-v2使用教程.md` 页头仍写 API `2.3` / SRE `4.3.0`，一切以 `CoreApi.java`、`fabric.mod.json` 与 `VersionConstantsConsistencyTest` 为准（API `2.5` / Role API `2.0` / SRE `5.0.0`）。
+- > **仓内文档漂移提示**：`mods/habitrain-core/docs/API参考手册.md` 与 `docs/角色扩展API-v2使用教程.md` 页头仍写 API `2.3` / SRE `4.3.0`，一切以 `CoreApi.java`、`fabric.mod.json` 与 `VersionConstantsConsistencyTest` 为准（API `2.5` / Role API `2.0` / SRE `5.1.0`）。
 
 ---
 

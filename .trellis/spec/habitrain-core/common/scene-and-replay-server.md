@@ -32,6 +32,7 @@
 ## 2. 对局回放录制、归档与 `HBRC v1` 热冷分层外传
 
 ### 2.1 服务端录制与预算红线（`game/sre/replay/`）
+- **原生录制入口**　`ReplayTelemetry.register()` 订阅 `ReplayTelemetryEvents`、`WeaponCombatEvents` 和 `ProjectileImpactEvents`，将已确认的技能、武器和投射物事件交给现有录制链。`MatchRecordStorageSpi.BEFORE_STORE` 优先返回本局录制 ID，缺少录制时记录未录制状态并保留上游回退 ID。地图写入、原版声音包和冷传端口仍有独立的 Mixin，见[现存清单](./mixins-and-sre-compat.md)。
 - **`MatchReplayRecorder`**：
   - 仅录制 `SREGameModes.MURDER` 局（排除维修员与 `DISCOVERY_CIVILIAN`）；采集轨迹、无人机、事件、区间、方块差分、实体与技能事件。
   - **公开时间线不变量**：仅镜像 `!event.hidden()` 的上游 `ReplayTimelineEvent`，且**绝不**镜像 `PLAYER_KILL` 尝试事件。

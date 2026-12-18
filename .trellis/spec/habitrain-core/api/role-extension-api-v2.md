@@ -1,6 +1,6 @@
 # Role Extension API v2 Contracts (`habitrain-core`)
 
-> 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/api/role/v2/**`、`role/extension/{ProviderRegistrationTransaction,RoleExtensionRegistry}.java`、`src/test/java/com/habitrain/core/api/role/v2/{ProviderRegistrationTransactionTest,RoleExtensionModifyReplaceAliasTest,G10SnapshotContractTest,RoleActionApiTest,RoleStateApiTest,RoleChangeApiTest,RoleWireDeclarationLimitTest,V2Overhaul210Test}.java`。
+> 源码与测试依据：`mods/habitrain-core/src/api/java/com/habitrain/core/api/role/v2/**`、`role/extension/{ProviderRegistrationTransaction,RoleExtensionRegistry}.java`、`src/test/java/com/habitrain/core/api/role/v2/{ProviderRegistrationTransactionTest,RoleExtensionModifyReplaceAliasTest,G10SnapshotContractTest,RoleActionApiTest,RoleStateApiTest,RoleChangeApiTest,RoleWireDeclarationLimitTest,V2Overhaul210Test}.java`。
 
 ---
 

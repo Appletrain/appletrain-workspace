@@ -26,13 +26,17 @@
 
 ---
 
-## 3. 客户端皮肤扩展、3D 回放与 7 个客户端 Mixin
+## 3. 客户端皮肤扩展、3D 回放与 5 个客户端 Mixin
 
 - **皮肤扩展协作**：
   - `SkinPreviewContext` 隔离衣柜/面板预览与真实世界持握（防预览误触发拔枪/射击动画）；
   - `SkinSoundPreferences` 同步按「射手 × 皮肤」保存的枪声开关；
   - 衣柜按 `SkinQuality`（`WHITE`/`BLUE`/`PURPLE`/`GOLD`/`RED`）排序着色并显示 `SkinCardText`。
+  - 扩展在客户端初始化时调用 `LotteryPublicQueryAndSkinApi.registerWardrobeActionWidget`，根据 `WardrobePreviewContext` 的 `selectedSkinId`（`habitrain_lottery:<type>/<id>`）、`panelRightX`、`panelBottomY` 返回可选控件。无匹配时返回 `Optional.empty()`。选项变化或界面重建时衣柜移除旧控件，音效按钮优先，其余按注册顺序取首个匹配控件。牛仔的动作开关仅匹配 `habitrain_lottery:knife/yiyi_blade`，显示状态以服务端确认为准。
+  - `pifu` 使用 `SkinPreviewContext.currentFor(entity)` 识别预览，使用 `DisguiseIdentityBridge.Client.resolve(entity)` 解析展示身份，不读取衣柜私有字段。
 - **3D 对局记录回放**：`MatchRecordClient` / `MatchReplayTableBridge` 仅通过 Core 公开的 `MatchReplayClientApi` 接入 3D 回放与附近展板同步，严禁越层调用 Core 内部回放类。
-- **7 个客户端 Mixin（`habitrain_lottery.client.mixins.json`，`required: false`）**：
-  - `MapIntroduceEmptyMixin`（`MapIntroduceScreen`）、`ClientPlayerTitlePrefixMixin`（`Player`）、`BackpackScreenMixin`（`Minecraft`）、`LoginCalendarBlockClientMixin`（`LevelChunk`）、`IndependentSkinRendererMixin`（`ItemRenderer`）、`WarehouseHoldKeyMixin`（`Minecraft`）、`MatchRecordsScreenMixin`（`MatchRecordsScreen`）。
+- **5 个客户端 Mixin（`habitrain_lottery.client.mixins.json`，`required: false`）**：
+  - `LoginCalendarBlockClientMixin`（LevelChunk）、`IndependentSkinRendererMixin`（ItemRenderer）、`WarehouseHoldKeyMixin`（Minecraft）、`SkinHandRendererMixin`（ItemInHandRenderer）、`SkinModelLookupMixin`（ModelManager）。
+  - 物品、手持、模型、头饰与背饰通过 `CustomSkinRenderPipeline` 分发。用 `type/id` 注册武器，衣柜绘制结束后清除预览上下文。两个皮肤仓随 Lottery 升级和回退。
+  - 称号、地图介绍、背包与战绩界面接入 SRE 原生扩展点。
 - **UI 与分页协议**：编辑冲突拒绝静默覆盖（`Esc`/取消放弃草稿）；邮箱、称号管理与大库存分片同步修改字段时双端必须同步升级；开箱轮盘停住前最后一秒及主动跳过算成功，此前被打断或断线退回箱子和钥匙。

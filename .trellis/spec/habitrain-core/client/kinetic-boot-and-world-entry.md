@@ -1,6 +1,6 @@
 # Kinetic Boot UI, World Entry & Loading Performance (`habitrain-core`)
 
-> 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/client/title/**`、`client/loading/**`、`client/mixin/{StarRailLoadingOverlay,StarRailExpressTitleScreen,ScreenPanorama,TrainLoadingScreen,SREReceivingLevelScreen,WorldEntry*,LoadingEventLoop,WorldOpenFlows,TextureAtlasUpload,SimpleReloadInstance,SoundEnginePrewarm,SoundManagerAccessor,MusicManager,BootSoundSuppress}Mixin.java`、`src/test/java/com/habitrain/core/client/title/Habi{BootUiLogic,LoadingPerfStage1,LoadingStage2,WorldEntry}Test.java`。
+> 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/client/title/**`、`client/loading/**`、`client/mixin/{VanillaLoadingOverlay,StarRailExpressTitleScreen,ScreenPanorama,VanillaLevelLoadingScreen,VanillaReceivingLevelScreen,WorldEntry*,LoadingEventLoop,WorldOpenFlows,TextureAtlasUpload,SimpleReloadInstance,SoundEnginePrewarm,MusicManager,BootSoundSuppress}Mixin.java`、`src/test/java/com/habitrain/core/client/title/Habi{BootUiLogic,LoadingPerfStage1,LoadingStage2,WorldEntry}Test.java`。
 
 ---
 
@@ -26,7 +26,7 @@
 ### 2.2 双套图集异步烘焙、24-bit 深度裁剪与 5-stem / 独立深缓冲音频
 - **`HabiKineticAtlas`（2x DPI 矢量与字体图集）** & **`HabiTunnelAtlas`（32 张进服三幕图集）**：后台守护线程烘焙为原生字节序 RGBA，渲染线程按时间预算渐进 `_texSubImage2D` 上传并在上传后置空 CPU 缓冲；`dispose()` 递增 `generation` 取消在途 Future、关闭 GL 纹理并释放 `sharedUploadScratch`。
 - **`HabiKineticGfx`（虚拟 `1920x1080` 合批渲染器）**：使用 **24-bit 深度缓冲**做多边形/星形裁剪（而非 Stencil），保证 Vanilla/Sodium/Iris 通用；`beginFrame()`/`endFrame()` 必须在 `try/finally` 配对恢复 GL 状态。
-- **`HabiBootAudioEngine`（48kHz 立体声 5-stem 混音 + OpenAL Keepalive）**：声源走 `SoundSource.MASTER` 绕开 SRE 对 `MUSIC` 的静音锁；`prewarmSoundEngine()` 配合 `SoundEnginePrewarmMixin` 在首次重载无缝保活；`habitrain-openal-keepalive` 每 35ms 泵送防欠载。
+- **`HabiBootAudioEngine`（48kHz 立体声 5-stem 混音 + OpenAL Keepalive）**：声源走 `SoundSource.MASTER` 绕开 SRE 对 `MUSIC` 的静音锁；通过 `habitrain_core.accesswidener` 读取 `SoundManager.soundEngine`，`prewarmSoundEngine()` 配合 `SoundEnginePrewarmMixin` 在首次重载无缝保活；`habitrain-openal-keepalive` 每 35ms 泵送防欠载。
 - **`HabiTunnelOpenAlPlayer`（进服独立深缓冲 OpenAL 后端）**：直接分配原生 OpenAL 声源与 **28 × 128ms = 3.584s** 硬件队列 + 高优后台线程每 20ms 续填，彻底免疫 `SoundEngine#stopAll()` 打断及进世界 GC/编译卡顿；按 `AL_SAMPLE_OFFSET` 频谱延迟线锁相驱动 14 段 EQ；`SoundEnginePrewarmMixin` 在 `destroy()`/`emergencyShutdown()` 前同步释放并随 `loadLibrary()` 重建。
 
 ---
@@ -46,10 +46,10 @@
 
 ---
 
-## 4. Stage 1/2/3 加载流畅度调度与 16 个关联 Mixin 护栏
+## 4. Stage 1/2/3 加载流畅度调度与 17 个关联 Mixin 护栏
 
 - **`HabiLoadingFramePumper`（100% 单线程 OpenGL / Sodium / Iris / Ixeris 安全）**：
   - `gameRendererRenderDepth` 必须使用 **`int` 深度计数**（禁止改为 `boolean`）+ `inFramePump` 禁重入标志。
-  - 五项优化：6ms 事件循环时间片（`LoadingEventLoopMixin`）、加载期追赶 tick 封顶为 1（`WorldEntryMinecraftMixin`）、异步卸载 `WorldLoader.load` + 64Hz 泵帧（`WorldOpenFlowsMixin`）、启动期图集/着色器中段泵帧（限定 `mc.level == null`，`TextureAtlasUploadMixin` 必在 `finally` 恢复 `GL_TEXTURE0` 与 `atlasTexId`）、消除 `doWorldLoad` 空转与 VSync 双重休眠。
-- **16 个关联 Mixin**（均在 `habitrain_core.client.mixins.json` 中 `required: true`）：`StarRailLoadingOverlay`、`StarRailExpressTitleScreen`、`ScreenPanorama`、`SimpleReloadInstance`、`TrainLoadingScreen`、`SREReceivingLevelScreen`、`WorldEntry{ConnectScreen,ProgressScreen,Minecraft,GameRenderer,Gui}`、`LoadingEventLoop`、`WorldOpenFlows`、`TextureAtlasUpload`、`SoundEnginePrewarm`+`SoundManagerAccessor`、`MusicManager`、`BootSoundSuppress`。
+  - 五项优化：6ms 事件循环时间片（`LoadingEventLoopMixin`）、加载期追赶 tick 封顶为 1（`CoreClientInputAndScreenAdapterMixin`）、异步卸载 `WorldLoader.load` + 64Hz 泵帧（`WorldOpenFlowsMixin`）、启动期图集/着色器中段泵帧（限定 `mc.level == null`，`TextureAtlasUploadMixin` 必在 `finally` 恢复 `GL_TEXTURE0` 与 `atlasTexId`）、消除 `doWorldLoad` 空转与 VSync 双重休眠。
+- **17 个关联 Mixin**（均在 `habitrain_core.client.mixins.json` 中 `required: true`）：`VanillaLoadingOverlay`、`StarRailExpressTitleScreen`、`ScreenPanorama`、`SimpleReloadInstance`、`VanillaLevelLoadingScreen`、`VanillaReceivingLevelScreen`、`WorldEntry{ConnectScreen,ProgressScreen,GameRenderer,Gui}`、`CoreClientInputAndScreenAdapter`、`LoadingEventLoop`、`WorldOpenFlows`、`TextureAtlasUpload`、`SoundEnginePrewarm`、`MusicManager`、`BootSoundSuppress`。
 - **必过回归测试**：`HabiBootUiLogicTest`、`HabiLoadingPerfStage1Test`、`HabiLoadingStage2Test`、`HabiWorldEntryTest`。

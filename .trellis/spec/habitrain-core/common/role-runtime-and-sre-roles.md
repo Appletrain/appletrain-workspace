@@ -9,6 +9,8 @@
 核心管线：**`extension`（事务注册/基线/覆盖）→ `snapshot`（编译与 4 槽切换）→ `catalog`（有效目录查询）→ `behavior` / `action` / `capability` / `state` / `change` / `config` / `diag` / `force` / `legacy` / `book`**。
 
 ### 1.1 可逆覆盖与延迟关系链接（`role/extension/`）
+- `RoleExtensionServiceImpl.install()` 将现有 `RoleExtensionApi.instance()` 安装为 SRE 的 `RoleCatalogBridgeSpi` 桥。其 `SreRoleCatalog` 实现接管名称、长短描述、初始道具、商店、皮肤、可见池与分配查询。按当前角色实例读取覆盖，避免把同一 ID 的旧对象和替换对象混为一谈。初始道具返回 `null` 会沿用上游默认值，空列表表示明确清空。
+- 安装前的 `TMMRoles.ROLES` 登记到 `LegacyRoleScan`，来源标为 `pre-bootstrap`。后续从 `onLegacyRoleRegisterAttempt` 捕获来源，保留旧附属包的直接注册入口。
 - `RoleBaselineStore` 按对象身份只捕获一次上游 `SRERole` 原始基线。
 - `RoleRuntimeOverlayApplier` 的 `relationResolver` 在 `onInitialize()` 绑定；**`freeze()` 与编译 `pending` 快照期间绝不改写关系图**，仅在 `activate(snapshot)` 时执行：`restoreAll()` → `captureRelationGraphForSnapshot` → `linkActiveRelations()` → 逐角色 `materialize()` → `SreRoleRefreshService.refreshServer`。
 - `compileReplacements` 通过 `replacementCompileCache` 保持替换角色对象同一性。
@@ -49,6 +51,8 @@
   - 杀手方中立（1）：`drone_operator`（`KILLER_INSTINCT`，无人机终端与电池，`DroneOperatorService`）。
 - **7 个七宗罪**（全连接双向互斥 `wireOpposingClique`）：
   - 杀手：`sin_envy`；杀手方中立：`sin_wrath`；好人：`sin_gluttony`；独立中立：`sin_pride`、`sin_greed`（`GreedPouchItem`）、`sin_lust`（`LustPolicy.MIN_PLAYERS`）、`sin_sloth`（嗜睡 30s）。
+  - 贪婪收纳和收藏计数共用 `GreedPouchItem.canStore`。记者便签的文字保存在玩家的 `SREPlayerNoteComponent` 中，普通便签（`trainmurdermystery:note`、`wathe:note`）无需盗窃标记即可入袋。尊名便签和巨大便签也继承 `NoteItem`，不适用此例外。
+- `MatchLifecycleHooks` 通过 `SETTLEMENT_ORDER` 把色欲排在其他玩家之后，`AFTER_WIN_STATS` 先应用待处理的胜负补判，再通知 `MatchEventBridge`。`PENALTY_HANDLED`、`PENALTY_CLEARED` 和 `AFTER_REVIVE` 分别衔接色欲死亡惩罚、管理员清除和复活逻辑。
 - **四大硬约束**：
   1. 11 个带 CCA `componentKey` 的角色必须调用 `disableUpstreamAutoReset`（`setAutoReset(false)`，`CoreRoleAutoResetRegressionTest` 守卫），防止上游 `RoleMethodDispatcher.onInit` 与 v2 `onAssigned` 双重 `init()`。
   2. `SevenSinsMutex`（挂 `OnGamePlayerRolesConfirm`）：每局最多 1 名七宗罪（强指角色优先，尊重 `RoleAssignmentProtectionApi`）；降级替换 `fallbackNonSin` 从 v2 `RoleCatalogConsumer.visiblePool()` 选同阵营非七宗罪角色，**严禁**回退 `TMMRoles.LOOSE_END`。
@@ -68,7 +72,7 @@
 ### 3.1 模式桥接与维修模式（`game/sre/mode/`）
 - Core 注册 `habitrain_core:sre:murder`（`SREMurderMode`）；已退役 `BlackoutMode` 不存在于打包产物中（`RemovedModePackagingTest` 守卫）。
 - `SREOriginalModeBridge` 封装的代理模式必须继承 `AbstractGameMode`，严禁继承 `SREGameModeBase`（防重复注册任务镜像与语音钩子）。
-- `RepairModeManager`：OP2 创造模式地图维护；通过 `PlayerParticipationFilter.registerExclusion` 排除对局参与、锁定地图离开投票池，并将待恢复背包/游戏模式持久化到 `<world>/habitrain_repair_pending_restores.dat` 以应对断线/重启。
+- `RepairModeManager`：OP2 创造模式地图维护；通过 `PlayerParticipationFilter.registerExclusion` 排除对局参与、锁定地图离开投票池，并将待恢复背包/游戏模式持久化到 `<world>/habitrain_repair_pending_restores.dat` 以应对断线/重启。SRE 在初始化、队伍分配、世界 tick、玩家重置与局后恢复时查询同一排除条件。
 
 ### 3.2 淘汰休息区与上游复活握手（`game/sre/rest/EliminatedRestAreaService.java`、`mixin/rest/RestAreaServerPlayerMixin.java`）
 - **状态隔离**：`ELIMINATED_PLAYERS` 跨断线保留至局终或上游复活；`RESTING_MATCH_LEVELS` **断线即清**（重连若对局仍运行则送回对局维度旁观点，不自动进休息区）。
@@ -76,4 +80,5 @@
 - **出界豁免与复活协作（不覆写 `ServerPlayer#isSpectator()`）**：
   - 挂接 `AllowSpectatorPlayerInAreas.EVENT` 豁免 SRE 的 `limitSpectatorPlayer`；
   - `RestAreaServerPlayerMixin` 拦截 `ServerPlayer#setGameMode` 的 `HEAD`/`RETURN` 完成装备恢复、回传对局维度与 `LustRestrictionService.onRevival` 协同；
-  - 配合 `guards.mixins.json` 中的 `RestAreaKillMixin` / `RestAreaAttackMixin` / `RestAreaAttackActionMixin` 阻断休息区伤害与误判。
+  - `MatchLifecycleHooks` 将 `PlayerEliminationEvents.IS_RESTING` 绑定到服务端休息区状态和客户端同步名单。SRE 用它阻止休息中玩家作为受害者或攻击者参与击杀，并在存活、淘汰与旁观查询中保持一致。对原版攻击入口的防护仍由主清单的 `RestAreaAttackMixin`、`RestAreaAttackActionMixin` 执行。
+  - 显式复活走 `BEFORE_REVIVE` 的 `prepareUpstreamRevival` 与 `onExplicitUpstreamRevival`，完成后由 `AFTER_REVIVE` 通知 `LustRestrictionService`。测试应同时覆盖直接切模式和两种上游复活入口。

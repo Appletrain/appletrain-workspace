@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | [guides/index.md](./guides/index.md) | 跨模组指南总览、跨层触发器、Pre-Dev 与 Quality Check 清单 | 每次跨仓库或复杂任务前 |
 | [guides/workspace-rules.md](./guides/workspace-rules.md) | ASCII 路径铁律、`sync`/`build-all`、Maven 本地发布、`shared-libs/`、`dist/`、Java 进程清理、Git 红线 | 涉及构建、同步、依赖或首次接入工作区 |
-| [guides/cross-mod-boundaries.md](./guides/cross-mod-boundaries.md) | L1→L4 15 模组拓扑、Maven 坐标与 `:dev` classifier、公开 API 边界、单机双端同 JVM 隔离 | 修改公开 API、升级依赖版本、跨模组联调或引入新模组 |
+| [guides/cross-mod-boundaries.md](./guides/cross-mod-boundaries.md) | L1→L4 19 模组拓扑、Maven 坐标与 `:dev` classifier、公开 API 边界、单机双端同 JVM 隔离 | 修改公开 API、升级依赖版本、跨模组联调或引入新模组 |
 | [guides/fabric-1.21.1-pitfalls.md](./guides/fabric-1.21.1-pitfalls.md) | 团队高频踩坑库（`@Environment` lambda 泄漏、Mixin 红线、`RoleData`/`SparseRoleSlotKey` vs CCA、`OnShopRegister`、HUD 避让、跨平台坑点） | 写 Mixin、跨端代码、网络包、角色或跨平台脚本前 |
 | [guides/code-reuse-thinking-guide.md](./guides/code-reuse-thinking-guide.md) | 多模组/Java/Fabric 场景下的代码复用与单一真相源思考清单 | 新增工具类、常量表、校验器或重复模式出现前 |
 | [guides/cross-layer-thinking-guide.md](./guides/cross-layer-thinking-guide.md) | L1→L4 跨模组、服务端↔线缆↔客户端↔JSON 持久化↔Mixin 跨层边界思考清单 | 改动跨越多个模组、双端协议或持久化边界前 |
@@ -27,9 +27,9 @@
 
 | 层级 | 模块 ID（目录） | Maven 坐标 / 版本 | 分层规范入口 |
 | :---: | --- | --- | --- |
-| **L1** | `star-rail-express`（`mods/star-rail-express`） | `org.agmas:star_rail_express:5.0.0`（含 `:dev`） | [api](./star-rail-express/api/index.md) · [common](./star-rail-express/common/index.md) · [client](./star-rail-express/client/index.md) |
-| **L2** | `habitrain-core`（`mods/habitrain-core`） | `com.habitrain.core:habitrain_core:2.1.2`（API `2.5` / Role `2.0`） | [api](./habitrain-core/api/index.md) · [common](./habitrain-core/common/index.md) · [client](./habitrain-core/client/index.md) |
-| **L3** | `habitrain-lottery`（`mods/habitrain-lottery`） | `com.habitrain.lottery:habitrain_lottery:1.2.1` | [common](./habitrain-lottery/common/index.md) · [client](./habitrain-lottery/client/index.md) · [prelaunch](./habitrain-lottery/prelaunch/index.md) |
+| **L1** | `star-rail-express`（`mods/star-rail-express`） | `org.agmas:star_rail_express:5.1.0`（含 `:api` 和 `:dev`） | [api](./star-rail-express/api/index.md) · [common](./star-rail-express/common/index.md) · [client](./star-rail-express/client/index.md) |
+| **L2** | `habitrain-core`（`mods/habitrain-core`） | `com.habitrain.core:habitrain_core:2.2.0`（含 `:api`，API `2.5` / Role `2.0`） | [api](./habitrain-core/api/index.md) · [common](./habitrain-core/common/index.md) · [client](./habitrain-core/client/index.md) |
+| **L3** | `habitrain-lottery`（`mods/habitrain-lottery`） | `com.habitrain.lottery:habitrain_lottery:1.3.0` | [common](./habitrain-lottery/common/index.md) · [client](./habitrain-lottery/client/index.md) · [prelaunch](./habitrain-lottery/prelaunch/index.md) |
 | **L3** | `habi-role-port`（`mods/habi-role-port`） | `com.habi.roleport:habi_role_port:1.1.0`（12 移植角色 + 契约单测） | [common](./habi-role-port/common/index.md) |
 | **L4** | `habitrain-skins`（`mods/habitrain-skins`） | `com.mike.habitrainskins:habitrain_skins:1.1.0` | [common](./habitrain-skins/common/index.md) · [client](./habitrain-skins/client/index.md) |
 | **L4** | `paths-role`（`mods/paths-role`） | `org.agmas:pathsrole:1.1.0`（成品 `Paths-Role-1.1.0.jar`） | [common](./paths-role/common/index.md) · [client](./paths-role/client/index.md) |
@@ -38,10 +38,10 @@
 
 ### 已激活但待补充 `.trellis/spec/` 的模组
 
-以下 7 个模组在 `workspace.manifest.json` 中已激活（`status: "active"`），尚待负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
+以下 11 个模组在 `workspace.manifest.json` 中已激活（`status: "active"`），尚待负责人新建 `.trellis/spec/<id>/<layer>/index.md` 并移入上表：
 
-- **L3**：`train-double-kghua`（`build: false`，待迁移 Scheme A）
-- **L4**：`pifu-mod`、`vanilla-override`、`tulpa-addon`、`fengliang`（`1.1.0`，已纳入 `build-all`）、`cheese-role-pack`（`build: false`，待迁移 Scheme A）、`bing`（`build: false`，待迁移 Scheme A）
+- **L3** `train-double-kghua`（`com.kghua.doubletrain:western_cowboy:3.5.2`）
+- **L4** `pifu-mod`、`vanilla-override`、`tulpa-addon`、`fengliang`、`cheese-role-pack`、`bing`、`wofen`、`projektred`、`legion`、`morpheus`
 
 ---
 
