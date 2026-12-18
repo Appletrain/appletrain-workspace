@@ -134,6 +134,8 @@ public final class WorkspaceGameTest implements FabricGameTest {
                         if (group == 0) {
                             game.isSkillAvailable = false;
                             verifyRoles();
+                            StepOneProbe.verify(helper, actors.getFirst(), actors.get(1));
+                            com.cheese.rolepack.role.OtakuProbe.verify(helper, actors.getFirst(), true);
                         }
                         game.isSkillAvailable = true;
                         for (int i = 0; i < actors.size(); i++) {

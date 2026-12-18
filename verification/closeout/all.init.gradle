@@ -8,7 +8,10 @@ gradle.beforeProject { p ->
         def workspace = p.file('../..')
         def base = new File(workspace, 'verification/closeout')
         def manifest = new groovy.json.JsonSlurper().parse(new File(workspace,'workspace.manifest.json'))
-        def jars = manifest.mods.findAll { it.status == 'active' && it.layer > 1 }.collect { mod ->
+        def cheeseOnly = server && p.hasProperty('cheeseOnly')
+        def jars = manifest.mods.findAll {
+            it.status == 'active' && it.layer > 1 && (!cheeseOnly || it.id in ['habitrain-core', 'cheese-role-pack'])
+        }.collect { mod ->
             p.fileTree(new File(workspace, mod.dir + '/build/devlibs')) {
                 include "*-${mod.version}-dev.jar"
             }.singleFile
@@ -16,9 +19,19 @@ gradle.beforeProject { p ->
         jars << p.fileTree(p.file('../habitrain-core/.gradle/loom-cache/remapped_mods')) {
             include '**/player-animation-lib-fabric-*-2.0.4+1.21.1.jar'
         }.singleFile
-        jars << p.fileTree(p.file('../paths-role/.gradle/loom-cache/remapped_mods')) {
-            include '**/geckolib-fabric-1.21.1-*-4.9.2.jar'
-        }.singleFile
+        if (!cheeseOnly) {
+            jars << p.fileTree(p.file('../paths-role/.gradle/loom-cache/remapped_mods')) {
+                include '**/geckolib-fabric-1.21.1-*-4.9.2.jar'
+            }.singleFile
+        }
+        // Keep long-running game processes on a stable set of development jars.
+        def staged = p.layout.buildDirectory.dir("closeout-deps-${client ? 'client' : (cheeseOnly ? 'cheese' : 'server')}").get().asFile
+        staged.mkdirs()
+        jars = jars.collect { jar ->
+            def copy = new File(staged, jar.name)
+            java.nio.file.Files.copy(jar.toPath(), copy.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            copy
+        }
         jars.each { jar ->
             new java.util.zip.ZipFile(jar).withCloseable { zip ->
                 if (zip.getEntry('fabric.mod.json') == null) throw new GradleException("Invalid test mod: ${jar.name}")
@@ -28,13 +41,14 @@ gradle.beforeProject { p ->
         def profile = p.findProperty('balanceProfile') ?: 'PRODUCTION_V5'
         if (!(profile in ['PRODUCTION_V5', 'CLASSIC'])) throw new GradleException('Unknown balance profile')
         def dir = "closeout-${client ? 'client' : 'server'}-${profile}"
+        if (cheeseOnly) dir = 'closeout-cheese-only'
         if (client) {
             p.ext.lifecycleClientDir = dir
             p.ext.lifecycleClientReport = 'round.txt'
         }
         p.afterEvaluate {
             def tests = client ? p.sourceSets.clienttest : p.sourceSets.gametest
-            def source = new File(base, client ? 'client' : 'server')
+            def source = new File(base, client ? 'client' : (cheeseOnly ? 'cheese' : 'server'))
             tests.compileClasspath += p.files(jars)
             tests.resources.setSrcDirs([new File(source, 'resources')])
             if (client) {
@@ -45,6 +59,7 @@ gradle.beforeProject { p ->
                 p.tasks.named("runClient") { environment("ALSOFT_DRIVERS", "null") }
             } else {
                 tests.java.srcDir(new File(source, 'java'))
+                tests.java.srcDir(new File(base, 'shared/java'))
                 p.loom.runs.server.runDir("build/${dir}")
                 p.loom.runs.server.vmArg("-Dcloseout.profile=${profile}")
                 p.loom.runs.server.vmArg('-Dfabric-api.gametest.report-file=reports/closeout.xml')

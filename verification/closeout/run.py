@@ -76,6 +76,8 @@ def main():
                   "-Ps0Dedicated=true", *BASE], ROOT / "mods/habitrain-core")
     run("lifecycle", [WRAPPER, "runServer", "-PlifecycleGameTest", *BASE], SRE)
     results = {"lifecycle": cases(SRE / "build/lifecycle-world/reports/lifecycle.xml")}
+    run("cheese-only", [WRAPPER, "runServer", "-PlifecycleGameTest", "-PcheeseOnly", *INIT, *BASE], SRE)
+    results["cheese_only"] = cases(SRE / "build/closeout-cheese-only/reports/closeout.xml")
     for profile in ("PRODUCTION_V5", "CLASSIC"):
         log = run(profile, [WRAPPER, "runServer", "-PlifecycleGameTest", f"-PbalanceProfile={profile}",
                             *INIT, *BASE], SRE)

@@ -360,6 +360,7 @@ public class WorkspaceRound implements ClientModInitializer {
                         stage=41;frames=0;return;
                     }
                     ClientVisualPreferences.setLowMotionEnabled(false);
+                    com.habitrain.core.client.gui.ArchiveProbe.verify(client);
                     client.setScreen(new AppleRoleArchiveScreen(null));
                     stage=8; frames=0;
                 } else if(stage==8 && ++frames>=16) {

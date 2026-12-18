@@ -2,7 +2,7 @@
 
 > **模块**：`qihai`（Mod ID：`qihai`）· 目录 `mods/qihai` · 版本 `2.3`（固定发布产物 `qihai3.4.1.jar`）· 许可证 `GPL-3.0-only`
 > **仓库**：`Appletrain/Train-Military-Technology-Invasion-DLC`（`main`）
-> **上游依赖**：`star-rail-express` `5.1.0`（编译使用 :api 与过渡 :legacy-api）、`habitrain-core` `2.2.0`（Role Extension API `2.0` + `SkillTargetGuardApi`）、`shared-libs/`（`wathe`、`sre-lib`、`ratatouille`、`voicechat`）
+> **上游依赖**：`star-rail-express` `5.1.0`（编译使用 `:api` 与 `:role-api`）、`habitrain-core` `2.2.0`（`:api`）、`shared-libs/`（`wathe`、`sre-lib`、`ratatouille`、`voicechat`）
 
 ---
 
@@ -28,6 +28,7 @@
 ## 2. Mixin 与构建交付红线
 
 - 公共配置 qihai.mixins.json 只保留 PlayerListTrainingDummyMixin，负责假人初始位置和跳过存档。
+- `LastHopeRoleChangeGuard` 注册到 SRE `RoleChangeGuard.BEFORE_CHANGE`。存活时拒绝移除或改为其他身份，管理面板须先检查服务端授权，`runAllowed` 仅覆盖实际换角调用。救赎退款使用 `ADMIN_OR_REFUND`，检查点已恢复的玩家不重复退款。
   - 严禁针对 `com.habitrain.core.*` 私有实现类写 Mixin（由 `QihaiAdaptationAuditTest` 守卫）。
   - SREMurderGameMode.registerBeforeAssignment 在分配前接入管理员预约，RoleForceApi.applyReservation 只处理已授权的预约。失败时保留预约。
   - 角色池过滤（`AdminPanelPrebookHandler`、`RandomInnocentCivilianPicker`、`AndersonEmployeeSpawnHandler`）以 `!role.isOtherModeRole()` 为准（SRE 5.0.0 已移除 `RepairRole`）。

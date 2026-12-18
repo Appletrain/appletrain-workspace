@@ -7,6 +7,8 @@
 
 ## 1. 客户端核心契约（SRE 5.1.0 + Habitrain Core 2.2.0）
 
+- 客户端初始化时向 `RoleArchiveVisibility` 注册玩家规则。暂时隐藏期间，即使开启实验开关，`goc_agent` 和 `eleven_merchant` 也只在已授权的管理面板中可见。收到权限同步后重建目录并清除失效选择，注册表保留这两个 ID。
+
 更老的设陷者在禁移动、禁转向和禁使用同时生效时通过 ClientInputLockApi 锁定快捷栏和副手。大厅、创造和旁观不受影响。
 
 - **枪械共享换弹键（`QihaiReloadKeybind`）**：

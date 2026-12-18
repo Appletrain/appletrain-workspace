@@ -58,6 +58,13 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
 - 新扩展优先写入 `src/api/java`。原生继承、事件和组件键须保持类型身份时，按 SRE `src/roleApi/README.md` 逐成员声明，运行 `verifyRoleApi` 比对成品。L2 Core 仍以 SRE `:dev` 开发，L3、L4 禁止使用该坐标或实现包编译。
 - 联编附加 `scripts/compile-isolation.init.gradle`，记录实际编译输入。Loom 可能合并同坐标分类包的类，按类路径并集检查。编译后执行 `python3 -B scripts/audit_api_consumers.py --require-isolation`，缺报告、依赖声明变化或未公开类型均失败。
 
+### 换角、档案与可选巨化
+
+- SRE `:role-api` 的 `RoleChangeGuard.BEFORE_CHANGE` 接收服务端玩家、原角色与目标 ID、操作和原因。移除时目标为空。监听器只读，返回首条非空拒绝理由即停止。原生最终重载与 Core 事务入口各检查一次，Core 拒绝返回 `SAFETY_CHECK`。SRE、Core、七海须按同一批产物部署或回退。
+- Core `RoleArchiveVisibility` 只过滤玩家档案，先过滤再搜索和计数，直达和置顶也须检查。管理目录由各扩展按服务端授权建立。
+- 奶酪只编译依赖 SRE、Core。牛仔自行注册 `western_cowboy:gigantism`，奶酪在服务端启动后按 ID 查询。职业数据只释放自身新增的巨化。后续来源叠加仍待按来源管理。
+- `verification/closeout/run.py` 同时覆盖无牛仔和全模组场景。前者仅加载 SRE、Core、奶酪和第三方依赖，后者额外验证身份锁、救赎、训练假人存档和巨化归属。
+
 ## 2. 跨层强约束
 
 1. **禁止逆向与越层依赖**：
