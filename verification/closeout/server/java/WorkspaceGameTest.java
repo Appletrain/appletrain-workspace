@@ -79,6 +79,9 @@ public final class WorkspaceGameTest implements FabricGameTest {
         GameLifecycleEvents.ALLOW_GAME_END.register((level, winner, loose) -> !active);
         active = true;
         class Batch {
+            private int attempts;
+            private Runnable verifyReceipt;
+
             void finish() {
                 active = false;
                 game.isSkillAvailable = available;
@@ -111,9 +114,12 @@ public final class WorkspaceGameTest implements FabricGameTest {
                         && operations.skinCopies(playerId, "gun", "closeout") == 1, "Skin copy alias mismatch");
                 helper.assertTrue(operations.setCopies(playerId, "gun", "closeout", 0), "Cannot clear copies");
                 int remaining = operations.remainingUses(actor);
-                helper.assertTrue(remaining > 0 && operations.deductUses(actor, Integer.MAX_VALUE) == remaining
+                helper.assertTrue(LotteryOperations.inventory().readInventory(playerId).orElseThrow()
+                        .equals(operations.inventory(playerId)), "Inventory view differs from legacy service");
+                helper.assertTrue(remaining > 0 && LotteryOperations.quota().deductUses(actor, Integer.MAX_VALUE) == remaining
                         && operations.remainingUses(actor) == 0 && operations.deductUses(actor, 1) == 0,
                         "Daily card deduction exceeded the account quota");
+                SRE.LOGGER.info("[acceptance] T28 old and new inventory and quota views passed");
                 var wallet = SREPlayerShopComponent.KEY.get(actor);
                 var ability = SREAbilityPlayerComponent.KEY.get(actor);
                 var roles = new TreeMap<>(TMMRoles.ROLES);
@@ -160,6 +166,24 @@ public final class WorkspaceGameTest implements FabricGameTest {
                     }
                     if (tick == 0) {
                         for (var actor : actors) actor.setGameMode(GameType.ADVENTURE);
+                        if (group == 0 && verifyReceipt == null) {
+                            if (!NpcProbe.disconnect(helper)) {
+                                helper.assertTrue(++attempts < 300, "Initial website handshake timeout");
+                                helper.runAfterDelay(1, () -> sample(group, tick, times));
+                                return;
+                            }
+                            NpcProbe.verify(helper, actors.getFirst(), actors.get(1));
+                            verifyReceipt = com.kghua.npcai.mailbridge.MailRetryProbe.verify(helper, actors.getFirst());
+                        }
+                        if (group == 0 && Boolean.getBoolean("closeout.loopback")) {
+                            if (!com.kghua.npcai.webbridge.WebBridge.isReady()) {
+                                helper.assertTrue(++attempts < 600, "Website reconnect timeout");
+                                helper.runAfterDelay(1, () -> sample(group, tick, times));
+                                return;
+                            }
+                            verifyReceipt.run();
+                            SRE.LOGGER.info("[acceptance] T29 legacy config and loopback reconnect without duplicate mail passed");
+                        }
                         var areas = AreasWorldComponent.KEY.get(world);
                         areas.setRoomCount(40);
                         if (group < 2) rounds.prepare();
@@ -170,6 +194,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                         if (group == 0) {
                             game.isSkillAvailable = false;
                             verifyRoles();
+                            GunDropProbe.verify(helper, actors.getFirst(), actors.get(1), production);
                             StepOneProbe.verify(helper, actors.getFirst(), actors.get(1));
                             com.cheese.rolepack.role.OtakuProbe.verify(helper, actors.getFirst(), true);
                             GigantismProbe.verify(helper, actors.getFirst(), actors.get(1));
@@ -222,7 +247,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                     throw error;
                 }
                 finish();
-                helper.succeed();
+                GunDropProbe.fire(helper, false, () -> GunDropProbe.fire(helper, true, helper::succeed));
             }
         }
         new Batch().sample(0, -3, new long[100]);

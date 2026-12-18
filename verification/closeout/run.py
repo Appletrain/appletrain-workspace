@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from loopback import npc_peer
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -39,6 +40,13 @@ def cases(path):
 
 
 def server_result(log, profile):
+    if any(log.count(f"[acceptance] shot broken={broken} count=1") != 1 for broken in ("true", "false")):
+        raise ValueError(f"Missing gun drop execution check for {profile}")
+    step_four = sorted(re.findall(r"\[acceptance\] (T2[5-9]) .+ passed$", log, re.MULTILINE))
+    if step_four != ["T25", "T26", "T27", "T28", "T29", "T29"] or log.count("NPC AI service initialized!") != 1:
+        raise ValueError(f"Incomplete or duplicate step 4 checks for {profile}: {step_four}")
+    if "missing executioner gun drop rule" in log or log.count("[webbridge] 已连接网站后端") != 2:
+        raise ValueError(f"Unexpected provider or website connection count for {profile}")
     step_three = sorted(re.findall(r"\[acceptance\] (T2[1-3]) .+ passed$", log, re.MULTILINE))
     if step_three != ["T21", "T22", "T23"]:
         raise ValueError(f"Incomplete Suika verification for {profile}: {step_three}")
@@ -53,6 +61,7 @@ def server_result(log, profile):
     if len(ids) != len(set(ids)) or len(ids) != int(roster[1]):
         raise ValueError(f"Missing or duplicate roles for {profile}")
     return {"roles": len(ids), "blocked_checks": int(roster[2]), "step_two": step_two, "step_three": step_three,
+            "step_four": sorted(set(step_four)), "npc_handshakes": 2,
             "synthetic": [dict(zip(("players", "samples", "p50_us", "p95_us", "max_us"), map(int, t))) for t in ticks]}
 
 
@@ -84,12 +93,17 @@ def main():
                   "-Ps0Dedicated=true", *BASE], ROOT / "mods/habitrain-core")
     run("lifecycle", [WRAPPER, "runServer", "-PlifecycleGameTest", *BASE], SRE)
     results = {"lifecycle": cases(SRE / "build/lifecycle-world/reports/lifecycle.xml")}
-    run("cheese-only", [WRAPPER, "runServer", "-PlifecycleGameTest", "-PcheeseOnly", *INIT, *BASE], SRE)
-    results["cheese_only"] = cases(SRE / "build/closeout-cheese-only/reports/closeout.xml")
     for profile in ("PRODUCTION_V5", "CLASSIC"):
-        log = run(profile, [WRAPPER, "runServer", "-PlifecycleGameTest", f"-PbalanceProfile={profile}",
-                            *INIT, *BASE], SRE)
-        cases(SRE / f"build/closeout-server-{profile}/reports/closeout.xml")
+        label = "cheese-only" if profile == "PRODUCTION_V5" else "cheese-classic"
+        optional = run(label, [WRAPPER, "runServer", "-PlifecycleGameTest", "-PcheeseOnly",
+                               f"-PbalanceProfile={profile}", *INIT, *BASE], SRE)
+        if optional.count("missing executioner gun drop rule") != int(profile == "PRODUCTION_V5"):
+            raise ValueError(f"Incorrect missing vanilla_override diagnostic for {profile}")
+        results[label.replace("-", "_")] = cases(SRE / "build/closeout-cheese-only/reports/closeout.xml")
+        with npc_peer() as port:
+            log = run(profile, [WRAPPER, "runServer", "-PlifecycleGameTest", f"-PbalanceProfile={profile}",
+                                f"-PcloseoutBridgePort={port}", *INIT, *BASE], SRE)
+        cases(SRE / f"build/closeout-server-{profile}-loopback/reports/closeout.xml")
         results[profile] = server_result(log, profile)
     if not args.headless:
         log = run("client", [WRAPPER, "runClient", "-PlifecycleClientTest", *INIT, *BASE], SRE)

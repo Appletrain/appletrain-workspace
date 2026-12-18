@@ -131,6 +131,7 @@
 - **回归** `CoinDisplayContractTest` 检查钱包入口和动画清除，`BuiltinSkillGameTest` 验证双人转移、敛财与存折，牛仔 `gameplayAndAssetsSelfTest` 检查强运和已退役的 Mixin。新增界面或扣款入口须复用相应策略，避免下游再次针对私有渲染方法或字段序号注入。
 
 ### 4.3 游戏模式、6 步击杀管线与核心事件总表
+- **处决者掉枪**　服务端先取得 `AllowShootRevolverDrop` 的三态结果。仅对生效的生产处决者调用 `RoleBalancePreset.decideGunDrop`，输入为是否命中、是否悬赏目标、是否狂暴和原判定。原版覆盖包声明 `providesGunDropRule()`，命中目标或处于狂暴时保留枪，命中非目标且未狂暴时掉枪。经典预设沿用原判定。生产预设缺少提供者时启动日志提示安装或更新 `vanilla_override`。短期回退可加 `-Dstarrailexpress.legacyGunDrop=true` 并重启。物品扣除与普通枪、损坏枪二选一的生成均由 `GunShootPayload` 单次执行。
 - **强制答题状态** 附属用 `ServerPacketPreconditions.hasPendingForcedProblemSet(uuid, gameTime)` 只读查询。SRE 的 `ModPacketsReciever` 独占 `ProblemSetEventC2SPacket` 接收器，交卷时消费状态。重复注册会受 Fabric 初始化顺序影响，可能在类型尚未注册时中止启动。过期、交卷与重复查询由 `Overhaul500VerificationTest` 覆盖。
 - **开局与结算** `beforeInitializeGame` → `initializeGame` → `afterInitializeGame` → `recordPlayerStats` → `gameStarted` → `tickServerGameLoop`。选角模式在 `isRoleSelectionPending()` 期间推迟统计。正常结算先 `OnGameEnd` → `GameMode.recordWinStats` → `RoleMethodDispatcher.onEndGame`，再清人数、调用模式 `finalizeGame`、结束回放、写战绩、展示回放。取消开局不走正常结算。
 - **`GameMode#killPlayer` 6 步管线**（`forceDeath=true` 时跳过第 1 步拦截与第 3–5 步护盾/否决）：

@@ -39,9 +39,11 @@ gradle.beforeProject { p ->
         }
         p.dependencies.add('runtimeOnly', p.files(jars))
         def profile = p.findProperty('balanceProfile') ?: 'PRODUCTION_V5'
+        def bridgePort = p.findProperty('closeoutBridgePort')?.toInteger()
         if (!(profile in ['PRODUCTION_V5', 'CLASSIC'])) throw new GradleException('Unknown balance profile')
         def dir = "closeout-${client ? 'client' : 'server'}-${profile}"
         if (cheeseOnly) dir = 'closeout-cheese-only'
+        if (server && !cheeseOnly && bridgePort) dir += '-loopback'
         if (client) {
             p.ext.lifecycleClientDir = dir
             p.ext.lifecycleClientReport = 'round.txt'
@@ -63,11 +65,17 @@ gradle.beforeProject { p ->
                 p.loom.runs.server.runDir("build/${dir}")
                 p.loom.runs.server.vmArg("-Dcloseout.profile=${profile}")
                 p.loom.runs.server.vmArg('-Dfabric-api.gametest.report-file=reports/closeout.xml')
+                if (bridgePort) p.loom.runs.server.vmArg('-Dcloseout.loopback=true')
                 p.tasks.named('runServer') {
                     doFirst {
                         def config = p.file("build/${dir}/config/starrailexpress.json")
                         config.parentFile.mkdirs()
                         config.text = groovy.json.JsonOutput.toJson([balanceProfile: profile])
+                        if (bridgePort) {
+                            def npc = new File(config.parentFile, 'npcai-server.json')
+                            npc.text = groovy.json.JsonOutput.toJson([_template_version: 0, closeout: 'legacy',
+                                web_bridge: [enabled: true, url: "ws://127.0.0.1:${bridgePort}/ws", token: UUID.randomUUID().toString()]])
+                        }
                     }
                 }
             }

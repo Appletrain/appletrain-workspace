@@ -8,7 +8,10 @@
 
 ## 服务端集成
 
-牛仔仓以 `modCompileOnly` 消费 Lottery `:api`。管理端箱池配置使用 `CrateConfigurationApi.service()`。箱子、邮件、自选占位、身份卡次数和皮肤份数通过 `LotteryOperations.current()` 操作。展示用快照不含邮件命令或存档对象。在服务端线程写入，身份卡扣减按当日余额封顶，落盘失败回滚。皮肤份数读取失败返回 -1，调用方不得当作零份。存档别名、日切和写入事务由 Lottery 维护。
+牛仔仓以 `modCompileOnly` 消费 Lottery `:api`。管理端箱池配置使用 `CrateConfigurationApi.service()`。`LotteryOperations.mail()`、`inventory()`、`quota()` 与旧入口 `current()` 共享唯一服务。开箱、自选占位和皮肤份数写入沿用旧入口。展示用快照不含邮件命令或存档对象。服务端线程写入，身份卡扣减按当日余额封顶，落盘失败回滚。存档别名、日切和资产写入由 Lottery 维护。
+
+- 邮件投递必须复用原意图的 `sendOnce` 键。回执丢失时按原键核对，已过期的未决投递保留待核对。重连不得生成新键。
+- `inventory().readInventory(uuid)` 返回空 Optional 表示读取失败，成功读取的空表才表示零库存。皮肤份数读取失败返回 -1。交易预检仅使用完整物品 ID，先确认全部扣减再发货，失败保留原结算号核对。
 
 ## 文档导航
 
