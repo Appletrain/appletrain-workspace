@@ -183,6 +183,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                     if (tick == 1 && group < 2) rounds.running(actors.getFirst());
                     if (tick == 2 && group < 2) rounds.checkAsync();
                     if (tick == 3 && group == 1) RestrictionProbe.verify(helper, actors);
+                    if (tick == 6 && group < 2) SuikaProbe.verify(helper, actors, group);
                     helper.assertTrue(game.getGameStatus() == SREGameWorldComponent.GameStatus.ACTIVE,
                             "Round stopped at " + SIZES[group] + " tick " + tick);
                     helper.assertTrue(world.getServer().getPlayerList().getPlayerCount() == SIZES[group],
@@ -209,6 +210,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                     SRE.LOGGER.info("[acceptance] synthetic={} n={} p50_us={} p95_us={} max_us={}",
                             SIZES[group], times.length, times[49] / 1000, times[94] / 1000, times[99] / 1000);
                     GameUtils.finalizeGame(world);
+                    if (group < 2) SuikaProbe.settled(helper, actors.getFirst(), group);
                     if (group < 2) rounds.afterSettlement();
                     helper.assertTrue(!game.isRunning(), "Round failed to settle");
                     if (group + 1 < SIZES.length) {

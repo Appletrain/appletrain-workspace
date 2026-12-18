@@ -85,6 +85,10 @@
 
 ## 4. Definition / Behavior / State / Action / Capability / Client 契约
 
+普通职业可复制 [MinimalRole](../../../../mods/habitrain-core/src/roleExample/java/example/MinimalRole.java)。使用 `RoleExtensionRegistrar.declare` 和 `RoleSkillSpec.self` 声明自施放技能，处理器成功才进入冷却。样例仅需要 Core API 和游戏类型，`compileRoleExample` 排除 SRE，`verifyRoleExample` 检查发行包隔离。Core 本身仍用 SRE `:dev`。
+
+自定义原生子类可用 `RoleDefinition.builderFromRole(role).skill(...).build()` 继承原有阵营与生成配置。Core 在公共初始化和服务端冻结时按角色 ID 发布同一组声明。禁止在 `onCommitted` 再注册技能。服务端无同步的 PLAYER 临时状态允许按引用更新，退出回调先恢复实体再释放状态，手动清理须传玩家、职业及 `ResetCause.ROLE_LOST`。
+
 ### 4.1 Definition / Patch / Book
 
 - `RoleDefinition` 必填：`key`、`presentation`、`faction`、`spawn`、`compatibility`、`maxSprintTime >= 0`；可选 `roleFactory` 返回的 `SRERole` ID 必须等于 `key`。

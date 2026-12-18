@@ -52,6 +52,7 @@
 ## 3. 统一技能/被动系统与 4.x 兼容桥
 
 - **`RoleSkill`（`io.wifi.starrailexpress.api.RoleSkill`）**
+  - 还原胶囊在服务端先分派 `PlayerRuleEvents.HANDLE_SUIKA_PILL`。首个返回 true 的职业接管恢复，物品统一消耗一次，无接管时保留旧行为。临时物品冷却可保存 `ItemCooldownModifierApi.startOwned` 返回的释放动作，退出时传回玩家，仅当冷却实例未被替换时移除。
   - 使用 `RoleSkill.skill(id, nameKey, handler)` 构建 `Definition`（支持 `cooldownTicks`/`cooldownSeconds`、`charges`、`continuous`、`toggleable`、`shifted`、`modeSwitch`、`showOnHud`、`withTarget`、`announceToSelf`）。
   - `beginUse(...)` 统一校验旁观限制（`SKILL_FREEZED`、`SKILL_BANED`、`TIME_STOP`、`canUseSkillWhileSpectator`）、`SAFE_TIME`、`SpellbreakerPlayerComponent`，并按序派发 `OnRoleSkillUse.BEFORE` → handler → `SREAbilityPlayerComponent.markSkillUsed` → 播报 → `OnRoleSkillUse.AFTER`。
   - 无 `Definition` 时仅 `PRESS` 进入旧处理器。`SkillExecutionService` 依次尝试已注册处理器、`SkillExtensions` 中按职业 ID 匹配的非空目标处理器、`RoleMethodDispatcher.callOnAbilityUseResult` 和有序后备处理器。只有 `UNHANDLED` 继续路由。`SRERole.onAbilityUseResult(ServerPlayer)` 默认将旧 `onAbilityUse` 的 `false` 映射到 `UNHANDLED`。需要明确拒绝时返回 `REJECTED`。

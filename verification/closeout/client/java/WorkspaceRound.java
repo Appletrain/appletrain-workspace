@@ -361,6 +361,13 @@ public class WorkspaceRound implements ClientModInitializer {
                     }
                     ClientVisualPreferences.setLowMotionEnabled(false);
                     com.habitrain.core.client.gui.ArchiveProbe.verify(client);
+                    var suika = io.wifi.starrailexpress.api.RoleSkill.getDefinitions(
+                            net.minecraft.resources.ResourceLocation.parse("b_js:suika"));
+                    check(suika.size() == 2 && suika.stream().allMatch(skill -> skill.showOnHud()
+                            && skill.cooldownTicks() == 1200 && !skill.withTarget()
+                            && net.minecraft.client.resources.language.I18n.exists(skill.nameKey()))
+                            && !suika.getFirst().shifted() && suika.getLast().shifted(), "Suika HUD catalog");
+                    SRE.LOGGER.info("[acceptance] Suika client HUD bindings and labels passed");
                     client.setScreen(new AppleRoleArchiveScreen(null));
                     stage=8; frames=0;
                 } else if(stage==8 && ++frames>=16) {

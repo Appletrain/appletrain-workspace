@@ -39,6 +39,9 @@ def cases(path):
 
 
 def server_result(log, profile):
+    step_three = sorted(re.findall(r"\[acceptance\] (T2[1-3]) .+ passed$", log, re.MULTILINE))
+    if step_three != ["T21", "T22", "T23"]:
+        raise ValueError(f"Incomplete Suika verification for {profile}: {step_three}")
     step_two = sorted(re.findall(r"\[acceptance\] (T1[3-9]|T20) .+ passed(?: twice)?$", log, re.MULTILINE))
     if step_two != [f"T{i}" for i in range(13, 21)]:
         raise ValueError(f"Missing or duplicate step 2 checks for {profile}: {step_two}")
@@ -49,11 +52,13 @@ def server_result(log, profile):
     ids = re.findall(r"\[acceptance\] role=(\S+) selectable=", log)
     if len(ids) != len(set(ids)) or len(ids) != int(roster[1]):
         raise ValueError(f"Missing or duplicate roles for {profile}")
-    return {"roles": len(ids), "blocked_checks": int(roster[2]), "step_two": step_two,
+    return {"roles": len(ids), "blocked_checks": int(roster[2]), "step_two": step_two, "step_three": step_three,
             "synthetic": [dict(zip(("players", "samples", "p50_us", "p95_us", "max_us"), map(int, t))) for t in ticks]}
 
 
 def client_result(log):
+    if "[acceptance] Suika client HUD bindings and labels passed" not in log:
+        raise ValueError("Missing client Suika HUD check")
     replays = re.findall(r"\[acceptance\] replay READY (\S+)", log)
     ledger = Counter(re.findall(r"\[acceptance\] (\w+) delta=", log))
     joins = log.count("[acceptance] joined local multiplayer ")
