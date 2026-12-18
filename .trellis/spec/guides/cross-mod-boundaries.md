@@ -18,19 +18,19 @@ L2  habitrain-core (habitrain_core, com.habitrain.core:habitrain_core:2.2.0)
      │
      ▼
 L3  habitrain-lottery (habitrain_lottery, com.habitrain.lottery:habitrain_lottery:1.3.0)
-     ├─ 消费 SRE 主 JAR + habitrain_core 2.1.2（仅 com.habitrain.core.api.*，不含 api.spi）
+     ├─ 编译使用 SRE 5.1.0 的 `:api` 和 `:legacy-api` + habitrain_core 2.2.0 的 `:api`（仅 com.habitrain.core.api.*，不含 api.spi）
      ├─ 对外提供 skin_api v3 / skin_effects v1 / player_api v2 / daily_api v2
     habi-role-port (habi_role_port, com.habi.roleport:habi_role_port:1.1.0)
     train-double-kghua (com.kghua.doubletrain:western_cowboy:3.5.2) ← habitrain-lottery
      │
      ▼
 L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.1.0)
-     ├─ 依赖 habitrain_lottery (>=1.2.0) + player-animator (>=2.0.4) + SRE `:dev` (compileOnly)
+     ├─ 依赖 habitrain_lottery (>=1.2.0) + player-animator (>=2.0.4) + SRE `:api` 和 `:legacy-api` (modCompileOnly)
     paths-role (pathsrole, org.agmas:pathsrole:1.1.0 / Paths-Role-1.1.0.jar)
      ├─ 强依赖 SRE (>=5.0.0) + wathe + CCA (>=6.1.3) + GeckoLib (>=4.6.3)
      ├─ 软依赖 habitrain_core (>=2.1.0, HabiCoreTargetGuardCompat)、habi_role_port、western_cowboy、voicechat、skinlayers3d
     tulpa-addon (tulpaaddon, org.agmas:TulpaAddon:1.0.0 / TulpaAddon-1.0.0.jar)
-     ├─ 强依赖 SRE (>=5.0.0, `:dev` Maven) + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
+     ├─ 强依赖 SRE 5.1.0 的 `:api` 和 `:legacy-api` + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
     pifu-mod / qihai / xiaoyu / vanilla-override / fengliang / cheese-role-pack / bing
     wofen / projektred / legion / morpheus
 ```
@@ -64,10 +64,9 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
    - L3 (`habitrain-lottery`) 消费 `habitrain_core` 时，**只允许调用 `com.habitrain.core.api.*`（不含 `api.spi`）**，严禁引用 `com.habitrain.core.game.*`、`config.*`、`role.*` 等内部包（`MatchDetailRecordMixinsTargetTest` 与 `MixinPackagePurityTest` 字节码守卫）。
    - `habitrain-lottery` 的独立皮肤子系统（`api/skin`、`skin`）受 `verifyIndependentSkins` 源码 + `.class` 常量池双重守卫，**严禁**引用任何 `io.wifi` / `org.agmas` / `pro.fazeclan` / `net.exmo.sre` / `dev.doctor4t` 类。
    - L4 (`paths-role`) 接入 `habitrain_core` 的 `SkillTargetGuardApi` 时必须通过 `FabricLoader.isModLoaded("habitrain_core")` + 嵌套懒加载类隔离，确保未装 `habitrain_core` 时零 `ClassNotFoundException`。
-2. **为何部分模组消费 `star_rail_express` 的 `:dev` classifier**：
-   - `habitrain-core` 与 `paths-role`（Maven 回退路径）使用 `implementation("org.agmas:star_rail_express:${sre_version}:dev")`（named 映射），避免 Fabric Loom 重映射成品时漏掉继承静态方法（如 `Block.simpleCodec`）导致 `NoSuchMethodError`。
-   - `habitrain-skins` 使用 `compileOnly("org.agmas:star_rail_express:${sre_version}:dev")`，为 Loom 生产重映射器补齐 `@Pseudo` Mixin 目标类层级，同时保持运行期可选兼容。
-   - 修改 `star-rail-express` 后务必运行 `./gradlew build publishToMavenLocal --no-daemon` 同时更新主 JAR 与 `:dev` classifier。
+2. **SRE 编译边界**
+   - Core 使用 SRE `:dev` 的 named 映射。L3 和 L4 禁止引入 SRE `:dev`。新增公开契约写在 `:api`，旧签名依赖见 `python3 -B scripts/audit_api_consumers.py` 的输出。
+   - 修改 SRE 后运行 `./gradlew build publishToMavenLocal --no-daemon` 更新主包和各 classifier，随后按工作区拓扑重建。完整验收见 [第四步本地记录](../../../docs/phase3/verification.md)。
 3. **版本升级联动清单**：
    - 修改上游公开 API / 破坏性签名时：
      1. 先在上游更新版本、构建并 `publishToMavenLocal`；

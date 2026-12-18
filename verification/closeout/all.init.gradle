@@ -1,0 +1,61 @@
+// Load named development jars only in the isolated SRE test launch.
+gradle.beforeProject { p ->
+    p.pluginManager.withPlugin('java') {
+        if (p != gradle.rootProject) return
+        def server = p.hasProperty('lifecycleGameTest')
+        def client = p.hasProperty('lifecycleClientTest')
+        if (server == client) throw new GradleException('Choose one lifecycle test')
+        def workspace = p.file('../..')
+        def base = new File(workspace, 'verification/closeout')
+        def manifest = new groovy.json.JsonSlurper().parse(new File(workspace,'workspace.manifest.json'))
+        def jars = manifest.mods.findAll { it.status == 'active' && it.layer > 1 }.collect { mod ->
+            p.fileTree(new File(workspace, mod.dir + '/build/devlibs')) {
+                include "*-${mod.version}-dev.jar"
+            }.singleFile
+        }
+        jars << p.fileTree(p.file('../habitrain-core/.gradle/loom-cache/remapped_mods')) {
+            include '**/player-animation-lib-fabric-*-2.0.4+1.21.1.jar'
+        }.singleFile
+        jars << p.fileTree(p.file('../paths-role/.gradle/loom-cache/remapped_mods')) {
+            include '**/geckolib-fabric-1.21.1-*-4.9.2.jar'
+        }.singleFile
+        jars.each { jar ->
+            new java.util.zip.ZipFile(jar).withCloseable { zip ->
+                if (zip.getEntry('fabric.mod.json') == null) throw new GradleException("Invalid test mod: ${jar.name}")
+            }
+        }
+        p.dependencies.add('runtimeOnly', p.files(jars))
+        def profile = p.findProperty('balanceProfile') ?: 'PRODUCTION_V5'
+        if (!(profile in ['PRODUCTION_V5', 'CLASSIC'])) throw new GradleException('Unknown balance profile')
+        def dir = "closeout-${client ? 'client' : 'server'}-${profile}"
+        if (client) {
+            p.ext.lifecycleClientDir = dir
+            p.ext.lifecycleClientReport = 'round.txt'
+        }
+        p.afterEvaluate {
+            def tests = client ? p.sourceSets.clienttest : p.sourceSets.gametest
+            def source = new File(base, client ? 'client' : 'server')
+            tests.compileClasspath += p.files(jars)
+            tests.resources.setSrcDirs([new File(source, 'resources')])
+            if (client) {
+                tests.java.setSrcDirs([new File(source, 'java')])
+                p.loom.runs.client.vmArg('-Dmax.bg.threads=3')
+                p.loom.runs.client.vmArg('-Xmx3G')
+                p.loom.runs.client.programArgs('--width', '1920', '--height', '1080')
+                p.tasks.named("runClient") { environment("ALSOFT_DRIVERS", "null") }
+            } else {
+                tests.java.srcDir(new File(source, 'java'))
+                p.loom.runs.server.runDir("build/${dir}")
+                p.loom.runs.server.vmArg("-Dcloseout.profile=${profile}")
+                p.loom.runs.server.vmArg('-Dfabric-api.gametest.report-file=reports/closeout.xml')
+                p.tasks.named('runServer') {
+                    doFirst {
+                        def config = p.file("build/${dir}/config/starrailexpress.json")
+                        config.parentFile.mkdirs()
+                        config.text = groovy.json.JsonOutput.toJson([balanceProfile: profile])
+                    }
+                }
+            }
+        }
+    }
+}

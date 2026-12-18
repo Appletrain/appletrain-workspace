@@ -47,6 +47,7 @@ jobs:
         run: |
           mkdir -p shared-libs dist
           gh release download vendor-libs-v1 -R Appletrain/appletrain-workspace -D shared-libs --clobber
+          python3 scripts/sync_geckolib.py shared-libs
           ls -lh shared-libs
 
       - name: Clone active PUBLIC mod repositories in topological order
@@ -58,8 +59,8 @@ jobs:
           from pathlib import Path
 
           manifest = json.loads(Path("workspace.manifest.json").read_text(encoding="utf-8"))
-          active = [m for m in manifest["mods"] if m["status"] == "active" and m.get("build", True)]
-          active.sort(key=lambda m: (m["layer"], m["id"]))
+          from scripts.build_order import build_order
+          active = build_order(manifest)
 
           cloned = []
           skipped_private = []
@@ -74,10 +75,14 @@ jobs:
                   ["gh", "api", f"repos/{repo}", "--jq", ".private"],
                   capture_output=True, text=True
               )
-              if probe.returncode != 0 or probe.stdout.strip() != "false":
+              if probe.returncode != 0 and "HTTP 404" not in probe.stderr:
+                  raise RuntimeError(f"Cannot determine visibility of {repo}: {probe.stderr}")
+              if probe.returncode != 0 or probe.stdout.strip() == "true":
                   print(f"::notice::Skipping private repo {repo} ({mod['id']}); built in its own private workflow.")
                   skipped_private.append(mod["id"])
                   continue
+              if probe.stdout.strip() != "false":
+                  raise RuntimeError(f"Unexpected visibility response for {repo}")
 
               url = f"https://github.com/{repo}.git"
               print(f"=== [L{mod['layer']}] Cloning {repo} ({branch}) -> {mod_dir} ===")
@@ -96,6 +101,7 @@ jobs:
                   "repo": repo,
                   "mod_id": mod["mod_id"],
                   "version": mod["version"],
+                  "publish": bool(mod.get("maven")),
                   "sha": sha,
               })
 
@@ -113,40 +119,50 @@ jobs:
 
           plan = json.loads(Path("dist/.build-plan.json").read_text(encoding="utf-8"))
           built = []
-          skipped_missing_deps = []
 
           for mod in plan["cloned"]:
               mod_id = mod["id"]
               mod_dir = Path(mod["dir"])
               layer = mod["layer"]
 
-              # Guard for paths-role while placeholder L3 repos (habi-role-port / train-double-kghua) are not yet published
-              if mod_id == "paths-role":
-                  required_placeholders = ["habi_role_port-1.1.0.jar", "western_cowboy-3.5.0.jar"]
-                  missing = [
-                      jar for jar in required_placeholders
-                      if not (Path("shared-libs") / jar).is_file() and not (mod_dir / "libs" / jar).is_file()
-                  ]
-                  if missing:
-                      print(
-                          f"::warning::Skipping {mod_id}: placeholder L3 JAR(s) {missing} "
-                          f"are not present in shared-libs/ (vendor-libs-v1) yet."
-                      )
-                      skipped_missing_deps.append({"id": mod_id, "missing": missing})
-                      continue
-
+              subprocess.run(["python3", "scripts/check_mixin_ratchet.py", "--strict", "--mod", mod_id], check=True)
               print(f"=== [L{layer}] Building & publishing {mod_id} ({mod['repo']}@{mod['sha']}) ===")
               gradlew = mod_dir / "gradlew"
               os.chmod(gradlew, 0o755)
+              tasks = ["build", "publishToMavenLocal"] if mod["publish"] else ["build"]
               subprocess.run(
-                  ["./gradlew", "build", "publishToMavenLocal", "--no-daemon", "-Ponline"],
+                  ["./gradlew", *tasks, "--no-daemon", "-Ponline"],
                   cwd=str(mod_dir),
                   check=True,
               )
               built.append(mod)
 
           plan["built"] = built
-          plan["skipped_missing_deps"] = skipped_missing_deps
+          subprocess.run(["python3", "scripts/check-upgrade-hotspots.py", "--all", "--strict"], check=True)
+          if not plan["skipped_private"]:
+              subprocess.run(["python3", "-B", "scripts/verify_workspace.py"], check=True)
+          else:
+              print("::notice::Public subset only. Full release requires the private workspace checks.")
+              import sys
+              sys.path.insert(0, "scripts")
+              from verify_workspace import check_artifact
+              from audit_api_consumers import verify
+              from zipfile import ZipFile
+              jars = {}
+              for jar in Path("dist").glob("*.jar"):
+                  with ZipFile(jar) as z:
+                      metadata = json.loads(z.read("fabric.mod.json"))
+                  if metadata["id"] in jars:
+                      raise ValueError(f"Duplicate mod in {jar}")
+                  jars[metadata["id"]] = (metadata["version"], jar)
+              if set(jars) != {m["mod_id"] for m in built}:
+                  raise ValueError("Public artifact set does not match build plan")
+              for mod in built:
+                  version, jar = jars[mod["mod_id"]]
+                  if version != mod["version"]:
+                      raise ValueError(f"Unexpected version in {jar}")
+                  check_artifact(Path(mod["dir"]) / "src/main/resources", jar)
+              verify(built, {name: pair[1] for name, pair in jars.items()})
           Path("dist/.build-plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
           PY
 
@@ -188,12 +204,6 @@ jobs:
           ]
           for mod in plan["built"]:
               lines.append(f"- **L{mod['layer']} `{mod['id']}`** (`{mod['repo']}@{mod['sha']}`) — `{mod['mod_id']}` `{mod['version']}`")
-
-          if plan.get("skipped_missing_deps"):
-              lines.append("")
-              lines.append("### Skipped (Pending Placeholder L3 JARs)")
-              for item in plan["skipped_missing_deps"]:
-                  lines.append(f"- `{item['id']}`: missing `{', '.join(item['missing'])}`")
 
           if plan.get("skipped_private"):
               lines.append("")

@@ -30,7 +30,4 @@ done <<< "$plan"
 echo "=== Built release JARs in $ROOT_DIR/dist ==="
 ls -lh "$ROOT_DIR/dist"
 
-if [[ -f "$ROOT_DIR/scripts/verify-dist.py" ]]; then
-  echo "=== Verifying workspace.manifest.json <-> dist/ release JARs ==="
-  python3 "$ROOT_DIR/scripts/verify-dist.py"
-fi
+python3 -B "$ROOT_DIR/scripts/verify_workspace.py"

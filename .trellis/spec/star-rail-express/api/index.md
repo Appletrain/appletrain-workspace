@@ -9,7 +9,8 @@
 
 `src/api/java/io/wifi/starrailexpress/contract` 提供战斗与击杀、经济与任务、角色与目标验证、生命周期与回放、客户端展示等事件和服务接口。编译时可用 `modCompileOnly("org.agmas:star_rail_express:5.1.0:api")`。完整角色实现与旧 `api` 包仍随主包和 `:dev` 提供。
 
-- 金额变动走 `mutateBalance`，按来源传 `LedgerCategory`。以实际提交的差额记账。旧 `setBalance` 和 `addToBalance` 仍可调用。
+- 增减金币用 `award(delta, category)`，指定绝对余额用 `replaceBalance(amount, category)`，开局用 `initializeBalance(amount)`。需要对手方或来源 ID 时直接调用 `mutateBalance`。账本只记实际提交的差额。旧 `setBalance(int)`、`addToBalance(int)` 与 `classify` 仅为已发布二进制保留。
+- 客户端选人按钮实现 `contract.client.PlayerSeat`，按需提供玩家资料、UUID、实体、标签或图标。服务端和公共入口不得加载这些客户端类型。
 - 战斗守卫在结算前返回否决，命中统计与回放订阅结算后事件。角色目标先过 `RoleCatalogBridgeSpi`，客户端判断只用于显示。
 - 新槽位读操作使用 `SafeSparseRoleSlotKey.peek` 或 `getOrDefault`，写操作限服务端主线程。现有 `SparseRoleSlotKey` 新增 `peek(Player)`。
 

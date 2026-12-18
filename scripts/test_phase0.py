@@ -102,12 +102,39 @@ class PhaseZeroTests(unittest.TestCase):
             (main / "java/Compat.java").write_text(source)
             self.assertEqual(self.audit("--mod", "bing"), 1)
 
+    def test_ordinary_client_classes_cannot_bypass_reflection_gate(self):
+        self.manifest(mod("bing"))
+        main = self.root / "mods/bing/src/main"
+        (main / "resources").mkdir(parents=True)
+        (main / "resources/fabric.mod.json").write_text("{}")
+        (main / "java").mkdir()
+        controller = main / "java/Controller.java"
+        for call in ("field.setAccessible( /* access */ true )", "field.trySetAccessible()",
+                     "AccessibleObject.setAccessible(fields, true)"):
+            with self.subTest(call=call):
+                controller.write_text("class Controller { void run() {" + call + ";} }")
+                self.assertEqual(self.audit("--strict", "--mod", "bing"), 1)
+        controller.write_text('class Controller { String s = "setAccessible(true)"; /* trySetAccessible() */ }')
+        self.assertEqual(self.audit("--strict", "--mod", "bing"), 0)
+
     def test_invalid_vendor_file_is_preserved(self):
         jar = self.root / sync_geckolib.JAR
         jar.write_bytes(b"unexpected")
         with self.assertRaises(ValueError):
             sync_geckolib.sync_geckolib(self.root)
         self.assertEqual(jar.read_bytes(), b"unexpected")
+
+    def test_wildcards_cannot_hide_behind_formatting(self):
+        self.manifest(mod("bing"))
+        main = self.root / "mods/bing/src/main"
+        (main / "resources").mkdir(parents=True)
+        (main / "resources/fabric.mod.json").write_text("{}")
+        (main / "java").mkdir()
+        source = main / "java/Injection.java"
+        for method in ('method="*"', 'method = {\n"known", "*" }'):
+            with self.subTest(method=method):
+                source.write_text('@Mixin(External.class) class Injection { @Inject(' + method + ') void f(){} }')
+                self.assertEqual(self.audit("--strict", "--mod", "bing"), 1)
 
 
 if __name__ == "__main__":

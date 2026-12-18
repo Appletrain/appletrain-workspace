@@ -40,9 +40,5 @@ foreach ($row in $plan) {
 Write-Host "=== Built release JARs in $DistDir ==="
 Get-ChildItem -LiteralPath $DistDir -Filter '*.jar' | Select-Object Name, Length, LastWriteTime
 
-$VerifyScript = Join-Path $RootDir 'scripts\verify-dist.py'
-if (Test-Path -LiteralPath $VerifyScript) {
-    Write-Host "=== Verifying workspace.manifest.json <-> dist/ release JARs ==="
-    & $pyCmd.Source $VerifyScript
-    if ($LASTEXITCODE -ne 0) { throw "dist verification failed with exit code $LASTEXITCODE" }
-}
+& $pyCmd.Source -B (Join-Path $RootDir 'scripts/verify_workspace.py')
+if ($LASTEXITCODE -ne 0) { throw "Workspace verification failed with exit code $LASTEXITCODE" }

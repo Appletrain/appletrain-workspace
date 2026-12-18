@@ -19,7 +19,7 @@ Appletrain 5.0 去 Mixin 化工程守卫与预算棘轮门禁脚本 (check_mixin
       3. 零自研上游注入 (--strict / Phase 3)：L2~L4 仓库 @Mixin 目标严禁指向 Appletrain 自研包名。
       4. 零高危指令 (--strict)：严禁残留 @Redirect、ordinal= 偏移硬编码、非 Wathe @Overwrite 及 method="*" 通配注入。
       5. 高频原版类下游禁入 (--strict)：L3/L4 仓库严禁对受保护高频原版核心类挂 Mixin（特批 habitrain-lottery 皮肤渲染薄 Adapter）。
-      6. 跨仓私有反射拦截：禁止业务桥接类出现 getDeclaredField/Method + setAccessible(true)。
+      6. 跨仓私有反射拦截：按文件审核，禁止未经登记的强制访问。
 """
 
 from __future__ import annotations
@@ -127,6 +127,21 @@ MIXIN_ANNOTATION_RE = re.compile(r"@Mixin\s*\((.*?)\)", re.DOTALL)
 CLASS_LITERAL_RE = re.compile(r"([A-Za-z0-9_$.]+)\.class")
 STRING_TARGET_RE = re.compile(r'"([A-Za-z0-9_$/\.]+)"')
 IMPORT_RE = re.compile(r"^\s*import\s+(?:static\s+)?([A-Za-z0-9_.$]+);", re.MULTILINE)
+
+
+# SRE's existing local config/serialization code and Wathe adapter. Limit each
+# reviewed file separately so a new access cannot hide behind a class name.
+SRE_REFLECTION_LIMITS = {
+    "io/wifi/WatheBlocker.java": 3,
+    "io/wifi/ConfigCompact/ConfigClassHandler.java": 3,
+    "io/wifi/ConfigCompact/config_gui_provider/GenericMapGuiProvider.java": 2,
+    "io/wifi/ConfigCompact/config_gui_provider/GenericEnumGuiProvider.java": 2,
+    "io/wifi/starrailexpress/util/NbtSerializer.java": 5,
+    "io/wifi/starrailexpress/content/command/MapManagerSettingsCommand.java": 4,
+    "io/wifi/starrailexpress/client/gui/screen/map_dev/modules/AllSettingsModule.java": 2,
+}
+JAVA_TRIVIA = re.compile(r'//[^\n]*|/\*.*?\*/|""".*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
+FORCED_ACCESS = re.compile(r'\b(?:trySetAccessible\s*\(\s*\)|setAccessible\s*\(\s*(?:[^();]+,\s*)?true\s*\))')
 
 
 def collect_production_mixin_configs(repo_dir: Path) -> List[Path]:
@@ -253,11 +268,12 @@ def audit_repository(
         source = java_file.read_text(encoding="utf-8", errors="ignore")
         rel = java_file.relative_to(repo_dir).as_posix()
 
-        # 红线 6：拦截跨仓业务桥接类暴力反射
-        if ("Bridge" in java_file.name or "Compat" in java_file.name) and re.search(
-            r"\bsetAccessible\s*\(\s*true\s*\)", source
-        ):
-            errors.append(f"[{canonical_id}] {rel}: Forbidden cross-mod setAccessible(true) reflection")
+        relative_java = java_file.relative_to(java_root).as_posix()
+        limit = SRE_REFLECTION_LIMITS.get(relative_java, 0) if canonical_id == "star-rail-express" else 0
+        if "Accessible" in source:
+            count = len(FORCED_ACCESS.findall(JAVA_TRIVIA.sub(" ", source)))
+            if count > limit:
+                errors.append(f"[{canonical_id}] {rel}: unreviewed reflective access ({count} > {limit})")
 
         if "@Mixin" not in source:
             continue
@@ -284,7 +300,7 @@ def audit_repository(
                 errors.append(f"[{canonical_id}] {rel}: Fragile ordinal= index injection is banned")
             if "@Overwrite" in source and "wathe" not in rel.lower():
                 errors.append(f"[{canonical_id}] {rel}: Non-Wathe @Overwrite is banned")
-            if 'method = "*"' in source or 'method={"*"}' in source.replace(" ", ""):
+            if re.search(r'\bmethod\s*=\s*(?:"\*"|\{[^}]*"\*")', source):
                 errors.append(f"[{canonical_id}] {rel}: Wildcard method=\"*\" injection is banned")
 
             # 红线 3：禁止 L2~L4 注入 Appletrain 自研上游包

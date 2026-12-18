@@ -20,7 +20,7 @@
   - `NormalRole` 构造器自动推导 `setPassiveIncome(canUseKiller)` 与 `setNeutrals(!isInnocent && !canUseKiller)`。
   - `CustomWinnerRole`（抽象类）需覆写 `checkWin(ServerPlayer, WinStatus)`、`win(ServerPlayer)`（调 `RoleUtils.customWinnerWin`）与 `didPlayerWin(ServerPlayer, boolean, WinStatus)`。
 - **全局注册表（`TMMRoles`）**：维护 `ROLES`、`COMPONENT_KEYS`、`SPARSE_SLOT_KEYS`、`CACHE.MAFIA_ROLES` 及内置基础角色（`DISCOVERY_CIVILIAN`、`CIVILIAN`、`VIGILANTE`、`KILLER`、`LOOSE_END`）。
-- **顺序红线**：若角色挂载了传统 `ComponentKey`，必须在传给 `TMMRoles.registerRole(role)` **之前**调用 `.setComponentKey(KEY)`，否则 `TMMRoles.COMPONENT_KEYS` 会遗漏该键。
+- **角色注册**。新增附属角色经 Core v2 的 `registrar.add` 提交。Core 编译器和既有原生角色通过 `RoleCatalogBridgeSpi.NativeRole.registerAs(declaredId)` 发布。ID 不符或已有不同实例会抛异常，命名空间禁用时返回 false。传统 `ComponentKey` 在发布前调用 `.setComponentKey(KEY)`，否则需显式补登。SRE 内置角色使用 `TMMRoles.registerBuiltin`。旧 `registerRole` 仅兼容旧包。
 - **翻译键约定**：角色与词条翻译键只使用 `ResourceLocation` 的 `path`（不含命名空间），例如 `announcement.star.role.<path>`、`announcement.star.goals.<path>`、`info.screen.roleid.<path>`、`announcement.star.modifier.<path>`；严禁凭本地化文本反推角色 ID。
 - **生命周期分派（`RoleMethodDispatcher`）**：统一分发 `onInit`、`onDeath`、`onDeathWithBody`、`onKill`、`allowDeath`、`afterShieldAllowDeath`、`onFinishQuest`、`onPickUpItem`、`onDropItem`、`rightClickEntity`、`leftClickEntity`、`onItemUse`、`onUseBlock`、`onAbilityUse`。
 
