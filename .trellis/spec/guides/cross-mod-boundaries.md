@@ -8,7 +8,7 @@
 
 ```text
 L1  star-rail-express (starrailexpress, org.agmas:star_rail_express:5.1.0)
-     ├─ 发布重映射主 JAR + `:api` + `:dev` (named 映射) classifier + sourcesJar
+     ├─ 发布重映射主 JAR + `:api` + `:role-api` + `:dev` (named 映射) classifier + sourcesJar
      ├─ 聚合 SRE / HarpyModLoader / NoellesRoles / StupidExpress / Exmo / WatheBlocker
      │
      ▼
@@ -18,19 +18,19 @@ L2  habitrain-core (habitrain_core, com.habitrain.core:habitrain_core:2.2.0)
      │
      ▼
 L3  habitrain-lottery (habitrain_lottery, com.habitrain.lottery:habitrain_lottery:1.3.0)
-     ├─ 编译使用 SRE 5.1.0 的 `:api` 和 `:legacy-api` + habitrain_core 2.2.0 的 `:api`（仅 com.habitrain.core.api.*，不含 api.spi）
+     ├─ 编译使用 SRE 5.1.0 的 `:api` 和 `:role-api` + habitrain_core 2.2.0 的 `:api`（仅 com.habitrain.core.api.*，不含 api.spi）
      ├─ 对外提供 skin_api v3 / skin_effects v1 / player_api v2 / daily_api v2
     habi-role-port (habi_role_port, com.habi.roleport:habi_role_port:1.1.0)
     train-double-kghua (com.kghua.doubletrain:western_cowboy:3.5.2) ← habitrain-lottery
      │
      ▼
 L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.1.0)
-     ├─ 依赖 habitrain_lottery (>=1.2.0) + player-animator (>=2.0.4) + SRE `:api` 和 `:legacy-api` (modCompileOnly)
+     ├─ 依赖 habitrain_lottery (>=1.2.0) + player-animator (>=2.0.4) + SRE `:api` (modCompileOnly)
     paths-role (pathsrole, org.agmas:pathsrole:1.1.0 / Paths-Role-1.1.0.jar)
      ├─ 强依赖 SRE (>=5.0.0) + wathe + CCA (>=6.1.3) + GeckoLib (>=4.6.3)
      ├─ 软依赖 habitrain_core (>=2.1.0, HabiCoreTargetGuardCompat)、habi_role_port、western_cowboy、voicechat、skinlayers3d
     tulpa-addon (tulpaaddon, org.agmas:TulpaAddon:1.0.0 / TulpaAddon-1.0.0.jar)
-     ├─ 强依赖 SRE 5.1.0 的 `:api` 和 `:legacy-api` + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
+     ├─ 强依赖 SRE 5.1.0 的 `:api` 和 `:role-api` + CCA (>=6.0.0) + wathe (compileOnly via `shared-libs/`)
     pifu-mod / qihai / xiaoyu / vanilla-override / fengliang / cheese-role-pack / bing
     wofen / projektred / legion / morpheus
 ```
@@ -46,7 +46,7 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
 
 ### Phase 1 兼容边界
 
-- 运行时同步升级或回退 SRE 5.1.0 和 Core 2.2.0。17 个旧附属包继续使用既有成品与编译坐标。SRE 网络协议标记仍为 5.0.0。
+- 运行时同步升级或回退 SRE 5.1.0 和 Core 2.2.0。本次下游编译接口已变化，同版本号也须按整组校验和核对。SRE 网络协议标记仍为 5.0.0。
 - 两仓 `src/api/java` 独立编译，主 JAR 含同一套类。`:api` 只供 Loom `modCompileOnly`，清单保留 `Fabric-Loom-Remap: true`。不要另装接口包。SRE 旧版角色类、组件和具体实现仍从完整依赖获取。
 - 改动结算须保留 `GameUtils.finalizeGame` 中 `RoleMethodDispatcher.onEndGame` 先于 `MatchRecordService.recordFinishedMatch` 的直接调用。Lottery 在角色重置前冻结账本，由战绩存储提供者补齐玩家摘要。参见 [Phase 1 验收](../../../docs/phase1/verification.md)。
 
@@ -54,7 +54,9 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
 
 - SRE 5.1.0 与 Core 2.2.0 保持原坐标，第三步增加了运行时入口。按拓扑顺序发布本地 Maven，更新下游 Loom 缓存后再构建。部署时核对整组制品校验值。
 - Lottery 1.3.0 的皮肤 API 和客户端渲染管线由两个皮肤包共用。升级和回退均保持 Lottery、habitrain-skins 与 pifu-mod 同批，复核调用新接口的牛仔仓。
-- SRE、Lottery 的 :legacy-api 是迁移期旧签名，供 modCompileOnly 使用。运行时加载完整模组，禁止分发签名包。新增扩展点写入 :api。
+- SRE 和 Lottery 已停止生成旧的全量签名。17 个 L3、L4 模组都以 `modCompileOnly`、`transitive = false` 使用 SRE `:api`。原生角色扩展另用 SRE `:role-api`，仅包含 `src/roleApi/*.api` 显式列出的类型和成员。两个皮肤仓只需基础契约。所有编译接口包都不得装入游戏。
+- 新扩展优先写入 `src/api/java`。原生继承、事件和组件键须保持类型身份时，按 SRE `src/roleApi/README.md` 逐成员声明，运行 `verifyRoleApi` 比对成品。L2 Core 仍以 SRE `:dev` 开发，L3、L4 禁止使用该坐标或实现包编译。
+- 联编附加 `scripts/compile-isolation.init.gradle`，记录实际编译输入。Loom 可能合并同坐标分类包的类，按类路径并集检查。编译后执行 `python3 -B scripts/audit_api_consumers.py --require-isolation`，缺报告、依赖声明变化或未公开类型均失败。
 
 ## 2. 跨层强约束
 

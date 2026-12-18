@@ -2,9 +2,13 @@
 
 > **模块**：`habitrain-lottery`（Mod ID：`habitrain_lottery`）· 目录 `mods/habitrain-lottery` · 版本 `1.3.0` · Maven `com.habitrain.lottery:habitrain_lottery:1.3.0` · 许可证 `MIT`
 > **对外能力（`fabric.mod.json` `provides`）**：`habitrain_lottery_skin_api`（v3，entrypoint `habitrain_lottery_skins`）、`habitrain_lottery_skin_effects`（v1）、`habitrain_lottery_player_api`（v2）、`habitrain_lottery_daily_api`（v2）
-> **上游依赖**：`org.agmas:star_rail_express:5.0.0`、`com.habitrain.core:habitrain_core:2.1.2`（`depends >= 2.1.1`）+ 顶层 `shared-libs/`
+> **上游依赖**：`org.agmas:star_rail_express:5.1.0`、`com.habitrain.core:habitrain_core:2.2.0`（`depends >= 2.1.1`）+ 顶层 `shared-libs/`
 
 ---
+
+## 服务端集成
+
+牛仔仓以 `modCompileOnly` 消费 Lottery `:api`。管理端箱池配置使用 `CrateConfigurationApi.service()`。箱子、邮件、自选占位、身份卡次数和皮肤份数通过 `LotteryOperations.current()` 操作。展示用快照不含邮件命令或存档对象。在服务端线程写入，身份卡扣减按当日余额封顶，落盘失败回滚。皮肤份数读取失败返回 -1，调用方不得当作零份。存档别名、日切和写入事务由 Lottery 维护。
 
 ## 文档导航
 

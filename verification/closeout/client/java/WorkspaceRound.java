@@ -344,6 +344,12 @@ public class WorkspaceRound implements ClientModInitializer {
                 } else if(stage==1 && client.level!=null && client.player!=null && client.screen==null) {
                     if (++frames<60) return;
                     check(!ClientSessionLifecycle.isGenerationValid(generation),"stale generation");
+                    var cosmetics = io.wifi.starrailexpress.contract.client.ClientCosmetics.current();
+                    check(cosmetics.visibleHatOwner(client.player, null) == null, "hat revealed to unknown viewer");
+                    check(cosmetics.disableScreenShake() == io.wifi.starrailexpress.SREClientConfig.instance().disableScreenShake,
+                            "client preferences not available");
+                    check(io.wifi.starrailexpress.api.role.RoleClient.game()
+                            == io.wifi.starrailexpress.cca.SREGameWorldComponent.KEY.get(client.level), "stale role world");
                     if (visit>0) {
                         var server=client.getSingleplayerServer();
                         session=server.submit(()->{

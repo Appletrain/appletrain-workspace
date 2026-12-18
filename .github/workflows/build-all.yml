@@ -131,7 +131,7 @@ jobs:
               os.chmod(gradlew, 0o755)
               tasks = ["build", "publishToMavenLocal"] if mod["publish"] else ["build"]
               subprocess.run(
-                  ["./gradlew", *tasks, "--no-daemon", "-Ponline"],
+                  ["./gradlew", *tasks, "--no-daemon", "-I", str(Path("scripts/compile-isolation.init.gradle").resolve()), "-Ponline"],
                   cwd=str(mod_dir),
                   check=True,
               )
@@ -162,7 +162,7 @@ jobs:
                   if version != mod["version"]:
                       raise ValueError(f"Unexpected version in {jar}")
                   check_artifact(Path(mod["dir"]) / "src/main/resources", jar)
-              verify(built, {name: pair[1] for name, pair in jars.items()})
+              verify(built, {name: pair[1] for name, pair in jars.items()}, isolation=True)
           Path("dist/.build-plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
           PY
 

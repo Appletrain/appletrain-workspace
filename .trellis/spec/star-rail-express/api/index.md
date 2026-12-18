@@ -1,13 +1,16 @@
 # `star-rail-express` — API & Extension Contracts Index
 
-> **模块**：`star-rail-express`（Mod ID：`starrailexpress`，短 ID `sre`）· 目录 `mods/star-rail-express` · 版本 `5.1.0` · Maven `org.agmas:star_rail_express:5.1.0`（含 `:api` 和 `:dev` classifier）· 许可证 `GPL-3.0-only`
+> **模块**：`star-rail-express`（Mod ID：`starrailexpress`，短 ID `sre`）· 目录 `mods/star-rail-express` · 版本 `5.1.0` · Maven `org.agmas:star_rail_express:5.1.0`（含 `:api`、`:role-api` 和 `:dev` classifier）· 许可证 `GPL-3.0-only`
 > **适用范围**：在 L1 本体内或 L2–L4 下游模组中注册/扩展 `SRERole`、`RoleData` / `SparseRoleSlotKey`、`RoleSkill` / `RolePassive`、`SREModifier`、商店、击杀管线事件或兼容旧 4.x 桥接时阅读。
 
 ---
 
 ## 5.1.0 契约包
 
-`src/api/java/io/wifi/starrailexpress/contract` 提供战斗与击杀、经济与任务、角色与目标验证、生命周期与回放、客户端展示等事件和服务接口。编译时可用 `modCompileOnly("org.agmas:star_rail_express:5.1.0:api")`。完整角色实现与旧 `api` 包仍随主包和 `:dev` 提供。
+`src/api/java/io/wifi/starrailexpress/contract` 提供战斗与击杀、经济与任务、角色与目标验证、生命周期与回放、客户端展示等事件和服务接口。编译时可用 `modCompileOnly("org.agmas:star_rail_express:5.1.0:api")`。需要原生角色继承、组件键和事件类型时，追加 `modCompileOnly("org.agmas:star_rail_express:5.1.0:role-api") { transitive = false }`。该包由 `src/roleApi/*.api` 独立编译，`verifyRoleApi` 将重映射结果和游戏包逐成员比对。格式见 `mods/star-rail-express/src/roleApi/README.md`。
+
+- 存活判定使用 `PlayerParticipation.isActive`，由 SRE 安装含休息和分裂人格的判定。时间转换使用 `RoundTime.ticks`。帽子、蓄力和镜头偏好由 `ClientCosmetics.current()` 实时读取。两个皮肤仓不依赖角色声明包。
+- 原生角色仓用 `RoleRuntime` 查询当前服务端、回放和大厅状态，用 `RoleClient` 查询当前客户端世界、角色和本能。禁止长期持有世界和服务端，禁止向下游暴露初始化器和缓存表。
 
 - 增减金币用 `award(delta, category)`，指定绝对余额用 `replaceBalance(amount, category)`，开局用 `initializeBalance(amount)`。需要对手方或来源 ID 时直接调用 `mutateBalance`。账本只记实际提交的差额。旧 `setBalance(int)`、`addToBalance(int)` 与 `classify` 仅为已发布二进制保留。
 - 客户端选人按钮实现 `contract.client.PlayerSeat`，按需提供玩家资料、UUID、实体、标签或图标。服务端和公共入口不得加载这些客户端类型。

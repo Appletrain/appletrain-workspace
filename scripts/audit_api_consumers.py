@@ -1,6 +1,7 @@
 """Inventory release bytecode and block calls to retired entry points, including method handles."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,11 +13,14 @@ from build_order import build_order
 ROOT = Path(__file__).resolve().parents[1]
 WALLET = "io/wifi/starrailexpress/cca/SREPlayerShopComponent"
 ROLES = "io/wifi/starrailexpress/api/TMMRoles"
-SRE_HEADER_USERS = {
-    "habitrain-lottery", "habi-role-port", "train-double-kghua", "habitrain-skins", "paths-role",
-    "vanilla-override", "cheese-role-pack", "qihai", "bing", "fengliang", "xiaoyu", "tulpa-addon",
-    "wofen", "projektred", "legion", "morpheus",
+SRE = "star-rail-express"
+UPSTREAM = (SRE, "habitrain-core", "habitrain-lottery")
+PRIVATE_TYPES = {
+    "io/wifi/starrailexpress/SRE", "io/wifi/starrailexpress/client/SREClient",
+    "com/habitrain/lottery/storage/PlayerLotteryStore", "com/habitrain/lottery/storage/PlayerLotteryData",
+    "com/habitrain/lottery/mail/LocalMailboxStore", "com/habitrain/lottery/network/LotteryNetwork",
 }
+DESCRIPTOR = re.compile(r"L([a-zA-Z_$][\w$]*(?:/[\w$]+)+)[;<]")
 
 
 def constant_pool(data):
@@ -60,6 +64,9 @@ def constant_pool(data):
 def references(pool):
     types, calls = set(), set()
     for item in pool:
+        # Also cover arrays, annotations, generic signatures and descriptor-only dependencies.
+        if isinstance(item, str) and "/" in item:
+            types.update(DESCRIPTOR.findall(item))
         if not isinstance(item, tuple):
             continue
         if item[0] == 7:
@@ -78,35 +85,87 @@ def classes(module, classifier):
     jars = list(folder.glob(f'*-{module["version"]}-{classifier}.jar'))
     if len(jars) != 1:
         raise ValueError(f"Missing or ambiguous {module['id']} {classifier} classifier: {jars}")
-    with ZipFile(jars[0]) as jar:
-        return {f[:-6] for f in jar.namelist() if f.endswith(".class")}
+    return packaged_classes(jars[0])
 
 
-def audit(modules, artifacts):
-    headers = {}
+def packaged_classes(path):
+    with ZipFile(path) as jar:
+        return {name[:-6] for name in jar.namelist() if name.endswith(".class")}
+
+
+def declared_roles(directory):
+    files = list((directory / "src/roleApi").glob("*.api"))
+    names = [line.split()[1] for file in files for line in file.read_text(encoding="utf-8").splitlines()
+             if line.startswith("class ")]
+    if not names or len(set(names)) != len(names):
+        raise ValueError("Missing or duplicate role API declarations")
+    return set(names)
+
+
+def check_inputs(directory, module, public, roles, required=()):
+    """Loom can regroup classifiers, so compare the union of visible classes after remapping."""
+    path = directory / "build/reports/compile-isolation.json"
+    if not path.exists():
+        raise ValueError(f"{module} missing compiler inventory. Rebuild with build-all")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    digest = hashlib.sha256((directory / "build.gradle").read_bytes()).hexdigest()
+    if data["module"] != module or digest != data["build_sha256"] or "compileJava" not in data["tasks"]:
+        raise ValueError(f"{module} stale compiler inventory")
+    for task, inputs in data["tasks"].items():
+        visible = {name.removesuffix(".class") for name in inputs["classes"]}
+        invalid = visible - public
+        if invalid:
+            raise ValueError(f"{module} {task} exposes implementation classes: {sorted(invalid)[:8]}")
+        if not visible or not inputs["jars"] or any(
+                "legacy-api" in jar or not jar.endswith("-api.jar") for jar in inputs["jars"]):
+            raise ValueError(f"{module} unexpected upstream libraries: {inputs['jars']}")
+        role_jar = any(jar.endswith("-role-api.jar") for jar in inputs["jars"])
+        if role_jar and module in {"habitrain-skins", "pifu-mod"}:
+            raise ValueError(f"{module} must use the base API only")
+        if bool(visible & roles) != role_jar:
+            raise ValueError(f"{module} undeclared role API on {task}")
+        if task == "compileJava" and set(required) - visible:
+            raise ValueError(f"{module} release references classes outside the compile inputs: "
+                             f"{sorted(set(required) - visible)[:8]}")
+    return {task: inputs["jars"] for task, inputs in data["tasks"].items()}
+
+
+def audit(modules, artifacts, isolation=False):
+    implementations, exports, roles = {}, {}, set()
     report = {"api_classes": {}, "consumers": {}, "violations": []}
     for module in modules:
         name = module["id"]
-        if name in {"star-rail-express", "habitrain-core", "habitrain-lottery"}:
-            api = classes(module, "api")
-            report["api_classes"][name] = len(api)
-            if any("mixin" in cls.lower() for cls in api):
-                report["violations"].append(f"{name} API contains Mixin classes")
-            if name != "habitrain-core":
-                headers[name] = classes(module, "legacy-api") - api
+        if name not in UPSTREAM:
+            continue
+        api = classes(module, "api")
+        report["api_classes"][name] = len(api)
+        game = packaged_classes(artifacts[module["mod_id"]])
+        if name == SRE:
+            roles = classes(module, "role-api")
+            if roles != declared_roles(ROOT / module["dir"]) or roles & api:
+                raise ValueError("Role API differs from its explicit declarations or shadows the base API")
+            report["api_classes"]["role-api"] = len(roles)
+            api |= roles
+        invalid = (api - game) | {cls for cls in api if "mixin" in cls.lower() or "/internal/" in cls
+                                  or cls.partition("$")[0] in PRIVATE_TYPES}
+        if not api or invalid:
+            raise ValueError(f"{name} contains invalid API classes: {sorted(invalid)[:8]}")
+        implementations[name] = game - api
+        exports[name] = api
+
     for module in modules:
         name = module["id"]
-        gradle = (ROOT / module["dir"] / "build.gradle").read_text(encoding="utf-8")
+        directory = ROOT / module["dir"]
+        gradle = (directory / "build.gradle").read_text(encoding="utf-8")
         gradle = re.sub(r"(?m)^\s*//[^\n]*", "", gradle)
-        if module["layer"] >= 3 and re.search(r"star_rail_express:[^\n'\"]+:dev\b", gradle):
+        downstream = module["layer"] >= 3
+        if downstream and re.search(r"star_rail_express:[^\n'\"]+:dev\b", gradle):
             report["violations"].append(f"{name} consumes SRE :dev")
-        legacy = sorted(set(re.findall(r"([\w.]+:[\w.-]+):[^\n'\"]+:legacy-api\b", gradle)))
-        for dependency in legacy:
-            if dependency == "org.agmas:star_rail_express" and name in SRE_HEADER_USERS:
-                continue
-            if dependency == "com.habitrain.lottery:habitrain_lottery" and name == "train-double-kghua":
-                continue
-            report["violations"].append(f"{name} introduced legacy headers for {dependency}")
+        if downstream and not re.search(r"""modCompileOnly\s*\(\s*['"]org.agmas:star_rail_express:[^'"]+:api['"]""", gradle):
+            report["violations"].append(f"{name} missing compile-only SRE :api dependency")
+        legacy = [line.strip() for line in gradle.splitlines() if "legacy-api" in line or "legacyApiJar" in line]
+        if legacy:
+            report["violations"].append(f"{name} declares retired compile headers")
         types, methods = set(), {}
         with ZipFile(artifacts[module["mod_id"]]) as jar:
             for file in jar.namelist():
@@ -122,29 +181,42 @@ def audit(modules, artifacts):
                         continue
                     methods.setdefault(call, []).append(file[:-6])
                     report["violations"].append(f"{name} {file} references {call}")
-        used = {src: sorted(types & available) for src, available in headers.items()
+        inputs = {}
+        if isolation and downstream:
+            public = set().union(*(v for k, v in exports.items() if k != name))
+            try:
+                inputs = check_inputs(directory, name, public, roles, types & public)
+            except ValueError as error:
+                report["violations"].append(str(error))
+        used = {src: sorted(types & available) for src, available in implementations.items()
                 if src != name and available & types}
-        report["consumers"][name] = {"compile_headers": legacy, "legacy_class_constants": used,
-                                     "retired_method_references": methods}
+        if downstream and used:
+            for src, found in used.items():
+                report["violations"].append(f"{name} references {src} implementation classes: {found[:8]}")
+        report["consumers"][name] = {
+            "compile_headers": legacy, "compile_inputs": inputs,
+            "role_api_references": sorted(types & roles) if name != SRE else [],
+            "implementation_references": used, "retired_method_references": methods,
+        }
     return report
 
 
 def verify(modules, artifacts, isolation=False):
-    report = audit(modules, artifacts)
+    report = audit(modules, artifacts, isolation)
     result = ROOT / "build/verification/api-consumers.json"
     result.parent.mkdir(parents=True, exist_ok=True)
     result.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     consumers = [name for name, data in report["consumers"].items() if data["compile_headers"]]
-    print(f"Compile-only legacy headers: {len(consumers)} modules. See build/verification/api-consumers.json")
+    checked = sum(bool(data["compile_inputs"]) for data in report["consumers"].values())
+    print(f"Compile-only legacy headers: {len(consumers)} modules. Compiler inventories: {checked}. "
+          "See build/verification/api-consumers.json")
     if report["violations"]:
         raise ValueError("\n".join(report["violations"]))
-    if isolation and consumers:
-        raise ValueError("Legacy headers still used by " + ", ".join(consumers))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--require-isolation", action="store_true", help="Also reject transitional compile headers")
+    parser.add_argument("--require-isolation", action="store_true", help="Also validate actual JavaCompile inputs from build-all")
     args = parser.parse_args()
     manifest = json.loads((ROOT / "workspace.manifest.json").read_text(encoding="utf-8-sig"))
     jars = {}

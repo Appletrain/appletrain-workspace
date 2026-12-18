@@ -3,6 +3,7 @@ package io.wifi.starrailexpress.game;
 import io.wifi.starrailexpress.SRE;
 import io.wifi.starrailexpress.SREConfig;
 import io.wifi.starrailexpress.api.RoleSkill;
+import io.wifi.starrailexpress.api.role.RoleRuntime;
 import io.wifi.starrailexpress.api.TMMRoles;
 import io.wifi.starrailexpress.cca.SREAbilityPlayerComponent;
 import io.wifi.starrailexpress.cca.AreasWorldComponent;
@@ -11,6 +12,9 @@ import io.wifi.starrailexpress.cca.SREGameWorldComponent;
 import io.wifi.starrailexpress.cca.SREPlayerShopComponent;
 import io.wifi.starrailexpress.contract.economy.EconomyEvents.LedgerCategory;
 import io.wifi.starrailexpress.contract.match.GameLifecycleEvents;
+import io.wifi.starrailexpress.contract.match.PlayerParticipation;
+import io.wifi.starrailexpress.contract.match.RoundTime;
+import com.habitrain.lottery.api.bridge.LotteryOperations;
 import io.wifi.starrailexpress.game.LifecycleGameTest.TestPlayer;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
@@ -62,6 +66,19 @@ public final class WorkspaceGameTest implements FabricGameTest {
 
             void verifyRoles() {
                 var actor = actors.getFirst();
+                helper.assertTrue(RoleRuntime.server() == world.getServer(), "Stale server in role API");
+                helper.assertTrue(RoleRuntime.replay() == SRE.REPLAY_MANAGER, "Stale replay in role API");
+                helper.assertTrue(RoundTime.ticks(1, 15) == 1500, "Incorrect round duration");
+                var operations = LotteryOperations.current();
+                var playerId = actor.getUUID();
+                helper.assertTrue(operations.setCopies(playerId, "gun", "closeout", 2), "Cannot persist copies");
+                helper.assertTrue(operations.adjustCopies(playerId, "revolver", "closeout", -1)
+                        && operations.skinCopies(playerId, "gun", "closeout") == 1, "Skin copy alias mismatch");
+                helper.assertTrue(operations.setCopies(playerId, "gun", "closeout", 0), "Cannot clear copies");
+                int remaining = operations.remainingUses(actor);
+                helper.assertTrue(remaining > 0 && operations.deductUses(actor, Integer.MAX_VALUE) == remaining
+                        && operations.remainingUses(actor) == 0 && operations.deductUses(actor, 1) == 0,
+                        "Daily card deduction exceeded the account quota");
                 var wallet = SREPlayerShopComponent.KEY.get(actor);
                 var ability = SREAbilityPlayerComponent.KEY.get(actor);
                 var roles = new TreeMap<>(TMMRoles.ROLES);
@@ -129,6 +146,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                             "Lost test player");
                     for (var actor : actors) {
                         helper.assertTrue(GameUtils.isPlayerAliveAndSurvival(actor), "Spectator at " + tick);
+                        helper.assertTrue(PlayerParticipation.isActive(actor), "Public participation rule at " + tick);
                         actor.channel.runPendingTasks();
                         Object message;
                         while ((message = actor.channel.readOutbound()) != null) {

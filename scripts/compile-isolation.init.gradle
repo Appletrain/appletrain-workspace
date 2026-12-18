@@ -1,0 +1,67 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+
+// Run after Loom has resolved and remapped the actual JavaCompile classpath, even on cache hits.
+gradle.beforeProject { project ->
+    if (project != project.rootProject) return
+    File root = project.projectDir.parentFile.parentFile
+    def mods = new JsonSlurper().parse(new File(root, 'workspace.manifest.json')).mods
+    def mod = mods.find { new File(root, it.dir) == project.projectDir }
+    if (!mod) throw new GradleException("Module missing from workspace manifest: ${project.name}")
+    if (mod.layer < 3) return
+
+    project.pluginManager.withPlugin('java') {
+        def verify = project.tasks.register('verifyCompileIsolation') {
+            group = 'verification'
+            dependsOn(project.tasks.named('compileJava'))
+            doLast {
+                def upstream = mods.findAll { it.layer <= 2 || (it.id == 'habitrain-lottery' && it.id in mod.depends_on) }
+                        .findAll { it.id != mod.id }
+                def known = [] as Set
+                upstream.each { dep ->
+                    File libs = new File(root, dep.dir + '/build/libs')
+                    def jars = libs.listFiles()?.findAll { it.name.endsWith("-${dep.version}.jar") }
+                    if (jars?.size() != 1) throw new GradleException("Build ${dep.id} before ${mod.id}")
+                    new ZipFile(jars.first()).withCloseable { z ->
+                        z.entries().each { if (it.name.endsWith('.class')) known.add(it.name) }
+                    }
+                }
+                def results = [:]
+                project.tasks.withType(JavaCompile).matching { it.name in ['compileJava', 'compileApiJava'] }.each { task ->
+                    def types = [] as Set
+                    def names = []
+                    task.classpath.files.each { file ->
+                        if (file.isDirectory()) {
+                            project.fileTree(file).matching { include '**/*.class' }.visit { entry ->
+                                if (known.contains(entry.path)) types.add(entry.path)
+                            }
+                        } else if (file.name.endsWith('.jar')) {
+                            if (file.name.contains('legacy-api')) throw new GradleException("Retired API: ${file.name}")
+                            new ZipFile(file).withCloseable { z ->
+                                z.entries().each { if (known.contains(it.name)) types.add(it.name) }
+                            }
+                            if (upstream.any { file.name.startsWith(it.maven.split(':')[1] + '-') }) {
+                                if (!file.name.endsWith('-api.jar')) throw new GradleException("Implementation on ${task.name}: ${file.name}")
+                                names.add(file.name)
+                            }
+                        }
+                    }
+                    results[task.name] = [jars: names.sort(), classes: types.sort()]
+                }
+                project.sourceSets.main.runtimeClasspath.files.each { file ->
+                    if (file.name.endsWith('-role-api.jar') || file.name.endsWith('-legacy-api.jar')) {
+                        throw new GradleException("Compile-only artifact on runtime classpath: ${file.name}")
+                    }
+                }
+                File report = new File(project.layout.buildDirectory.get().asFile, 'reports/compile-isolation.json')
+                report.parentFile.mkdirs()
+                def hash = MessageDigest.getInstance('SHA-256').digest(project.buildFile.bytes).encodeHex().toString()
+                report.text = JsonOutput.toJson([module: mod.id, build_sha256: hash, tasks: results])
+                logger.lifecycle("Verified ${mod.id} compile inputs: ${results.compileJava.jars}")
+            }
+        }
+        project.tasks.named('check') { dependsOn(verify) }
+    }
+}

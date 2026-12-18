@@ -20,7 +20,7 @@ while IFS='|' read -r mod_id mod_rel layer has_maven; do
   (
     cd "$mod_path"
     chmod +x ./gradlew
-    ./gradlew "${gradle_tasks[@]}" --no-daemon "${EXTRA_ARGS[@]}"
+    ./gradlew "${gradle_tasks[@]}" --no-daemon -I "$ROOT_DIR/scripts/compile-isolation.init.gradle" "${EXTRA_ARGS[@]}"
   )
   if [[ "$has_maven" == "1" && "$layer" -le 3 ]]; then
     python3 "$ROOT_DIR/scripts/purge_loom_cache.py" --workspace "$ROOT_DIR" --published "$mod_id"

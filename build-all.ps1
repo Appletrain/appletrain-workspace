@@ -24,7 +24,7 @@ foreach ($row in $plan) {
     }
     Push-Location $modPath
     try {
-        & .\gradlew.bat @gradleTasks --no-daemon @GradleArgs
+        & .\gradlew.bat @gradleTasks --no-daemon -I (Join-Path $RootDir 'scripts/compile-isolation.init.gradle') @GradleArgs
         if ($LASTEXITCODE -ne 0) {
             throw "Build failed for $modId with exit code $LASTEXITCODE"
         }

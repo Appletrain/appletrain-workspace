@@ -68,7 +68,7 @@ def main():
         inventory[m["id"]] = []
         total += check_artifact(root / m["dir"] / "src/main/resources", jar, inventory[m["id"]])
         sums.append(hashlib.sha256(jar.read_bytes()).hexdigest() + "  dist/" + jar.name)
-    verify_consumers(modules, jars)
+    verify_consumers(modules, jars, isolation=True)
     output = root / "build/verification"
     output.mkdir(parents=True, exist_ok=True)
     (output / "mixin-inventory.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
