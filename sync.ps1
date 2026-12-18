@@ -9,23 +9,84 @@ param(
 $ErrorActionPreference = 'Stop'
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ManifestPath = Join-Path $RootDir 'workspace.manifest.json'
-$Manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
-if ((Test-Path -LiteralPath (Join-Path $RootDir '.git')) -and (git -C $RootDir remote get-url origin 2>$null)) {
-    $wsDirty = git -C $RootDir status --porcelain
-    if (-not $wsDirty) {
-        Write-Host '[workspace] pulling latest appletrain-workspace...'
-        git -C $RootDir pull --ff-only
-    } else {
-        Write-Host '[workspace] local edits present; skipping workspace pull'
+function Invoke-GitCapture {
+    param([string[]]$GitArgs)
+    $prevEap = $ErrorActionPreference
+    $PSNativeCommandUseErrorActionPreference = $false
+    try {
+        $ErrorActionPreference = 'Continue'
+        $output = @(& git @GitArgs 2>$null)
+        return [pscustomobject]@{
+            ExitCode = [int]$LASTEXITCODE
+            Output   = ($output -join "`n").Trim()
+        }
+    } catch {
+        return [pscustomobject]@{
+            ExitCode = 1
+            Output   = ''
+        }
+    } finally {
+        $ErrorActionPreference = $prevEap
     }
 }
+
+function Invoke-Git {
+    param([string[]]$GitArgs)
+    $prevEap = $ErrorActionPreference
+    $PSNativeCommandUseErrorActionPreference = $false
+    try {
+        $ErrorActionPreference = 'Continue'
+        & git @GitArgs | Out-Host
+        return [int]$LASTEXITCODE
+    } catch {
+        return 1
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+}
+
+if (Test-Path -LiteralPath (Join-Path $RootDir '.git')) {
+    $wsOrigin = Invoke-GitCapture @('-C', $RootDir, 'remote', 'get-url', 'origin')
+    if ($wsOrigin.ExitCode -eq 0 -and $wsOrigin.Output) {
+        $wsDirty = Invoke-GitCapture @('-C', $RootDir, 'status', '--porcelain')
+        if ($wsDirty.ExitCode -eq 0 -and -not $wsDirty.Output) {
+            Write-Host '[workspace] pulling latest appletrain-workspace...'
+            $wsPullRc = Invoke-Git @('-C', $RootDir, 'pull', '--ff-only')
+            if ($wsPullRc -ne 0) {
+                Write-Host '[workspace] warning: pull skipped or offline'
+            }
+        } else {
+            Write-Host '[workspace] local edits present; skipping workspace pull'
+        }
+    }
+}
+
+# Load manifest after pulling L0 so newly added mod repositories are synced in the same run.
+$Manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
 if ($ConfigureMaven) {
     $gh = Get-Command gh -ErrorAction SilentlyContinue
     if ($gh) {
-        $ghUser = (& gh api user --jq .login 2>$null)
-        $ghToken = (& gh auth token 2>$null)
+        $ghUser = $null
+        $ghToken = $null
+        $prevEap = $ErrorActionPreference
+        $hadNativeEap = Test-Path Variable:PSNativeCommandUseErrorActionPreference
+        $prevNativeEap = if ($hadNativeEap) { $PSNativeCommandUseErrorActionPreference } else { $null }
+        try {
+            $ErrorActionPreference = 'Continue'
+            $PSNativeCommandUseErrorActionPreference = $false
+            $ghUser = (& gh api user --jq .login 2>$null)
+            $ghToken = (& gh auth token 2>$null)
+        } catch {
+            $ghUser = $null
+            $ghToken = $null
+        } finally {
+            $ErrorActionPreference = $prevEap
+            if ($hadNativeEap) {
+                $PSNativeCommandUseErrorActionPreference = $prevNativeEap
+            }
+        }
         if ($ghUser -and $ghToken) {
             $gradleDir = Join-Path $HOME '.gradle'
             $gradleProps = Join-Path $gradleDir 'gradle.properties'
@@ -124,6 +185,11 @@ if (-not $SkipVendor) {
     if ($LASTEXITCODE -ne 0) { throw "Unable to verify shared GeckoLib" }
 }
 
+$clonedMods = [System.Collections.Generic.List[string]]::new()
+$syncedMods = [System.Collections.Generic.List[string]]::new()
+$skippedMods = [System.Collections.Generic.List[string]]::new()
+$failedMods = [System.Collections.Generic.List[string]]::new()
+
 foreach ($entry in $Manifest.mods) {
     $modDir = Join-Path $RootDir ($entry.dir -replace '/', '\')
     $repo = $entry.repo
@@ -158,29 +224,75 @@ foreach ($entry in $Manifest.mods) {
         if (Test-Path -LiteralPath $phPath) { Remove-Item -LiteralPath $phPath -Force }
         if ((Test-Path -LiteralPath $modDir) -and (Get-ChildItem -LiteralPath $modDir -Force | Select-Object -First 1)) {
             Write-Host "[SKIP-NONEMPTY] $($entry.dir) exists without .git"
+            $skippedMods.Add("$($entry.dir) (non-empty without .git)")
             continue
         }
+        $modParent = Split-Path -Parent $modDir
+        if (-not (Test-Path -LiteralPath $modParent)) { New-Item -ItemType Directory -Path $modParent -Force | Out-Null }
         Write-Host "[CLONE] $repo -> $($entry.dir) (branch $branch)"
-        git clone --branch $branch $url $modDir
+        $cloneRc = Invoke-Git @('clone', '--branch', $branch, $url, $modDir)
+        if ($cloneRc -ne 0) {
+            Write-Host "[ERROR] failed to clone $repo ($url, branch $branch)"
+            $failedMods.Add("$($entry.dir) ($repo): clone failed")
+        } else {
+            $clonedMods.Add($entry.dir)
+        }
         continue
     }
 
-    $origin = git -C $modDir remote get-url origin 2>$null
-    if (-not $origin) {
+    $originRes = Invoke-GitCapture @('-C', $modDir, 'remote', 'get-url', 'origin')
+    if ($originRes.ExitCode -ne 0 -or -not $originRes.Output) {
         Write-Host "[LOCAL-ONLY] $($entry.dir) (no origin remote configured yet -> target $repo)"
+        $skippedMods.Add("$($entry.dir) (no origin)")
         continue
     }
 
-    $dirty = git -C $modDir status --porcelain
-    if ($dirty) {
+    $dirtyRes = Invoke-GitCapture @('-C', $modDir, 'status', '--porcelain')
+    if ($dirtyRes.ExitCode -ne 0) {
+        Write-Host "[ERROR] failed to inspect git status for $($entry.dir)"
+        $failedMods.Add("$($entry.dir) ($repo): git status failed")
+        continue
+    }
+    if ($dirtyRes.Output) {
         Write-Host "[DIRTY-SKIP] $($entry.dir) has uncommitted changes; skipping pull"
+        $skippedMods.Add("$($entry.dir) (dirty)")
         continue
     }
 
     Write-Host "[SYNC] $($entry.dir) ($branch)"
-    git -C $modDir fetch origin $branch
-    git -C $modDir checkout $branch
-    git -C $modDir pull --ff-only origin $branch
+    $fetchRc = Invoke-Git @('-C', $modDir, 'fetch', 'origin', $branch)
+    if ($fetchRc -ne 0) {
+        Write-Host "[ERROR] failed to fetch $($entry.dir) ($branch)"
+        $failedMods.Add("$($entry.dir) ($repo): fetch failed")
+        continue
+    }
+    $checkoutRc = Invoke-Git @('-C', $modDir, 'checkout', $branch)
+    if ($checkoutRc -ne 0) {
+        Write-Host "[ERROR] failed to checkout $branch in $($entry.dir)"
+        $failedMods.Add("$($entry.dir) ($repo): checkout failed")
+        continue
+    }
+    $pullRc = Invoke-Git @('-C', $modDir, 'pull', '--ff-only', 'origin', $branch)
+    if ($pullRc -ne 0) {
+        Write-Host "[ERROR] failed to pull $($entry.dir) ($branch)"
+        $failedMods.Add("$($entry.dir) ($repo): pull --ff-only failed")
+        continue
+    }
+    $syncedMods.Add($entry.dir)
+}
+
+$activeCount = @($Manifest.mods | Where-Object { $_.status -ne 'placeholder' }).Count
+Write-Host "[summary] active=$activeCount cloned=$($clonedMods.Count) synced=$($syncedMods.Count) skipped=$($skippedMods.Count) failed=$($failedMods.Count)"
+if ($skippedMods.Count -gt 0) {
+    Write-Host "[summary] skipped: $($skippedMods -join ', ')"
+}
+if ($failedMods.Count -gt 0) {
+    Write-Host '[summary] failed repositories:'
+    foreach ($item in $failedMods) {
+        Write-Host "  - $item"
+    }
+    Write-Host '[summary] tip: private repos require GitHub auth (gh auth login / Git Credential Manager, or rerun with -UseSsh)'
+    throw "Failed to sync $($failedMods.Count) mod repository(ies)"
 }
 
 if ($Build) {

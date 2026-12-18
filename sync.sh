@@ -140,6 +140,11 @@ root = Path(sys.argv[1])
 manifest = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 use_ssh = sys.argv[3] == "1"
 
+cloned_mods = []
+synced_mods = []
+skipped_mods = []
+failed_mods = []
+
 for entry in manifest["mods"]:
     mod_dir = root / entry["dir"]
     status = entry["status"]
@@ -172,12 +177,16 @@ for entry in manifest["mods"]:
             (mod_dir / "PLACEHOLDER.md").unlink()
         if mod_dir.exists() and any(mod_dir.iterdir()):
             print(f"[SKIP-NONEMPTY] {entry['dir']} exists without .git")
+            skipped_mods.append(f"{entry['dir']} (non-empty without .git)")
             continue
         mod_dir.parent.mkdir(parents=True, exist_ok=True)
         print(f"[CLONE] {repo} -> {entry['dir']} (branch {branch})")
         res = subprocess.run(["git", "clone", "--branch", branch, url, str(mod_dir)])
         if res.returncode != 0:
-            print(f"[WARN] failed to clone {url}")
+            print(f"[ERROR] failed to clone {repo} ({url}, branch {branch})")
+            failed_mods.append(f"{entry['dir']} ({repo}): clone failed")
+        else:
+            cloned_mods.append(entry["dir"])
         continue
 
     has_origin = subprocess.run(
@@ -186,17 +195,50 @@ for entry in manifest["mods"]:
     ).returncode == 0
     if not has_origin:
         print(f"[LOCAL-ONLY] {entry['dir']} (no origin remote configured yet -> target {repo})")
+        skipped_mods.append(f"{entry['dir']} (no origin)")
         continue
 
-    dirty = subprocess.check_output(["git", "-C", str(mod_dir), "status", "--porcelain"]).decode().strip()
-    if dirty:
+    dirty_res = subprocess.run(
+        ["git", "-C", str(mod_dir), "status", "--porcelain"],
+        capture_output=True, text=True
+    )
+    if dirty_res.returncode != 0:
+        print(f"[ERROR] failed to inspect git status for {entry['dir']}")
+        failed_mods.append(f"{entry['dir']} ({repo}): git status failed")
+        continue
+    if dirty_res.stdout.strip():
         print(f"[DIRTY-SKIP] {entry['dir']} has uncommitted changes; skipping pull")
+        skipped_mods.append(f"{entry['dir']} (dirty)")
         continue
 
     print(f"[SYNC] {entry['dir']} ({branch})")
-    subprocess.run(["git", "-C", str(mod_dir), "fetch", "origin", branch], check=False)
-    subprocess.run(["git", "-C", str(mod_dir), "checkout", branch], check=False)
-    subprocess.run(["git", "-C", str(mod_dir), "pull", "--ff-only", "origin", branch], check=False)
+    if subprocess.run(["git", "-C", str(mod_dir), "fetch", "origin", branch]).returncode != 0:
+        print(f"[ERROR] failed to fetch {entry['dir']} ({branch})")
+        failed_mods.append(f"{entry['dir']} ({repo}): fetch failed")
+        continue
+    if subprocess.run(["git", "-C", str(mod_dir), "checkout", branch]).returncode != 0:
+        print(f"[ERROR] failed to checkout {branch} in {entry['dir']}")
+        failed_mods.append(f"{entry['dir']} ({repo}): checkout failed")
+        continue
+    if subprocess.run(["git", "-C", str(mod_dir), "pull", "--ff-only", "origin", branch]).returncode != 0:
+        print(f"[ERROR] failed to pull {entry['dir']} ({branch})")
+        failed_mods.append(f"{entry['dir']} ({repo}): pull --ff-only failed")
+        continue
+    synced_mods.append(entry["dir"])
+
+active_count = sum(1 for entry in manifest["mods"] if entry["status"] != "placeholder")
+print(
+    f"[summary] active={active_count} cloned={len(cloned_mods)} "
+    f"synced={len(synced_mods)} skipped={len(skipped_mods)} failed={len(failed_mods)}"
+)
+if skipped_mods:
+    print("[summary] skipped: " + ", ".join(skipped_mods))
+if failed_mods:
+    print("[summary] failed repositories:")
+    for item in failed_mods:
+        print(f"  - {item}")
+    print("[summary] tip: private repos require GitHub auth (gh auth login / Git Credential Manager, or rerun with --ssh)")
+    sys.exit(1)
 PY
 
 if [ "$RUN_BUILD" -eq 1 ]; then
