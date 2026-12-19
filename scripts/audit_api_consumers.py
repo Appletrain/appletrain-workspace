@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -80,44 +81,87 @@ def references(pool):
     return types, calls
 
 
-def classes(module, classifier):
+def classifier(module, kind):
     folder = ROOT / module["dir"] / "build/libs"
-    jars = list(folder.glob(f'*-{module["version"]}-{classifier}.jar'))
+    jars = list(folder.glob(f'*-{module["version"]}-{kind}.jar'))
     if len(jars) != 1:
-        raise ValueError(f"Missing or ambiguous {module['id']} {classifier} classifier: {jars}")
-    return packaged_classes(jars[0])
+        raise ValueError(f"Missing or ambiguous {module['id']} {kind} classifier: {jars}")
+    with ZipFile(jars[0]) as jar:
+        return {name[:-6]: hashlib.sha256(jar.read(name)).hexdigest()
+                for name in jar.namelist() if name.endswith(".class")}
+
+
+def content_jars(path):
+    """The two Lottery source sets ship inside the main artifact. Other nested JARs are vendors."""
+    with ZipFile(path) as jar:
+        yield jar
+        for name in jar.namelist():
+            if name.startswith("META-INF/jars/habitrain_prelaunch") and name.endswith(".jar"):
+                with ZipFile(io.BytesIO(jar.read(name))) as nested:
+                    yield nested
 
 
 def packaged_classes(path):
-    with ZipFile(path) as jar:
-        return {name[:-6] for name in jar.namelist() if name.endswith(".class")}
+    return {name[:-6] for jar in content_jars(path) for name in jar.namelist() if name.endswith(".class")}
+
+
+def class_owners(modules, artifacts):
+    providers = {}
+    for module in modules:
+        for cls in packaged_classes(artifacts[module["mod_id"]]):
+            providers.setdefault(cls, []).append(module["id"])
+    duplicates = [f"{cls} in {sorted(names)}" for cls, names in providers.items() if len(names) > 1]
+    if duplicates:
+        raise ValueError("Conflicting class owners: " + ", ".join(sorted(duplicates)))
+    return {cls: names[0] for cls, names in providers.items()}
 
 
 def declared_roles(directory):
-    files = list((directory / "src/roleApi").glob("*.api"))
-    names = [line.split()[1] for file in files for line in file.read_text(encoding="utf-8").splitlines()
-             if line.startswith("class ")]
-    if not names or len(set(names)) != len(names):
-        raise ValueError("Missing or duplicate role API declarations")
-    return set(names)
+    declarations = {}
+    for file in sorted((directory / "src/roleApi").glob("*.api")):
+        cls = None
+        for line in file.read_text(encoding="utf-8").splitlines():
+            if line.startswith("class "):
+                cls = line.split()[1]
+                if cls in declarations:
+                    raise ValueError(f"duplicate role API declaration: {cls}")
+                declarations[cls] = []
+            if cls and line.strip() and not line.strip().startswith("#"):
+                declarations[cls].append(line.strip())
+    if not declarations:
+        raise ValueError("Missing role API declarations")
+    return declarations
 
 
-def check_inputs(directory, module, public, roles, required=()):
+def allowed(consumer, provider):
+    # Only Core still compiles against the named SRE :dev artifact.
+    return consumer == provider or (consumer, provider) == ("habitrain-core", SRE)
+
+
+def check_inputs(directory, module, public, roles, required=(), *, owners=None, downstream=True):
     """Loom can regroup classifiers, so compare the union of visible classes after remapping."""
     path = directory / "build/reports/compile-isolation.json"
     if not path.exists():
         raise ValueError(f"{module} missing compiler inventory. Rebuild with build-all")
     data = json.loads(path.read_text(encoding="utf-8"))
     digest = hashlib.sha256((directory / "build.gradle").read_bytes()).hexdigest()
-    if data["module"] != module or digest != data["build_sha256"] or "compileJava" not in data["tasks"]:
-        raise ValueError(f"{module} stale compiler inventory")
+    if (data["module"] != module or digest != data["build_sha256"] or "compileJava" not in data["tasks"]
+            or (owners is not None and data.get("format") != 2)):
+        raise ValueError(f"{module} stale compiler inventory. Rebuild with build-all")
     for task, inputs in data["tasks"].items():
         visible = {name.removesuffix(".class") for name in inputs["classes"]}
+        if owners is not None:
+            visible.intersection_update(owners)
+            visible = {cls for cls in visible if not allowed(module, owners[cls])}
         invalid = visible - public
         if invalid:
-            raise ValueError(f"{module} {task} exposes implementation classes: {sorted(invalid)[:8]}")
-        if not visible or not inputs["jars"] or any(
-                "legacy-api" in jar or not jar.endswith("-api.jar") for jar in inputs["jars"]):
+            found = [f"{owners[c]} {c}" if owners else c for c in sorted(invalid)[:8]]
+            raise ValueError(f"{module} {task} exposes implementation classes: {found}")
+        if not downstream:
+            continue
+        if task in ("compileJava", "compileApiJava") and (not visible or not inputs["jars"]):
+            raise ValueError(f"{module} missing upstream libraries on {task}")
+        if any("legacy-api" in jar or not jar.endswith("-api.jar") for jar in inputs["jars"]):
             raise ValueError(f"{module} unexpected upstream libraries: {inputs['jars']}")
         role_jar = any(jar.endswith("-role-api.jar") for jar in inputs["jars"])
         if role_jar and module in {"habitrain-skins", "pifu-mod"}:
@@ -131,27 +175,31 @@ def check_inputs(directory, module, public, roles, required=()):
 
 
 def audit(modules, artifacts, isolation=False):
-    implementations, exports, roles = {}, {}, set()
-    report = {"api_classes": {}, "consumers": {}, "violations": []}
+    owners = class_owners(modules, artifacts)
+    signatures, roles = {}, set()
+    report = {"api_classes": {}, "consumers": {}, "violations": [], "class_owners": owners,
+              "api_fingerprints": signatures}
     for module in modules:
         name = module["id"]
         if name not in UPSTREAM:
             continue
-        api = classes(module, "api")
-        report["api_classes"][name] = len(api)
-        game = packaged_classes(artifacts[module["mod_id"]])
+        headers = classifier(module, "api")
+        report["api_classes"][name] = len(headers)
         if name == SRE:
-            roles = classes(module, "role-api")
-            if roles != declared_roles(ROOT / module["dir"]) or roles & api:
+            declarations = declared_roles(ROOT / module["dir"])
+            role_headers = classifier(module, "role-api")
+            roles = set(role_headers)
+            if roles != set(declarations) or roles.intersection(headers):
                 raise ValueError("Role API differs from its explicit declarations or shadows the base API")
             report["api_classes"]["role-api"] = len(roles)
-            api |= roles
-        invalid = (api - game) | {cls for cls in api if "mixin" in cls.lower() or "/internal/" in cls
-                                  or cls.partition("$")[0] in PRIVATE_TYPES}
-        if not api or invalid:
+            for cls, digest in role_headers.items():
+                # Include the declaration so a signature edit is visible even before recompiling.
+                headers[cls] = hashlib.sha256("\n".join([digest, *declarations[cls]]).encode()).hexdigest()
+        invalid = {cls for cls in headers if owners.get(cls) != name or "mixin" in cls.lower()
+                   or "/internal/" in cls or cls.partition("$")[0] in PRIVATE_TYPES}
+        if not report["api_classes"][name] or invalid:
             raise ValueError(f"{name} contains invalid API classes: {sorted(invalid)[:8]}")
-        implementations[name] = game - api
-        exports[name] = api
+        signatures.update(headers)
 
     for module in modules:
         name = module["id"]
@@ -166,13 +214,21 @@ def audit(modules, artifacts, isolation=False):
         legacy = [line.strip() for line in gradle.splitlines() if "legacy-api" in line or "legacyApiJar" in line]
         if legacy:
             report["violations"].append(f"{name} declares retired compile headers")
-        types, methods = set(), {}
-        with ZipFile(artifacts[module["mod_id"]]) as jar:
+        types, methods, used = set(), {}, {}
+        public = {cls for cls in signatures if owners[cls] != name}
+        for jar in content_jars(artifacts[module["mod_id"]]):
             for file in jar.namelist():
                 if not file.endswith(".class"):
                     continue
                 referenced, calls = references(constant_pool(jar.read(file)))
                 types.update(referenced)
+                for cls in sorted((referenced & owners.keys()) - public):
+                    src = owners[cls]
+                    if src == name:
+                        continue
+                    used.setdefault(src, set()).add(cls)
+                    if not allowed(name, src):
+                        report["violations"].append(f"{name} {file} references {src} implementation {cls}")
                 for call in sorted(calls):
                     if call == "registerBuiltin" and name == "star-rail-express":
                         continue
@@ -182,27 +238,50 @@ def audit(modules, artifacts, isolation=False):
                     methods.setdefault(call, []).append(file[:-6])
                     report["violations"].append(f"{name} {file} references {call}")
         inputs = {}
-        if isolation and downstream:
-            public = set().union(*(v for k, v in exports.items() if k != name))
+        if isolation:
             try:
-                inputs = check_inputs(directory, name, public, roles, types & public)
+                inputs = check_inputs(directory, name, public, roles, types & public,
+                                      owners=owners, downstream=downstream)
             except ValueError as error:
                 report["violations"].append(str(error))
-        used = {src: sorted(types & available) for src, available in implementations.items()
-                if src != name and available & types}
-        if downstream and used:
-            for src, found in used.items():
-                report["violations"].append(f"{name} references {src} implementation classes: {found[:8]}")
         report["consumers"][name] = {
             "compile_headers": legacy, "compile_inputs": inputs,
+            "api_references": sorted(types & public),
             "role_api_references": sorted(types & roles) if name != SRE else [],
-            "implementation_references": used, "retired_method_references": methods,
+            "implementation_references": {src: sorted(found) for src, found in used.items()},
+            "retired_method_references": methods,
         }
     return report
 
 
-def verify(modules, artifacts, isolation=False):
+def impact(before, current, plan):
+    """Union old and new consumers so removed classes and migrated call sites are covered."""
+    old, new = before["api_fingerprints"], current["api_fingerprints"]
+    checked = set(current["consumers"])
+    changed = {cls for cls in old.keys() | new.keys() if old.get(cls) != new.get(cls)
+               and (current["class_owners"].get(cls) or before["class_owners"][cls]) in checked}
+    direct = {name for report in (before, current) for name, data in report["consumers"].items()
+              if name in checked and changed.intersection(data["api_references"])}
+    affected = direct.copy()
+    for mod in plan:  # build_order already placed each provider before all its consumers
+        if mod["id"] in checked and affected.intersection(mod["depends_on"]):
+            affected.add(mod["id"])
+    return {"changed": sorted(changed), "consumers": sorted(direct),
+            "recompile": [m["id"] for m in plan if m["id"] in affected],
+            "unknown": sorted({m["id"] for m in plan} - checked)}
+
+
+def verify(modules, artifacts, isolation=False, compare=None):
     report = audit(modules, artifacts, isolation)
+    plan = build_order(json.loads((ROOT / "workspace.manifest.json").read_text(encoding="utf-8-sig")))
+    report["unknown"] = sorted({m["id"] for m in plan} - report["consumers"].keys())
+    report["scope"] = "subset" if report["unknown"] else "full"
+    if compare:
+        previous = json.loads(Path(compare).read_text(encoding="utf-8"))
+        if "api_fingerprints" not in previous:
+            raise ValueError("Comparison requires a baseline from the all-module API audit")
+        report["impact"] = impact(previous, report, plan)
+        print(json.dumps(report["impact"], sort_keys=True))
     result = ROOT / "build/verification/api-consumers.json"
     result.parent.mkdir(parents=True, exist_ok=True)
     result.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -217,6 +296,7 @@ def verify(modules, artifacts, isolation=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-isolation", action="store_true", help="Also validate actual JavaCompile inputs from build-all")
+    parser.add_argument("--compare", type=Path, help="Previous api-consumers.json for API change impact")
     args = parser.parse_args()
     manifest = json.loads((ROOT / "workspace.manifest.json").read_text(encoding="utf-8-sig"))
     jars = {}
@@ -226,4 +306,4 @@ if __name__ == "__main__":
             if mod_id in jars:
                 raise ValueError(f"Duplicate mod {mod_id}")
             jars[mod_id] = path
-    verify(build_order(manifest), jars, args.require_isolation)
+    verify(build_order(manifest), jars, args.require_isolation, args.compare)
