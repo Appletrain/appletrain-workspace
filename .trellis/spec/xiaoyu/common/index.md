@@ -3,7 +3,7 @@
 > **模块**：`xiaoyu`（Mod ID：`xiaoyu`）· 目录 `mods/xiaoyu` · 版本 `1.1.0` · 许可证 `LGPL-3.0`（`LICENSE`）+ `GPL-3.0`（`COPYING`）
 > **仓库**：`Appletrain/xiaoyu-addon`（单分支 `main`）
 > **依赖**：强依赖 `starrailexpress >= 5.1.0`、`habitrain_core >= 2.2.0`、`geckolib >= 4.9.2`（jar 内嵌）、`wathe`、`cloth-config`；软依赖 `voicechat`
-> 小羽通过 v2 入口注册 8 个角色。XiaoyuGameRules 负责倒戈、强制判死上下文、附身与语音等公共规则。ExternalDeaths 将酒狐、荒与太渊的外部死亡交给 SRE 判死。生产包没有 Mixin 声明。
+> 小羽通过 `sre:role_bootstrap` 绑定 8 个数据包角色。XiaoyuGameRules 负责倒戈、强制判死上下文、附身与语音等公共规则。ExternalDeaths 将酒狐、荒与太渊的外部死亡交给 SRE 判死。生产包没有 Mixin 声明。
 
 ---
 

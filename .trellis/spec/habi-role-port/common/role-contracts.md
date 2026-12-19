@@ -1,6 +1,6 @@
-# Role Contracts, Mixins & Guard Tests (`habi-role-port`)
+# Role Contracts & Guard Tests (`habi-role-port`)
 
-> 源码依据：`mods/habi-role-port/src/main/java/com/habi/roleport/role/{PortRoles.java,catalog/*,shop/PortShops.java,component/*,event/*}`、`src/main/java/com/habi/roleport/mixin/*`、`src/test/java/com/habi/roleport/**`。
+> 源码依据：`mods/habi-role-port/src/main/java/com/habi/roleport/role/{PortRoles.java,catalog/*,shop/PortShops.java,component/*,event/*}`、`src/main/resources/data/habi_role_port/sre_roles/*`、`src/test/java/com/habi/roleport/**`。
 
 ---
 
@@ -30,20 +30,20 @@
 | `habi_role_port:instant_killer` | 瞬杀者 | 背包瞬移 50g/次，击杀按 InstantKillerPlayerComponent.addKill 处理；商店：巫毒刀 `130g`、撬棍 `30g`、闪光弹 `50g`、开锁器 `75g`、手雷 `330g`、停电 `200g` |
 | `habi_role_port:ant_man` | 蚁人 | 按需角色槽位 `habi_role_port:ant_man`（8 格巨大化 1.35x / 自身缩小 0.55x，持续 45s，CD 90s） |
 | `habi_role_port:dreamer` | 梦者 | 商店含 3 项：随机护盾 `50g`（单局限购 1 次）、清醒试剂 `200g`（手持每 2s 触发 7 格梦境吸入提示光环；另有痊愈试剂）；保留梦者死亡继承 |
-| `habi_role_port:vampire` | 德古拉 | 中立池上限 1；与范海辛通过 `RoleAssignmentManager.addOccupationRole` 伴生绑定（**禁止**用 `addTwoWayOpposingRole`）；初拥 CD `60s`，定身 3s 使用 `MOVE_BANED`/`USED_BANED` 并禁丢弃物品；免疫手铐由 `MechanicIds.registerDynamicImmunity（仅月决中的德古拉本人）` 实现 |
-| `habi_role_port:werewolf` | 范海辛 | **随机池上限必须为 `0`**（`Harpymodloader.setRoleMaximum(..., 0)`），仅作为德古拉伴生角色展开；100 格标记受 `hasLineOfSight` 视线遮挡约束 |
+| `habi_role_port:vampire` | 德古拉 | 中立池上限 1；与范海辛通过 `SRERole.addOccupationRoleOnce` 伴生绑定（**禁止**用 `addTwoWayOpposingRole`）；初拥 CD `60s`，定身 3s 使用 `MOVE_BANED`/`USED_BANED` 并禁丢弃物品；免疫手铐由 `MechanicIds.registerDynamicImmunity（仅月决中的德古拉本人）` 实现 |
+| `habi_role_port:werewolf` | 范海辛 | **随机池上限必须为 `0`**（`werewolf.json` 的 `spawn.max_count`），仅作为德古拉伴生角色展开；100 格标记受 `hasLineOfSight` 视线遮挡约束 |
 | `habi_role_port:blood_servant` | 血仆 | 转化时清背包送 3 耐久真刀并保留金币；商店：一次性刀 `150g`（耐久 1）、开锁器 `100g` |
 | `habi_role_port:port_silencer` | 沉默者 | 按需角色槽位 `habi_role_port:port_silencer`；一段 3 格标记起算 30s CD，二段 60s 静语立即清空真实 SAN 并通过 `RoleBehaviorEvents.MODIFY_MOOD 与 LOCK_ZERO_MOOD` 全程锁死 0 心情且损失翻倍 |
 | `habi_role_port:kidnapper` | 绑匪 | 商店：刀 `105g`、开锁器 `80g`、撬棍 `35g`、停电 `100g`、狂暴 `400g`、迷药手帕 `120g`、手雷 `330g`（赎金 `200g` / 救人费上限 `80g`） |
 
 ---
 
-## 3. Mixin 红线与守卫套件
+## 3. 角色入口与守卫套件
 
 - MoonDuelWorldComponent 在安全时间结束时创建。局末客户端镜像可能收到 present 为真且 value 为空的同步快照，读取前需同时检查两者，避免对空标签解码。
 
-- **`habi_role_port.mixins.json`**：`injectors.defaultRequire` **必须为 `1`**（由 `validateResources` 强校验），避免上游 SRE 升级后注入静默失效。
-- 生产清单仅保留 AnglerFishingMixin，由 AnglerFishing 判断鱼咬钩和奖励。玩家状态按已激活角色或目标需要分配。每帧读取、语音快照和回合清理必须先 peek，禁止为未选中角色创建槽位。
+- `angler.json` 的 `interaction_audit.on_fishing_retrieve_handler` 选择 `habi_role_port:angler_retrieve`。通过 `PortRoles` 绑定 `AnglerFishing` 判断鱼咬钩和奖励。下游禁止自行注入钓鱼逻辑。
+- 玩家状态按已激活角色或目标需要分配。每帧读取、语音快照和回合清理必须先 peek，禁止为未选中角色创建槽位。
 - PortRoleRules 使用武器、商店、角色、声音事件。删除旧监听时必须保证 SRE 强杀仍跳过 AfterShieldAllowPlayerDeathWithKiller。即时商品激活失败应返回 false 并免扣款。PortRoleView 使用头像面板、镜头和输入锁，系统界面保持可用。
 - RoleContractsTest 锁定饕餮仅消化 +60s、黑警常驻消音器、手铐、撬棍、瞬杀者、钓鱼奖励和心情衰减。ConcussionFakeBodyContractTest 验证上游假尸同步、Tick 接点和角色槽位刷新。
-- ResourceAndTranslationTest、ForeignRoleCleanupTest、RoundTaskSchedulerTest 和 VoiceRoutingTest 验证资源、旧命名空间、任务清理和语音分流。
+- ResourceAndTranslationTest、RoleCatalogIsolationTest、RoundTaskSchedulerTest 和 VoiceRoutingTest 验证资源、命名空间隔离、伴生角色上限、任务清理和语音分流。

@@ -33,6 +33,32 @@
 ./gradlew verifyProductionMixins -Ps0RuntimeDir=../../build/phase1/production-all -Ps0Dedicated=true --no-daemon
 ```
 
+### 角色接口的独立编译验证
+
+Core 的 `compileApiJava`、`compileRoleRulesJava` 和 `compileRoleExampleJava` 仅允许使用 SRE 的两个重映射编译包。后两者可见 Core API 输出。主实现和测试继续使用 SRE `:dev`。新增独立业务规则放在 `src/main/java/com/habitrain/core/role/rules/`，现存类的源集选择见 `gradle/api-sourceset-isolation.gradle`。主包和源包分别合并一次，单测将 API、规则、主实现暂存到同一目录，保留生命周期校验依赖的代码来源。
+
+在 Core 目录执行 `./gradlew verifyRoleRules verifyRoleExample --no-daemon`。工作区联编还要运行 `python3 -B scripts/audit_api_consumers.py --require-isolation`。缺少隔离任务、源码被主任务重复编译、配置哈希过期、出现实现类、漏掉任一接口包或发布包遗漏规则类均须处理。只看到类名仍可能遗漏方法签名，必须用真实的 API 与规则源码编译。
+
+**适用范围**　Core 公开签名引用 SRE 类型、SRE 修改原生声明或同坐标重发接口包时，检查下游实际能得到的类。
+
+**签名和命令**　`RolePatch.SpecialMapPatch.map()` 返回 `SRERole.SpecialMapRoleMap`。从工作区根目录执行 `python3 -B scripts/check_l1_l2.py --dist --strict-api --json`。完整的 `scripts/verify_workspace.py` 同样运行严格检查。
+
+**输入与输出**　[MinimalRoleMapProbe](../../../../mods/habitrain-core/src/roleExample/java/example/MinimalRoleMapProbe.java) 只允许用 SRE `:api`、SRE `:role-api` 和 Core `:api`，用 JDK 21 的 `javac` 关闭注解处理，源码搜索目录为空。成功时退出码为 0，`binary.map_probe` 为 `passed`，`observed["api/impl"]` 和 `errors` 均为空。
+
+**故障定位**
+
+| 现象 | 核对与处理 |
+| --- | --- |
+| `cannot access SpecialMapRoleMap` 或 `cannot find symbol` | 对照 `src/roleApi/roles.api`、内外两端的 `inner` 声明和重映射包的 `SRERole$SpecialMapRoleMap.class`。运行 L1 的 `verifyRoleApi`。 |
+| 接口包直接编译成功，Core 的 `compileRoleExampleJava` 失败 | 对比本地 Maven 和构建目录中同坐标接口包的 SHA-256。按拓扑执行工作区全量构建，刷新下游 Loom 映射。 |
+| 编译通过，开服仍有 `skills[0].handler` 未知 | 检查启动时处理器绑定与数据包校验顺序。运行 `python3 -B verification/closeout/run.py`，检查两种配置的启动目录和重载结果。 |
+
+**正反例**　普通角色由 `MinimalRole` 验证。地图能力样例还要能用 `FLY` 构造补丁并读取 `map()`。只导出外层类时，后一个样例应编译失败。
+
+**回归断言**　Core 的 `./gradlew verifyRoleExample --no-daemon` 必须生成两个样例类。Core 主包和接口包均不得包含 `example/MinimalRole*`。完整联编还须通过 `roleV3BoundaryTest` 覆盖的附属模组测试。
+
+**常见错误与修正**　向样例或附属模组加入 SRE `:dev` 会掩盖旧接口缺口。应在 L1 维护最小原生声明，保留 Core 主实现原有的开发依赖，运行时只安装正式主包。
+
 ---
 
 ## 2. `stageTestRuntime` 与五组隔离测试
@@ -59,9 +85,10 @@
 | 测试类 | 守卫目标 |
 | --- | --- |
 | `api/ApiLayerDependencyGuardTest` | ASM9 扫描 `com/habitrain/core/api/**/*.class` 及 LDC 常量：零实现层依赖、`api.spi` 完整、零公开测试钩子 |
-| `api/VersionConstantsConsistencyTest` | `CoreApi.API_VERSION`（`2.5`）/`ROLE_API_VERSION`（`2.0`）、`sre_version`（`5.1.0`）与 `fabric.mod.json`、`README.md`、`docs/版本与安装依赖.md` 及 classpath 上 `SRE` 一致 |
+| `api/VersionConstantsConsistencyTest` | `CoreApi.API_VERSION`（`2.5`）/`ROLE_API_VERSION`（`3.0`）、`sre_version`（`5.1.0`）与 `fabric.mod.json`、`README.md`、`docs/版本与安装依赖.md` 及 classpath 上 `SRE` 一致 |
 | `api/CoreApi24RollbackAndOwnershipTest` | 校验 API `2.5`、`match.rollback`/`effect.ownership`/`menu.inventory` 能力键及 `EffectOwnershipBridgeImpl` |
-| `api/role/v2/V2Overhaul210Test` | 校验 `SkillTargetGuardApi`、`C2SValidationGuards` 及 v2.1.0 契约 |
+| `role/extension/RoleV3BoundaryTest` | 验证 V3 能力、旧接口缺席、注册事务必须持有 SRE 上下文 |
+| `api/role/v3/RoleGuardContractTest` | 校验 `SkillTargetGuardApi`、`C2SValidationGuards` 的守卫契约 |
 | `api/spi/CoreSpiWiringTest` | 反射扫描 `CoreSpi` 全部公共 `*Bridge` 非 null 且非 NOOP |
 | `network/S1RoleWireBoundaryTest` | 分配前长度/可读字节双检与 UTF-8 双向预算 |
 | `CommandTreeRegressionTest` | 根命令树结构与权限门控 |

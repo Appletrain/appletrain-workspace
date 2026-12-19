@@ -1,6 +1,7 @@
 package test;
 
 import com.habitrain.core.api.client.session.ClientSessionLifecycle;
+import com.habitrain.core.api.role.v3.client.RoleClientExtensionApi;
 import com.habitrain.core.scene.client.ClientReplayBoard;
 import com.habitrain.core.scene.client.ReplayHistoryClient;
 import com.habitrain.core.scene.client.replay.ReplayHistoryScreen;
@@ -16,13 +17,20 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 
 /** Wait for the replay received over the network and actually open it on both clients. */
 public final class PairClient implements ClientModInitializer {
+    private static final Set<String> REQUIRED_INITIALIZERS = Set.of(
+            "legion", "b_js", "wofen", "pathsrole", "projektred", "tulpaaddon", "morpheus");
     private int endings;
     private int replays;
     private boolean connecting;
+    private boolean disconnected;
+    private boolean checked;
+    private int originalMinimum;
     private UUID previous;
     private UUID opening;
 
@@ -42,6 +50,7 @@ public final class PairClient implements ClientModInitializer {
     private void tick(Minecraft client) throws IOException {
         if (!client.isGameLoadFinished() || client.getOverlay() != null) return;
         if (!connecting) {
+            if (disconnected && !Files.exists(Path.of("../server/rejoin"))) return;
             client.options.pauseOnLostFocus = false;
             client.options.renderDistance().set(3);
             client.options.framerateLimit().set(30);
@@ -59,6 +68,10 @@ public final class PairClient implements ClientModInitializer {
         }
         if (client.player == null || client.level == null || client.getSingleplayerServer() != null) return;
         if (!Files.exists(Path.of("joined"))) Files.writeString(Path.of("joined"), client.player.getUUID().toString());
+        if (!checked) {
+            verifyCatalog(client);
+            return;
+        }
         if (endings == replays) return;
         if (endings != replays + 1 || endings > 2) throw new AssertionError("Duplicate settlement");
         if (opening == null) {
@@ -73,6 +86,61 @@ public final class PairClient implements ClientModInitializer {
             previous = opening;
             opening = null;
             Files.writeString(Path.of("replay" + ++replays), previous.toString());
+        }
+    }
+
+    private void verifyCatalog(Minecraft client) throws IOException {
+        var snapshot = com.habitrain.core.client.role.RoleSnapshotState.INSTANCE.get();
+        var handshake = com.habitrain.core.client.role.RoleHandshakeState.INSTANCE;
+        var manifest = handshake.serverManifest();
+        var flower = io.wifi.starrailexpress.api.TMMRoles.getRole(
+                net.minecraft.resources.ResourceLocation.parse("habitrain_core:flower_girl"));
+        if (snapshot == null || manifest == null || flower == null
+                || !io.wifi.starrailexpress.api.registry.RolePacks.loaded()
+                || !snapshot.lobbySnapshotId().equals(manifest.lobbySnapshotId())
+                || !snapshot.definitionHash().equals(manifest.definitionHash())) return;
+        com.habitrain.core.role.config.PairDeclarations.capture();
+        if (!handshake.isOk()) throw new AssertionError("Role handshake " + handshake.status() + " " + handshake.message());
+        var required = new TreeSet<String>();
+        for (var provider : manifest.providers()) {
+            if (provider.requiredClient()) required.add(provider.providerId());
+        }
+        var committed = RoleClientExtensionApi.instance().loadedProviderIds();
+        if (!required.containsAll(REQUIRED_INITIALIZERS) || !committed.containsAll(required)) {
+            throw new AssertionError("Client initializers required by server " + required + ", committed " + committed);
+        }
+        if (!Files.exists(Path.of("initial"))) {
+            if (client.getConnection().getPlayerInfo(client.player.getUUID()) == null) return;
+            originalMinimum = flower.defaultEnableNeedPlayerCount;
+            if (originalMinimum == 19) throw new AssertionError("Unexpected initial minimum");
+            PairRoleViews.verify(client);
+            Files.write(Path.of("providers.txt"), required);
+            Files.writeString(Path.of("initial"), snapshot.lobbySnapshotId());
+        }
+        var changed = Path.of("../server/changed");
+        var restored = Path.of("../server/restored");
+        if (Files.exists(restored) && Files.readString(restored).equals(snapshot.lobbySnapshotId())) {
+            if (flower.defaultEnableNeedPlayerCount != originalMinimum) throw new AssertionError("Stale restored minimum");
+            Files.writeString(Path.of("restored"), snapshot.lobbySnapshotId());
+            checked = true;
+        } else if (Files.exists(changed) && Files.readString(changed).equals(snapshot.lobbySnapshotId())) {
+            if (flower.defaultEnableNeedPlayerCount != 19) throw new AssertionError("Mismatched native catalog");
+            if (!Files.exists(Path.of("changed"))) Files.writeString(Path.of("changed"), snapshot.lobbySnapshotId());
+            if (disconnected && !Files.exists(Path.of("rejoined"))) {
+                if (client.getConnection().getPlayerInfo(client.player.getUUID()) == null) return;
+                if (!Files.readString(Path.of("joined")).equals(client.player.getUUID().toString()))
+                    throw new AssertionError("Reconnect changed player identity");
+                if (!Files.readAllLines(Path.of("providers.txt")).equals(java.util.List.copyOf(required)))
+                    throw new AssertionError("Required providers changed across reconnect");
+                PairRoleViews.verify(client);
+                Files.writeString(Path.of("rejoined"), snapshot.lobbySnapshotId());
+            } else if (!disconnected && client.getUser().getName().equals("pair_two")
+                    && Files.exists(Path.of("../server/leave"))) {
+                disconnected = true;
+                connecting = false;
+                client.level.disconnect();
+                client.disconnect(new TitleScreen());
+            }
         }
     }
 }

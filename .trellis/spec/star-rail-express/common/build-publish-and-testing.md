@@ -116,6 +116,7 @@ cd mods/star-rail-express
 | 输入或时序 | 要求 | 回归入口 |
 | --- | --- | --- |
 | 同名同版本，世界、维度、模板场地和实际粘贴范围一致 | `MapResetManager` 只接纳与 `MapScannerManager.buildContext` 相等的缓存，热启动可复用 | `MapEditRegressionGameTest`、`MapResetPerformanceGameTest` |
+| 同名、等长且保留修改时间的地图 JSON 被替换 | `MapContentVersion` 按实际内容核对版本，沿用 v2 摘要和编辑代次。两层都要拒绝旧的扫描结果 | `MapScannerCacheTest`、Core 的 `CustomTaskBlockScannerTest` 使用固定文件时间复现 |
 | 旧版仅含复位点、版本变化、坐标变化或文件损坏 | 清空旧点，正常开局回退到完整复制。联合扫描时先执行会递增代次的任务扫描，再保存复位点 | 变更粘贴位置、增加通风口后检查新旧点均已复位 |
 | 已持有模板或刚完成最后一次写入时发生编辑 | 每次推进前检查当前地图、范围和编辑代次，发布前复核内容版本。相同地图的开局任务交给一次新的完整重置，切图或已取消的请求不得迟到开局 | 断言旧租约不写入，重试后索引与全扫一致，开局所有权唯一 |
 | 旁观、区段重入、概率条件、同 Tick 动作 | 候选遵循 `EntitySelector.NO_SPECTATORS`。多个候选用原版实体查询顺序，概率条件保留逐人随机数消耗 | `S3GameplayAndNetworkGameTest` |

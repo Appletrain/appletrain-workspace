@@ -12,7 +12,7 @@
   - 配置/光影/门控/维修/休息区/转场/自定义方块：`FullConfigSyncPayload`、`TaskConfigPayload`（兼容旧读）、`ConfigUpdatePayload`、`ConfigResultPayload`、`ShaderConfigPayload`、`ShaderReportRequestPayload`、`ShaderInfoPayload`、`MenuGatePayload`、`RepairModeSyncPayload`、`EliminatedRestPromptPayload`、`GameEndTransitionPayload`、`CustomTaskBlockPayload`、`TemperanceStateSyncPayload` 等。
   - 任务：`ActiveTaskPayload`。
   - 投票与开局加载：`OptionVote*`、`MapVote*`（8 项）。
-  - 角色 v2：`RoleAction{C2S,S2C}Payload`、`RoleStateSyncPayload`、`RoleManifestPayload`、`RoleConfigUpdatePayload`、`RoleSnapshotPayload`、`RoleHandshakeReportPayload`（7 项）。
+  - 角色状态与行为：`RoleAction{C2S,S2C}Payload`、`RoleStateSyncPayload`、`RoleManifestPayload`、`RoleConfigUpdatePayload`、`RoleSnapshotPayload`、`RoleHandshakeReportPayload`（7 项）。
   - 角色玩法：`AppleShopBuyPayload`、`Sloth*`、`LustActionPayload`、`Drone*`（10 项）。
   - 移动场景（`scene/network/*`）：21 项（8 C2S + 13 S2C）。
 - **模块化外部注册（21 项）**：
@@ -46,7 +46,7 @@
 | --- | --- | --- |
 | `/habi_group [range]` | OP2（仅 `voicechat` 加载时注册） | 默认 128，`1..512`；独立顶层命令避免与 `/instantgroup` 冲突 |
 | `/habi_api` | 根 OP2；子分支细化 | `list`、`vote`、`mappool`、`repair`（地图补全走 `ServerFileTasks` 异步快照）；`menugate` 强制 **`isServerConsole`**（OP4 + 原始 `CommandSource` 为 `MinecraftServer` 或 `RconConsoleSource`，屏蔽 `/execute as` 与命令方块）；`scene` 走 `canUseSceneAdminCommands`（OP2 + 控制台或过 `MenuGateApi`）；`replay_cold` 走 `canWriteRoleApiConfig`（OP4 + 控制台或过 `MenuGateService`） |
-| `/habitrain roleapi` | 根 OP2；写配置 OP4+MenuGate | 14 项只读诊断（`providers`、`list`、`inspect`、`trace`、`aliases`、`snapshot`、`hooks`、`actions`、`capabilities`、`perf`、`archive`、`legacy`、`state`、`manifest`）与 `config status|set|winner` |
+| `/habitrain roleapi` | 根 OP2；写配置 OP4+MenuGate | 13 项只读诊断（`providers`、`list`、`inspect`、`trace`、`aliases`、`snapshot`、`hooks`、`actions`、`capabilities`、`perf`、`archive`、`state`、`manifest`）与 `config status|set|winner` |
 | `/rest` | 仅玩家（无 OP 要求） | 切换淘汰休息区（注册于 `EliminatedRestAreaService.init()`） |
 
 ---

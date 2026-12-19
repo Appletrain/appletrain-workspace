@@ -30,7 +30,7 @@ All mod repositories live as independent Git repos under `mods/<id>/` (the 19 ac
 | Relative Path | Layer | Mod ID & Version | Role / Notes |
 | --- | :---: | --- | --- |
 | `mods/star-rail-express` | L1 | `starrailexpress` `5.1.0` | Upstream StarRailExpress team edition (`org.agmas:star_rail_express:5.1.0`, + `:api`, `:dev`) |
-| `mods/habitrain-core` | L2 | `habitrain_core` `2.2.0` | Core framework with `:api` classifier, task/role extension API (`2.5` / Role `2.0`), game mode bridge, scene/vote/replay |
+| `mods/habitrain-core` | L2 | `habitrain_core` `2.2.0` | Core framework with `:api` classifier, task/role extension API (`2.5` / Role `3.0`), game mode bridge, scene/vote/replay |
 | `mods/habitrain-lottery` | L3 | `habitrain_lottery` `1.3.0` | Lottery & feature extensions (Skin v3 / Player v2 / Daily v2) |
 | `mods/habi-role-port` | L3 | `habi_role_port` `1.1.0` | Ported custom roles addon (`Appletrain/habi-role-port`, `com.habi.roleport:habi_role_port:1.1.0`) |
 | `mods/train-double-kghua` | L3 | `western_cowboy` `3.5.2` | Western Cowboy & NPC AI addon (`Appletrain/Train-double-kghua`) |

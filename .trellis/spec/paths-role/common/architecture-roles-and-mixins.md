@@ -6,7 +6,7 @@
 
 ## 1. 架构概览、无独立 CCA 约束与跨模组桥接
 
-- 通过 habitrain:role_extensions 的 RoleProvider 提交六个角色，main 和 client 分别安装游戏规则与客户端展示。没有独立 CCA 和语音入口。
+- 通过 sre:role_bootstrap 的 RoleProvider 绑定六个数据包角色，事务提交后安装跨角色规则，客户端入口安装展示。没有独立 CCA 和语音入口。
 - PathsroleComponents 使用 SparseRoleSlotKey.registerSafe 为六个原有同步 ID 建立 SafeSparseRoleSlotKey。HUD、渲染和物品查询调用 peek。服务器主线程写入才用 getOrCreate。角色绑定和发包通过 registered 找回同一底层键，灵梦自定义数据保留接收人过滤。
 - Core 是必需依赖。HabiCoreTargetGuardCompat 为灵梦结界和坐碗紫苑注册目标守卫。
 - **冲突告警**：`SPARKITEM_LOADED = isModLoaded("litte_huaitem")` 会在 `JOIN` 时向玩家发送兼容告警。

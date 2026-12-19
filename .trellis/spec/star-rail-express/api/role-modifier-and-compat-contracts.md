@@ -20,7 +20,7 @@
   - `NormalRole` 构造器自动推导 `setPassiveIncome(canUseKiller)` 与 `setNeutrals(!isInnocent && !canUseKiller)`。
   - `CustomWinnerRole`（抽象类）需覆写 `checkWin(ServerPlayer, WinStatus)`、`win(ServerPlayer)`（调 `RoleUtils.customWinnerWin`）与 `didPlayerWin(ServerPlayer, boolean, WinStatus)`。
 - **全局注册表（`TMMRoles`）**：维护 `ROLES`、`COMPONENT_KEYS`、`SPARSE_SLOT_KEYS`、`CACHE.MAFIA_ROLES` 及内置基础角色（`DISCOVERY_CIVILIAN`、`CIVILIAN`、`VIGILANTE`、`KILLER`、`LOOSE_END`）。
-- **角色注册**。新增附属角色经 Core v2 的 `registrar.add` 提交。Core 编译器和既有原生角色通过 `RoleCatalogBridgeSpi.NativeRole.registerAs(declaredId)` 发布。ID 不符或已有不同实例会抛异常，命名空间禁用时返回 false。传统 `ComponentKey` 在发布前调用 `.setComponentKey(KEY)`，否则需显式补登。SRE 内置角色使用 `TMMRoles.registerBuiltin`。旧 `registerRole` 仅兼容旧包。
+- **角色注册** 使用 `sre:role_bootstrap` 与成对的 `data/`、`assets/` 下的 `<namespace>/sre_roles/<path>.json`。`TMMRoles.ROLES` 是只读目录视图。参见 [v3 接入](../../../../mods/habitrain-core/docs/role-registry-v3.md)。
 - **翻译键约定**：角色与词条翻译键只使用 `ResourceLocation` 的 `path`（不含命名空间），例如 `announcement.star.role.<path>`、`announcement.star.goals.<path>`、`info.screen.roleid.<path>`、`announcement.star.modifier.<path>`；严禁凭本地化文本反推角色 ID。
 - **生命周期分派（`RoleMethodDispatcher`）**：统一分发 `onInit`、`onDeath`、`onDeathWithBody`、`onKill`、`allowDeath`、`afterShieldAllowDeath`、`onFinishQuest`、`onPickUpItem`、`onDropItem`、`rightClickEntity`、`leftClickEntity`、`onItemUse`、`onUseBlock`、`onAbilityUse`。
 
@@ -55,25 +55,23 @@
   - 还原胶囊在服务端先分派 `PlayerRuleEvents.HANDLE_SUIKA_PILL`。首个返回 true 的职业接管恢复，物品统一消耗一次，无接管时保留旧行为。临时物品冷却可保存 `ItemCooldownModifierApi.startOwned` 返回的释放动作，退出时传回玩家，仅当冷却实例未被替换时移除。
   - 使用 `RoleSkill.skill(id, nameKey, handler)` 构建 `Definition`（支持 `cooldownTicks`/`cooldownSeconds`、`charges`、`continuous`、`toggleable`、`shifted`、`modeSwitch`、`showOnHud`、`withTarget`、`announceToSelf`）。
   - `beginUse(...)` 统一校验旁观限制（`SKILL_FREEZED`、`SKILL_BANED`、`TIME_STOP`、`canUseSkillWhileSpectator`）、`SAFE_TIME`、`SpellbreakerPlayerComponent`，并按序派发 `OnRoleSkillUse.BEFORE` → handler → `SREAbilityPlayerComponent.markSkillUsed` → 播报 → `OnRoleSkillUse.AFTER`。
-  - 无 `Definition` 时仅 `PRESS` 进入旧处理器。`SkillExecutionService` 依次尝试已注册处理器、`SkillExtensions` 中按职业 ID 匹配的非空目标处理器、`RoleMethodDispatcher.callOnAbilityUseResult` 和有序后备处理器。只有 `UNHANDLED` 继续路由。`SRERole.onAbilityUseResult(ServerPlayer)` 默认将旧 `onAbilityUse` 的 `false` 映射到 `UNHANDLED`。需要明确拒绝时返回 `REJECTED`。
+  - 无 `Definition` 时仅 `PRESS` 进入旧处理器。`SkillExecutionService` 依次尝试 `SkillExtensions` 中按职业 ID 匹配的非空目标处理器、`RoleMethodDispatcher.callOnAbilityUseResult` 和有序后备处理器。只有 `UNHANDLED` 继续路由。`SRERole.onAbilityUseResult(ServerPlayer)` 默认将旧 `onAbilityUse` 的 `false` 映射到 `UNHANDLED`。需要明确拒绝时返回 `REJECTED`。
   - 保持 `beginUse(ServerPlayer, UUID, int, Phase, boolean, boolean)` 与 `handlerWithTarget(ServerPlayer, UUID, boolean)` 的原描述符。Core 在这两个入口过滤目标，并在 `useUnified` 内包裹 `Handler.use` 记录回放。业务调用应从 `RoleSkill.beginUse` 进入。
 
 ### 3.1 旧技能迁移与验证
 
-`RoleSkill.registerLegacy(ResourceLocation, Handler)` 和 `registerLegacy(SRERole, Handler)` 适用于自管资源的旧技能。`Handler.use(RoleSkillContext)` 在实际操作成功后返回 `true`。旧版上下文无 `Definition`，不自动扣充能或加冷却。
+在 `sre:role_bootstrap` 回调中通过 `context.registerSkillHandler(id, action -> ...)` 绑定实际返回成功状态的技能，再把 ID 写入角色文件的 `skills[].handler`。
 
 | 请求 | `beginUse` | 成功事件与后备行为 |
 | --- | --- | --- |
 | `BEFORE` 否决或前置校验失败 | `false` | 不执行技能，不发 `AFTER` |
 | 布尔处理器拒绝，例如目标无效、余额不足 | `false` | 不发 `AFTER`，不回退 |
-| 原 `register` / `tryRegister` 的 `Consumer` | `false` | 回调运行一次，结果未知，不发 `AFTER`，不回退 |
 | `COOLDOWN`、`INVALID_TARGET`、`BLOCKED`、`INSUFFICIENT_RESOURCES` | `false` | 禁止继续路由。`BEFORE` 返回后复核世界、职业、技能状态和显式目标 |
 | `RELEASED` | `false` | 即使被冻结也应结束持续施放，不扣充能、不播报 |
 | 已确认成功 | `true` | 触发一次 `AFTER`，沿用 4.x 事件桥 |
 
-把 `context -> tryUse(context)` 传给原 `register` 会丢弃返回值。改用 `registerLegacy` 传回实际结果。注册时 ID 已占用会抛出 `IllegalStateException`，迁移时先替换原注册代码。`LifecycleGameTest.skillEvents` 覆盖事件数、冷却、无效目标、拒绝不回退、持续技能和切换模式，`OnRoleSkillUseCompatTest` 检查旧桥签名。
 
-`SkillExecutionGameTest` 验证拒绝、未处理、无返回值、监听器改变冷却与冻结松键。`BuiltinSkillGameTest` 检查实际扣款、材料、目标、感染写入和切换行为。禁止在有提前返回分支的 `void` 调用后无条件返回成功，应让业务处理器返回实际结果并保留旧签名作为适配入口。
+`SkillExecutionGameTest` 验证拒绝、未处理、监听器改变冷却与冻结松键。`BuiltinSkillGameTest` 检查实际扣款、材料、目标、感染写入和切换行为。禁止在有提前返回分支的 `void` 调用后无条件返回成功，应让业务处理器返回实际结果并保留旧签名作为适配入口。
 
 **专用技能包**　`InsaneKillerAbilityC2SPacket` 由独立的收包回调处理。`BEFORE` 返回后再次核对世界、职业及技能限制，冷却中禁止开启。保留 `toggleAbility()V`，收包端按 `tryToggleAbility()Z` 的实际切换结果触发 `AFTER`，同步由组件完成。`BuiltinSkillGameTest.insaneToggleOnlyReportsStateChanges` 通过 Fabric 收包入口验证濒死、冷却、前置回调换职时成功通知均为零，开启和关闭时 5.0 事件与 4.x 桥各收到一次。
 
@@ -103,6 +101,14 @@
 - 关键事件（`org.agmas.harpymodloader.events`）：`ModdedRoleAssigned`、`ModdedRoleRemoved`、`ModifierAssigned`、`ModifierRemoved`、`GameInitializeEvent`、`OnGamePlayerRolesConfirm`、`ResetPlayerEvent`。
 - **分配顺序** 先写新职业映射，再触发一次 `ModdedRoleAssigned.EVENT.invoker().assignModdedRole(player, role)`。`RoleAssignmentService` 依次发物品、重置通用能力、写初始冷却和余额，然后分发职业 `onInit`、`RoleData`、自动重置的稀疏槽位或 CCA，最后才调用事件监听器。通用 `SREAbilityPlayerComponent.KEY` 即便同时挂为职业组件也只初始化一次。
 - **监听器边界** 监听器保留职业特例与同步。重复 `init()` 会抹掉职业已写入的状态，雇佣兵等自动槽位由分发器独占初始化。`setAutoReset(false)` 的槽位由职业维护。`RoleAssignmentContractTest` 检查调用点与次数，`LifecycleGameTest.roleAssignment` 检查物品、能力、余额、数据和移除。
+
+#### 原生写入与跨层回滚
+
+服务端换角通过 `SRERoleWorldComponent.stageRole` 暂存当前玩家的一次变更。赋值、移除与回滚都经过组件写入，更新代次并撤销旧可见性授权。初始化和模式校验成功后才可 `commit()`，再由 `publish(...)` 触发统计、移除和分配事件。提交后不能回滚。令牌过期或已被后续写入取代时拒绝重放。同 ID 重派也需要新的代次。
+
+保留旧签名的 `getRoles()` 返回独立副本。高频读取使用 `roleView()`，不能依靠该实时只读视图冻结一局。原生关系通过 `RoleRelations.capture(role)` 读取。它只含直接链接，不包含数据包临时冲突。恢复关系时要覆盖所有受影响的对象及反向链接，不能仅还原目标角色。
+
+同一次目录编译用 `RolePackView.current()` 获取一个版本的别名与默认值。仅原生对象本身可继承数据包默认值，同 ID 替代对象不受此写入影响。组件刷新、规则编译、快照与清单必须共享同一次成功提交。用工作区双模组探针检查旧版本读取和激活失败。
 
 #### 分配、复活与恢复的边界
 

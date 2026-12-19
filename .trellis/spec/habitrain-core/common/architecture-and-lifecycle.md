@@ -8,10 +8,10 @@
 
 | 包 | 职责 |
 | --- | --- |
-| `api/` | 位于 `src/api/java/com/habitrain/core/api/` 的公开稳定契约（API `2.5` / Role API `2.0`），受 `ApiLayerDependencyGuardTest` 保护，见 [../api/index.md](../api/index.md) |
+| `api/` | 位于 `src/api/java/com/habitrain/core/api/` 的公开稳定契约（API `2.5` / Role API `3.0`），受 `ApiLayerDependencyGuardTest` 保护，见 [../api/index.md](../api/index.md) |
 | `internal/` | 内部特权边界：`CoreLifecycleScope`、`CoreSpiRegistrar`、`FailurePolicy`、`ServerFileTasks`（16 容量单线程后台文件队列） |
 | `game/sre/` | SRE 模式桥接（`mode/`）、16 个内置职业与 14 个 CCA（`role/`）、七美德修饰符（`modifier/`）、地图/维修（`map/`）、对局/MVP（`match/`）、回放录制/归档/热冷分层与 `HBRC v1`（`replay/`）、淘汰休息区（`rest/`）、环境/天气（`environment/`）、语音群组（`voice/`）、服务端 Mixin（`mixin/`） |
-| `role/` | 角色扩展 v2 运行时：`extension/`、`snapshot/`、`catalog/`、`behavior/`、`action/`、`capability/`、`state/`、`change/`、`config/`、`diag/`、`force/`、`legacy/`、`book/`、`client/` |
+| `role/` | 角色扩展 v3 运行时：`extension/`、`snapshot/`、`catalog/`、`behavior/`、`action/`、`capability/`、`state/`、`change/`、`config/`、`diag/`、`force/`、`book/`、`client/` |
 | `scene/` | 移动外景与结算展板：`server/`、`network/`、`replay/`、`client/`、`block/`、`item/`、`compat/` |
 | `task/` | 自定义任务引擎：`TaskManager`、`TaskPoolBuilder`、`GameLifecycleHandler`、背包搜索与 `SlownessReapplyManager` |
 | `vote/` | 通用投票 `OptionVoteManager`、两阶段模式/地图投票 `ModeMapVoteOrchestrator`、`MapVoteProfileStore`、`MapFileMonitor` |
@@ -27,7 +27,7 @@
 
 ## 2. Fabric Entrypoints 与 `HabiTrainCore#onInitialize()` 五阶段顺序
 
-`fabric.mod.json` 声明 6 类入口（8 个类），包括 `main`（`HabiTrainCore`）、`client`（`HabiTrainCoreClient`）、`modmenu`（`ModMenuIntegration`）、`cardinal-components`（`HabiComponents`，14 个组件）、`voicechat`（`SlothVoicePlugin`、`RoleVoiceCapabilityPlugin`、`ReplayVoicePlugin`）、`habitrain:role_extensions`（`CoreRoleExtensionProvider`）。
+`fabric.mod.json` 声明 7 类入口（9 个类），包括 `main`（`HabiTrainCore`）、`client`（`HabiTrainCoreClient`）、`modmenu`（`ModMenuIntegration`）、`cardinal-components`（`HabiComponents`，14 个组件）、`voicechat`（`SlothVoicePlugin`、`RoleVoiceCapabilityPlugin`、`ReplayVoicePlugin`）、`sre:role_bootstrap`（`CoreRoleExtensionProvider`）和 `sre:role_client_bootstrap`（`CoreRoleController`）。
 
 Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 入口。客户端由 `HabiTrainCoreClient` 调用 `ClientUiFeatureFlags.setBuiltinIntroOverlayEnabled(false)` 关闭 SRE 默认介绍层。专用服不初始化客户端入口。
 
@@ -37,8 +37,8 @@ Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 
    - `ConfigManager.getInstance().load()` → `CoreLifecycleScope.run(CoreSpiRegistrar::register)`（必须在任何 `GameModeRegistry`/`TaskRegistry`/`RoleExtensionApi` 之前）→ `RoleVoiceAdapterBinding.markCoreReady()`（补齐早于主入口加载的 voicechat 插件）→ `MenuGateService.load()` → `RoleExtensionConfigService.INSTANCE.load()` → `KnifeDurabilityToggleService.register()`。
 2. **游戏模式注册（早于 `SERVER_STARTED` 冻结）**：
    - 注册 `habitrain_core:sre:murder`（`SREMurderMode`）及代理桥接。
-3. **角色扩展 v2 平台装配（严格早于 `HabiRoles.init()`）**：
-   - `RoleExtensionRegistry.init()` → `RoleExtensionServiceImpl.install()`（角色目录与技能目标守卫）→ `MatchLifecycleHooks.register()` → `SREPlayerTaskComponent.installGenerationPolicy(new CoreTaskGeneration())` → `CoreLifecycleScope.run(() -> RoleExtensionApi.instance().loadProviders())` → 绑定 `RoleRuntimeOverlayApplier`、`RoleHookRegistry`、`RoleEventDispatcher`、`RoleChatCapabilityHooks`、`RoleStateServiceImpl`（`CcaRoleStateStore` + **ROLE-RT-13** `RecipientProvider`）、`RoleChangeServiceImpl`、`RoleActionServiceImpl`（sender + `RoleHandshakeGate`）。
+3. **角色扩展 v3 平台装配（严格早于 `HabiRoles.init()`）**：
+   - `RoleExtensionRegistry.init()` → `RoleExtensionServiceImpl.install()`（角色目录与技能目标守卫）→ `MatchLifecycleHooks.register()` → `SREPlayerTaskComponent.installGenerationPolicy(new CoreTaskGeneration())` → `CoreLifecycleScope.run(() -> roleService.bootstrap())` → 绑定 `RoleRuntimeOverlayApplier`、`RoleHookRegistry`、`RoleEventDispatcher`、`RoleChatCapabilityHooks`、`RoleStateServiceImpl`（`CcaRoleStateStore` + **ROLE-RT-13** `RecipientProvider`）、`RoleChangeServiceImpl`、`RoleActionServiceImpl`（sender + `RoleHandshakeGate`）。
 4. **内置角色、词条与任务桥接**：
    - `HabiRoles.init()` → `HabiModifiers.init()`（必须在 `HabiRoles.init()` 后，因 `lust_charmed` 关联 `SevenSins.LUST`）→ `RoleCommerceHooks.register()` → `RoleWeaponHooks.register()` → `TaskManager.getInstance().setGameStateProvider(SREGameStateProvider.INSTANCE)`。
 5. **网络 / 命令 / 生命周期 / 服务 / 音效注册**：
@@ -51,7 +51,7 @@ Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 
 ### 3.1 `SERVER_STARTED`
 1. 启动后台池与门控：`ServerFileTasks.start(server)`、`ServerVoicePermissions.start()`、`ServerMatchContext.GATE.reset()`、`Scene{Transfer,Capture,Staging}Service.start()`。
 2. 增量加载配置（按 `path + mtime + size` 跳过未变文件）：`ConfigManager.loadIfChanged()`、`MenuGateService.loadIfChanged()`、`RoleExtensionConfigService.INSTANCE.loadIfChanged()` → `ConfigManager.setServer(server)` → 绑定 `RuntimeRoleServer` 与 `TaskManager` 世界存储。
-3. 冻结注册表：`CoreLifecycleScope.run(() -> { TaskRegistry.freeze(); GameModeRegistry.freeze(); })`，随后 `RoleExtensionLifecycleHandler.rebuildAfterConfigLoad()` 冻结 5 个角色注册表、编译条目、发布 lobby/pending 快照并执行 `LegacyRoleScan`。
+3. 冻结注册表：`CoreLifecycleScope.run(() -> { TaskRegistry.freeze(); GameModeRegistry.freeze(); })`，随后 `RoleExtensionLifecycleHandler.rebuildAfterConfigLoad()` 冻结 5 个角色注册表、编译条目、根据当前回合状态发布 lobby 或 pending 快照。
 4. 发现地图并**单次**保存（避免二次 save 覆写 `.bak`）：`SREIntegration.discoverServerMaps` → `ConfigManager.syncAndPruneMaps` → `ConfigManager.save()`。
 5. 绑定 `SceneAssetStore`（自动升级兼容指纹）& 预加载 `SceneDeltaStore` 索引 → `EnvironmentController.applyLobby(overworld)` → `stopStuckBlackoutSreRounds(server)`（清理崩溃残留的退役 `sre:blackout` 状态防阻塞投票）。
 
@@ -65,7 +65,7 @@ Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 
 1. `ShaderRuleRevalidation.onPlayerJoin` → 初始化 `LAST_VIEW(camera, dim)` → `HabiComponents.clearLeftoverRoundStateOnJoin(player)`（按 `HabiRoundSession.currentRoundId` 清理旧残局或保留同局可重连组件）。
 2. 语音分组（先查 `VoiceChatPresence.isLoaded()` + 捕 `Throwable`）：无对局走 `queueLobbyGroupJoin`，进行中且旁观/淘汰/休息区走 `TrainVoicePlugin.addPlayer`。
 3. 配置与任务：`CustomTaskBlockPayload` → `FullConfigSyncPayload` → `resyncActiveTaskOnJoin`（含 `DlcTaskTracker`、`flushPendingReclaim`；非 running 或维度不符时显式下发 `ActiveTaskPayload.clearForPlayer`）→ `MenuGatePayload` → `TemperanceVirtue` 同步 → `KnifeDurabilityToggleService.applyToPlayer` → `GameModeRegistry.resolveActiveForPlayer` 触发 `onPlayerJoin`。
-4. **角色 v2 握手严格序**：**`RoleSnapshotPayload.sendTo` 必须先于 `RoleManifestPayload`**（客户端握手报告依赖 snapshot 哈希）；若 `round != null && pending != null`，向新进玩家单发当前对局 manifest 而不覆盖全服缓存；随后 `RoleStateServiceImpl.sendCurrentStateTo(uuid)` 推权限过滤后的原子全量快照。
+4. **角色快照握手顺序**：**`RoleSnapshotPayload.sendTo` 必须先于 `RoleManifestPayload`**（客户端握手报告依赖 snapshot 哈希）；若 `round != null && pending != null`，向新进玩家单发当前对局 manifest 而不覆盖全服缓存；随后 `RoleStateServiceImpl.sendCurrentStateTo(uuid)` 推权限过滤后的原子全量快照。
 5. 地图/投票/场景：`MapFileMonitor.buildMapIntroPayload` + `MapVoteProfileStore` 分片 → `ModeMapVoteOrchestrator.onPlayerJoin` → `MapVoteLoadCoordinator.onPlayerJoin` → `SceneRuntimeCoordinator.onPlayerJoin`。
 
 ### 3.4 跨维、追踪、`DISCONNECT` 与 `ModTickHandler` / `GameLifecycleHandler`

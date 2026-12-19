@@ -1,6 +1,9 @@
 package test;
 
-import com.habitrain.core.api.role.v2.MechanicIds;
+import com.habitrain.core.api.role.v3.MechanicIds;
+import io.wifi.starrailexpress.api.registry.RoleAssets;
+import io.wifi.starrailexpress.api.registry.RoleDiagnostics;
+import io.wifi.starrailexpress.api.registry.RolePacks;
 import io.wifi.starrailexpress.contract.combat.WeaponCombatEvents;
 import io.wifi.starrailexpress.contract.role.RoleBehaviorEvents;
 import org.agmas.noellesroles.component.ModComponents;
@@ -13,7 +16,7 @@ import org.agmas.noellesroles.init.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import io.wifi.starrailexpress.contract.state.SafeSparseRoleSlotKey;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import com.habitrain.core.api.role.v2.client.RoleInventoryPanelSpec;
+import com.habitrain.core.api.role.v3.client.RoleInventoryPanelSpec;
 import net.minecraft.network.chat.Component;
 import com.habitrain.core.api.OptionVoteApi;
 import com.habitrain.core.api.VoteOption;
@@ -79,6 +82,7 @@ public class WorkspaceRound implements ClientModInitializer {
     private static final boolean HOST = Boolean.getBoolean("closeout.host");
     private static final String RUN = System.getProperty("closeout.run", UUID.randomUUID().toString());
     private static final Path portFile = Path.of("..", RUN+".port").toAbsolutePath();
+    private static final Path catalogFile = Path.of("..", RUN+".catalog").toAbsolutePath();
     private static final Path stopFile = Path.of("..", RUN+".stop").toAbsolutePath();
     private volatile boolean voted;
     private int finishedNotifications;
@@ -314,6 +318,7 @@ public class WorkspaceRound implements ClientModInitializer {
                                 try(var socket=new java.net.ServerSocket(0,1,address)){ port=socket.getLocalPort(); }
                                 server.setUsesAuthentication(false);
                                 server.getConnection().startTcpServerListener(address,port);
+                                write(catalogFile, RoleDiagnostics.snapshotHash());
                                 write(portFile,"127.0.0.1:"+port);
                                 SRE.LOGGER.info("[acceptance] loopback ready");
                             } catch(IOException e){throw new UncheckedIOException(e);}
@@ -588,6 +593,14 @@ public class WorkspaceRound implements ClientModInitializer {
                     client.stop();
                 } else if(stage==18 && client.player!=null && client.level!=null && ++frames>65) {
                     check(!client.hasSingleplayerServer() && !ClientSessionLifecycle.isGenerationValid(generation),"wrong multiplayer state");
+                    check(RolePacks.loaded() && !RolePacks.diagnostics().isEmpty(), "Missing multiplayer role catalog");
+                    String hash = RoleDiagnostics.snapshotHash();
+                    check(hash.equals(Files.readString(catalogFile)), "Role catalog differs from loopback host");
+                    RolePacks.diagnostics().forEach((id, entry) -> {
+                        check(entry.definition() != null, "Rejected synced role " + id);
+                        check(RoleAssets.get(id) != null, "Missing client role asset " + id);
+                    });
+                    SRE.LOGGER.info("[acceptance] role catalog matched {} roles {}", RolePacks.diagnostics().size(), hash);
                     SRE.LOGGER.info("[acceptance] joined local multiplayer {}",visit+1);
                     openRoster(client);stage=19;frames=0;
                 } else if(stage==19 && ++frames>5) {

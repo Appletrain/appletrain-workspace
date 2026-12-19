@@ -32,6 +32,9 @@ def launch(output, profile, name, port):
     config.mkdir()
     (config / 'starrailexpress.json').write_text(json.dumps({'balanceProfile': profile}), encoding='utf-8')
     (config / 'npcai-server.json').write_text(json.dumps({'web_bridge': {'enabled': False}}), encoding='utf-8')
+    if not server:
+        # An unavailable update service can occupy the only resource-loading worker on a small QA host.
+        (config / 'modmenu.json').write_text(json.dumps({'update_checker': False}), encoding='utf-8')
     (config / 'voicechat').mkdir()
     (config / 'voicechat/voicechat-server.properties').write_text('bind_address=127.0.0.1\nport=0\n', encoding='ascii')
     command = ['java', '@' + str(output / 'pair.args'), '-Xmx3G', '-Dmax.bg.threads=2',
@@ -84,7 +87,29 @@ def play(output, profile):
     cases = ET.parse(folder / 'server/reports/pair.xml').findall('.//testcase')
     if len(cases) != 1 or any(c.find('failure') is not None or c.find('error') is not None for c in cases):
         raise ValueError('Missing or failed pair test')
-    return [(folder / 'pair_one' / f'replay{n}').read_text(encoding='utf-8') for n in (1, 2)]
+    snapshots = {}
+    for marker in ('declarations.txt', 'initial', 'changed', 'restored'):
+        server = (folder / 'server' / marker).read_text(encoding='utf-8')
+        if not server or any((folder / who / marker).read_text(encoding='utf-8') != server
+                             for who in ('pair_one', 'pair_two')):
+            raise ValueError(f'Inconsistent catalog after {marker}')
+        if marker == 'declarations.txt':
+            declarations = len(server.splitlines())
+            # The 1.21.1 release uses intermediary names even for state types in a named Loom run.
+            duel = [row for row in server.splitlines() if row.startswith('state=habi_role_port:moon_duel_view:')]
+            if len(duel) != 1 or not duel[0].endswith(':net.minecraft.class_2487'):
+                raise ValueError('Expected the release CompoundTag schema for moon_duel_view')
+        else:
+            snapshots[marker] = server
+    if len(set(snapshots.values())) != 3:
+        raise ValueError('Expected distinct initial, changed and restored catalog revisions')
+    providers = (folder / 'pair_one/providers.txt').read_text(encoding='utf-8').splitlines()
+    if not providers or providers != (folder / 'pair_two/providers.txt').read_text(encoding='utf-8').splitlines():
+        raise ValueError('Required providers differ between clients')
+    if (folder / 'pair_two/rejoined').read_bytes() != (folder / 'server/changed').read_bytes():
+        raise ValueError('Stale client catalog after reconnect')
+    replays = [(folder / 'pair_one' / f'replay{n}').read_text(encoding='utf-8') for n in (1, 2)]
+    return replays, {'declaration_rows': declarations, 'required_providers': providers, 'snapshots': snapshots}
 
 
 def main():
@@ -94,7 +119,10 @@ def main():
     print(output.relative_to(ROOT), flush=True)
     prepare(output)
     results = {profile: play(output, profile) for profile in ('PRODUCTION_V5', 'CLASSIC')}
-    report = {'status': 'local-gametest-pair', 'clients': 2, 'human': False, 'voice': 'untested', 'replays': results}
+    report = {'status': 'local-gametest-pair', 'clients': 2, 'human': False, 'voice': 'untested',
+              'reconnect': True, 'native_seats': 15,
+              'replays': {profile: result[0] for profile, result in results.items()},
+              'catalogs': {profile: result[1] for profile, result in results.items()}}
     (output / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(report)
 

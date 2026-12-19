@@ -1,24 +1,28 @@
-# Role v2 Runtime, Built-in Roles, Modes & Rest Area (`habitrain-core`)
+# Role v3 Runtime, Built-in Roles, Modes & Rest Area (`habitrain-core`)
 
 > 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/role/**`、`game/sre/{role,modifier,mode,rest}/**`、`mixin/rest/RestAreaServerPlayerMixin.java`、`src/test/java/com/habitrain/core/role/**`、`src/test/java/com/habitrain/core/game/sre/**`。
 
 ---
 
-## 1. 角色扩展 v2 运行时数据流（`com.habitrain.core.role.*`）
+## 1. 角色扩展 v3 运行时数据流（`com.habitrain.core.role.*`）
 
-核心管线：**`extension`（事务注册/基线/覆盖）→ `snapshot`（编译与 4 槽切换）→ `catalog`（有效目录查询）→ `behavior` / `action` / `capability` / `state` / `change` / `config` / `diag` / `force` / `legacy` / `book`**。
+核心管线：**`extension`（事务注册/基线/覆盖）→ `snapshot`（编译与 4 槽切换）→ `catalog`（有效目录查询）→ `behavior` / `action` / `capability` / `state` / `change` / `config` / `diag` / `force` / `book`**。
 
 ### 1.1 可逆覆盖与延迟关系链接（`role/extension/`）
 - `RoleExtensionServiceImpl.install()` 将现有 `RoleExtensionApi.instance()` 安装为 SRE 的 `RoleCatalogBridgeSpi` 桥。其 `SreRoleCatalog` 实现接管名称、长短描述、初始道具、商店、皮肤、可见池与分配查询。按当前角色实例读取覆盖，避免把同一 ID 的旧对象和替换对象混为一谈。初始道具返回 `null` 会沿用上游默认值，空列表表示明确清空。
-- 安装前的 `TMMRoles.ROLES` 登记到 `LegacyRoleScan`，来源标为 `pre-bootstrap`。后续从 `onLegacyRoleRegisterAttempt` 捕获来源，保留旧附属包的直接注册入口。
-- `RoleBaselineStore` 按对象身份只捕获一次上游 `SRERole` 原始基线。
+- `RoleExtensionServiceImpl.bootstrap()` 调用 `RolePacks.bootstrapExtensions`。SRE 只通过 `sre:role_bootstrap` 发现服务端和双端行为。Core 的 `RoleBehaviorBootstrap` 从同一上下文取得 `RoleBindings`，在提供者事务中绑定行为、状态和钩子。
+- `data/<namespace>/sre_roles/<path>.json` 定义角色，`assets/<namespace>/sre_roles/<path>.json` 提供配对的客户端表现。主包行为与扩展行为都按同一个资源 ID 解析。客户端行为单独使用 `sre:role_client_bootstrap`。
+- `RoleManifestDefinitionCollector` 为严格握手生成 `role-declaration-v4` 声明。状态重置条件按枚举名排序。Minecraft 类型通过 Fabric 映射到正式包使用的 `intermediary` 二进制类名，保留数组维数。Java 和扩展自定义类型沿用实际类名。比对两种环境时检查排序后的整份声明，不能只比较行数。1.21.1 整合环境的 `moon_duel_view` 可覆盖 `CompoundTag` 差异。
+- `RoleDiagnosticsImpl.entries()` 读取 `RolePacks.diagnostics()` 中的 `INVALID` 记录。通过 `/habitrain roleapi list invalid` 或 `/habitrain roleapi inspect <id>` 查看角色 ID、行为提供者、资源覆盖顺序和失败原因。诊断结果不暴露可变 JSON。
+- `RoleBaselineStore` 按对象身份只捕获一次上游 `SRERole` 原始基线。使用 `RoleRelations.capture` 读取直接关系，由 L1 恢复原对象的关系集合。移除链接同时处理反向引用，目标已消失时仅移除对应的旧 ID。
 - `RoleRuntimeOverlayApplier` 的 `relationResolver` 在 `onInitialize()` 绑定；**`freeze()` 与编译 `pending` 快照期间绝不改写关系图**，仅在 `activate(snapshot)` 时执行：`restoreAll()` → `captureRelationGraphForSnapshot` → `linkActiveRelations()` → 逐角色 `materialize()` → `SreRoleRefreshService.refreshServer`。
 - `compileReplacements` 通过 `replacementCompileCache` 保持替换角色对象同一性。
 
 ### 1.2 四槽位快照状态机与局内热改安全（`role/snapshot/`）
 - 4 个槽位：`lobby`、`round`（开局锁定，局内不可变）、`settlement`（`lastEnded()`）、`pending`（局中改配置排队，下局生效）；`current()` 优先级 `round > settlement > lobby`。
-- **局内热改保护**：若 `round != null || lastEnded() != null`，先冻结本局 manifest，重算条目入 `pending` 且**不广播**新 snapshot/manifest，避免破坏局内客户端握手与 HUD。
-- **自动切换时机**：`OnGameStarted` 晋升 `pending` 并锁 `round`；`MatchEventBridge.CLEANUP` 切 `settlement` 并调度下一 `END_SERVER_TICK` 晋升 `pending` 为 `lobby` 并重播。
+- **局内热改保护**　开局锁定本局快照与清单。局内和结算期改配置时重算条目入 `pending`，不广播新目录。角色声明摘要只包含稳定数据，例如技能公告模式和排序后的重置条件。
+- **边界激活**　结算清理后按下一次服务端 tick 调度晋升。若 L1 也有待激活数据包，先用候选目录和最新配置重新编译一次。失败恢复旧版、保留候选项，不发送部分成功的目录。加入和切换版本时由 L1 将原生目录与 Core 快照配对发送。
+- **字段优先级**　同一次编译持有同一个 `RolePackView`。仅原对象的最大数量、最低人数和六个阵营标记按 `RolePackDefaults` 与 MODIFY 合并。初始金币由 L1 应用，技能、回调和关系移除保留 Core 声明。相同 ID 的不同对象不能互相继承数据包写入。
 
 ### 1.3 状态存储、原子同步与 `ROLE-RT-13`（`role/state/`）
 - `Persistence.NONE/ROUND` 存内存；`WORLD/PERMANENT` 经 `Codec`（`JsonOps` + `maxSerializedBytes`）写入 `CcaRoleStateStore`：
@@ -32,7 +36,7 @@
 - **Behavior（`RoleEventDispatcher` / `RoleHookRegistry`）**：每类上游事件仅注 1 个全局监听；每 `(role, hookType, provider, entry)` 独立熔断器（连续 5 次异常熔断，开局/换快照复位）；`AllowGameEnd` 唯一监听点走 `foldWin()` 写 `SREGameRoundEndComponent`（`WinFoldOwnershipTest`）。
 - **Action 12 步校验链（`RoleActionServiceImpl`，严格按序）**：
   1. `RoleHandshakeGate`（fail-closed）→ 2. 存在性 → 3. 快照启用 → 4. 方向非 `S2C` → 5. `maxBytes` → 6. 序号滑窗防重放/过期（`STALE_BEHIND = 64`）→ 7. 角色匹配 → 8. 存活参与 → 9. 目标解码（`PLAYER_UUID`/`BLOCK_POS`/`ENTITY_ID > 0`）+ 同维 + 目标存活 + 距离（`BLOCK_POS` 默限 64 格 + 建筑高度 + `isLoaded`）+ 视线 → 10. 冷却（拒绝不扣限流）→ 11. 频率限流（**先扣配额再调 handler**）→ 12. 执行 handler（仅成功扣冷却与记序号）。
-- **Change 11 阶段事务（`RoleChangeTransaction`）**：`CANONICALIZE → VALIDATE → CAPTURE → BEFORE_LOST → UPDATE_SRE → UPDATE_MODE → INIT_NEW → COMMIT_OLD → WRITE_HISTORY → AFTER_ASSIGNED → SYNC_CLIENT`；`inFlightPlayers` 拒绝单玩家重入；回滚恢复 SRE 角色与 `RoleStateServiceImpl` 事务。
+- **Change 11 阶段事务（`RoleChangeTransaction`）**　`CANONICALIZE → VALIDATE → CAPTURE → BEFORE_LOST → UPDATE_SRE → UPDATE_MODE → INIT_NEW → COMMIT_OLD → WRITE_HISTORY → AFTER_ASSIGNED → SYNC_CLIENT`。`inFlightPlayers` 拒绝单玩家重入。L2 用 L1 的一次性 `RoleAssignment` 暂存和恢复，禁止修改 `getRoles()` 或 `roleView()`。提交前执行可逆初始化和故障检查。提交后统计、历史、事件和同步各自执行一次，通知失败不撤销已提交的变更。
 
 ---
 
@@ -55,8 +59,8 @@
 - `MatchLifecycleHooks` 通过 `SETTLEMENT_ORDER` 把色欲排在其他玩家之后，`AFTER_WIN_STATS` 先应用待处理的胜负补判，再通知 `MatchEventBridge`。`PENALTY_HANDLED`、`PENALTY_CLEARED` 和 `AFTER_REVIVE` 分别衔接色欲死亡惩罚、管理员清除和复活逻辑。
 - 色欲遮蔽使用 `habitrain_core:lust_identity_hidden`，死亡序号仅在服务端记录。进入休息区、重连、切换镜头和重新判罚保留本次死亡的豁免。真正复活后再死亡才递增序号。角色变化、离线、重连与复活触发更新，每刻扫描继续核对，局末记录 `recoveredDeaths` 和 `repairedFlags`。上游计时、镜头和其他来源独立解除。
 - **四大硬约束**：
-  1. 11 个带 CCA `componentKey` 的角色必须调用 `disableUpstreamAutoReset`（`setAutoReset(false)`，`CoreRoleAutoResetRegressionTest` 守卫），防止上游 `RoleMethodDispatcher.onInit` 与 v2 `onAssigned` 双重 `init()`。
-  2. `SevenSinsMutex`（挂 `OnGamePlayerRolesConfirm`）：每局最多 1 名七宗罪（强指角色优先，尊重 `RoleAssignmentProtectionApi`）；降级替换 `fallbackNonSin` 从 v2 `RoleCatalogConsumer.visiblePool()` 选同阵营非七宗罪角色，**严禁**回退 `TMMRoles.LOOSE_END`。
+  1. 11 个带 CCA `componentKey` 的角色必须调用 `disableUpstreamAutoReset`（`setAutoReset(false)`，`CoreRoleAutoResetRegressionTest` 守卫），防止上游 `RoleMethodDispatcher.onInit` 与 v3 `onAssigned` 双重 `init()`。
+  2. `SevenSinsMutex`（挂 `OnGamePlayerRolesConfirm`）：每局最多 1 名七宗罪（强指角色优先，尊重 `RoleAssignmentProtectionApi`）；降级替换 `fallbackNonSin` 从 v3 `RoleCatalogConsumer.visiblePool()` 选同阵营非七宗罪角色，**严禁**回退 `TMMRoles.LOOSE_END`。
   3. 角色等价判断统一使用 `HabiRoles.isHabiRole` / `sameRole`（经目录 canonicalize，耐受 `REPLACE`），**禁止**用上游角色实例 `==`。
   4. 专属商店必须覆写 `SRERole#getShopEntries()`，绝不可只写 `ShopContent.customEntries`。
 

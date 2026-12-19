@@ -128,7 +128,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                 for (var entry : roles.entrySet()) {
                     var role = entry.getValue();
                     String id = entry.getKey().toString();
-                    helper.assertTrue(role.registeredNatively(), "Legacy registration " + id);
+                    helper.assertTrue(role.isInCatalog(), "Legacy registration " + id);
                     game.addRole(actor, role, false);
                     helper.assertTrue(game.getRole(actor) == role, "Assignment failed " + id);
                     ability.init(false);
@@ -250,6 +250,7 @@ public final class WorkspaceGameTest implements FabricGameTest {
                 GunDropProbe.fire(helper, false, () -> GunDropProbe.fire(helper, true, helper::succeed));
             }
         }
+        RegistryReloadProbe.verify(helper);
         new Batch().sample(0, -3, new long[100]);
     }
 }

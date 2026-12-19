@@ -1,18 +1,14 @@
 # Kinetic Boot UI, World Entry & Loading Performance (`habitrain-core`)
 
-> 源码与测试依据：`mods/habitrain-core/src/main/java/com/habitrain/core/client/title/**`、`client/loading/**`、`client/mixin/{VanillaLoadingOverlay,StarRailExpressTitleScreen,ScreenPanorama,VanillaLevelLoadingScreen,VanillaReceivingLevelScreen,WorldEntry*,LoadingEventLoop,WorldOpenFlows,TextureAtlasUpload,SimpleReloadInstance,SoundEnginePrewarm,MusicManager,BootSoundSuppress}Mixin.java`、`src/test/java/com/habitrain/core/client/title/Habi{BootUiLogic,LoadingPerfStage1,LoadingStage2,WorldEntry}Test.java`。
+> 按当前 `habitrain_core.client.mixins.json`、`client/title/`、`client/loading/` 和 `client/mixin/` 核对注入点。测试位于 `src/test/java/com/habitrain/core/client/title/`。
 
 ---
 
-## 1. 总开关与零副作用回退铁律
+## 1. 启动和标题界面的实际入口
 
-- **开关计算**（`HabiKineticUiController`）：
-  - `isKineticLoadingEnabled()` = `ClientVisualPreferences.isKineticBootUiEnabled() && !SREClientConfig.instance().disableCustomLoadingScreen`
-  - `isKineticTitleEnabled()` = `ClientVisualPreferences.isKineticBootUiEnabled() && !SREClientConfig.instance().disableCustomTitleScreen`
-- **关闭时严格零副作用**：
-  - `HabiTrainCoreClient` 不启动 WAV/Atlas 预热线程；
-  - 加载屏回退至 `HabiLoadingScreenTextures`，标题背景回退至 `CustomTitlePanoramaRenderer`；
-  - `HabiLoadingFramePumper` 所有时间片、泵帧与休眠调整立即返回原版行为；`WorldOpenFlowsMixin` 直接同步走原版 `WorldLoader.load`。
+- `HabiKineticUiController.isKineticLoadingEnabled()` 和 `isKineticTitleEnabled()` 均固定返回 `true`。切换旧版客户端配置不能建立关闭预热或关闭动效的对照。
+- `HabiLoadingPerfMonitor` 只把图集事件记入当时活跃的会话。无会话时完成的预热由下一个会话单独报告一次。重叠会话的统计不可相加。
+- 仅诊断时使用 `-Dhabitrain.perf.reload=true`。按 `[HabiReload]` 的代次和索引关联准备、等待和应用。时间单位为微秒，缺少时间点时填 `-1`。上传耗时已经包含在相应应用任务内。保留原监听器在准备集合中的身份、屏障返回值和原始完成信号，取消后的任务不能污染下一代。
 
 ---
 
@@ -46,10 +42,10 @@
 
 ---
 
-## 4. Stage 1/2/3 加载流畅度调度与 17 个关联 Mixin 护栏
+## 4. Stage 1/2/3 加载流畅度调度与关联 Mixin 护栏
 
 - **`HabiLoadingFramePumper`（100% 单线程 OpenGL / Sodium / Iris / Ixeris 安全）**：
   - `gameRendererRenderDepth` 必须使用 **`int` 深度计数**（禁止改为 `boolean`）+ `inFramePump` 禁重入标志。
   - 五项优化：6ms 事件循环时间片（`LoadingEventLoopMixin`）、加载期追赶 tick 封顶为 1（`CoreClientInputAndScreenAdapterMixin`）、异步卸载 `WorldLoader.load` + 64Hz 泵帧（`WorldOpenFlowsMixin`）、启动期图集/着色器中段泵帧（限定 `mc.level == null`，`TextureAtlasUploadMixin` 必在 `finally` 恢复 `GL_TEXTURE0` 与 `atlasTexId`）、消除 `doWorldLoad` 空转与 VSync 双重休眠。
-- **17 个关联 Mixin**（均在 `habitrain_core.client.mixins.json` 中 `required: true`）：`VanillaLoadingOverlay`、`StarRailExpressTitleScreen`、`ScreenPanorama`、`SimpleReloadInstance`、`VanillaLevelLoadingScreen`、`VanillaReceivingLevelScreen`、`WorldEntry{ConnectScreen,ProgressScreen,GameRenderer,Gui}`、`CoreClientInputAndScreenAdapter`、`LoadingEventLoop`、`WorldOpenFlows`、`TextureAtlasUpload`、`SoundEnginePrewarm`、`MusicManager`、`BootSoundSuppress`。
-- **必过回归测试**：`HabiBootUiLogicTest`、`HabiLoadingPerfStage1Test`、`HabiLoadingStage2Test`、`HabiWorldEntryTest`。
+- **加载相关注入**包括 `CoreClientInputAndScreenAdapterMixin`、`CoreGameRendererAdapterMixin`、`CoreGuiAdapterMixin`、`CoreSoundManagerAdapterMixin`、`ScreenPanoramaMixin`、`LoadingEventLoopMixin`、`WorldOpenFlowsMixin`、`TextureAtlasUploadMixin`、`SimpleReloadInstanceMixin` 和 `SoundEnginePrewarmMixin`。
+- **必过回归测试**：`HabiBootUiLogicTest`、`HabiLoadingPerfStage1Test`、`HabiReloadTimingsTest`、`HabiLoadingStage2Test`、`HabiWorldEntryTest`。

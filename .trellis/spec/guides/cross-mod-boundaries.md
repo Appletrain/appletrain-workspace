@@ -13,8 +13,8 @@ L1  star-rail-express (starrailexpress, org.agmas:star_rail_express:5.1.0)
      │
      ▼
 L2  habitrain-core (habitrain_core, com.habitrain.core:habitrain_core:2.2.0)
-     ├─ 公开 API 2.5（17 项能力键）/ Role Extension API 2.0
-     ├─ 消费 SRE `:dev` classifier（implementation）
+     ├─ 公开 API 2.5（17 项能力键）/ Role Extension API 3.0
+     ├─ 主实现和测试用 SRE `:dev`，API、roleRules 和 roleExample 用 SRE `:api` 与 `:role-api`
      │
      ▼
 L3  habitrain-lottery (habitrain_lottery, com.habitrain.lottery:habitrain_lottery:1.3.0)

@@ -2,7 +2,7 @@
 
 > **模块**：`habi-role-port`（Mod ID：`habi_role_port`）· 层级 **L3** · 目录 `mods/habi-role-port` · 版本 `1.1.0` · Maven `com.habi.roleport:habi_role_port:1.1.0` · 许可证 `GPL-3.0-only`
 > **仓库**：`Appletrain/habi-role-port`（分支 `main`）
-> **依赖**：强依赖 `starrailexpress >= 5.1.0`（Maven `:api` 与 `:legacy-api`）、`habitrain_core >= 2.2.0`、`cardinal-components >= 6.1.3`、`wathe`、`ratatouille`；可选 `voicechat`
+> **依赖**：强依赖 `starrailexpress >= 5.1.0`（Maven `:api` 与 `:role-api`）、`habitrain_core >= 2.2.0`、`cardinal-components >= 6.1.3`、`wathe`、`ratatouille`；可选 `voicechat`
 
 ---
 
@@ -10,16 +10,16 @@
 
 - **职责**：将旧版哈比列车完全自制角色与词条移植到 StarRailExpress 5.1.0 的独立扩展包（12 个自定义角色 + 词条；修改原版角色留给上游 / `vanilla-override`）。
 - **入口点**：
-  - `main`: `com.habi.roleport.HabiRolePort`（注册音效、网络包、`PortModifiers`，并在 `SERVER_STARTING` 兜底调用 `ForeignRoleCleanup.stripFromRegistry()`）
-  - `client`: `com.habi.roleport.HabiRolePortClient`
+  - `main`: `com.habi.roleport.HabiRolePort`（注册音效、网络包、`PortModifiers`）
+  - `sre:role_client_bootstrap` 绑定 `com.habi.roleport.HabiRolePortClient`。
   - `voicechat`: `com.habi.roleport.voice.HabiRolePortVoicePlugin`
-  - 角色扩展入口 habitrain:role_extensions 由 PortRoles 提交 12 个角色及状态声明。提交后安装 PortRoleRules 和配对关系。12 个玩家状态由 SRE 的 SparseRoleSlotKey 托管，月决的 ROUND 状态和只读视图使用 Core RoleStateApi。
+  - `sre:role_bootstrap` 由 `PortRoles` 提交 12 个角色及状态声明。角色定义位于 `data/habi_role_port/sre_roles/`，展示资源位于 `assets/habi_role_port/sre_roles/`。提交后安装 `PortRoleRules` 和配对关系，保留其他命名空间的角色。12 个玩家状态由 SRE 的 SparseRoleSlotKey 托管，月决的 ROUND 状态和只读视图使用 Core RoleStateApi。
 - **构建与验证**：
   ```bash
   cd mods/habi-role-port
   ./gradlew build publishToMavenLocal --no-daemon
   ```
-  - `check` 自动执行 `validateResources`（校验 `LICENSE`、无 BOM、`zh_cn`/`en_us` 键与占位符完全一致、`habi_role_port.mixins.json` `defaultRequire == 1`、声明的 Mixin 文件存在）以及 6 组 JUnit 5 测试。
+  - `check` 自动执行 `validateResources`（校验 `LICENSE`、无 BOM、`zh_cn`/`en_us` 键与占位符完全一致、角色引导入口和无 Mixin 声明）以及 JUnit 5 测试。
   - `assemble` / `build` 自动归集 `dist/habi_role_port-1.1.0.jar`。
 
 ---
@@ -30,4 +30,4 @@
 
 | 文档 | 内容摘要 | 何时阅读 |
 | --- | --- | --- |
-| [Role Contracts, Mixins & Guard Tests](./role-contracts.md) | AI 移植/修改红线、12 角色机制与数值契约表（重点锁定黑警常驻消音器/禁手铐、饕餮消化 +60s）、Mixin 红线（禁 `@Redirect(ordinal=...)`）与 5 套守卫测试 | **改动任何移植角色逻辑、商店价格、翻译键或 Mixin 前必读** |
+| [Role Contracts & Guard Tests](./role-contracts.md) | AI 移植/修改红线、12 角色机制与数值契约表（重点锁定黑警常驻消音器/禁手铐、饕餮消化 +60s）、角色入口与守卫测试 | **改动任何移植角色逻辑、商店价格、翻译键或 Mixin 前必读** |

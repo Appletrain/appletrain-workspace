@@ -17,6 +17,7 @@
     - `dev.doctor4t.*`
   - 禁止在 `src/main/resources/` 出现已退役路径：`assets/starrailexpress`、`assets/itemskins`、`data/habitrain_lottery/defaults/skins.json`、`data/habitrain_lottery/defaults/skins_list.txt`。
 - 与 SRE / Core 的桥接逻辑必须放在 `com.habitrain.lottery.bridge` 或 `mixin`，严禁渗入 `api/skin` 或 `skin`。
+- `SkinStateCoordinator` 每刻检查背包。仅对已核验的原版 1.21.1 背包和标准 36/4/1 分区使用连续槽号索引。背包子类、分区类型或大小变化时继续调用 `getItem`。更换整合包或新增改变原版取槽语义的 Mixin 时，须先复测新旧指纹。未核验时可用 `-Dhabitrain.perf.skin.legacy=true` 回到逐槽路径。诊断参数 `-Dhabitrain.perf.skin=true` 会逐刻打印汇总，正式计时关闭。
 - 扩展皮肤按提供方 mod ID 字典序调用 `habitrain_lottery_skins` 入口点，单扩展异常触发 `SkinRegistrationTransaction` 原子回滚，确保双端皮肤整数 ID 序列一致。
 
 ---

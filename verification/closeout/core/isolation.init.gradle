@@ -1,0 +1,58 @@
+import javax.tools.Diagnostic
+import javax.tools.DiagnosticCollector
+import javax.tools.StandardLocation
+import javax.tools.ToolProvider
+
+// Compile against the resolved named inputs, even when the complete mod has already been built.
+// Keep probe sources and classes in this verification task's temporary directory.
+gradle.beforeProject { project ->
+    if (project != project.rootProject) return
+    project.pluginManager.withPlugin("java") {
+        project.tasks.register("verifyRoleIsolationProbes") {
+            group = "verification"
+            def isolated = ["compileApiJava", "compileRoleRulesJava", "compileRoleExampleJava"]
+            dependsOn(isolated, "compileJava")
+            doLast {
+                def compiler = ToolProvider.systemJavaCompiler
+                if (!compiler) throw new GradleException("The role probes require a full JDK")
+                def probe = new File(temporaryDir, "ContractProbe.java")
+                def forbidden = [
+                        "io.wifi.starrailexpress.SRE leak;",
+                        "com.habitrain.core.HabiTrainCore leak;",
+                        "io.wifi.starrailexpress.api.registry.RolePacks leak;",
+                        "RoleRelations.capture(role).restore();",
+                        "role.opposingRoles.clear();"
+                ]
+                isolated.each { taskName ->
+                    def inputs = project.tasks.named(taskName, JavaCompile).get().classpath.files
+                    def check = { String body, boolean shouldCompile ->
+                        probe.setText("""
+                            import io.wifi.starrailexpress.api.SRERole;
+                            import io.wifi.starrailexpress.api.role.RoleRelations;
+                            class ContractProbe {
+                                void check(SRERole role) { ${body} }
+                            }
+                        """, "UTF-8")
+                        def diagnostics = new DiagnosticCollector()
+                        compiler.getStandardFileManager(diagnostics, Locale.ROOT, null).withCloseable { manager ->
+                            manager.setLocation(StandardLocation.CLASS_PATH, inputs)
+                            manager.setLocation(StandardLocation.SOURCE_PATH, [])
+                            manager.setLocation(StandardLocation.CLASS_OUTPUT, [temporaryDir])
+                            def compiled = compiler.getTask(null, manager, diagnostics, ["-proc:none", "--release", "21"],
+                                    null, manager.getJavaFileObjects(probe)).call()
+                            def missing = diagnostics.diagnostics.any {
+                                it.kind == Diagnostic.Kind.ERROR && (it.code.contains("resolve") || it.code == "compiler.err.doesnt.exist")
+                            }
+                            if (compiled != shouldCompile || (!shouldCompile && !missing)) {
+                                throw new GradleException("Unexpected compiler result on ${taskName}: ${body} ${diagnostics.diagnostics}")
+                            }
+                        }
+                    }
+                    check("RoleRelations.capture(role).opposing(); role.getSpecialMapRole(); role.canSeeCoin();", true)
+                    forbidden.each { check(it, false) }
+                    logger.lifecycle("[isolation] ${taskName} accepted public queries and rejected ${forbidden.size()} implementation accesses")
+                }
+            }
+        }
+    }
+}

@@ -23,8 +23,12 @@ public final class OtakuProbe {
         var uuid = player.getUUID();
         var role = OtakuRole.role();
         helper.assertTrue(role != null, "Missing Otaku role");
+        // The live round may already have assigned RANDOM. removeModifier releases only LEGACY.
+        // Establish the fixture once, so leaks between the two ownership cases still fail.
+        if (cowboy) world.clearModifier(uuid, giant);
         for (boolean existing : cowboy ? new boolean[]{true, false} : new boolean[]{false}) {
             if (existing) world.addModifier(uuid, giant);
+            if (cowboy) helper.assertTrue(world.isModifier(player, giant) == existing, "Wrong initial giant ownership");
             RoleUtils.changeRole(player, role, false, false);
             var data = OtakuRole.dataOf(player);
             helper.assertTrue(data != null, "No Otaku data");

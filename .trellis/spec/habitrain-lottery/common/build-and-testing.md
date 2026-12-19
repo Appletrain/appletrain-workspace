@@ -37,7 +37,7 @@ cd mods/habitrain-lottery
 
 ## 3. 并发安全测试暂存与 Maven 字节码目标测试
 
-Phase 0 迁移后共有 153 个测试类、688 个用例。以 `build/test-results/test/TEST-*.xml` 中的实际报告为准。
+`test` 依赖 `skinInventoryTest`。后者在独立 JVM 内初始化原版注册表，运行 `SkinInventoryFingerprintTest`，避免无头测试提前触发类初始化。两组都使用暂存类路径，分别核对 `build/test-results/test/` 和 `build/test-results/skinInventoryTest/` 下本次生成的 XML。
 
 - **按 PID 隔离的暂存机制**：`stageTestRuntime` 在 `~/.gradle/habitrain-lottery-test-runtime/<sha256-12>/run-<pid>-<uuid8>/` 为每次测试分配独立 ASCII 目录（隔离 `tmp`/`binary-results`/`junit-xml`/`html-report` 并自动回收死亡 PID 目录），包含 `test`、`main`、`prelaunch`、`prelaunchLate` 与依赖；`cleanupStagedTestRuntime` 在文件锁 `publish-reports.lock` 下将报告回拷至 `build/test-results/test` 与 `build/reports/tests/test`。
 - **Maven 上游 JAR 注入**：`test` 任务在 `doFirst` 通过 detached configuration 解析并传递 `-Dhabitrain.test.sreJar` 与 `-Dhabitrain.test.coreJar`，供 `AccountCoinRewardMixinsTargetTest` 与 `MatchDetailRecordMixinsTargetTest` 校验真实上游字节码。

@@ -7,7 +7,8 @@ import struct
 import tempfile
 import unittest
 
-from audit_api_consumers import ROLES, WALLET, check_inputs, constant_pool, declared_roles, references
+from audit_api_consumers import (CORE, CORE_ISOLATED, CORE_ROLES, ROLES, SRE, WALLET, check_inputs, constant_pool, declared_roles,
+                                 references, retired_role_types)
 
 
 def method_pool(owner, name, descriptor, kind=10):
@@ -30,6 +31,21 @@ class InvocationTests(unittest.TestCase):
         for name in ("registerRole", "registerBuiltin"):
             with self.subTest(name=name):
                 self.assertEqual(references(method_pool(ROLES, name, "(LRole;)LRole;")), ({ROLES}, {name}))
+
+    def test_retired_role_adapters_are_rejected_even_in_interface_calls(self):
+        for owner, name in [
+            ("io/wifi/starrailexpress/api/SRERole", "registerAs"),
+            ("io/wifi/starrailexpress/api/RoleSkill", "registerLegacy"),
+            ("com/habitrain/core/api/role/v2/definition/RoleDefinition", "fromRole"),
+            ("com/habitrain/core/api/role/v3/definition/RoleDefinition", "fromRole"),
+        ]:
+            with self.subTest(owner=owner, name=name):
+                self.assertEqual(references(method_pool(owner, name, "(LRole;)V", 11)), ({owner}, {name}))
+
+    def test_role_types_must_be_v3_including_generic_references(self):
+        old = {CORE_ROLES + path for path in ("RoleOverrideApi", "v1/RoleKey", "v2/client/RoleHudSpec")}
+        types, _ = references([None, *("Ljava/util/List<L" + name + ";>;" for name in old)])
+        self.assertEqual(retired_role_types(types | {CORE_ROLES + "v3/RoleKey", "example/role/v2/Other"}), old)
 
     def test_unrelated_methods_and_new_signatures_are_allowed(self):
         for owner, name, descriptor in [
@@ -76,6 +92,11 @@ class CompilerIsolationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "implementation"):
             self.verify()
 
+    def test_stale_loom_role_classes_are_rejected_even_if_unused(self):
+        self.inputs["classes"].append(CORE_ROLES + "v2/RoleKey.class")
+        with self.assertRaisesRegex(ValueError, "retired role API"):
+            self.verify()
+
     def test_reject_legacy_main_and_dev_inputs(self):
         for suffix in ("-legacy-api", "", "-dev"):
             self.inputs["jars"] = [f"game-1{suffix}.jar"]
@@ -109,3 +130,69 @@ class CompilerIsolationTests(unittest.TestCase):
         self.verify()
         with self.assertRaisesRegex(ValueError, "outside the compile inputs"):
             check_inputs(self.root, "addon", {"example/Api", "example/Other"}, set(), {"example/Other"})
+
+
+class CoreIsolationTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "build.gradle").write_bytes(b"project")
+        self.config = self.root / "gradle/api-sourceset-isolation.gradle"
+        self.config.parent.mkdir()
+        self.config.write_bytes(b"isolation")
+        self.report = self.root / "build/reports/compile-isolation.json"
+        self.report.parent.mkdir(parents=True)
+        self.tasks = {"compileJava": {"classes": ["game/Impl.class"], "jars": ["star_rail_express-5.1-dev.jar"],
+                                      "sources": ["src/main/java/Adapter.java"]}}
+        for task, path in CORE_ISOLATED.items():
+            source = self.root / path / "Rule.java"
+            source.parent.mkdir(parents=True)
+            source.touch()
+            self.tasks[task] = {
+                "sources": [source.relative_to(self.root).as_posix()],
+                "classes": ["game/Base.class", "game/Role.class"] + ([] if task == "compileApiJava" else ["core/Api.class"]),
+                "jars": ["star_rail_express-5.1-api.jar", "star_rail_express-5.1-role-api.jar"],
+            }
+
+    def verify(self):
+        self.report.write_text(json.dumps({
+            "format": 2, "module": CORE, "build_sha256": hashlib.sha256(b"project").hexdigest(),
+            "isolation_sha256": hashlib.sha256(b"isolation").hexdigest(), "tasks": self.tasks,
+        }), encoding="utf-8")
+        owners = {"game/Base": SRE, "game/Role": SRE, "game/Impl": SRE, "core/Api": CORE, "core/Impl": CORE}
+        return check_inputs(self.root, CORE, {"game/Base", "game/Role"}, {"game/Role"},
+                            owners=owners, downstream=False, local_api={"core/Api"})
+
+    def test_impl_class_cannot_hide_in_renamed_jar_or_directory(self):
+        self.verify()
+        for task in CORE_ISOLATED:
+            for name in ["game/Impl", "core/Impl"] + (["core/Api"] if task == "compileApiJava" else []):
+                with self.subTest(task=task, name=name):
+                    self.tasks[task]["classes"].append(name + ".class")
+                    with self.assertRaisesRegex(ValueError, "implementation"):
+                        self.verify()
+                    self.tasks[task]["classes"].pop()
+
+    def test_dev_or_missing_header_is_rejected(self):
+        rules = self.tasks["compileRoleRulesJava"]
+        rules["jars"][0] = "star_rail_express-5.1-dev.jar"
+        with self.assertRaisesRegex(ValueError, ":role-api"):
+            self.verify()
+        rules["jars"][0] = "star_rail_express-5.1-api.jar"
+        rules["classes"].remove("game/Role.class")
+        with self.assertRaisesRegex(ValueError, "missing base or role"):
+            self.verify()
+
+    def test_isolation_cannot_be_skipped_or_stale(self):
+        rule = self.tasks.pop("compileRoleRulesJava")
+        with self.assertRaisesRegex(ValueError, "sources"):
+            self.verify()
+        self.tasks["compileRoleRulesJava"] = rule
+        self.tasks["compileJava"]["sources"].extend(rule["sources"])
+        with self.assertRaisesRegex(ValueError, "duplicated"):
+            self.verify()
+        self.tasks["compileJava"]["sources"].pop()
+        self.config.write_bytes(b"updated")
+        with self.assertRaisesRegex(ValueError, "stale isolation"):
+            self.verify()

@@ -45,6 +45,8 @@ public final class PairServer implements FabricGameTest, DedicatedServerModIniti
     private boolean voted;
     private GameTestHelper helper;
     private ServerLevel world;
+    private int catalogStep;
+    private List<String> originalPacks;
 
     @Override public void onInitializeServer() {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> server.setMotd("Appletrain pair test"));
@@ -71,6 +73,7 @@ public final class PairServer implements FabricGameTest, DedicatedServerModIniti
         // Test worlds have no train platform under the lobby spawn.
         world.getGameRules().getRule(GameRules.RULE_FALL_DAMAGE).set(false, server);
         server.setUsesAuthentication(false);
+        com.habitrain.core.role.config.PairDeclarations.capture();
         server.getConnection().startTcpServerListener(InetAddress.getByName("127.0.0.1"), Integer.getInteger("pair.port"));
         Files.writeString(Path.of("listening"), "ok");
         helper.runAfterDelay(1, this::tick);
@@ -92,6 +95,7 @@ public final class PairServer implements FabricGameTest, DedicatedServerModIniti
         var game = SREGameWorldComponent.KEY.get(world);
         var players = world.players();
         if (!Files.exists(Path.of("../pair_one/joined")) || !Files.exists(Path.of("../pair_two/joined"))) return false;
+        if (catalogStep < 5 && !catalogReady()) return false;
         check(players.size() == 2, "Expected two players");
         check(ends <= round && starts <= round, "Duplicate lifecycle events");
         if (round == ends) {
@@ -140,6 +144,65 @@ public final class PairServer implements FabricGameTest, DedicatedServerModIniti
             exercised = round;
         }
         return false;
+    }
+
+    private static boolean both(String marker) {
+        return Files.exists(Path.of("../pair_one", marker)) && Files.exists(Path.of("../pair_two", marker));
+    }
+
+    private boolean catalogReady() throws Exception {
+        var server = world.getServer();
+        var repo = server.getPackRepository();
+        switch (catalogStep) {
+            case 0 -> {
+                if (!both("initial")) return false;
+                var manager = com.habitrain.core.role.snapshot.RoleSnapshotManager.INSTANCE;
+                Files.writeString(Path.of("initial"), manager.current().id().toString());
+                originalPacks = List.copyOf(repo.getSelectedIds());
+                var dir = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.DATAPACK_DIR);
+                var pack = Files.createDirectories(dir.resolve("pair_catalog"));
+                Files.writeString(pack.resolve("pack.mcmeta"), """
+                        {"pack":{"pack_format":48,"description":"Pair lobby projection"}}
+                        """);
+                var data = Files.createDirectories(pack.resolve("data/habitrain_core/sre_roles"));
+                Files.writeString(data.resolve("flower_girl.json"), """
+                        {"load_mode":"merge","spawn":{"min_players":19}}
+                        """);
+                repo.reload();
+                var updated = new java.util.ArrayList<>(originalPacks);
+                updated.add("file/" + pack.getFileName());
+                reload(updated, "changed");
+            }
+            case 1 -> {
+                if (!both("changed")) return false;
+                Files.writeString(Path.of("leave"), "ok");
+            }
+            case 2 -> {
+                if (world.players().size() != 1) return false;
+                Files.writeString(Path.of("rejoin"), "ok");
+            }
+            case 3 -> {
+                if (!Files.exists(Path.of("../pair_two/rejoined")) || world.players().size() != 2) return false;
+                reload(originalPacks, "restored");
+            }
+            case 4 -> {
+                if (!both("restored")) return false;
+                SRE.LOGGER.info("[pair] both catalogs restored after reconnect and 15 native seats checked");
+            }
+            default -> throw new AssertionError("Unexpected catalog step");
+        }
+        return ++catalogStep == 5;
+    }
+
+    private void reload(List<String> packs, String marker) throws IOException {
+        var server = world.getServer();
+        var future = server.reloadResources(packs);
+        server.managedBlock(future::isDone);
+        future.join();
+        var manager = com.habitrain.core.role.snapshot.RoleSnapshotManager.INSTANCE;
+        check(manager.catalogRevision() == io.wifi.starrailexpress.api.registry.RolePacks.revision(),
+                "Unpaired server catalog");
+        Files.writeString(Path.of(marker), manager.current().id().toString());
     }
 
     private static void quest(ServerPlayer player) throws Exception {

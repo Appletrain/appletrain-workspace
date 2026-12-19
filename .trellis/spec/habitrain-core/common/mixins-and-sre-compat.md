@@ -21,7 +21,7 @@ Core `2.2.0` 的 `fabric.mod.json` 注册 42 项。三份配置均启用 `requir
 | 开局确认、结算重入与维修排除 | `GameLifecycleEvents`、`MatchLifecycleHooks`、`MatchEventBridge`、`PlayerParticipationFilter` |
 | 休息区、非对局击杀、近战与复活 | `GameUtils.killPlayer`、`PlayerEliminationEvents` 和[休息区状态机](./role-runtime-and-sre-roles.md) |
 | 任务生成与地图索引 | `TaskGenerationPolicy`、`CoreTaskGeneration` 和[任务派发](./network-config-task-vote.md) |
-| 角色覆写、可见池、旧角色登记 | `RoleExtensionServiceImpl.install()` 安装 `SreRoleCatalog`，由引擎在读写时查询 |
+| 角色覆写与可见池 | `RoleExtensionServiceImpl.install()` 安装 `SreRoleCatalog`，由引擎在读写时查询 |
 | 介绍层冲突 | 客户端设置 `ClientUiFeatureFlags`，已停止用 `HabiUpstreamUiMixinCanceller` 取消上游 Mixin |
 
 第四步将复活握手与玩家状态并入 CoreServerPlayerAdapterMixin。背包与商店由 SRE 的界面工厂、面板和商品按钮回调接入。附魔、任务、死亡和结算等逻辑应优先由原生调用与契约承担。修改生产清单后重新执行全仓严格检查、生产包转换与回放切换测试。

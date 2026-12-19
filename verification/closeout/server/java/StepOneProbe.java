@@ -1,6 +1,6 @@
 package io.wifi.starrailexpress.game;
 
-import com.habitrain.core.api.role.v2.*;
+import com.habitrain.core.api.role.v3.*;
 import io.qihai.content.admin.AdminPanelActionHistory;
 import io.qihai.content.admin.AdminPanelAuthSavedData;
 import io.qihai.content.entity.TrainingDummyFakePlayer;

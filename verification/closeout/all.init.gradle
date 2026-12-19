@@ -9,8 +9,11 @@ gradle.beforeProject { p ->
         def base = new File(workspace, 'verification/closeout')
         def manifest = new groovy.json.JsonSlurper().parse(new File(workspace,'workspace.manifest.json'))
         def cheeseOnly = server && p.hasProperty('cheeseOnly')
+        def coreOnly = server && p.hasProperty('coreOnly')
+        if (coreOnly && cheeseOnly) throw new GradleException('Select one test composition')
         def jars = manifest.mods.findAll {
-            it.status == 'active' && it.layer > 1 && (!cheeseOnly || it.id in ['habitrain-core', 'cheese-role-pack'])
+            it.status == 'active' && it.layer > 1 && (!coreOnly || it.id == 'habitrain-core') &&
+                    (!cheeseOnly || it.id in ['habitrain-core', 'cheese-role-pack'])
         }.collect { mod ->
             p.fileTree(new File(workspace, mod.dir + '/build/devlibs')) {
                 include "*-${mod.version}-dev.jar"
@@ -19,13 +22,14 @@ gradle.beforeProject { p ->
         jars << p.fileTree(p.file('../habitrain-core/.gradle/loom-cache/remapped_mods')) {
             include '**/player-animation-lib-fabric-*-2.0.4+1.21.1.jar'
         }.singleFile
-        if (!cheeseOnly) {
+        if (!cheeseOnly && !coreOnly) {
             jars << p.fileTree(p.file('../paths-role/.gradle/loom-cache/remapped_mods')) {
                 include '**/geckolib-fabric-1.21.1-*-4.9.2.jar'
             }.singleFile
         }
         // Keep long-running game processes on a stable set of development jars.
-        def staged = p.layout.buildDirectory.dir("closeout-deps-${client ? 'client' : (cheeseOnly ? 'cheese' : 'server')}").get().asFile
+        def composition = client ? 'client' : (coreOnly ? 'core' : (cheeseOnly ? 'cheese' : 'server'))
+        def staged = p.layout.buildDirectory.dir("closeout-deps-${composition}").get().asFile
         staged.mkdirs()
         jars = jars.collect { jar ->
             def copy = new File(staged, jar.name)
@@ -43,6 +47,7 @@ gradle.beforeProject { p ->
         if (!(profile in ['PRODUCTION_V5', 'CLASSIC'])) throw new GradleException('Unknown balance profile')
         def dir = "closeout-${client ? 'client' : 'server'}-${profile}"
         if (cheeseOnly) dir = 'closeout-cheese-only'
+        if (coreOnly) dir = "closeout-core-${profile}"
         if (server && !cheeseOnly && bridgePort) dir += '-loopback'
         if (client) {
             p.ext.lifecycleClientDir = dir
@@ -50,7 +55,7 @@ gradle.beforeProject { p ->
         }
         p.afterEvaluate {
             def tests = client ? p.sourceSets.clienttest : p.sourceSets.gametest
-            def source = new File(base, client ? 'client' : (cheeseOnly ? 'cheese' : 'server'))
+            def source = new File(base, composition)
             tests.compileClasspath += p.files(jars)
             tests.resources.setSrcDirs([new File(source, 'resources')])
             if (client) {
@@ -61,7 +66,7 @@ gradle.beforeProject { p ->
                 p.tasks.named("runClient") { environment("ALSOFT_DRIVERS", "null") }
             } else {
                 tests.java.srcDir(new File(source, 'java'))
-                tests.java.srcDir(new File(base, 'shared/java'))
+                if (!coreOnly) tests.java.srcDir(new File(base, 'shared/java'))
                 p.loom.runs.server.runDir("build/${dir}")
                 p.loom.runs.server.vmArg("-Dcloseout.profile=${profile}")
                 p.loom.runs.server.vmArg('-Dfabric-api.gametest.report-file=reports/closeout.xml')

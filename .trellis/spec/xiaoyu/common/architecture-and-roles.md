@@ -10,11 +10,11 @@
 | --- | --- | --- | --- |
 | `main` | `net.xiaoyu.addon.XiaoyuAddon` | 双端启动 | 注册事件/命令/物品/实体/音效；**不碰客户端类** |
 | `client` | `net.xiaoyu.addon.client.XiaoyuAddonClient` | 客户端 | HUD / 渲染器 / 按键 / 客户端 Mixin 之外的一切客户端注册 |
-| `habitrain:role_extensions` | `net.xiaoyu.addon.role.catalog.HabitrainRoleProvider` | 角色注册批次 | 只**声明**：`registrar.add(RoleDefinition)` |
+| `sre:role_bootstrap` | `net.xiaoyu.addon.role.catalog.HabitrainRoleProvider` | 角色注册批次 | 只**声明**：`registrar.bind(RoleDefinition)` |
 | `preLaunch` | `net.xiaoyu.addon.XiaoyuPrelaunch` | 启动最早期 | 只做 classpath/资源探测，禁任何游戏状态操作 |
 
 **注册红线**：
-- 只能用回调参数 `RoleExtensionRegistrar`，**禁止**自己 `RoleExtensionApi.instance().registrar()`，**禁止**直接 `TMMRoles.registerRole(...)`。
+- 通过 `RoleBindings` 绑定行为。角色 ID 来自同名的 `data/<namespace>/sre_roles/<path>.json`。
 - 批次是事务：provider 里**不要 catch** 异常，让整批回滚暴露问题。
 - 注册期**零玩法副作用**（不许在注册里挂 tick / 开 Screen / 发网络包）。
 - `requiresClient()` 本工程角色都是 `false`（客户端表现自己写，不走 Core 受管 HUD）。

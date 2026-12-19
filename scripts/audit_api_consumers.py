@@ -14,7 +14,14 @@ from build_order import build_order
 ROOT = Path(__file__).resolve().parents[1]
 WALLET = "io/wifi/starrailexpress/cca/SREPlayerShopComponent"
 ROLES = "io/wifi/starrailexpress/api/TMMRoles"
+CORE_ROLES = "com/habitrain/core/api/role/"
 SRE = "star-rail-express"
+CORE = "habitrain-core"
+CORE_ISOLATED = {
+    "compileApiJava": "src/api/java",
+    "compileRoleExampleJava": "src/roleExample/java",
+    "compileRoleRulesJava": "src/main/java/com/habitrain/core/role/rules",
+}
 UPSTREAM = (SRE, "habitrain-core", "habitrain-lottery")
 PRIVATE_TYPES = {
     "io/wifi/starrailexpress/SRE", "io/wifi/starrailexpress/client/SREClient",
@@ -76,9 +83,17 @@ def references(pool):
             owner = pool[pool[item[1]][1]]
             _, name, descriptor = pool[item[2]]
             if ((owner == WALLET and pool[name] in {"addToBalance", "setBalance"} and pool[descriptor] == "(I)V")
-                    or (owner == ROLES and pool[name] in {"registerRole", "registerBuiltin"})):
+                    or (owner == ROLES and pool[name] in {"register", "registerRole", "registerBuiltin"})
+                    or (owner == "io/wifi/starrailexpress/api/SRERole" and pool[name] == "registerAs")
+                    or (owner == "io/wifi/starrailexpress/api/RoleSkill" and pool[name] == "registerLegacy")
+                    or (owner.startswith(CORE_ROLES) and owner.endswith("/RoleDefinition") and pool[name] == "fromRole")):
                 calls.add(pool[name])
     return types, calls
+
+
+def retired_role_types(types):
+    """Reject pre-versioned, v1 and v2 APIs, even if an obsolete class is packaged but unused."""
+    return {cls for cls in types if cls.startswith(CORE_ROLES) and not cls.startswith(CORE_ROLES + "v3/")}
 
 
 def classifier(module, kind):
@@ -138,7 +153,26 @@ def allowed(consumer, provider):
     return consumer == provider or (consumer, provider) == ("habitrain-core", SRE)
 
 
-def check_inputs(directory, module, public, roles, required=(), *, owners=None, downstream=True):
+def check_core_inventory(directory, data):
+    """A stale or empty isolated task must not make a Core implementation dependency disappear."""
+    script = directory / "gradle/api-sourceset-isolation.gradle"
+    if not script.is_file() or data.get("isolation_sha256") != hashlib.sha256(script.read_bytes()).hexdigest():
+        raise ValueError("habitrain-core stale isolation configuration. Rebuild with build-all")
+    main = set(data["tasks"]["compileJava"].get("sources", ()))
+    for task, root in CORE_ISOLATED.items():
+        inputs = data["tasks"].get(task, {})
+        sources = set(inputs.get("sources", ()))
+        expected = {p.relative_to(directory).as_posix() for p in (directory / root).rglob("*.java")}
+        if not expected or not sources.issuperset(expected) or main.intersection(sources):
+            raise ValueError(f"habitrain-core missing, stale or duplicated sources on {task}")
+        jars = inputs.get("jars", [])
+        if (len(jars) != 2 or any(not name.startswith("star_rail_express-") or not name.endswith("-api.jar")
+                                 or "legacy-api" in name for name in jars)
+                or sum(name.endswith("-role-api.jar") for name in jars) != 1):
+            raise ValueError(f"habitrain-core requires only SRE :api and :role-api on {task}: {jars}")
+
+
+def check_inputs(directory, module, public, roles, required=(), *, owners=None, downstream=True, local_api=()):
     """Loom can regroup classifiers, so compare the union of visible classes after remapping."""
     path = directory / "build/reports/compile-isolation.json"
     if not path.exists():
@@ -148,11 +182,23 @@ def check_inputs(directory, module, public, roles, required=(), *, owners=None, 
     if (data["module"] != module or digest != data["build_sha256"] or "compileJava" not in data["tasks"]
             or (owners is not None and data.get("format") != 2)):
         raise ValueError(f"{module} stale compiler inventory. Rebuild with build-all")
+    if module == CORE:
+        check_core_inventory(directory, data)
     for task, inputs in data["tasks"].items():
         visible = {name.removesuffix(".class") for name in inputs["classes"]}
+        retired = retired_role_types(visible)
+        if retired:
+            raise ValueError(f"{module} {task} exposes retired role API: {sorted(retired)[:8]}")
+        isolated = module == CORE and task in CORE_ISOLATED
         if owners is not None:
             visible.intersection_update(owners)
-            visible = {cls for cls in visible if not allowed(module, owners[cls])}
+            if not isolated:
+                visible = {cls for cls in visible if not allowed(module, owners[cls])}
+        if isolated:
+            if task != "compileApiJava":
+                visible.difference_update(local_api)
+            if not (visible & roles and visible & (public - roles)):
+                raise ValueError(f"habitrain-core {task} missing base or role API classes")
         invalid = visible - public
         if invalid:
             found = [f"{owners[c]} {c}" if owners else c for c in sorted(invalid)[:8]]
@@ -184,6 +230,11 @@ def audit(modules, artifacts, isolation=False):
         if name not in UPSTREAM:
             continue
         headers = classifier(module, "api")
+        if name == "habitrain-core":
+            required = {CORE_ROLES + "v3/" + cls for cls in (
+                "RoleBehaviorBootstrap", "RoleBindings", "RoleClientBehaviorBootstrap", "client/RoleClientBindings")}
+            if required - headers.keys() or retired_role_types(headers):
+                raise ValueError("Core role API must expose only V3 and include both bootstrap contracts")
         report["api_classes"][name] = len(headers)
         if name == SRE:
             declarations = declared_roles(ROOT / module["dir"])
@@ -221,6 +272,8 @@ def audit(modules, artifacts, isolation=False):
                 if not file.endswith(".class"):
                     continue
                 referenced, calls = references(constant_pool(jar.read(file)))
+                for cls in sorted(retired_role_types(referenced | {file[:-6]})):
+                    report["violations"].append(f"{name} {file} contains retired role API {cls}")
                 types.update(referenced)
                 for cls in sorted((referenced & owners.keys()) - public):
                     src = owners[cls]
@@ -230,18 +283,13 @@ def audit(modules, artifacts, isolation=False):
                     if not allowed(name, src):
                         report["violations"].append(f"{name} {file} references {src} implementation {cls}")
                 for call in sorted(calls):
-                    if call == "registerBuiltin" and name == "star-rail-express":
-                        continue
-                    # The deprecated varargs ABI delegates to its one-argument overload.
-                    if call == "registerRole" and file == ROLES + ".class" and name == "star-rail-express":
-                        continue
                     methods.setdefault(call, []).append(file[:-6])
                     report["violations"].append(f"{name} {file} references {call}")
         inputs = {}
         if isolation:
             try:
                 inputs = check_inputs(directory, name, public, roles, types & public,
-                                      owners=owners, downstream=downstream)
+                                      owners=owners, downstream=downstream, local_api=signatures.keys() - public)
             except ValueError as error:
                 report["violations"].append(str(error))
         report["consumers"][name] = {

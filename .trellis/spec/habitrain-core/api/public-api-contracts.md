@@ -11,7 +11,8 @@
 | 子包 | 职责 | 典型公开入口 |
 | --- | --- | --- |
 | `com.habitrain.core.api` | 版本/能力探测、任务、游戏模式、投票、物品回收、休息区状态、效果归属 | `CoreApi`、`TaskRegistry`、`TaskDefinition`、`TaskInstance`、`TaskCategory`、`GameMode`、`GameModeRegistry`、`GameModeIds`、`GameStateProvider`、`WinResult`、`OptionVoteApi`、`ModeMapVoteApi`、`ItemReclaimHelper`、`MatchRestStateApi`、`EffectOwnershipApi` |
-| `com.habitrain.core.api.role.v2` | 完整角色扩展 API v2（详见 [role-extension-api-v2.md](./role-extension-api-v2.md)） | `RoleExtensionApi`、`RoleCatalogApi`、`RoleVisibilityApi`、`RoleChangeApi`、`RoleForceApi`、`RoleDiagnostics`、`RoleAssignmentProtectionApi`、`SkillTargetGuardApi`、`C2SValidationGuards` 及 `definition`/`behavior`/`state`/`action`/`capability`/`book`/`patch`/`skill`/`client` 子包 |
+| `com.habitrain.core.api.role.v3` | SRE 角色入口的 Core 服务 | `RoleBehaviorBootstrap`、`RoleBindings`、`RoleClientBehaviorBootstrap`、`client.RoleClientBindings` |
+| `com.habitrain.core.api.role.v3` | 角色查询、状态、诊断与受管行为（详见 [role-extension-api-v3.md](./role-extension-api-v3.md)） | `RoleExtensionApi`、`RoleCatalogApi`、`RoleVisibilityApi`、`RoleChangeApi`、`RoleForceApi`、`RoleDiagnostics`、`RoleAssignmentProtectionApi`、`SkillTargetGuardApi`、`C2SValidationGuards` 及 `definition`/`behavior`/`state`/`action`/`capability`/`book`/`patch`/`skill`/`client` 子包 |
 | `com.habitrain.core.api.scene` | 移动场景 v2/v3 门面、上限常量、值对象、资产编解码与适配器（详见 [scene-and-replay-api.md](./scene-and-replay-api.md)） | `SceneApi`、`SceneMotionApi`、`SceneLimits`、`api.scene.{asset,model,client,compat}.*` |
 | `com.habitrain.core.api.match` | 对局阶段、结算事件、回滚事件与回放记录契约 | `MatchPhase`、`MatchStateApi`、`MatchEvents`、`MatchRollbackEvents`、`MatchSettlement`、`api.match.replay.*` |
 | `com.habitrain.core.api.item` | 物品绑定、临时绑定和转移限制 | `BoundItemApi` |
@@ -38,13 +39,13 @@
 
 - **三版本严格分离**：
   - `CoreApi.API_VERSION = "2.5"`（`major.minor`）：仅同大版本发生向后兼容语义能力新增时递增；必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:api_version`。
-  - `CoreApi.ROLE_API_VERSION = "2.0"`（`major.minor`）：必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:role_api` 与 `RoleExtensionApi.apiVersion()`。
+  - `CoreApi.ROLE_API_VERSION = "3.0"`（`major.minor`）：必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:role_api` 与 `RoleExtensionApi.apiVersion()`。
   - `CoreApi.modVersion()`：读取 `FabricLoader` 中的产物版本（单测或未加载时返回 `"unknown"`）；**严禁**下游拿产物版本号判断 API 能力，仅限诊断输出。
 - **老核心（<= 2.0.10）兼容探针**：`CoreApi` 引入于 `2.0.11`。下游若需兼容老核心，禁止在入口点或静态字段直接引用 `CoreApi`，须先用 `Class.forName("com.habitrain.core.api.CoreApi", false, classLoader)` 做可失败探测，失败走保守分支（`VersionConstantsConsistencyTest` 守卫 Javadoc）。
 - **17 个稳定能力键**（`CoreApi.capabilities()` 只读集合，`capabilityVersions()` 返回实时可用映射；`supports(null)` 及未知键一律 fail-closed 返回 `false`，全部探针外包 `try/catch (Throwable) -> false`）：
   - **纯公开层契约（6 项，类在即 `true`）**：`match.settlement`、`match.events`、`match.rollback`（2.4 新增）、`menu.inventory`（2.5 新增）、`task.registry`、`gamemode.registry`
   - **绑定 SPI 实时装配探针（11 项）**：
-    - `role.v2`、`role.v2.override` → `RoleSpi.isInstalled()`
+    - `role.v3`、`role.v3.override` → `RoleSpi.isInstalled()`
     - `role.visibility` → `CoreSpi.isRoleVisibilityInstalled()`
     - `match.state` → `CoreSpi.isSreRuntimeInstalled()`
     - `match.rest` → `CoreSpi.isRestAreaInstalled()`
@@ -54,7 +55,7 @@
     - `scene.instances` → `CoreSpi.isSceneInstancesInstalled()`
     - `effect.ownership`（2.4 新增）→ `CoreSpi.isEffectOwnershipInstalled()`
 - **安全敏感能力须直读探针**：`menu.gate`、`match.rest` 等安全门禁不应只在启动期查一次 `supports(...)`，须每次判定读取装配状态，未装配/异常按 fail-closed 处理。
-- > **仓内文档漂移提示**：`mods/habitrain-core/docs/API参考手册.md` 与 `docs/角色扩展API-v2使用教程.md` 页头仍写 API `2.3` / SRE `4.3.0`，一切以 `CoreApi.java`、`fabric.mod.json` 与 `VersionConstantsConsistencyTest` 为准（API `2.5` / Role API `2.0` / SRE `5.1.0`）。
+- 角色 API 使用 `role.v3`、`role.v3.override`。升级时同步重编所有使用角色类型的模组，服务端和客户端一并更新。
 
 ---
 

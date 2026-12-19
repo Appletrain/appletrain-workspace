@@ -34,6 +34,14 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
 - External third-party JARs live once in `./shared-libs/` instead of being duplicated across 19 Git repositories.
 - To fetch prebuilt upstream packages from GitHub Packages without building L1-L3 locally, configure `gpr.user` and `gpr.key` (GitHub PAT with `read:packages`) in `~/.gradle/gradle.properties`, or pass `-ConfigureMaven` to `sync.ps1` / `--configure-maven` to `sync.sh` when `gh` is logged in.
 
+For the proposed architecture changes, module evidence, and implementation handoff, see the [architecture review](docs/architecture/README.md) (中文).
+
+## Role extensions
+
+All role IDs come from SRE V3 data packs. Pair each role with its client assets. Bind code through `sre:role_bootstrap` and `sre:role_client_bootstrap`. Core services live in `com.habitrain.core.api.role.v3`. Rebuild and deploy Core and its consumers together. See the [V3 guide](mods/habitrain-core/docs/role-registry-v3.md) and [compilable example](mods/habitrain-core/src/roleExample).
+
+Run `python3 -B scripts/verify_workspace.py` after the build to compare all manifests, role files and release bytecode. The role inventory is written to `build/verification/role-inventory.json`.
+
 ## Phase 1 checks
 
 Install SRE 5.1.0 and Core 2.2.0 together. Both main JARs include their public contracts. Use the `:api` classifiers for compilation only. The [Phase 1 verification record](docs/phase1/verification.md) lists the mixed-version checks and rollback pair.

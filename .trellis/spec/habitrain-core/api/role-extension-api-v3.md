@@ -1,38 +1,31 @@
-# Role Extension API v2 Contracts (`habitrain-core`)
+# Role Registry v3 与 Core 行为服务
 
-> 源码与测试依据：`mods/habitrain-core/src/api/java/com/habitrain/core/api/role/v2/**`、`role/extension/{ProviderRegistrationTransaction,RoleExtensionRegistry}.java`、`src/test/java/com/habitrain/core/api/role/v2/{ProviderRegistrationTransactionTest,RoleExtensionModifyReplaceAliasTest,G10SnapshotContractTest,RoleActionApiTest,RoleStateApiTest,RoleChangeApiTest,RoleWireDeclarationLimitTest,V2Overhaul210Test}.java`。
+## 1. 接入方式
 
----
-
-## 1. Fabric 入口点与只读门面红线
-
-- **双 Entrypoint 声明**：
-  - 通用/服务端扩展：`habitrain:role_extensions` → `RoleExtensionEntrypoint#register(RoleExtensionRegistrar)` + `default boolean requiresClient()`（默认 `false`；仅当客户端必须安装对应扩展时覆写返回 `true`，握手门控据此对未装客户端扩展的玩家 fail-closed 拦截角色动作）。
-  - 物理客户端扩展：`habitrain:role_client_extensions` → `RoleClientExtensionEntrypoint#register(RoleClientExtensionRegistrar)`（仅物理客户端加载）。
-- **禁止通过门面直写**：
-  - `RoleExtensionApi.instance().registrar()` 返回只读壳，**所有写方法抛 `IllegalStateException`**。
-  - `RoleClientExtensionApi.instance()` 上的旧写形方法全部 `@Deprecated` 且抛 `UnsupportedOperationException`。
-  - 一切注册（`ADD` / `MODIFY` / `REPLACE` / `ALIAS` / hooks / state / action / voice / chat / 客户端表现）只能在 entrypoint 回调入参 `registrar` 上执行；禁止 provider 直接调用上游 `TMMRoles.registerRole(...)` 或 `Harpymodloader.FORCED_MODDED_ROLE`。
-
----
+- 服务端从 `data/<namespace>/sre_roles/<path>.json` 编译角色。客户端表现位于 `assets/<namespace>/sre_roles/<path>.json`。
+- 通过 Fabric 的 `sre:role_bootstrap` 实现 `RoleBootstrap`。需要 Core 的状态、网络动作和生命周期服务时实现其子接口 `RoleBehaviorBootstrap`，在回调参数 `RoleBindings` 上绑定行为。
+- `sre:role_client_bootstrap` 仅由物理客户端加载，支持 `RoleClientBootstrap` 与 `RoleClientBehaviorBootstrap`。
+- 仅复用既有 `onInitializeClient()` 时，实现 `RoleClientBootstrap.Initializer`，在角色客户端入口登记一次。保留同一类的普通 `client` 入口会造成重复初始化。仅成功提交后才可计入 `loadedProviderIds()`。缺少必需提供方或定义不符均拒绝握手。
+- `mods/habitrain-core/src/roleExample` 包含可编译示例。Core 的角色类型只从 `com.habitrain.core.api.role.v3` 导入。客户端通过 `client.RoleClientBindings` 提交声明，回调返回后禁止继续写入。以下 ADD、MODIFY 等术语指 Core 内部的事务记录。角色 ID 与数据的最终来源是 L1 生效的数据包。
+- [数据文件、热重载和诊断](../../../../mods/habitrain-core/docs/role-registry-v3.md)
 
 ## 2. 注册事务、命名空间、冲突与延迟校验矩阵
 
-### 2.1 原子事务与整批回滚
+### 2.1 注册事务与失败隔离
 
-- 每个 provider 的 `register(registrar)` 在 `CoreLifecycleScope.runUnprivileged()`（剥离核心特权）与独立 `ProviderRegistrationTransaction` 中执行：
-  1. staging 阶段**不触碰** `TMMRoles`。
-  2. `commit()` 先预检全部 `ADD` 及 `NEW_ID_WITH_ALIAS` 的 `REPLACE` ID 是否与 `TMMRoles` 冲突，再对 5 个角色注册表 + `TMMRoles.ROLES` / `CACHE.MAFIA_ROLES` / `COMPONENT_KEYS` 拍事务快照。
-  3. 任意阶段抛 `RuntimeException` 或 `Error` 时全量回滚，零部分残留，且不影响其他 provider。
-- **高危陷阱**：任何 Builder（`RoleStateSpec`、`RoleActionSpec`、`RolePatch`、`RoleDefinition`、`RoleReplacement`）在 `build()` 抛 `IllegalStateException` 会直接中止整个 provider 事务并整批回滚，`RoleDiagnostics` **不会**留下 `INVALID` 诊断行。
+- 每个提供方的 `register(RoleBindings bindings)` 在 `CoreLifecycleScope.runUnprivileged()`（剥离核心特权）与独立 `ProviderRegistrationTransaction` 中执行。
+  1. L1 在入口构造前保护角色组件、稀疏槽位与黑手党缓存。Core 在 `prepare` 预检行为冲突并暂存声明。
+  2. L1 使用本批次编解码器校验描述文件。Core 的 `publish` 跳过被拒角色，登记可撤销的受管项。发布成功后 `complete` 关闭事务。
+  3. 提交前失败由两层各撤销自己持有的状态一次。原生注册表已部分写入的项由 L1 隔离。提交后的通知错误单独记录，保留已发布内容。L1 发现阶段按提供方隔离 `RuntimeException`、`LinkageError` 和 `AssertionError`。
+- 用 `INVALID` 诊断定位失败来源。检查重复 ID 不会删掉已提交角色，失败提供方之后的有效提供方仍可装载。
 
 ### 2.2 命名空间、`entryKey` 与确定性 `entryId`
 
 - `RoleKey`：`of(ns, path)`、`tryParse(str)`、`parse(str)` 均执行 `trim + toLowerCase(Locale.ROOT)`；`of(ResourceLocation)` 保持原样。
 - **命名空间所有权**：`ADD` 角色 ID、`NEW_ID_WITH_ALIAS` 替换角色 ID、`ALIAS.to()`、`state` ID、`action` ID、`voice` ID、`chat` ID 的 namespace **必须精确等于 `providerId`**，否则 `IllegalArgumentException`。
 - **替换 ID 规则**：
-  - `KEEP_CANONICAL_ID`（旧别名 `PRESERVE_TARGET_ID` 已弃用）：replacement ID 必须等于 `target`。
-  - `NEW_ID_WITH_ALIAS`：replacement ID 必须不等于 `target` 且归属 `providerId`。
+  - `KEEP_CANONICAL_ID`：replacement ID 必须等于 `target`。
+  - `NEW_ID_WITH_ALIAS` 的新 ID 必须区别于 `target` 且归属 `providerId`。提交时先把行为交给 SRE，不能依赖新 ID 已在目录中。SRE 校验配对文件后，Core 在计算有效替换时复用同一实例。由 `ReplacementRoleBootstrapTest` 覆盖这个顺序。
 - **`entryKey` 与确定性 `entryId`**（同 provider 内重复 `entryId` 抛 `IllegalArgumentException`）：
   - `MODIFY` / `REPLACE`：`provider + "$" + (entryKey != null ? entryKey : target.path()) + "@" + target`
   - `ALIAS`：`provider + "$" + from + "->" + to`
@@ -52,25 +45,25 @@
 
 ---
 
-## 3. 核心只读门面、2.1.x 新增护栏与三槽位快照
+## 3. 核心只读门面、公共护栏与四槽位快照
 
 ### 3.1 核心服务入口
 
-- **`RoleExtensionApi`**（`apiVersion() == "2.0"`）：`instance()`、`supports(RoleCapabilityKey)`、`loadProviders()`。
+- **`RoleExtensionApi`**（`apiVersion() == "3.0"`）：`instance()`、`supports(RoleCapabilityKey)`。
 - **`RoleCatalogApi`**：`find(RoleKey)`、`canonicalize(ResourceLocation)`、`effectiveRoles([RoleQuery])`、`resolve(SRERole)`、`resolveStored(String)`、`isActive`/`isReplaced`/`isModified`/`isAdded`、`snapshot()`、`restore(RoleSnapshotId, RoleKey)`、`currentSnapshot()`、`roundSnapshot()`、`lastEndedSnapshot()`（三者均为抽象方法，实现必须覆写）。
   - **`RoleQuery`**：维度间 AND、集合内 OR；`LOTTERY_CARD`/`SELF_SELECT` 自动排除 `otherModeRole`。
 - **`RoleVisibilityApi`**：静态门面 `resolve(SRERole)`、`isVisible(SRERole)`、`filterVisible(Collection<SRERole>)`（按解析后 `identifier` 去重防替换体重复计入）、`isAvailable()`；`habitrain-lottery` 的 `RolePoolVisibility` 必须通过本 API 过滤角色池。
 - **`RoleChangeApi`**：`assign`、`transform(player, role, cause[, options])`、`remove`、`current(@Nullable player)`、`history(player)`；`onLost` 钩子严格先于 `ResetCause.ROLE_LOST` 执行。
 - **`RoleForceApi`**：`queueExact`、`queueFaction`、`queueRoleType(player, int | RoleAssignmentType)`（`CIVILIAN(1), NEUTRAL(2), KILLER_NEUTRAL(3), KILLER(4), VIGILANTE(5)`）、`isQueued`、`clear`。
-- **`RoleDiagnostics`**：`report()`、`entries()`、`aliases()`、`snapshotInfo()`；`DiagnosticStatus` 含 `ACTIVE | DISABLED | INVALID | CONFLICT | LEGACY_UNMANAGED | HOOK_CIRCUIT_BROKEN`。
+- **`RoleDiagnostics`**：`report()`、`entries()`、`aliases()`、`snapshotInfo()`；`DiagnosticStatus` 含 `ACTIVE | DISABLED | INVALID | CONFLICT | HOOK_CIRCUIT_BROKEN`。
 
-### 3.2 `2.1.x` 新增公共安全与保护门面（`V2Overhaul210Test` 守卫）
+### 3.2 公共安全与保护门面（`RoleGuardContractTest`）
 
-- **`SkillTargetGuardApi`**（v2.1.0 新增）：
+- **`SkillTargetGuardApi`**：
   - 统一注册服务端与客户端技能目标免疫守卫：`registerServerGuard`、`registerClientUuidGuard`、`registerClientEntityGuard`。
   - 底层由 `SkillTargetGuardServerMixin`（11 个内部 Mixin）与 `SkillTargetGuardClientMixin`（2 个内部 Mixin）执行拦截。
   - **非定向/自施放技能防误吞规则**（`8e97218` 修复）：当 `RoleSkill.beginUse` 准星碰巧扫过被保护/休息区目标而触发拦截时，若该技能属于非定向/自施放技能（非 `withTarget()` 且非 `EXAMPLER`/`IMITATOR`），必须以 `target = null` 重新派发，既不暴露被保护目标也不吞掉玩家自身技能。
-- **`C2SValidationGuards`**（v2.1.0 新增）：
+- **`C2SValidationGuards`**：
   - 共享服务端权威 C2S 校验助手：`allowRateLimited`、`isAliveSurvivalParticipant`、`requireReachableBlockEntity`（委托上游 `ServerPacketPreconditions` / `GameUtils`）。
 - **`RoleAssignmentProtectionApi`**：
   - 提供单局角色分配期（`OnGamePlayerRolesConfirm`）按玩家 UUID 的防覆盖保护，在 `GameInitializeEvent` / `OnGameStarted` / `OnGameTrueStarted` / `OnGameEnd` / `SERVER_STOPPING` 自动清空。
@@ -85,7 +78,7 @@
 
 ## 4. Definition / Behavior / State / Action / Capability / Client 契约
 
-普通职业可复制 [MinimalRole](../../../../mods/habitrain-core/src/roleExample/java/example/MinimalRole.java)。使用 `RoleExtensionRegistrar.declare` 和 `RoleSkillSpec.self` 声明自施放技能，处理器成功才进入冷却。样例仅需要 Core API 和游戏类型，`compileRoleExample` 排除 SRE，`verifyRoleExample` 检查发行包隔离。Core 本身仍用 SRE `:dev`。
+普通职业可复制 [MinimalRole](../../../../mods/habitrain-core/src/roleExample/java/example/MinimalRole.java)。使用 `RoleBindings.bind` 和 `RoleSkillSpec.self` 声明自施放技能，处理器成功才进入冷却。样例仅需要 Core API 和游戏类型，`compileRoleExample` 排除 SRE，`verifyRoleExample` 检查发行包隔离。Core 本身仍用 SRE `:dev`。
 
 自定义原生子类可用 `RoleDefinition.builderFromRole(role).skill(...).build()` 继承原有阵营与生成配置。Core 在公共初始化和服务端冻结时按角色 ID 发布同一组声明。禁止在 `onCommitted` 再注册技能。服务端无同步的 PLAYER 临时状态允许按引用更新，退出回调先恢复实体再释放状态，手动清理须传玩家、职业及 `ResetCause.ROLE_LOST`。
 
@@ -93,7 +86,7 @@
 
 - `RoleDefinition` 必填：`key`、`presentation`、`faction`、`spawn`、`compatibility`、`maxSprintTime >= 0`；可选 `roleFactory` 返回的 `SRERole` ID 必须等于 `key`。
 - `RoleCompatibilityProfile`：`occupiedRoleCount < 1` 静默钳为 `1`；未显式调用 `canPickUpRevolver(...)` 时保留上游构造默认。
-- `RolePatch` 至少包含一个字段变更（空 patch `build()` 抛 `IllegalStateException`）；支持 `api.role.v2.patch.*`（`ColorPatch`、`DefaultItemsPatch`、`FlagsPatch`、`NamePatch`、`RoleTextPatch`、`ShopPatch`、`ShopTransform`、`SpawnInfoPatch`、`WinConditionHook`）与 `RoleSkillPatch`、`RoleBookPatch`。
+- `RolePatch` 至少包含一个字段变更（空 patch `build()` 抛 `IllegalStateException`）；支持 `api.role.v3.patch.*`（`ColorPatch`、`DefaultItemsPatch`、`FlagsPatch`、`NamePatch`、`RoleTextPatch`、`ShopPatch`、`ShopTransform`、`SpawnInfoPatch`、`WinConditionHook`）与 `RoleSkillPatch`、`RoleBookPatch`。
 
 ### 4.2 Behavior（Hooks & WinPatch）
 
@@ -102,7 +95,7 @@
 - 8 组钩子：`RoleLifecycleHooks`、`RoleCombatHooks`、`RoleInteractionHooks`（首个非 `PASS` 消费）、`RoleShopHooks`、`RoleTaskHooks`、`RoleMeetingHooks`、`RoleWinHooks`、`RoleTickHooks`。
 - `WinPatch`：`NO_CHANGE | ADD_WINNER | REMOVE_WINNER | REPLACE_WINNERS | DECLARE_FACTION_WIN | DECLARE_CUSTOM`；在 `NO_CHANGE` 累加器上 `REMOVE_WINNER` 保持 `NO_CHANGE`。
 
-### 4.3 State（`api.role.v2.state.*`）
+### 4.3 State（`api.role.v3.state.*`）
 
 - `RoleStateSpec<T>`：`MAX_SYNC_BYTES = 65_536`；默认 `scope=PLAYER, persistence=ROUND, sync=NONE, dataVersion=1, maxSerializedBytes=256`。
 - **`build()` 强校验矩阵**（违规抛 `IllegalStateException` 并回滚整批 provider）：
@@ -113,7 +106,7 @@
   - `migrate(...)` 必须从 `v1` 连续覆盖到 `dataVersion - 1`。
 - **`RoleStateApi`**：`get(...)` 对未注册 key 抛 `IllegalArgumentException`（宽松版用 `getOrNull`）；对 `WORLD`/`ROUND` 必须使用带 `worldKey` 的三参重载；条目禁用期间值保留但读返默认、写/同步为 no-op。
 
-### 4.4 Action（`api.role.v2.action.*`）
+### 4.4 Action（`api.role.v3.action.*`）
 
 - `RoleActionSpec`：`MAX_PAYLOAD_BYTES = 65_536`（默认 `maxBytes=256, ratePerSecond=5, cooldownTicks=0, requireCurrentRole=true, requireAlive=true, direction=C2S, targetDecoder=NONE`）；非 `S2C` 必须绑定 `handler`。
 - **目标解码与校验矩阵**：

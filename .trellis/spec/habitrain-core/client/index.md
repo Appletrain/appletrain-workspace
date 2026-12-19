@@ -9,7 +9,7 @@
 
 | 文档 | 内容摘要 | 何时阅读 |
 | --- | --- | --- |
-| [Client Architecture, GUI & Role UX](./client-architecture-and-gui.md) | `HabiTrainCoreClient` 装配序、`ClientLifecycleHandler` 与连接代次守卫、单机双端同 JVM 隔离、`ShaderMonitor`（Iris 反射）、`ClientVisualPreferences`、配置中心 GUI、车票背包与 `InventoryMenuClientApi`、`RoundWelcomeHud`、结算配乐与音效、无人机/人偶裁缝/疾风音频/透视/角色 v2 客户端 | 修改任何客户端生命周期、GUI、HUD、结算音频、车票背包或职业客户端表现前 |
+| [Client Architecture, GUI & Role UX](./client-architecture-and-gui.md) | `HabiTrainCoreClient` 装配序、`ClientLifecycleHandler` 与连接代次守卫、单机双端同 JVM 隔离、`ShaderMonitor`（Iris 反射）、`ClientVisualPreferences`、配置中心 GUI、车票背包与 `InventoryMenuClientApi`、`RoundWelcomeHud`、结算配乐与音效、无人机/人偶裁缝/疾风音频/透视/角色 v3 客户端 | 修改任何客户端生命周期、GUI、HUD、结算音频、车票背包或职业客户端表现前 |
 | [Kinetic Boot UI & 3-Act World Entry](./kinetic-boot-and-world-entry.md) | 总开关与零副作用回退、Station 00/01 动效启动与 5-stem 音频锁相、三幕无缝进服过渡（`START`/`LOADING`/`END` 与不可回退预热门控）、独立 OpenAL 深度缓冲进服音频、Stage 1/2/3 泵帧与时间片调度、17 个关联 Mixin | 修改启动加载界面、标题菜单、进服动画或加载流畅度调度前 |
 | [Scene Client & Settlement Replay](./scene-and-replay-client.md) | 移动场景客户端下载/写盘/内存 LRU/诊断策略、结算回放展板 8 步渲染分层与几何不变量、WSOLA 本地音频、原生/简化双后端视频导出与程序化配乐/Kinetic MV、第一人称外层与停电光照 | 修改移动场景渲染、结算展板几何/交互、回放音视频导出或网格烘焙前 |
 

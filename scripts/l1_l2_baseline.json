@@ -1,0 +1,412 @@
+{
+  "api/impl": {},
+  "main/impl": {
+    "io.wifi.ConfigCompact.ui.SettingMenuScreen": [
+      "com.habitrain.core.client.HabiTrainCoreClient"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettings": [
+      "com.habitrain.core.client.gui.DecoArt",
+      "com.habitrain.core.client.gui.RoleArchiveCatalog",
+      "com.habitrain.core.client.gui.RoleArchiveEdgeFx",
+      "com.habitrain.core.client.gui.RoleArchiveTabs",
+      "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.game.sre.task.MinigameRewardHooks"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettings$MapBlockedBlockSetting": [
+      "com.habitrain.core.client.gui.RoleArchiveTabs"
+    ],
+    "io.wifi.starrailexpress.api.RoleCatalog": [
+      "com.habitrain.core.role.extension.SreRoleCatalog"
+    ],
+    "io.wifi.starrailexpress.api.RoundRules": [
+      "com.habitrain.core.HabiTrainCore",
+      "com.habitrain.core.game.sre.CoreRoundRules"
+    ],
+    "io.wifi.starrailexpress.api.RoundRules$ModifierRound": [
+      "com.habitrain.core.game.sre.CoreRoundRules"
+    ],
+    "io.wifi.starrailexpress.api.TaskGenerationPolicy": [
+      "com.habitrain.core.HabiTrainCore",
+      "com.habitrain.core.game.sre.task.CoreTaskGeneration"
+    ],
+    "io.wifi.starrailexpress.api.registry.RoleAssets": [
+      "com.habitrain.core.client.gui.TicketInventoryLayer"
+    ],
+    "io.wifi.starrailexpress.api.registry.RoleAssets$BrassBorderVariant": [
+      "com.habitrain.core.client.gui.TicketInventoryLayer"
+    ],
+    "io.wifi.starrailexpress.api.registry.RoleDataPackReloadListener": [
+      "com.habitrain.core.role.diag.RoleDiagnosticsImpl"
+    ],
+    "io.wifi.starrailexpress.api.registry.RoleDataPackReloadListener$Entry": [
+      "com.habitrain.core.role.diag.RoleDiagnosticsImpl"
+    ],
+    "io.wifi.starrailexpress.api.registry.RoleEquipment": [
+      "com.habitrain.core.game.sre.role.sins.component.WrathComponent"
+    ],
+    "io.wifi.starrailexpress.api.registry.RolePacks": [
+      "com.habitrain.core.role.diag.RoleDiagnosticsImpl",
+      "com.habitrain.core.role.extension.RoleExtensionServiceImpl",
+      "com.habitrain.core.role.extension.RoleRuntimeOverlayApplier",
+      "com.habitrain.core.role.snapshot.RoleSnapshotManager"
+    ],
+    "io.wifi.starrailexpress.api.registry.RolePacks$Host": [
+      "com.habitrain.core.role.extension.RoleExtensionServiceImpl"
+    ],
+    "io.wifi.starrailexpress.api.registry.RolePacks$Session": [
+      "com.habitrain.core.role.extension.RoleExtensionServiceImpl"
+    ],
+    "io.wifi.starrailexpress.api.registry.RoleSkills": [
+      "com.habitrain.core.role.extension.RoleExtensionServiceImpl"
+    ],
+    "io.wifi.starrailexpress.api.replay.ReplayEventTypes$ItemUsedDetails": [
+      "com.habitrain.core.game.sre.match.MvpScoreTracker"
+    ],
+    "io.wifi.starrailexpress.cca.AutoStartComponent": [
+      "com.habitrain.core.client.gui.TicketInventoryLayer"
+    ],
+    "io.wifi.starrailexpress.cca.SREPlayerMinigameTaskComponent": [
+      "com.habitrain.core.HabiTrainCore",
+      "com.habitrain.core.client.gui.TicketShopRenderer",
+      "com.habitrain.core.game.sre.role.sins.component.SlothComponent",
+      "com.habitrain.core.game.sre.task.CoreMinigameAssignment"
+    ],
+    "io.wifi.starrailexpress.cca.SREPlayerMinigameTaskComponent$AssignmentPolicy": [
+      "com.habitrain.core.HabiTrainCore",
+      "com.habitrain.core.game.sre.task.CoreMinigameAssignment"
+    ],
+    "io.wifi.starrailexpress.cca.SREPlayerTaskComponent$Task$TaskCategory": [
+      "com.habitrain.core.game.sre.task.TaskWeightCalculator"
+    ],
+    "io.wifi.starrailexpress.client.RoleClientAssets": [
+      "com.habitrain.core.client.gui.RoundWelcomeAudio",
+      "com.habitrain.core.role.client.RoleClientExtensionRegistry"
+    ],
+    "io.wifi.starrailexpress.client.RoleClientAssets$Session": [
+      "com.habitrain.core.role.client.RoleClientExtensionRegistry"
+    ],
+    "io.wifi.starrailexpress.client.SREClient": [
+      "com.habitrain.core.client.gui.RoleArchiveCatalog",
+      "com.habitrain.core.client.title.HabiTitleTelemetry",
+      "com.habitrain.core.scene.client.replay.ReplayForegroundWorld",
+      "com.habitrain.core.scene.client.replay.ReplayVisualClient"
+    ],
+    "io.wifi.starrailexpress.client.data.ClientSponsorCache": [
+      "com.habitrain.core.client.gui.RoleArchiveCatalog"
+    ],
+    "io.wifi.starrailexpress.client.gui.ClientPresentation": [
+      "com.habitrain.core.client.CorePresentation"
+    ],
+    "io.wifi.starrailexpress.client.gui.NocturnalUiMotion": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.RoleAnnouncementTexts": [
+      "com.habitrain.core.client.CorePresentation",
+      "com.habitrain.core.client.gui.MatchAnimationScreenshotSelfTest",
+      "com.habitrain.core.client.gui.RoundWelcomeAudio",
+      "com.habitrain.core.client.gui.RoundWelcomeHudRenderer",
+      "com.habitrain.core.client.role.RoleClientExtensionHooks"
+    ],
+    "io.wifi.starrailexpress.client.gui.RoleAnnouncementTexts$RoleAnnouncementText": [
+      "com.habitrain.core.client.CorePresentation",
+      "com.habitrain.core.client.gui.MatchAnimationScreenshotSelfTest",
+      "com.habitrain.core.client.gui.RoundWelcomeAudio",
+      "com.habitrain.core.client.gui.RoundWelcomeHudRenderer",
+      "com.habitrain.core.client.role.RoleClientExtensionHooks"
+    ],
+    "io.wifi.starrailexpress.client.gui.RoleNameRenderer": [
+      "com.habitrain.core.client.gui.RoleArchiveSpectatorTarget"
+    ],
+    "io.wifi.starrailexpress.client.gui.SleeperModalChrome$ConfirmModalLayout": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.SleeperModalChrome$ListModalLayout": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.SleeperModalChrome$PlayerModalLayout": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.SleeperModalChrome$Rect": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.SleeperModalChrome$ScrollController": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.SleeperModalChrome$SleeperButton": [
+      "com.habitrain.core.client.role.RoleScreen"
+    ],
+    "io.wifi.starrailexpress.client.gui.StoreRenderer": [
+      "com.habitrain.core.client.gui.TicketShopRenderer"
+    ],
+    "io.wifi.starrailexpress.client.gui.StoreRenderer$MoneyNumberRenderer": [
+      "com.habitrain.core.client.gui.TicketShopRenderer"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.MapIntroduceScreen$MapProfileData": [
+      "com.habitrain.core.client.HabiTrainCoreClient"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.MapIntroduceScreen$MapProfileProvider": [
+      "com.habitrain.core.client.HabiTrainCoreClient"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.MapIntroduceScreen$PreviewTexture": [
+      "com.habitrain.core.client.HabiTrainCoreClient"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.NocturnalPauseConsole": [
+      "com.habitrain.core.client.ClientSessionResetPolicy",
+      "com.habitrain.core.client.HabiTrainCoreClient"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.ingame.GameMenuEntries": [
+      "com.habitrain.core.client.gui.InventoryMenuEntryPatcher",
+      "com.habitrain.core.client.gui.TicketMenuAdapter"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.ingame.GameMenuEntries$MenuAdapter": [
+      "com.habitrain.core.client.gui.TicketMenuAdapter"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.ingame.GameMenuEntries$MenuEntry": [
+      "com.habitrain.core.client.gui.InventoryMenuEntryPatcher",
+      "com.habitrain.core.client.gui.TicketMenuAdapter"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.ingame.LimitedInventoryScreen$StoreItemWidget": [
+      "com.habitrain.core.client.gui.AppleShopPriceDisplay",
+      "com.habitrain.core.client.gui.TicketInventoryScreen",
+      "com.habitrain.core.client.gui.TicketShopItem",
+      "com.habitrain.core.client.gui.TicketShopRenderer"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.maprotation.MapIntroDetail": [
+      "com.habitrain.core.client.cache.ClientMapIntroCache"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.maprotation.MapIntroDetail$SpecialSets": [
+      "com.habitrain.core.client.cache.ClientMapIntroCache"
+    ],
+    "io.wifi.starrailexpress.client.gui.screen.roster.RoleRosterEditScreen": [
+      "com.habitrain.core.client.gui.TicketMenuAdapter"
+    ],
+    "io.wifi.starrailexpress.client.util.TMMItemTooltips": [
+      "com.habitrain.core.client.gui.TicketShopRenderer"
+    ],
+    "io.wifi.starrailexpress.content.block.CameraBlock": [
+      "com.habitrain.core.client.CorePresentation"
+    ],
+    "io.wifi.starrailexpress.content.block_entity.MinigameQuestBlockEntity": [
+      "com.habitrain.core.client.render.TaskOverlayDrawer"
+    ],
+    "io.wifi.starrailexpress.content.gui.CustomInventoryMenu": [
+      "com.habitrain.core.game.sre.role.sins.component.GreedInventoryMenu"
+    ],
+    "io.wifi.starrailexpress.content.minigame.QuestMinigame": [
+      "com.habitrain.core.client.gui.menu.MinigameEditScreen",
+      "com.habitrain.core.client.gui.menu.page.InGameMinigamesPage",
+      "com.habitrain.core.game.sre.config.SREIntegration"
+    ],
+    "io.wifi.starrailexpress.content.minigame.QuestMinigames": [
+      "com.habitrain.core.client.gui.menu.page.InGameMinigamesPage",
+      "com.habitrain.core.game.sre.config.SREIntegration"
+    ],
+    "io.wifi.starrailexpress.event.AllowSpectatorPlayerInAreas": [
+      "com.habitrain.core.game.sre.rest.EliminatedRestAreaService"
+    ],
+    "io.wifi.starrailexpress.event.MeetingEndEvent": [
+      "com.habitrain.core.role.behavior.RoleEventDispatcher"
+    ],
+    "io.wifi.starrailexpress.event.MeetingVoteOutEvent": [
+      "com.habitrain.core.role.behavior.RoleEventDispatcher"
+    ],
+    "io.wifi.starrailexpress.event.OnOpenInventory": [
+      "com.habitrain.core.client.EliminatedRestPromptState"
+    ],
+    "io.wifi.starrailexpress.event.OnRoundStartWelcomeTimmer": [
+      "com.habitrain.core.scene.client.SceneViewDistanceWarningController"
+    ],
+    "io.wifi.starrailexpress.event.client.OnGameFinishedClient": [
+      "com.habitrain.core.client.ClientLifecycleHandler",
+      "com.habitrain.core.client.EliminatedRestPromptState",
+      "com.habitrain.core.scene.client.ClientReplayBoard"
+    ],
+    "io.wifi.starrailexpress.event.client.OnRenderRoleName$PlayerRangeInterface": [
+      "com.habitrain.core.client.gui.RoleArchiveSpectatorTarget"
+    ],
+    "io.wifi.starrailexpress.game.MapContentVersion": [
+      "com.habitrain.core.game.sre.mode.RepairModeManager",
+      "com.habitrain.core.game.sre.task.CustomTaskBlockScanner"
+    ],
+    "io.wifi.starrailexpress.game.MapContentVersion$EditListener": [
+      "com.habitrain.core.game.sre.task.CustomTaskBlockScanner"
+    ],
+    "io.wifi.starrailexpress.game.MapManager": [
+      "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.game.sre.mode.SREModeStartAdapter",
+      "com.habitrain.core.vote.MapFileMonitor"
+    ],
+    "io.wifi.starrailexpress.game.ServerTaskInfoClasses$FullTrainResetTask": [
+      "com.habitrain.core.game.sre.map.MapVoteLoadCoordinator"
+    ],
+    "io.wifi.starrailexpress.game.ServerTaskInfoClasses$OnlySomeBlockResetTask": [
+      "com.habitrain.core.game.sre.map.MapVoteLoadCoordinator"
+    ],
+    "io.wifi.starrailexpress.game.data.MapConfig": [
+      "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.vote.MapFileMonitor"
+    ],
+    "io.wifi.starrailexpress.game.data.MapConfig$MapEntry": [
+      "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.vote.MapFileMonitor"
+    ],
+    "io.wifi.starrailexpress.game.data.MapStatusBarType": [
+      "com.habitrain.core.client.gui.RoleArchiveTabs"
+    ],
+    "io.wifi.starrailexpress.game.data.ServerMapConfig": [
+      "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.vote.MapFileMonitor"
+    ],
+    "io.wifi.starrailexpress.network.MapIntroRequestPayload": [
+      "com.habitrain.core.client.cache.ClientMapIntroCache"
+    ],
+    "io.wifi.starrailexpress.network.original.TaskCompletePayload": [
+      "com.habitrain.core.task.TaskManager"
+    ],
+    "io.wifi.starrailexpress.shop.client.ShopPriceClientCache": [
+      "com.habitrain.core.client.gui.RoleArchiveTabs",
+      "com.habitrain.core.client.gui.TicketShopRenderer"
+    ],
+    "io.wifi.utils.client.betterrender.OptimizedTextRenderer": [
+      "com.habitrain.core.client.HabiTrainCoreClient",
+      "com.habitrain.core.client.SpectatorRoleFactionHud",
+      "com.habitrain.core.client.gui.PassengerManifestController",
+      "com.habitrain.core.client.gui.SpatialInventoryFbo",
+      "com.habitrain.core.client.gui.TicketInventoryLayer",
+      "com.habitrain.core.client.gui.TicketInventoryScreen",
+      "com.habitrain.core.scene.client.replay.ReplayVisualClient"
+    ],
+    "net.exmo.sre.loading.StarRailExpressTitleScreen": [
+      "com.habitrain.core.client.mixin.CoreSoundManagerAdapterMixin",
+      "com.habitrain.core.client.title.HabiKineticUiController",
+      "com.habitrain.core.client.title.HabiLoadingOverlayRenderer",
+      "com.habitrain.core.client.title.HabiTitleScreen",
+      "com.habitrain.core.client.title.HabiWorldEntrySession"
+    ],
+    "net.exmo.sre.loading.StarRailExpressTitleScreen$MenuEntry": [
+      "com.habitrain.core.client.title.HabiTitleScreen"
+    ],
+    "net.exmo.sre.subtitle.client.SubtitleHUD": [
+      "com.habitrain.core.client.util.ClientSubtitleNotifier"
+    ],
+    "org.agmas.noellesroles.cca.C4BackComponent": [
+      "com.habitrain.core.game.sre.replay.MatchReplayRecorder"
+    ],
+    "org.agmas.noellesroles.client.PlayerPaginationHelper$Layout": [
+      "com.habitrain.core.client.HabiTrainCoreClient",
+      "com.habitrain.core.client.gui.PlayerSelectionShopLayout"
+    ],
+    "org.agmas.noellesroles.client.PlayerPaginationHelper$PaginationTextProvider": [
+      "com.habitrain.core.client.gui.TicketRolePanels"
+    ],
+    "org.agmas.noellesroles.client.PlayerPaginationHelper$PlayerWidgetCreator": [
+      "com.habitrain.core.client.gui.TicketRolePanels"
+    ],
+    "org.agmas.noellesroles.client.RoleScreenHelper": [
+      "com.habitrain.core.client.CorePresentation"
+    ],
+    "org.agmas.noellesroles.client.RoleScreenHelper$ExtraHint": [
+      "com.habitrain.core.client.CorePresentation"
+    ],
+    "org.agmas.noellesroles.client.TaskBlockOverlayRenderer$Overlay": [
+      "com.habitrain.core.client.CorePresentation"
+    ],
+    "org.agmas.noellesroles.client.audio.SingerMusicClientManager": [
+      "com.habitrain.core.client.EliminatedRestPromptState"
+    ],
+    "org.agmas.noellesroles.client.event.MutableComponentResult": [
+      "com.habitrain.core.client.EliminatedRestCommandTip"
+    ],
+    "org.agmas.noellesroles.client.event.OnMessageBelowMoneyRenderer": [
+      "com.habitrain.core.client.EliminatedRestCommandTip"
+    ],
+    "org.agmas.noellesroles.client.screen.RoleIntroScreenRegistry": [
+      "com.habitrain.core.client.HabiTrainCoreClient",
+      "com.habitrain.core.client.gui.AppleInventoryCrewDocket",
+      "com.habitrain.core.client.gui.ApplePassengerManifestScreen",
+      "com.habitrain.core.client.gui.AppleRoleArchiveScreen",
+      "com.habitrain.core.client.gui.RoleArchiveScreenshotSelfTest",
+      "com.habitrain.core.client.gui.RoleArchiveSpectatorTarget"
+    ],
+    "org.agmas.noellesroles.client.screen.RoleIntroScreenRegistry$Provider": [
+      "com.habitrain.core.client.HabiTrainCoreClient"
+    ],
+    "org.agmas.noellesroles.client.screen.RoleIntroScreenRegistry$Request": [
+      "com.habitrain.core.client.HabiTrainCoreClient",
+      "com.habitrain.core.client.gui.AppleInventoryCrewDocket",
+      "com.habitrain.core.client.gui.ApplePassengerManifestScreen",
+      "com.habitrain.core.client.gui.AppleRoleArchiveScreen",
+      "com.habitrain.core.client.gui.RoleArchiveScreenshotSelfTest",
+      "com.habitrain.core.client.gui.RoleArchiveSpectatorTarget"
+    ],
+    "org.agmas.noellesroles.client.utils.InstinctManager": [
+      "com.habitrain.core.client.tailor.DollTailorClient"
+    ],
+    "org.agmas.noellesroles.content.block.scene.DebrisPileBlock": [
+      "com.habitrain.core.client.render.TaskOverlayDrawer"
+    ],
+    "org.agmas.noellesroles.content.block.scene.ReactorBlock": [
+      "com.habitrain.core.client.render.TaskOverlayDrawer"
+    ],
+    "org.agmas.noellesroles.content.block.scene.WaterValveBlock": [
+      "com.habitrain.core.client.render.TaskOverlayDrawer"
+    ],
+    "org.agmas.noellesroles.content.entity.IncendiaryGrenadeEntity": [
+      "com.habitrain.core.game.sre.replay.ReplayTelemetry"
+    ],
+    "org.agmas.noellesroles.content.entity.ServerSmokeAreaManager": [
+      "com.habitrain.core.game.sre.role.component.SwiftWindComponent"
+    ],
+    "org.agmas.noellesroles.content.entity.SlimeGrenadeEntity": [
+      "com.habitrain.core.game.sre.replay.ReplayTelemetry"
+    ],
+    "org.agmas.noellesroles.content.entity.ThrowingKnifeEntity": [
+      "com.habitrain.core.game.sre.role.component.SwiftWindComponent"
+    ],
+    "org.agmas.noellesroles.game.roles.innocence.singer.SingerPlayerComponent": [
+      "com.habitrain.core.game.sre.rest.EliminatedRestAreaService"
+    ],
+    "org.agmas.noellesroles.game.roles.neutral.commander.CommanderHandler": [
+      "com.habitrain.core.game.sre.replay.MatchVoiceRecorder",
+      "com.habitrain.core.role.capability.ServerVoicePermissions"
+    ],
+    "org.agmas.noellesroles.game.roles.neutral.monokuma.MonokumaPlayerComponent": [
+      "com.habitrain.core.role.change.ForcedRandomRoleChangePolicy",
+      "com.habitrain.core.role.change.SpecialRoleExitCleanup"
+    ],
+    "org.agmas.noellesroles.game.roles.neutral.panda.PandaComponent": [
+      "com.habitrain.core.role.change.ForcedRandomRoleChangePolicy",
+      "com.habitrain.core.role.change.SpecialRoleExitCleanup"
+    ],
+    "org.agmas.noellesroles.game.roles.neutral.pelican.PelicanManager": [
+      "com.habitrain.core.client.gui.ApplePassengerManifestView",
+      "com.habitrain.core.client.gui.PassengerManifestController",
+      "com.habitrain.core.client.gui.RoleArchiveSpectatorTarget"
+    ],
+    "org.agmas.noellesroles.game.roles.neutral.raven.RavenPlayerComponent": [
+      "com.habitrain.core.task.TaskManager"
+    ],
+    "org.agmas.noellesroles.init.RoleShopHandler": [
+      "com.habitrain.core.client.gui.PassengerManifestScreenshotSelfTest",
+      "com.habitrain.core.client.gui.RoleArchiveCatalog",
+      "com.habitrain.core.client.gui.RoleArchiveScreenshotSelfTest"
+    ],
+    "org.agmas.noellesroles.role.ModifierEffects": [
+      "com.habitrain.core.task.TaskManager"
+    ],
+    "org.agmas.noellesroles.scene.SceneTaskManager$Type": [
+      "com.habitrain.core.game.sre.task.DlcTaskTracker"
+    ],
+    "pro.fazeclan.river.stupid_express.modifier.refugee.cca.RefugeeComponent$RefugeeData": [
+      "com.habitrain.core.client.gui.PassengerManifestController"
+    ],
+    "pro.fazeclan.river.stupid_express.modifier.split_personality.cca.SplitPersonalityComponent": [
+      "com.habitrain.core.client.gui.ApplePassengerManifestView",
+      "com.habitrain.core.client.gui.PassengerManifestController"
+    ]
+  },
+  "source": {
+    "class-name com/habitrain/core/mixin/HabiMixinPlugin.java org.agmas.harpymodloader.": 1,
+    "id habitrain_core io/wifi/starrailexpress/client/gui/screen/MapIntroduceScreen.java": 1
+  }
+}

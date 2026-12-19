@@ -1,0 +1,38 @@
+// Keep the shared suite independent of each addon's test staging and JavaExec self-tests.
+def boundary = file('../../verification/role-v3')
+def resources = file('src/main/resources')
+def production = sourceSets.main.output.classesDirs
+def testDeps = configurations.create('roleV3TestDependencies') {
+    canBeConsumed = false
+    canBeResolved = true
+}
+dependencies {
+    roleV3TestDependencies 'org.junit.jupiter:junit-jupiter:5.10.2'
+    roleV3TestDependencies 'org.junit.platform:junit-platform-launcher:1.10.2'
+    roleV3TestDependencies 'org.ow2.asm:asm-tree:9.9.1'
+}
+// The parser is loaded only at test runtime. Compilation sees the same APIs as the mod.
+def compiled = tasks.register('compileRoleV3Boundary', JavaCompile) {
+    dependsOn tasks.named('classes')
+    source new File(boundary, 'ProductionBoundaryTest.java')
+    classpath = files(testDeps, sourceSets.main.compileClasspath)
+    destinationDirectory.set(layout.buildDirectory.dir('classes/java/roleV3Boundary'))
+    options.encoding = 'UTF-8'
+    options.release.set(21)
+    options.compilerArgs.add('-proc:none')
+}
+def gate = tasks.register('roleV3BoundaryTest', Test) {
+    dependsOn compiled
+    enabled = true
+    group = 'verification'
+    description = 'Verify production role entrypoints, bytecode and paired role resources.'
+    useJUnitPlatform()
+    testClassesDirs = files(compiled.flatMap { it.destinationDirectory })
+    classpath = files(testClassesDirs, testDeps, sourceSets.main.runtimeClasspath)
+    inputs.dir(resources)
+    inputs.files(production)
+    systemProperty 'role.resources', resources.absolutePath
+    systemProperty 'role.classes', production.asPath
+}
+tasks.named('test') { dependsOn gate }
+tasks.named('check') { dependsOn gate }

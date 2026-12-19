@@ -28,7 +28,7 @@
 | 层级 | 模块 ID（目录） | Maven 坐标 / 版本 | 分层规范入口 |
 | :---: | --- | --- | --- |
 | **L1** | `star-rail-express`（`mods/star-rail-express`） | `org.agmas:star_rail_express:5.1.0`（含 `:api` 和 `:dev`） | [api](./star-rail-express/api/index.md) · [common](./star-rail-express/common/index.md) · [client](./star-rail-express/client/index.md) |
-| **L2** | `habitrain-core`（`mods/habitrain-core`） | `com.habitrain.core:habitrain_core:2.2.0`（含 `:api`，API `2.5` / Role `2.0`） | [api](./habitrain-core/api/index.md) · [common](./habitrain-core/common/index.md) · [client](./habitrain-core/client/index.md) |
+| **L2** | `habitrain-core`（`mods/habitrain-core`） | `com.habitrain.core:habitrain_core:2.2.0`（含 `:api`，API `2.5` / Role `3.0`） | [api](./habitrain-core/api/index.md) · [common](./habitrain-core/common/index.md) · [client](./habitrain-core/client/index.md) |
 | **L3** | `habitrain-lottery`（`mods/habitrain-lottery`） | `com.habitrain.lottery:habitrain_lottery:1.3.0` | [common](./habitrain-lottery/common/index.md) · [client](./habitrain-lottery/client/index.md) · [prelaunch](./habitrain-lottery/prelaunch/index.md) |
 | **L3** | `habi-role-port`（`mods/habi-role-port`） | `com.habi.roleport:habi_role_port:1.1.0`（12 移植角色 + 契约单测） | [common](./habi-role-port/common/index.md) |
 | **L4** | `habitrain-skins`（`mods/habitrain-skins`） | `com.mike.habitrainskins:habitrain_skins:1.1.0` | [common](./habitrain-skins/common/index.md) · [client](./habitrain-skins/client/index.md) |

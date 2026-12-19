@@ -40,6 +40,11 @@ def cases(path):
 
 
 def server_result(log, profile):
+    audit = re.findall(r"\[acceptance\] shadow roles=(\d+) differences=(\d+)", log)
+    if len(audit) != 2 or audit[0] != audit[1] or int(audit[0][0]) == 0 or audit[0][1] != "0":
+        raise ValueError(f"Role profiles and runtime fields differ for {profile}: {audit}")
+    if log.count("[acceptance] role registry round, settlement, invalid entry and restore passed") != 1:
+        raise ValueError(f"Missing role reload isolation check for {profile}")
     if any(log.count(f"[acceptance] shot broken={broken} count=1") != 1 for broken in ("true", "false")):
         raise ValueError(f"Missing gun drop execution check for {profile}")
     step_four = sorted(re.findall(r"\[acceptance\] (T2[5-9]) .+ passed$", log, re.MULTILINE))
@@ -72,10 +77,14 @@ def client_result(log):
     ledger = Counter(re.findall(r"\[acceptance\] (\w+) delta=", log))
     joins = log.count("[acceptance] joined local multiplayer ")
     switches = log.count("[acceptance] switching to singleplayer ")
+    catalogs = re.findall(r"\[acceptance\] role catalog matched (\d+) roles ([0-9a-f]{64})", log)
+    if len(catalogs) != 5 or len(set(catalogs)) != 1:
+        raise ValueError("Missing or inconsistent multiplayer role catalog")
     if (len(replays) != 6 or len(set(replays)) != 6 or len(ledger) != 13
             or set(ledger.values()) != {6} or joins != 5 or switches != 5):
         raise ValueError("Incomplete replay, ledger or session coverage")
-    return {"replays": replays, "ledger": ledger, "transitions": joins + switches}
+    return {"replays": replays, "ledger": ledger, "transitions": joins + switches,
+            "roles": int(catalogs[0][0]), "role_catalog_sha256": catalogs[0][1]}
 
 
 def main():
@@ -89,11 +98,28 @@ def main():
     run("production", [sys.executable, "-B", str(HERE / "production.py")])
     checksum = ROOT / "build/verification/SHA256SUMS"
     original = checksum.read_bytes()
-    run("hooks", [WRAPPER, "verifyProductionMixins", "-Ps0RuntimeDir=../../build/closeout/production",
-                  "-Ps0Dedicated=true", *BASE], ROOT / "mods/habitrain-core")
+    hooks = run("hooks", [WRAPPER, "verifyProductionMixins", "verifyRoleIsolationProbes",
+                          "-I", "../../verification/closeout/core/isolation.init.gradle",
+                          "-Ps0RuntimeDir=../../build/closeout/production", "-Ps0Dedicated=true", *BASE],
+                ROOT / "mods/habitrain-core")
+    isolated = re.findall(r"\[isolation\] (\w+) accepted public queries and rejected (\d+) implementation accesses", hooks)
+    if sorted(isolated) != [(name, "5") for name in ("compileApiJava", "compileRoleExampleJava", "compileRoleRulesJava")]:
+        raise ValueError("Incomplete rejection coverage on isolated Core compiler inputs")
     run("lifecycle", [WRAPPER, "runServer", "-PlifecycleGameTest", *BASE], SRE)
     results = {"lifecycle": cases(SRE / "build/lifecycle-world/reports/lifecycle.xml")}
+    results["core_isolation"] = {name: int(count) for name, count in isolated}
     for profile in ("PRODUCTION_V5", "CLASSIC"):
+        core = run(f"core-{profile}", [WRAPPER, "runServer", "-PlifecycleGameTest", "-PcoreOnly",
+                                      f"-PbalanceProfile={profile}", *INIT, *BASE], SRE)
+        if core.count("[acceptance] native and managed role commits passed") != 1:
+            raise ValueError(f"Missing two-layer transaction check for {profile}")
+        if core.count("[acceptance] provider rollback, descriptor and notification isolation passed") != 1:
+            raise ValueError(f"Missing provider registration check for {profile}")
+        if core.count("[acceptance] combined catalog rollback, retry and reconnect passed") != 1:
+            raise ValueError(f"Missing joint catalog commit check for {profile}")
+        if core.count("[acceptance] flower shop, skill, revive, pool, sins and drone passed") != 1:
+            raise ValueError(f"Missing role content check for {profile}")
+        results[f"core_{profile}"] = cases(SRE / f"build/closeout-core-{profile}/reports/closeout.xml")
         label = "cheese-only" if profile == "PRODUCTION_V5" else "cheese-classic"
         optional = run(label, [WRAPPER, "runServer", "-PlifecycleGameTest", "-PcheeseOnly",
                                f"-PbalanceProfile={profile}", *INIT, *BASE], SRE)
@@ -108,6 +134,10 @@ def main():
     if not args.headless:
         log = run("client", [WRAPPER, "runClient", "-PlifecycleClientTest", *INIT, *BASE], SRE)
         results["client"] = client_result(log)
+        report = SRE / "build/closeout-server-PRODUCTION_V5-loopback/logs/sre-role-registry-report.json"
+        if (results["client"]["roles"] != results["PRODUCTION_V5"]["roles"]
+                or results["client"]["role_catalog_sha256"] != json.loads(report.read_bytes())["sha256"]):
+            raise ValueError("Role catalogs differ between dedicated server and integrated multiplayer")
     run("final", [sys.executable, "-B", "scripts/verify_workspace.py"])
     if original != checksum.read_bytes():
         raise ValueError("Release JARs changed during acceptance")

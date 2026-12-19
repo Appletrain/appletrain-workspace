@@ -84,3 +84,4 @@
 - **`SERVER_STARTED` 失败即中止**：`LegacyConfigRetirement.retire()` 返回 `false` 或启动异常时必须调用 `abortPlayerStoreStartup()`，防止半初始化写坏存档。
 - **`SERVER_STOPPING` 异常隔离**：外层 `try/catch/finally`，内部每步（`MailDispatchExecutor`、`LotteryBackupService`、未完成用卡退款、箱子/主账本/每日/商店/称号/对局记录落盘）均通过 `runQuietly(...)` 独立执行，确保单步失败绝不跳过同服其他模组的停服收尾（注意 `runQuietly` 有 `Runnable` 与 `BooleanSupplier` 重载，对 `void` 方法使用 lambda 防重载歧义）。
 - **`DISCONNECT` 清理**：取消开箱动画、刷盘玩家与称号缓存、清理 `BackpackJoinService`、`LotteryNetwork` 限流器、`SkinStateCoordinator` 背包指纹与 `DailyTaskTracker`。
+- **启动时修复战绩索引**。以 `records/matches/*.json` 中完整的实体为准。重新生成的 UTF-8 内容与 `index.jsonl` 逐字节相同且无需裁剪时，跳过备份和写盘。其余情况按原子替换流程处理，先成功写入索引再删除超限实体。不得凭文件大小或修改时间跳过实体校验。

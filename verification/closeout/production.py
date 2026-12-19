@@ -23,7 +23,7 @@ def dependency(group, artifact, version):
 
 def classpath():
     loom = CACHE / "fabric-loom/1.21.1"
-    loader = dependency("net.fabricmc", "fabric-loader", "0.19.3")
+    loader = dependency("net.fabricmc", "fabric-loader", "0.18.2")
     paths = [WORK, loader, dependency("net.fabricmc", "intermediary", "1.21.1")]
     with ZipFile(loader) as jar:
         for lib in json.loads(jar.read("fabric-installer.json"))["libraries"]["common"]:

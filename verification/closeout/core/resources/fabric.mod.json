@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_core_acceptance",
+  "version": "1.0.0",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["io.wifi.starrailexpress.game.LifecycleGameTest"],
+    "sre:role_bootstrap": [
+      "io.wifi.starrailexpress.game.RegistrationProbe$AFirst",
+      "io.wifi.starrailexpress.game.RegistrationProbe$BDuplicate",
+      "io.wifi.starrailexpress.game.RegistrationProbe$CFailed",
+      "io.wifi.starrailexpress.game.RegistrationProbe$CPartial",
+      "io.wifi.starrailexpress.game.RegistrationProbe$DLater"
+    ],
+    "fabric-gametest": ["io.wifi.starrailexpress.game.RoleCommitGameTest"]
+  }
+}

@@ -21,11 +21,17 @@ gradle.beforeProject { project ->
                 // Resolve ownership only after every JAR exists, including later and sibling builds.
                 def classNames = [:]
                 def results = [:]
+                def core = mod.id == 'habitrain-core'
+                def protectedTasks = ['compileApiJava', 'compileRoleExampleJava', 'compileRoleRulesJava']
                 project.tasks.withType(JavaCompile).each { task ->
+                    def isolated = core && task.name in protectedTasks
                     def types = [] as Set
                     def names = []
                     task.classpath.files.each { file ->
                         if (file.isDirectory()) {
+                            if (isolated && (task.name == 'compileApiJava' || !project.sourceSets.api.output.files.contains(file))) {
+                                throw new GradleException("Unexpected classes directory on ${task.name}: ${file.name}")
+                            }
                             project.fileTree(file).matching { include '**/*.class' }.visit { entry ->
                                 if (!entry.directory) types.add(entry.path)
                             }
@@ -38,7 +44,7 @@ gradle.beforeProject { project ->
                             }
                             types.addAll(classNames[file])
                             if (upstream.any { file.name.startsWith(it.maven.split(':')[1] + '-') }) {
-                                if (mod.layer >= 3 && !file.name.endsWith('-api.jar')) {
+                                if ((mod.layer >= 3 || isolated) && !file.name.endsWith('-api.jar')) {
                                     throw new GradleException("Implementation on ${task.name}: ${file.name}")
                                 }
                                 names.add(file.name)
@@ -46,6 +52,11 @@ gradle.beforeProject { project ->
                         }
                     }
                     results[task.name] = [jars: names.sort(), classes: types.sort()]
+                    if (core) {
+                        results[task.name].sources = task.source.files.collect {
+                            project.relativePath(it).replace('\\', '/')
+                        }.sort()
+                    }
                 }
                 project.sourceSets.main.runtimeClasspath.files.each { file ->
                     if (file.name.endsWith('-role-api.jar') || file.name.endsWith('-legacy-api.jar')) {
@@ -55,7 +66,12 @@ gradle.beforeProject { project ->
                 File report = new File(project.layout.buildDirectory.get().asFile, 'reports/compile-isolation.json')
                 report.parentFile.mkdirs()
                 def hash = MessageDigest.getInstance('SHA-256').digest(project.buildFile.bytes).encodeHex().toString()
-                report.setText(JsonOutput.toJson([format: 2, module: mod.id, build_sha256: hash, tasks: results]), 'UTF-8')
+                def inventory = [format: 2, module: mod.id, build_sha256: hash, tasks: results]
+                if (core) {
+                    def script = project.file('gradle/api-sourceset-isolation.gradle')
+                    inventory.isolation_sha256 = MessageDigest.getInstance('SHA-256').digest(script.bytes).encodeHex().toString()
+                }
+                report.setText(JsonOutput.toJson(inventory), 'UTF-8')
                 logger.lifecycle("Verified ${mod.id} compile inputs: ${results.compileJava.jars}")
             }
         }
