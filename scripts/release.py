@@ -38,6 +38,18 @@ def checkout_repo(source, target, sha):
         raise ValueError(f'Wrong revision for {source.name}')
 
 
+def shared_inputs(root):
+    # Pifu also accepts these two compile-only files from the local pack.
+    files = {f.name: f for f in jar_files(root / 'shared-libs')}
+    for name in ('simplebedrockmodel-fabric-2.3.0.1+mc1.21.1.jar', 'mae-1.1.1.jar'):
+        fallback = root / 'mods/pifu-mod/libs' / name
+        if name not in files:
+            if not fallback.is_file():
+                raise ValueError(f'Missing Pifu compile dependency: {name}')
+            files[name] = fallback
+    return files
+
+
 def inputs(root, clean=False, tracked=False):
     modules = build_order(read_json(root / MANIFEST))
     if len(modules) != 19 or len({m['dir'] for m in modules}) != 19:
@@ -63,7 +75,7 @@ def inputs(root, clean=False, tracked=False):
     if not re.search(r'version "21[."]', jdk):
         raise ValueError('Java 21 is required')
     return dict(format=1, commits=commits, manifest=digest(root / MANIFEST), presets=digest(root / PRESETS),
-                shared={f.name: digest(f) for f in jar_files(root / 'shared-libs')},
+                shared={k: digest(f) for k, f in shared_inputs(root).items()},
                 tools=dict(java=jdk, gradle=gradle, python=platform.python_version()))
 
 
@@ -78,7 +90,7 @@ def checkout(lock, target):
         checkout_repo(ROOT / mod['dir'], target / mod['dir'], lock['commits'][mod['id']])
     shared = target / 'shared-libs'
     shared.mkdir(exist_ok=True)
-    for path in jar_files(ROOT / 'shared-libs'):
+    for path in shared_inputs(ROOT).values():
         shutil.copy2(path, shared / path.name)
     compare(lock, inputs(target, clean=True), 'locked inputs')
 

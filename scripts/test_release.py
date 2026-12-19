@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 from release_plan import deployment, digest, inventory, require_full
-from release import checkout_repo, revision, archive, restore, validate_acceptance
+from release import checkout_repo, revision, archive, restore, shared_inputs, validate_acceptance
 
 
 def jar(folder, name, mod_id, version="1", **kwargs):
@@ -81,6 +81,17 @@ class CandidateTests(unittest.TestCase):
             validate_acceptance(result, self.presets, ['hash'])
         result['status'] = 'headless-only'
         validate_acceptance(result, self.presets, ['hash'])
+
+    def test_lock_includes_pifu_vendor_fallback_only(self):
+        jar(self.root / 'shared-libs', 'other.jar', 'other')
+        libs = self.root / 'mods/pifu-mod/libs'
+        jar(libs, 'habitrain_lottery-1.1.66.jar', 'stale')
+        with self.assertRaisesRegex(ValueError, 'Missing Pifu'):
+            shared_inputs(self.root)
+        files = ['simplebedrockmodel-fabric-2.3.0.1+mc1.21.1.jar', 'mae-1.1.1.jar']
+        for name in files:
+            jar(libs, name, name)
+        self.assertEqual(set(shared_inputs(self.root)), {'other.jar', *files})
 
     def test_T32_checkout_uses_locked_commit_not_moving_branch(self):
         repo = self.root / 'source'
