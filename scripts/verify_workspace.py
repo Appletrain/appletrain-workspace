@@ -8,6 +8,7 @@ import sys
 from zipfile import ZipFile
 
 from build_order import build_order
+from release_plan import inventory as release_inventory, read_json, require_full
 from audit_api_consumers import verify as verify_consumers
 
 
@@ -51,6 +52,8 @@ def main():
         subprocess.run([sys.executable, "-B", "scripts/" + cmd[0], *cmd[1:]], cwd=root, check=True)
     modules = build_order(json.loads((root / "workspace.manifest.json").read_text(encoding="utf-8-sig")))
     dist = root / "dist"
+    plan = release_inventory(dist, modules, read_json(root / "workspace.presets.json"))
+    require_full(plan)
     jars = {}
     for path in sorted(dist.glob("*.jar")):
         with ZipFile(path) as z:
@@ -71,6 +74,7 @@ def main():
     verify_consumers(modules, jars, isolation=True)
     output = root / "build/verification"
     output.mkdir(parents=True, exist_ok=True)
+    (output / "release-plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (output / "mixin-inventory.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
     (output / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="ascii")
     print(f"[PASS] {len(modules)} artifacts, {total} declarations. See build/verification/SHA256SUMS")

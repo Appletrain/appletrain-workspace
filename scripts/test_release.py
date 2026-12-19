@@ -1,0 +1,105 @@
+"""T32 and T34. Use local, disposable workspaces and real ZIP/JAR metadata."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+from release_plan import deployment, inventory, require_full
+from release import checkout_repo, revision, archive, restore
+
+
+def jar(folder, name, mod_id, version="1", **kwargs):
+    path = folder / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(path, "w") as z:
+        z.writestr("fabric.mod.json", json.dumps(dict(id=mod_id, version=version, **kwargs)))
+    return path
+
+
+class CandidateTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.dist = self.root / 'dist'
+        self.mods = [dict(id=n, mod_id=n, depends_on=[], version='1') for n in ['base', 'addon']]
+        self.presets = {'PRODUCTION_V5': ['addon'], 'CLASSIC': []}
+        jar(self.dist, 'base.jar', 'base', provides=['base_api'])
+        jar(self.dist, 'addon.jar', 'addon', depends={'base_api': '*'}, suggests={'optional': '*'})
+
+    def test_T32_subset_cannot_pass_as_full_or_hide_missing_repo(self):
+        (self.dist / 'addon.jar').unlink()
+        info = inventory(self.dist, self.mods, self.presets, selected=['base'])
+        self.assertEqual(info['scope'], 'subset')
+        self.assertEqual(info['unknown'], ['addon'])
+        with self.assertRaises(ValueError):
+            require_full(info)
+        with self.assertRaises(ValueError):
+            inventory(self.dist, self.mods, self.presets)
+        with self.assertRaises(ValueError):
+            require_full(inventory(self.dist, self.mods[:1], {'CLASSIC': [], 'PRODUCTION_V5': []}))
+
+    def test_T32_runtime_edges_and_presets_are_independent(self):
+        info = inventory(self.dist, self.mods, self.presets)
+        self.assertEqual(info['mods']['addon']['runtime'], {'base_api': '*'})
+        self.assertEqual(info['mods']['addon']['build'], [])
+        self.assertEqual(info['mods']['addon']['optional'], {'optional': '*'})
+        self.assertIn('addon', info['presets']['PRODUCTION_V5'])
+        self.assertFalse(info['presets']['CLASSIC'])
+
+    def test_T32_same_name_substitution_and_compile_headers(self):
+        info = inventory(self.dist, self.mods, self.presets)
+        for side in ['client', 'server']:
+            deployment(self.dist, info, side)
+        jar(self.dist, 'addon.jar', 'addon', description='changed')
+        with self.assertRaisesRegex(ValueError, 'addon.jar'):
+            deployment(self.dist, info, 'client')
+        for classifier in ['api', 'role-api', 'dev']:
+            extra = jar(self.dist, f'extra-{classifier}.jar', 'extra')
+            with self.assertRaisesRegex(ValueError, 'classifier'):
+                deployment(self.dist, info, 'server')
+            extra.unlink()
+
+    def test_T32_checkout_uses_locked_commit_not_moving_branch(self):
+        repo = self.root / 'source'
+        repo.mkdir()
+        def git(*args):
+            subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', *args],
+                           cwd=repo, check=True, capture_output=True)
+        git('init')
+        path = repo / 'source.txt'
+        path.write_text('first')
+        git('add', 'source.txt')
+        git('commit', '-m', 'first')
+        sha = revision(repo)
+        path.write_text('second')
+        git('commit', '-am', 'second')
+        other = self.root / 'checkout'
+        checkout_repo(repo, other, sha)
+        self.assertEqual((other / 'source.txt').read_text(), 'first')
+        self.assertEqual(revision(other), sha)
+        with self.assertRaises(ValueError):
+            revision(other / '.git')
+
+    def test_T34_restore_to_new_directory_preserves_transactions(self):
+        pair = self.root / 'old'
+        for side in ['client', 'server']:
+            jar(pair / side / 'mods', 'base.jar', 'base')
+            config = pair / side / 'config'
+            config.mkdir()
+            (config / 'profile.json').write_text('old')
+        (pair / 'server/ledger').write_text('new transaction')
+        backup, target = self.root / 'backup', self.root / 'restored'
+        archive(pair, backup)
+        restore(backup, target)
+        self.assertEqual((target / 'client/config/profile.json').read_text(), 'old')
+        self.assertFalse((target / 'server/ledger').exists())
+        self.assertEqual((pair / 'server/ledger').read_text(), 'new transaction')
+        with self.assertRaises(FileExistsError):
+            restore(backup, pair)
+        (backup / 'client/config/profile.json').write_text('changed')
+        with self.assertRaisesRegex(ValueError, 'profile.json'):
+            restore(backup, self.root / 'bad')
+        self.assertFalse((self.root / 'bad').exists())

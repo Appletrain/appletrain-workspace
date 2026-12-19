@@ -92,8 +92,9 @@ jobs:
                   check=True,
               )
               sha = subprocess.check_output(
-                  ["git", "-C", str(mod_dir), "rev-parse", "--short", "HEAD"], text=True
+                  ["git", "-C", str(mod_dir), "rev-parse", "HEAD"], text=True
               ).strip()
+              subprocess.run(["git", "-C", str(mod_dir), "checkout", "--detach", sha], check=True)
               cloned.append({
                   "id": mod["id"],
                   "dir": mod["dir"],
@@ -135,6 +136,8 @@ jobs:
                   cwd=str(mod_dir),
                   check=True,
               )
+              if mod["publish"] and layer <= 3:
+                  subprocess.run(["python3", "scripts/purge_loom_cache.py", "--workspace", ".", "--published", mod_id], check=True)
               built.append(mod)
 
           plan["built"] = built
@@ -146,6 +149,14 @@ jobs:
               import sys
               sys.path.insert(0, "scripts")
               from verify_workspace import check_artifact
+              from release_plan import inventory, read_json, save
+              from build_order import build_order
+              full = build_order(read_json(Path("workspace.manifest.json")))
+              report = inventory(Path("dist"), full, read_json(Path("workspace.presets.json")),
+                                 selected=[mod["id"] for mod in built])
+              if report["scope"] != "subset" or sorted(plan["skipped_private"]) != report["unknown"]:
+                  raise ValueError("Unexpected public subset")
+              save(Path("build/verification/release-plan.json"), report)
               from audit_api_consumers import verify
               from zipfile import ZipFile
               jars = {}
@@ -193,7 +204,9 @@ jobs:
           trigger_sha = os.environ.get("TRIGGER_SHA", "")
           now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
+          scope = "Public subset only, full release unverified" if plan["skipped_private"] else "Full build, local acceptance pending"
           lines = [
+              f"**{scope}**",
               "Automated Plan A topological build (`L1 -> L4`, `publishToMavenLocal`) of public Appletrain mods.",
               "",
               f"- **Updated**: `{now}`",
@@ -221,6 +234,13 @@ jobs:
           (dist / ".build-plan.json").unlink(missing_ok=True)
           PY
           ls -lh dist
+
+      - name: Upload build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: appletrain-public-checks
+          path: build/verification/*
+          retention-days: 30
 
       - name: Upload Actions Artifact
         uses: actions/upload-artifact@v4
