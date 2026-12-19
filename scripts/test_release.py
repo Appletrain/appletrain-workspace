@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from release_plan import deployment, inventory, require_full
-from release import checkout_repo, revision, archive, restore
+from release_plan import deployment, digest, inventory, require_full
+from release import checkout_repo, revision, archive, restore, validate_acceptance
 
 
 def jar(folder, name, mod_id, version="1", **kwargs):
@@ -61,6 +61,26 @@ class CandidateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'classifier'):
                 deployment(self.dist, info, 'server')
             extra.unlink()
+
+    def test_renamed_classifier_is_not_an_external_mod(self):
+        info = inventory(self.dist, self.mods, self.presets)
+        extra = self.dist / 'harmless.jar'
+        with ZipFile(extra, 'w') as z:
+            z.writestr('example/Role.class', 'test')
+        info['api'] = {'base-api.jar': digest(extra)}
+        with self.assertRaisesRegex(ValueError, 'Renamed compile classifier'):
+            deployment(self.dist, info, 'server')
+
+    def test_local_pass_requires_both_profiles_and_client_proof(self):
+        result = dict(status='local-pass', lifecycle=1, cheese_only=1, cheese_classic=1, artifacts=['hash'])
+        with self.assertRaisesRegex(ValueError, 'server checks'):
+            validate_acceptance(result, self.presets, ['hash'])
+        for profile in self.presets:
+            result[profile] = dict(roles=1, step_four=['T25', 'T26', 'T27', 'T28', 'T29'])
+        with self.assertRaisesRegex(ValueError, 'client checks'):
+            validate_acceptance(result, self.presets, ['hash'])
+        result['status'] = 'headless-only'
+        validate_acceptance(result, self.presets, ['hash'])
 
     def test_T32_checkout_uses_locked_commit_not_moving_branch(self):
         repo = self.root / 'source'

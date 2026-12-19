@@ -280,8 +280,18 @@ def verify(modules, artifacts, isolation=False, compare=None):
         previous = json.loads(Path(compare).read_text(encoding="utf-8"))
         if "api_fingerprints" not in previous:
             raise ValueError("Comparison requires a baseline from the all-module API audit")
-        report["impact"] = impact(previous, report, plan)
-        print(json.dumps(report["impact"], sort_keys=True))
+        from release_plan import inventory, read_json
+        diff = impact(previous, report, plan)
+        runtime = inventory(ROOT / "dist", plan, read_json(ROOT / "workspace.presets.json"), report["consumers"])
+        affected = set(diff["recompile"])
+        provider_ids = {runtime["mods"][name]["id"] for name in affected}
+        diff["optional_tests"] = [case for case in runtime["optional_tests"]
+                                  if case["consumer"] in affected or case["provider"] in provider_ids]
+        diff["presets"] = sorted(runtime["presets"]) if diff["changed"] else []
+        output = ROOT / "build/verification/api-impact.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(diff, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(json.dumps(diff, sort_keys=True))
     result = ROOT / "build/verification/api-consumers.json"
     result.parent.mkdir(parents=True, exist_ok=True)
     result.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

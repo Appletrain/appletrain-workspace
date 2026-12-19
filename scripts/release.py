@@ -38,13 +38,15 @@ def checkout_repo(source, target, sha):
         raise ValueError(f'Wrong revision for {source.name}')
 
 
-def inputs(root, clean=False):
+def inputs(root, clean=False, tracked=False):
     modules = build_order(read_json(root / MANIFEST))
     if len(modules) != 19 or len({m['dir'] for m in modules}) != 19:
         raise ValueError('Expected 19 distinct modules for a full lock')
     commits, gradle = {}, {}
     for name, folder in [('@workspace', root)] + [(m['id'], root / m['dir']) for m in modules]:
         commits[name] = revision(folder)
+        if tracked and git(folder, '-c', 'core.fileMode=false', 'diff', '--name-only', 'HEAD'):
+            raise ValueError(f'Tracked files changed in {name}')
         if clean and git(folder, 'status', '--porcelain', '--untracked-files=normal'):
             raise ValueError(f'Uncommitted files in {name}')
         if name != '@workspace':
@@ -90,7 +92,7 @@ def rebuild(lock, folder):
            if os.name == 'nt' else ['bash', 'build-all.sh', '--offline'])
     with (folder / 'build.log').open('xb') as log:
         subprocess.run(cmd, cwd=target, stdout=log, stderr=subprocess.STDOUT, check=True)
-    compare(lock, inputs(target), 'post-build inputs')
+    compare(lock, inputs(target, tracked=True), 'post-build inputs')
     checks = [['scripts/verify_workspace.py'], ['scripts/audit_api_consumers.py', '--require-isolation'],
               ['-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py', '-v']]
     for label, args in zip(('workspace', 'audit', 'tests'), checks):
@@ -119,7 +121,7 @@ def outputs(root):
 
 def check_build(folder):
     root = folder / 'workspace'
-    compare(read_json(folder / 'inputs.json'), inputs(root), 'candidate inputs')
+    compare(read_json(folder / 'inputs.json'), inputs(root, tracked=True), 'candidate inputs')
     info = outputs(root)
     compare(read_json(folder / 'outputs.json'), info, 'candidate outputs')
     return info
@@ -161,19 +163,39 @@ def restore(backup, target):
     compare(expected, tree(target), 'restore destination')
 
 
+def validate_acceptance(result, profiles, sums):
+    if (result.get('status') not in ('local-pass', 'headless-only') or result.get('artifacts') != sums
+            or not result.get('lifecycle') or not result.get('cheese_only') or not result.get('cheese_classic')):
+        raise ValueError('Missing, incomplete or stale local acceptance')
+    for key in profiles:
+        data = result.get(key, {})
+        if not data.get('roles') or data.get('step_four') != [f'T{i}' for i in range(25, 30)]:
+            raise ValueError(f'Incomplete server checks for {key}')
+    if result['status'] == 'local-pass':
+        client = result.get('client', {})
+        if (len(set(client.get('replays', []))) != 6 or client.get('transitions') != 10
+                or len(client.get('ledger', {})) != 13 or set(client['ledger'].values()) != {6}):
+            raise ValueError('Missing client checks')
+
+
 def candidate(folder, pair):
     info = check_build(folder)
     root = folder / 'workspace'
+    dev = root / 'mods/star-rail-express/build/devlibs'
+    info['dev'] = {f.name: digest(f) for f in dev.glob('*-dev.jar')}
+    if len(info['dev']) != 1:
+        raise ValueError('Missing or ambiguous SRE development classifier')
     summary = root / 'build/closeout/acceptance.json'
     result = read_json(summary)
     sums = (root / 'build/verification/SHA256SUMS').read_text(encoding='ascii').splitlines()
-    if (result.get('status') not in ('local-pass', 'headless-only') or result.get('artifacts') != sums
-            or not info['presets'].keys() <= result.keys()):
-        raise ValueError('Missing, incomplete or stale local acceptance')
-    return dict(local=result['status'], acceptance=digest(summary),
+    validate_acceptance(result, info['presets'], sums)
+    logs = [folder / f'{name}.log' for name in ('build', 'workspace', 'audit', 'tests')]
+    if any(not log.stat().st_size for log in logs):
+        raise ValueError('Empty evidence log')
+    return dict(local=result['status'], acceptance=digest(summary), dev=info['dev'],
                 manifests={side: deployment(pair / side / 'mods', info, side) for side in SIDES},
                 files=tree(pair), evidence={p.name: digest(p) for p in
-                [folder / 'inputs.json', folder / 'outputs.json', *sorted(folder.glob('*.log'))]},
+                [folder / 'inputs.json', folder / 'outputs.json', *logs]},
                 T33='pending', T34='pending', release='blocked')
 
 

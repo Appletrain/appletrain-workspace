@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 from zipfile import ZipFile
 
 
@@ -106,10 +105,14 @@ def deployment(folder, info, side):
     ids = {m['id'] for m in info['mods'].values()}
     expected = info['sides'][side]
     found, extra = {}, {}
+    forbidden = set(info.get('api', {}).values()) | set(info.get('dev', {}).values())
     for path, meta in runtime_jars(folder):
+        sha = digest(path)
+        if sha in forbidden:
+            raise ValueError(f'Renamed compile classifier {path.name}')
         if path.name in expected or (meta and meta['id'] in ids):
-            found[path.name] = digest(path)
+            found[path.name] = sha
         else:
-            extra[path.name] = digest(path)
+            extra[path.name] = sha
     compare(expected, found, side)
     return dict(workspace=found, external=extra)

@@ -65,6 +65,10 @@ cd mods/<mod-id>
 
 ---
 
+### 3.3 正式候选
+
+锁定提交后隔离检出重建。预设、双端清单、审计差异及预生产回退流程见[候选锁定、验证和回退](./release-candidates.md)。
+
 ## 4. Java / Gradle 进程清理
 
 1. 始终使用 `--no-daemon`，并在命令结束后确认本次启动的 Gradle / Java 子进程已自然退出。
