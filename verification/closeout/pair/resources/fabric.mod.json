@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_pair_test",
+  "version": "1.0.0",
+  "entrypoints": {
+    "server": ["test.PairServer"],
+    "client": ["test.PairClient"],
+    "fabric-gametest": ["test.PairServer"]
+  }
+}

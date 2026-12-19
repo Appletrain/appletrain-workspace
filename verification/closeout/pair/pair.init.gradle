@@ -1,0 +1,20 @@
+// Apply after all.init.gradle. Use the same named mod set and test source set as closeout.
+gradle.beforeProject { p ->
+    if (p != gradle.rootProject || !p.hasProperty('lifecycleClientTest')) return
+    p.pluginManager.withPlugin('java') {
+        p.afterEvaluate {
+            def root = p.file('../../verification/closeout/pair')
+            def tests = p.sourceSets.clienttest
+            tests.java.setSrcDirs([new File(root, 'java')])
+            tests.resources.setSrcDirs([new File(root, 'resources')])
+            p.tasks.register('preparePair') {
+                dependsOn 'clienttestClasses', 'configureLaunch'
+                doLast {
+                    def output = p.file(p.property('pairClasspath'))
+                    def cp = p.tasks.named('runClient').get().classpath.asPath.replace('\\', '/')
+                    output.setText('-classpath\n"' + cp + '"\n', 'UTF-8')
+                }
+            }
+        }
+    }
+}
