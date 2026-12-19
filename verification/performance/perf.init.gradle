@@ -1,0 +1,22 @@
+// Apply after closeout/all.init.gradle to use the identical named dev jars and vendor set.
+gradle.beforeProject { p ->
+    if (p != gradle.rootProject) return
+    p.pluginManager.withPlugin('java') {
+        p.afterEvaluate {
+            def client = p.hasProperty('lifecycleClientTest')
+            def source = p.file('../../verification/performance/' + (client ? 'client' : 'server'))
+            def tests = client ? p.sourceSets.clienttest : p.sourceSets.gametest
+            if (client) tests.java.setSrcDirs([new File(source, 'java')])
+            else tests.java.setSrcDirs([p.file('src/gametest/java'), new File(source, 'java')])
+            tests.resources.setSrcDirs([new File(source, 'resources')])
+            p.tasks.register('preparePerformance') {
+                dependsOn tests.classesTaskName, 'configureLaunch'
+                doLast {
+                    def output = p.file(p.property('perfClasspath'))
+                    def cp = p.tasks.named(client ? 'runClient' : 'runServer').get().classpath.asPath.replace('\\', '/')
+                    output.setText('-classpath\n"' + cp + '"\n', 'UTF-8')
+                }
+            }
+        }
+    }
+}

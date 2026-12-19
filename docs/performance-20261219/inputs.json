@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-19",
+  "baseCommits": {
+    "@workspace": "dbbd44f200b9251ba7d0b2a1be9dbab11884cfa4",
+    "bing": "5f3f5d734239bffd5971babf6a51b63f1391b4ac",
+    "cheese-role-pack": "c097a148d1c374042cb58b238eb63ba7175b70c9",
+    "fengliang": "b27a4c6b1d454d74a70979162b7c21c1190bc1c4",
+    "habi-role-port": "b7f67cf70f3e3c4f3459a810ff7d95c426aa670c",
+    "habitrain-core": "edf940782f5c2c073466da1af2367777434ffb56",
+    "habitrain-lottery": "7ea729aa7e38cffa2cd3f9633d92961f8597e096",
+    "habitrain-skins": "fa600244e4688b54db823e92e1856181b1d651a3",
+    "legion": "5a3d3c69f1c98216e73b935a328543e7807a5f87",
+    "morpheus": "25b1acb6662d7eb0395300966352d28fd15784c4",
+    "paths-role": "a10b4a919ee3c8ef6700fbc6ddae0109cf7e9371",
+    "pifu-mod": "856258e81e4fd02cdbb1e4b03f618c7645c9f518",
+    "projektred": "7fa8878f51905395074690c58debd5a4c3bf7322",
+    "qihai": "46e0ab8e8d8e0a199e923320e758e4554d1dfcd1",
+    "star-rail-express": "15334626556133d82aa8f56ebb6614b8a89933a4",
+    "train-double-kghua": "f732dcdb6a41ed9db8606f456590f3714e9cad14",
+    "tulpa-addon": "385709477a24827da52e385303d8341743b13480",
+    "vanilla-override": "d2efeecf641931f4f17cb03df8335c087a8a6bda",
+    "wofen": "97d7aafed030c855d51d5219d7efbd5190daf716",
+    "xiaoyu": "00ea675552409e12e121443ce3f0f8eee4578aa6"
+  },
+  "originalDist": {
+    "Bing-1.0.3.jar": "69ab02a41e0c30b88b8ba6040b26e27e322ac478e47594a7563ede133e901deb",
+    "CheeseRolePack-1.1.0.jar": "405bf371723a7f12902bcde7a9c90f49d9b6e4ab8125ee042d0238620eb08672",
+    "Legion-1.0.0.jar": "0cd5fdaac1fff987d17e68e437154626734bf65a2d08148ea3030f5088391f50",
+    "Morpheus-1.0.0.jar": "e37359306b7dc4585e1016d24e86ed1c0970d171175006da5e1836a72bb48ca5",
+    "Paths-Role-1.1.0.jar": "9d30fad9a5f0d0263b2e17ed74859d7b1f35e10eac7bc046595189b077d7791d",
+    "ProjektRed-1.0.0.jar": "94c83dc5f11e020dd67860aee276ea6ae8947c5768928dbb3a22d7e1ba93a39d",
+    "TulpaAddon-1.0.0.jar": "5f59139ca83d7d85cb1730d7cb244553200060754ee4db3c620ad76f670d9202",
+    "Wofen-1.0.0.jar": "652dab86300553da84ba0925fffa3b1dc588e2941e61140963f1a056416f0852",
+    "fengliang-1.1.0.jar": "34c04c3fccb10c3b687fabb317c9df801d7c4bd90a7bc7d59a09c57324dea026",
+    "habi_role_port-1.1.0.jar": "8a1f9ebaa2e7033c7678ba34427a78ffd0fdfcf7eee9d3f9a64a565bca9365fa",
+    "habitrain_core-2.2.0.jar": "800f45db01a13a79903b7323bce4735b19fe4b295ee96d766d6584943880bcec",
+    "habitrain_lottery-1.3.0.jar": "961a10e56ab15698797c29645ce1c2f2358430b9c23c98d9e48df21f3c4eaf3a",
+    "habitrain_skins-1.1.0.jar": "36005eabf1c5170658cebdcc8289dcae32c915c5157f8e19cbda2ee519c0a517",
+    "pifu-1.21.1-1.0.0.jar": "1b1eb030ab3d17b793e7c73467b4303bdb099feb2eca2af3587abcaa6a34cf85",
+    "qihai3.4.1.jar": "21b462853c5803b6643636319b4cb2d5e146512cb34cac9bf1ff53cbd234006a",
+    "star_rail_express-5.1.0.jar": "4c2137199ce8b433fcc2f6316efc87b69049057c1c22f8767d78df3918d90484",
+    "vanilla_override-1.1.0.jar": "baf51fe70370a9d6221a0edac96a2002bc4304a73815d367a4fd7be5a2b479ce",
+    "western_cowboy-3.5.2.jar": "26f863b65f0e293c69cf518bde2a6b6b7db2f108f810245faa8a39c74e17edac",
+    "xiaoyu-1.1.0.jar": "aea2eb1d150e3888c588b9f2d45ffa0cbbe0650923ad77875e5b8989a72b42b6"
+  },
+  "shared": {
+    "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+    "TACZ-Refabricated-1.21.1-0.7.0-forge1.1.8-hotfix.jar": "75f7570de3f3982679b5f47e7fcd299252c0fd9bd584021a4f968c056ca47c6a",
+    "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+    "automodpack-mc1.21.1-fabric-4.0.6.jar": "0c636c2788dc1828691a4289cbcbe58a38534e4a53d08cb2d2f334facab0d3cb",
+    "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+    "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+    "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+    "lambdynamiclights-api-4.8.10+1.21.1.jar": "94e955443ce3817f798c74cbbbb4973e7b55c8b6dec12808b9378e74376b2eb9",
+    "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+    "sodium-fabric-0.8.12+mc1.21.1.jar": "9ad11a616d1ca759867de8a5bbafcde5ab50b68dbd674110c7b90aeea251b793",
+    "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+    "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+    "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+  },
+  "sceneDist": {
+    "habitrain_core-2.2.0.jar": "29d68973f1d16f0ba5d4ff681b437a688f8b753c556edbf5ffad7c7a8dbf48e2",
+    "habitrain_lottery-1.3.0.jar": "ee769a35296aa56716d69693200ea15b7a1eeebdf3d6d5b9301af1e59fbfb75d"
+  },
+  "candidateDist": {
+    "habitrain_core-2.2.0.jar": "8eecb2b74daeebf14beed171a0720e04678f2a384768db4cd4b667db722f7d72",
+    "habitrain_lottery-1.3.0.jar": "763107d3b6f4f3b99828be324019d75f11abf572f80129b99831b31618808100"
+  },
+  "dev": {
+    "no-jfr": [
+      {
+        "name": "habitrain_core-2.2.0-dev.jar",
+        "sha256": "729a676574bd118616d7c95bdfbf9b42bbfc1f7bed0587c6572c69e9c52b8923"
+      },
+      {
+        "name": "habitrain_lottery-1.3.0-dev.jar",
+        "sha256": "d7834085b866f7395a62997f25692252277b6051af890c0af173c433459bf3bd"
+      },
+      {
+        "name": "datasync-minecraft-1.21.1-fabric-37f46004-0.10.2.jar",
+        "sha256": "a3857074226c2c3e6813ddb64ed1102f6dbcd6c20c64118d67d729374616d3ad"
+      }
+    ],
+    "scene-A": [
+      {
+        "name": "habitrain_core-2.2.0-dev.jar",
+        "sha256": "729a676574bd118616d7c95bdfbf9b42bbfc1f7bed0587c6572c69e9c52b8923"
+      },
+      {
+        "name": "habitrain_lottery-1.3.0-dev.jar",
+        "sha256": "d7834085b866f7395a62997f25692252277b6051af890c0af173c433459bf3bd"
+      },
+      {
+        "name": "datasync-minecraft-1.21.1-fabric-37f46004-0.10.2.jar",
+        "sha256": "a3857074226c2c3e6813ddb64ed1102f6dbcd6c20c64118d67d729374616d3ad"
+      }
+    ],
+    "repair-check": [
+      {
+        "name": "habitrain_core-2.2.0-dev.jar",
+        "sha256": "40c6a4c813de73f77d242d7f8fc65ab96fa979fb2e7b05fa8fe9d55dacb73a89"
+      },
+      {
+        "name": "habitrain_lottery-1.3.0-dev.jar",
+        "sha256": "34285a460e44d0efea4d0aa3da03bc0bd0f4dc079885c41929be229156830cc0"
+      },
+      {
+        "name": "datasync-minecraft-1.21.1-fabric-37f46004-0.10.2.jar",
+        "sha256": "a3857074226c2c3e6813ddb64ed1102f6dbcd6c20c64118d67d729374616d3ad"
+      }
+    ],
+    "startup-baseline": [
+      {
+        "name": "habitrain_core-2.2.0-dev.jar",
+        "sha256": "1efabb5aabd0ef99e2f24fc94f8ccca9b5842b398bb2a8ec5a525d913c62e2e7"
+      },
+      {
+        "name": "habitrain_lottery-1.3.0-dev.jar",
+        "sha256": "34285a460e44d0efea4d0aa3da03bc0bd0f4dc079885c41929be229156830cc0"
+      },
+      {
+        "name": "datasync-minecraft-1.21.1-fabric-37f46004-0.10.2.jar",
+        "sha256": "a3857074226c2c3e6813ddb64ed1102f6dbcd6c20c64118d67d729374616d3ad"
+      }
+    ],
+    "startup-client": [
+      {
+        "name": "habitrain_core-2.2.0-dev.jar",
+        "sha256": "40c6a4c813de73f77d242d7f8fc65ab96fa979fb2e7b05fa8fe9d55dacb73a89"
+      },
+      {
+        "name": "habitrain_lottery-1.3.0-dev.jar",
+        "sha256": "34285a460e44d0efea4d0aa3da03bc0bd0f4dc079885c41929be229156830cc0"
+      },
+      {
+        "name": "datasync-minecraft-1.21.1-fabric-37f46004-0.10.2.jar",
+        "sha256": "a3857074226c2c3e6813ddb64ed1102f6dbcd6c20c64118d67d729374616d3ad"
+      }
+    ]
+  }
+}
