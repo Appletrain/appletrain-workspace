@@ -1,0 +1,15 @@
+﻿任务,优先级,改动,涉及范围,建议牵头,前置,完成标准,验收编号,状态,负责人,PR / Commit,证据
+01A,P0,固定批次与复现阻塞,工作区,发布维护者,无,保存输入和回退包，记录七海检查,T01、T02,本地完成，缺线上备份,Codex,c86cc35,build/plan-20261218-01/before.json
+01B,P0,统一换角前置判定,SRE、Core、七海,玩法与框架维护者,01A,原生与 API 路径一致，移除两项注入,T03、T04、T05、T06,开发完成，待真人复核,Codex,173d159 / 805daf6 / d1c2afd,build/plan-20261218-01/PRODUCTION_V5.log
+01C,P0,迁移职业档案筛选,Core、七海,客户端维护者,01A，联测依赖 01B,训练假人适配保留，七海严格检查通过,T07、T08、T09,完成,Codex,7125549 / d1c2afd / 01eba37,build/plan-20261218-01/client.log
+01D,P0,肥宅巨化按 ID 解析,奶酪、工作区,奶酪维护者,01A,移除牛仔完整包编译依赖,T10、T11、T12,完成,Codex,37802ae / c86cc35,build/plan-20261218-01/cheese-only.log
+02A,P0,公开局次与分配序号,SRE、Core、原版覆盖,框架维护者,01B、01C,拒绝旧局或旧身份的延迟回调,T13、T14、T15,本地完成,Codex,3dc72f8 / 0069279 / a522224 / 236cc17,build/plan-20261218-02/acceptance.json
+02B,P0,修饰符按来源释放,SRE、Core、奶酪、牛仔、七海,战斗维护者,01D、02A,两种赋予顺序都能保留其他来源,T16、T17,本地完成,Codex,e456f73 / b391f56 / c097a14 / 38ef79f / 46e0ab8 / 236cc17,build/plan-20261218-02/acceptance.json
+02C,P0,复核死亡限制,Core、SRE,职业维护者,02A,豁免与复活、重连语义一致,T18、T19、T20,本地完成,Codex,acbdcf3 / c2a5c4b / 236cc17,build/plan-20261218-02/acceptance.json
+03A,P1,萃香临时状态迁移,Bing、Core,职业维护者,02A、02B、02C,重复退出无残留,T21、T22,本地完成,Codex,6a6779e / 5f3f5d7 / ea7b6b7,build/plan-20261218-03/acceptance.json
+03B,P1,验证技能声明及最小样例,Bing、Core、工作区,接口维护者,03A,样例独立编译，事务失败无残留,T23、T24,本地完成,Codex,edf9407 / 5f3f5d7 / ea7b6b7,build/plan-20261218-03/T24.json
+04A,P1,迁移处决者掉枪规则,SRE、原版覆盖,平衡维护者,03B,两档预设结果一致且无重复掉落,T25、T26,本地完成,Codex,1533462 / d2efeec / a70c43d,build/plan-20261218-04/acceptance.json
+04B,P1,拆分邮件、库存与扣减接口,Lottery、牛仔,资产维护者,03B,保留旧入口，消息重试不重复入账,T27、T28,本地完成,Codex,7ea729a / 4fd8877 / a70c43d,build/plan-20261218-04/acceptance.json
+04C,P2,牛仔与 NPC 仓内分包,牛仔,NPC 维护者,04B,单 JAR，配置兼容，注册一次,T29,本地完成,Codex,f732dcd / a70c43d,build/plan-20261218-04/registration.json
+05A,P1,全工作区接口边界检查,工作区、所有内容包,构建维护者,01D、03B，最终核对 04A–04C,识别新增跨包实现引用,T30、T31,本地完成,Codex,5ed2aa9 / 06da4ca,build/plan-20261218-05/rc3/workspace/build/verification/api-consumers.json
+05B,P0,锁定候选与双端回退,工作区、全部 19 仓,发布维护者,04A、04B、04C、05A,完整记录双预设、多人与回退演练,T32、T33、T34,待预生产验收,Codex,53e6983 / 06da4ca / 5d3f513 / dbbd44f,build/plan-20261218-05/preprod-rc3-20261219/evidence.json

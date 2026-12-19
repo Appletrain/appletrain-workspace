@@ -1,0 +1,14 @@
+Workspace 7c018c39d1998fb30b5d816f5a124112cd9def1d
+Qihai 050390c8f151127f7e6f4dfd9b905789e1029b1e
+Input: workspace manifest, unmodified checker, Qihai fabric.mod.json, qihai.mixins.json and the four Mixin Java files ONLY.
+No Gradle build. No other Java sources checked. This is a partial reproduction.
+$ python3 -B scripts/check_mixin_ratchet.py --workspace . --strict --mod qihai
+  qihai                mixins=  4/  1  FAIL(4)
+
+Total audited: 1 repositories, 4 production mixins (STRICT).
+[MIXIN RATCHET FAILED] Found 4 violation(s):
+  - [qihai] Mixin budget exceeded: count=4 > allowed=1
+  - [qihai] src/main/java/io/qihai/mixin/LastHopeRoleChangeApiLockMixin.java: Downstream @Mixin must not target self-owned class 'com.habitrain.core.role.change.RoleChangeServiceImpl'
+  - [qihai] src/main/java/io/qihai/mixin/LastHopeRoleChangeLockMixin.java: Downstream @Mixin must not target self-owned class 'org.agmas.noellesroles.utils.RoleUtils'
+  - [qihai] src/main/java/io/qihai/mixin/client/HideUnfinishedRolesIntroMixin.java: Downstream @Mixin must not target self-owned class 'org.agmas.noellesroles.client.screen.RoleIntroduceScreen'
+Exit code 1

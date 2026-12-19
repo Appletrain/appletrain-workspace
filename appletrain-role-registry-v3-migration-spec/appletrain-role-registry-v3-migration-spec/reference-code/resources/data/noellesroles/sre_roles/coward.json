@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schemas/sre_role_data.schema.json",
+  "load_mode": "replace",
+  "faction": "starrailexpress:civilian",
+  "legacy_aliases": [
+    "fengliang:coward"
+  ],
+  "spawn": {
+    "weight": 90,
+    "min_players": 6,
+    "max_count": 1,
+    "incompatible_roles": []
+  },
+  "state_slot": "noellesroles:coward_state",
+  "skills": [
+    {
+      "slot": "primary_g",
+      "handler": "noellesroles:adrenaline_dash",
+      "cooldown_ticks": 600,
+      "initial_charges": 2,
+      "show_on_hud": true
+    }
+  ],
+  "components": {
+    "starrailexpress:role_change_policy": {
+      "locked_while_alive": false
+    },
+    "starrailexpress:cooldown_rule": {
+      "modifiers": [
+        {
+          "item_tag": "starrailexpress:guns",
+          "multiplier": 0.5
+        }
+      ]
+    },
+    "starrailexpress:movement_input_rule": {
+      "speed_multiplier": 1.05,
+      "jump_multiplier": 1.0,
+      "allow_sprint": true,
+      "allow_container_walk": false,
+      "respect_dynamic_freeze_flag": true
+    },
+    "starrailexpress:shop_catalog": {
+      "initial_coins": 50,
+      "entries": [
+        {
+          "item": "starrailexpress:sedative_injector",
+          "cost": 120,
+          "max_purchases": 1
+        }
+      ]
+    },
+    "starrailexpress:voice_and_audio_rule": {
+      "voice_channel_policy": "DEFAULT_PROXIMITY",
+      "audible_to_ghosts_only": false,
+      "suppress_ambience_ids": [
+        "wathe:ambient.psycho_drone"
+      ]
+    },
+    "starrailexpress:catalog_visibility": {
+      "show_in_introduce_screen": true,
+      "sort_weight": 120
+    }
+  }
+}

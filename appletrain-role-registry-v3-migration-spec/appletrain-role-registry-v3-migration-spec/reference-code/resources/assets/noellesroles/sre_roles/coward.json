@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/sre_role_assets.schema.json",
+  "theme": {
+    "primary_color": "#7CA8D6",
+    "ticket_stamp_angle_deg": -11.0,
+    "brass_border_variant": "STANDARD_BRASS"
+  },
+  "textures": {
+    "badge_icon": "noellesroles:textures/gui/roles/coward_badge.png",
+    "portrait": "noellesroles:textures/gui/roles/coward_portrait.png"
+  },
+  "sounds": {
+    "reveal_stinger": "noellesroles:ui.role.coward_reveal",
+    "skill_activate": "noellesroles:skill.adrenaline_dash"
+  },
+  "localization": {
+    "name_key": "role.noellesroles.coward.name",
+    "intro_key": "role.noellesroles.coward.intro",
+    "announcement_key": "announcement.sre.role.noellesroles.coward"
+  },
+  "hud_widget": "noellesroles:adrenaline_charge_hud"
+}

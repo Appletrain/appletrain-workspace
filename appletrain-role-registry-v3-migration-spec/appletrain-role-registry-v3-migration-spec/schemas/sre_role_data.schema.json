@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Appletrain/star-rail-express/schemas/sre_role_data.schema.json",
+  "title": "Star Rail Express / HabiTrain Role Server Data Definition (v3)",
+  "description": "Server-side role definition placed at data/<namespace>/sre_roles/<role_path>.json for Minecraft 1.21.1.",
+  "type": "object",
+  "required": ["faction"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "load_mode": {
+      "type": "string",
+      "enum": ["replace", "merge", "disabled"],
+      "default": "replace",
+      "description": "replace: full definition; merge: patch lower-priority pack fields; disabled: remove role from pool."
+    },
+    "faction": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$",
+      "description": "Namespaced faction ID, e.g. starrailexpress:civilian, starrailexpress:vigilante, starrailexpress:killer, starrailexpress:loose_end."
+    },
+    "legacy_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$"
+      },
+      "default": [],
+      "description": "Backward-compatible ResourceLocation aliases migrated from older mod IDs."
+    },
+    "spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weight": { "type": "integer", "minimum": 0, "default": 100 },
+        "min_players": { "type": "integer", "minimum": 1, "default": 4 },
+        "max_count": { "type": "integer", "minimum": 0, "default": 1 },
+        "incompatible_roles": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" }
+        }
+      }
+    },
+    "win_predicate": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$",
+      "description": "Optional static registry ID in starrailexpress:win_predicate for independent/custom winners."
+    },
+    "state_slot": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$",
+      "description": "Optional SparseRoleSlotKey ID registered via sre:role_bootstrap."
+    },
+    "skills": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["slot", "handler"],
+        "additionalProperties": false,
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": ["primary_g", "secondary_shift_g", "passive_tick", "on_kill", "on_death", "on_task_complete"]
+          },
+          "handler": {
+            "type": "string",
+            "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$",
+            "description": "Registered RoleSkillHandler ID in starrailexpress:role_skill_handler."
+          },
+          "cooldown_ticks": { "type": "integer", "minimum": 0, "default": 0 },
+          "initial_charges": { "type": "integer", "minimum": -1, "default": -1 },
+          "show_on_hud": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "description": "Map of RoleComponentType ResourceLocations to typed component payloads (null removes component in merge mode).",
+      "propertyNames": {
+        "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$"
+      },
+      "properties": {
+        "starrailexpress:role_change_policy": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "locked_while_alive": { "type": "boolean", "default": false },
+            "immune_reasons": { "type": "array", "items": { "type": "string" } },
+            "veto_predicate": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" }
+          }
+        },
+        "starrailexpress:cooldown_rule": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "modifiers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["multiplier"],
+                "additionalProperties": false,
+                "properties": {
+                  "item": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" },
+                  "item_tag": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" },
+                  "multiplier": { "type": "number", "minimum": 0.0 }
+                }
+              }
+            }
+          }
+        },
+        "starrailexpress:movement_input_rule": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "speed_multiplier": { "type": "number", "minimum": 0.0, "default": 1.0 },
+            "jump_multiplier": { "type": "number", "minimum": 0.0, "default": 1.0 },
+            "allow_sprint": { "type": "boolean", "default": true },
+            "allow_container_walk": { "type": "boolean", "default": false },
+            "respect_dynamic_freeze_flag": { "type": "boolean", "default": true }
+          }
+        },
+        "starrailexpress:interaction_audit": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "capture_accepted_item_use": { "type": "boolean", "default": false },
+            "ignore_fake_players": { "type": "boolean", "default": true },
+            "on_accepted_use_handler": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" },
+            "on_fishing_retrieve_handler": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" }
+          }
+        },
+        "starrailexpress:shop_catalog": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "initial_coins": { "type": "integer", "minimum": 0, "default": 0 },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["item", "cost"],
+                "additionalProperties": false,
+                "properties": {
+                  "item": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" },
+                  "cost": { "type": "integer", "minimum": 0 },
+                  "max_purchases": { "type": "integer", "minimum": 1, "default": 1 }
+                }
+              }
+            }
+          }
+        },
+        "starrailexpress:voice_and_audio_rule": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "voice_channel_policy": { "type": "string", "default": "DEFAULT_PROXIMITY" },
+            "audible_to_ghosts_only": { "type": "boolean", "default": false },
+            "suppress_ambience_ids": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" }
+            }
+          }
+        },
+        "starrailexpress:client_perception": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "profile_id": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" },
+            "owner_only_display_tag": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" }
+          }
+        },
+        "starrailexpress:catalog_visibility": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "show_in_introduce_screen": { "type": "boolean", "default": true },
+            "required_config_flag": { "type": "string" },
+            "sort_weight": { "type": "integer", "default": 100 }
+          }
+        }
+      }
+    }
+  }
+}

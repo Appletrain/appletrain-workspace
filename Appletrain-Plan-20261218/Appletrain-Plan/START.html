@@ -1,0 +1,524 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>哈比列车 · 五步架构改造方案</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:75px}body{margin:0;background:#f2f6f8;color:#1a3547;font:16px/1.8 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}header{background:#102d43;color:white;border-top:6px solid #13ae98}header div,main,nav div{max-width:1020px;margin:auto;padding:0 28px}header div{padding-block:36px}small{color:#74e1cb;font-weight:bold;letter-spacing:.12em}h1{font-size:clamp(28px,4.2vw,44px);line-height:1.4;margin:.4em 0}header p{color:#d7e5eb;margin:0}nav{z-index:2;position:sticky;top:0;background:white;border-bottom:1px solid #d6e0e7}nav div{display:flex;gap:26px;overflow:auto}nav a{white-space:nowrap;font-weight:bold;padding:14px 0}a{color:#006d65;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}section{background:white;margin:24px 0;border:1px solid #dce6ed;border-radius:16px;padding:30px 36px}h2{margin:1.4em 0 .5em;font-size:23px;line-height:1.5}section>h2:first-child{margin:0 0 .6em;color:#006d65}h3{font-size:19px;border-top:1px solid #dfebef;padding-top:24px;margin-top:30px}p,li{overflow-wrap:anywhere}ul,ol{padding-left:1.5em}li{margin:.6em 0}img{display:block;width:100%;max-width:840px;margin:auto}details{background:#f2f8f9;padding:12px 18px;border-left:4px solid #20a794;margin-top:16px}summary{cursor:pointer;color:#096859;font-weight:650}details p{margin:12px 0;font-size:15px}pre,.scroll{overflow:auto}pre{background:#142d40;color:#e7f5f8;padding:16px;font:14px/1.7 monospace;border-radius:9px}p code,li code{background:#e9f2f6;border-radius:4px;padding:.15em .3em}table{border-collapse:collapse;width:100%;min-width:590px;font-size:15px}td,th{padding:11px;text-align:left;border-bottom:1px solid #e2eaf0}th{background:#eaf1f5}td:first-child{min-width:125px;font-weight:600}#files li{font:14px/1.6 monospace}#plan h2{color:#006c62}#plan h3{scroll-margin-top:18px}.jump{display:flex;flex-wrap:wrap;gap:10px}.jump a{font-weight:650;background:#e9f4f1;padding:6px 13px;border-radius:9px} @media(max-width:670px){header div,nav div{padding-inline:18px}main{padding:0 10px}section{padding:18px 16px;margin:13px 0}nav div{gap:18px;font-size:14px}h2{font-size:21px}body{font-size:15px}h3{font-size:18px}}@media print{nav,.jump{display:none}section{break-before:page;border:none;padding:0}details{break-inside:avoid}details>*{display:block}pre{white-space:pre-wrap}h2,h3{break-after:avoid}}
+</style>
+<header><div><small>APPLETRAIN　 /　 2026.12.18</small><h1>哈比列车 · 五步架构改造方案</h1><p>19 个模组　 /　 14 项任务　 /　 34 个验收用例　 /　 待实施</p></div></header>
+<nav><div><a href="#home">概览</a><a href="#changes">修改日志</a><a href="#plan">实施与验收</a><a href="#checks">发布与回退</a><a href="#map">依赖图</a><a href="#files">源码索引</a></div></nav><main><section id="home"><h2>实施概览</h2>
+<p><strong>拟议版本 01　/　2026-12-18　/　Minecraft 1.21.1 · Fabric · Java 21</strong></p>
+<p>保留现有 19 个模组、模组 ID、构建分层和存档路径。第一批只处理当前阻塞和可独立验证的依赖调整。后续按功能逐批上线，不要求玩家额外安装基础包。</p>
+<h2>当前结论</h2>
+<p><strong>优先恢复七海的严格检查。</strong> 工作区仍限定七海最多 1 条生产 Mixin，七海新提交声明了 4 条。针对现有清单和 4 个注入类运行仓库检查器，得到 1 项数量超限和 3 项跨仓注入违规。当前组合不宜直接作为发布候选。不要通过提高预算、关闭检查或直接删除玩法来消除报错。</p>
+<p>本次已完成源码核对、局部检查复现、实施设计和配套工具自测。下列五步均待开发。未改动远端代码、未打包游戏 JAR、未进行 19 仓联编或实机验收。</p>
+<h2>实施顺序</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>批次</th>
+<th>改动目标</th>
+<th>交付判据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01　恢复构建</td>
+<td>固定输入，迁移七海的身份锁与档案过滤，解除奶酪对牛仔完整包的编译依赖</td>
+<td>七海严格检查通过，原玩法保留，奶酪可脱离牛仔构建</td>
+</tr>
+<tr class="even">
+<td>02　统一状态</td>
+<td>统一对局标识，按来源管理修饰符和死亡限制</td>
+<td>跨局回调失效，清除一个来源不误删另一个</td>
+</tr>
+<tr class="odd">
+<td>03　职业试点</td>
+<td>用 Bing 验证 v2 状态与技能注册，给新职业保留最小样例</td>
+<td>两个技能行为一致，换角和重连无残留</td>
+</tr>
+<tr class="even">
+<td>04　分开业务</td>
+<td>平衡规则、Lottery 接口、牛仔与 NPC 分别提交</td>
+<td>掉枪只执行一次，重试不重复发奖，旧配置可用</td>
+</tr>
+<tr class="odd">
+<td>05　固定发布</td>
+<td>审计所有包的引用，锁定构建与部署组合，演练回退</td>
+<td>19 仓可追溯，双预设与多人验证有记录，能恢复旧组合</td>
+</tr>
+</tbody>
+</table></div>
+<h2>如何使用</h2>
+<p>解压后打开 START.html 即可离线阅读。页面收录分步方案和按任务关联的用例。修改进度请使用 CSV 原表，离线页只展示发包时的内容。</p>
+<ol type="1">
+<li>团队评审先看 <a href="#changes">修改日志</a> 和 <a href="reference/Appletrain-mod-dependencies.png">现状依赖图</a>。完整路径和具体提交见 <a href="#files">源码索引</a>。</li>
+<li>开发按 <a href="#plan">分批实施单</a> 的任务编号逐项提交。每项可以拆成多个仓库 PR。先修改上游兼容接口，再切换下游，最后清理旧入口。</li>
+<li>将 <a href="TASKS.csv">任务表</a> 和 <a href="TESTS.csv">验收表</a> 导入协作工具，按编号关联。负责人是建议岗位，人员、PR、测试证据由实际参与者填写。两个 CSV 均为 UTF-8 BOM。</li>
+<li>发布负责人按 <a href="#checks">验证与回退</a> 保存产物记录。包内脚本可生成本地快照并比较差异。每批完成后再更新正式日志。</li>
+</ol>
+<p>原评审与图放在 reference 目录供追溯。七海提交已更新，图中依赖边仍成立，当前 Mixin 数量及版本以本包的源码索引为准。原文的 217 条是旧版 12 仓统计，218 条是历史 19 仓验收记录，均不能作为当前全量值。</p>
+</section><section id="changes"><h2>计划修改日志</h2>
+<h2>Unreleased · 五批改造计划</h2>
+<p><strong>状态：待实施。</strong> 日期为方案整理日期。以下条目描述准备交付的修改，验收后按批次移入实际发布版本。工作区原有 Phase 0–3 继续沿用，下列编号独立计数。</p>
+<p>本轮拟保留 19 个模组的安装方式，先修复七海更新引入的跨仓注入问题，再让奶酪能够独立于牛仔编译。后续统一职业效果的来源与对局标识，避免换角、复活或重连时误删状态。用萃香验证新职业开发方式，将处决者平衡规则移交原版覆盖包，分开 NPC 管理和资产操作。每次发布都记录完整代码版本与成品校验值，使客户端和服务端可以成套恢复。</p>
+<h3>01　构建兼容性与可选联动</h3>
+<ul>
+<li><strong>01A · 构建</strong>　为工作区建立基准记录，区分可读源码、实际构建结果和线上部署包。保存各仓完整提交号、模组版本及 JAR 摘要，标记缺失仓和本地改动。</li>
+<li><strong>01B · 修复</strong>　将七海「最后的希望」的存活换角限制接入公开校验入口。覆盖原生换角与 Core 的分配、转换、移除。保留同身份处理和受信管理操作，避免拒绝换角后仍清空物品或结算。</li>
+<li><strong>01C · 修复</strong>　将未完成职业的介绍页过滤迁移到当前角色档案目录，玩家与管理员分别遵循现有功能开关。移除三处旧跨仓注入，保留训练假人存档适配。</li>
+<li><strong>01D · 兼容</strong>　肥宅通过已注册的修饰符 ID 获取巨化。牛仔未安装时保留职业其他功能，停止无效重试。锻炼完成只释放职业附加的巨化。取消完整牛仔包前置编译依赖，保留可选联动测试。</li>
+</ul>
+<h3>02　对局与状态归属</h3>
+<ul>
+<li><strong>02A · 新增</strong>　向角色包开放只读局次查询。将换角、重连和延迟任务绑定到所属对局及本次角色分配，旧回调不得写入下一局。</li>
+<li><strong>02B · 修复</strong>　为巨化等修饰符记录独立来源。允许先职业后外部、先外部后职业两种顺序。只在最后一个来源释放时移除效果。</li>
+<li><strong>02C · 兼容</strong>　区分色欲遮蔽、上游惩罚与其他限制。管理员对本次死亡的豁免跨重连保留，真实复活后重新计算，保留休息区与掉线纠偏。</li>
+</ul>
+<h3>03　角色扩展开发</h3>
+<ul>
+<li><strong>03A · 重构</strong>　将萃香形态、击杀计数与命中记录收敛到玩家状态，统一处理换角、局末与异常退出。保留体型、属性和冷却的显式恢复。</li>
+<li><strong>03B · 开发接口</strong>　验证 v2 角色与技能的统一提交，防止重复注册。新增普通职业编译样例，保留复杂职业的原生适配路径，记录仍需要的原生类型。</li>
+</ul>
+<h3>04　平衡、资产与 NPC</h3>
+<ul>
+<li><strong>04A · 玩法</strong>　生产预设交由原版覆盖包判定处决者是否掉枪，SRE 负责最终执行。保持经典预设与损坏枪械的原行为。</li>
+<li><strong>04B · 资产</strong>　拆分邮件、库存查询和额度扣减接口。Lottery 保持最终写入权，发信重试继续使用原业务键，防止重复到账。</li>
+<li><strong>04C · 结构</strong>　在牛仔仓内分离职业、NPC、管理请求和外部通信。保留一个发行包，兼容原网络包、配置及存档。</li>
+</ul>
+<h3>05　构建审计与正式发布</h3>
+<ul>
+<li><strong>05A · 检查</strong>　扩展编译审计至工作区内容包，记录原生接口变化与消费者，区分构建前置、运行必需、可选联动和预设必需。</li>
+<li><strong>05B · 发布</strong>　按锁定的完整提交和依赖生成候选，核对双端清单及 SHA-256，验证两套预设与多人连续对局，演练整组回退。过渡接口在观察期后单独处理。</li>
+</ul>
+<h2>正式记录填写模板</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>记录内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>发布版本、日期、批次与预设</td>
+<td>待填</td>
+</tr>
+<tr class="even">
+<td>合入的任务编号、跨仓 PR 与完整提交</td>
+<td>待填</td>
+</tr>
+<tr class="odd">
+<td>玩家可见变化、管理员操作与兼容限制</td>
+<td>待填</td>
+</tr>
+<tr class="even">
+<td>测试编号、结果、日志及跳过原因</td>
+<td>待填</td>
+</tr>
+<tr class="odd">
+<td>客户端、服务端清单及成品摘要位置</td>
+<td>待填</td>
+</tr>
+<tr class="even">
+<td>回退组合、演练结果与未关闭风险</td>
+<td>待填</td>
+</tr>
+<tr class="odd">
+<td>开发、复核、放行人</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="plan"><h2>实施与验收</h2><div class="jump"><a href="#t01A">01A</a><a href="#t01B">01B</a><a href="#t01C">01C</a><a href="#t01D">01D</a><a href="#t02A">02A</a><a href="#t02B">02B</a><a href="#t02C">02C</a><a href="#t03A">03A</a><a href="#t03B">03B</a><a href="#t04A">04A</a><a href="#t04B">04B</a><a href="#t04C">04C</a><a href="#t05A">05A</a><a href="#t05B">05B</a></div>
+<p>建议建立 14 个可独立追踪的任务。下文标出的新接口名是设计建议，已有入口与文件路径见源码索引。每个任务先写能表明原行为的测试，再改代码。跨仓改动分别提 PR，互相标明依赖的提交与候选包。已发布坐标不覆盖，跨仓版本以实际发布号为准。</p>
+<h2>第一步　把工作区恢复到可验证状态</h2>
+<h3 id="t01A">01A　固定基线并复现检查</h3>
+<ul>
+<li>在完整团队工作区保存工作区仓及各子仓提交、脏工作树、构建依赖与当前成品摘要。参考 RELEASE.md 的快照命令。单独保存线上真实配置与旧包，不能用开发机 dist 代替。</li>
+<li>对比七海旧提交 a069f6aa4c 与此次 050390c8f1，两者清单版本仍为 2.3。先对新提交跑七海严格检查，再跑完整编译隔离。当前已复现的四条输出见 evidence/qihai-strict.txt。完整源码可能出现其他问题。</li>
+<li>在候选分支记录基准。若当前主线必须立即发布，优先使用已联测通过的一整套旧包。不可仅凭旧提交号认定可回退。</li>
+</ul>
+<details><summary>01A　验收用例 × 2　·　P0</summary><p>牵头建议　发布维护者<br>前置任务　无</p><p><b>T01　基准盘点 / 静态</b><br>记录工作区、子仓、共享包及 dist 的版本，比较两次快照<br>预期　改动、缺仓、同版本异包能被区分；不能凭此放行</p><p><b>T02　七海问题复现 / 静态</b><br>对 050390c8f1 运行七海严格检查，登记现有错误<br>预期　至少识别 4 大于 1 及三个跨仓目标，修复后转看 01C</p></details><h3 id="t01B">01B　把七海身份锁接到真正的换角入口</h3>
+<p><strong>顺序为 SRE、Core、七海。</strong> 新检查只判断是否允许本次操作，不负责清物品、发事件、改角色或扣款。</p>
+<ol type="1">
+<li>在 SRE 公开契约中补充可取消的换角前置检查。输入至少有服务端玩家、原角色、拟变更角色、操作类型与原因。移除身份时允许新角色为空。无监听器默认沿用原行为，拒绝结果不允许被后续监听器改写。</li>
+<li>让 RoleUtils.changeRole 的最终重载和 Core RoleChangeServiceImpl 的 assign、transform、remove 在首次写状态前走同一判断。调用链嵌套时只对同一操作判定一次。拒绝时 Core 返回可定位的 SAFETY_CHECK 失败，原生入口提前结束，物品、技能、余额、战绩和回放均不发生成功变更。</li>
+<li>七海在初始化时注册 LastHopeRoleChangeGuard 的适配器。存活且目标为其他职业或移除身份时拦截，目标仍为本人职业时沿用原规则。保留经过权限校验的 runAllowed 及 finally 清理，异常后立刻恢复保护。不要把开局确认专用的 RoleAssignmentProtectionApi 当作整局锁。</li>
+<li>两条路径都有测试后，在同一七海提交中移除 LastHopeRoleChangeApiLockMixin、LastHopeRoleChangeLockMixin 及其 JSON 条目。下游只编译公开接口。保留观战锁、救赎、商店退款等独立功能。</li>
+</ol>
+<details><summary>01B　验收用例 × 4　·　P0</summary><p>牵头建议　玩法与框架维护者<br>前置任务　01A</p><p><b>T03　存活身份保护 / 服务端</b><br>最后的希望存活，分别调用原生 changeRole 及 API assign、transform、remove<br>预期　异身份与移除被阻止，无清包、扣款或成功事件</p><p><b>T04　正常操作 / 服务端</b><br>同职业写入、死亡后按正常规则换角、普通职业换角<br>预期　身份锁不额外拒绝合法路径</p><p><b>T05　管理豁免 / 服务端</b><br>有权管理员执行换角，再让授权回调抛异常并尝试普通换角<br>预期　仅授权范围放行，异常后保护恢复，无权限者无法使用</p><p><b>T06　救赎与观战 / 多人</b><br>两名玩家触发救赎并结束，核对锁视角、外观、商店退款<br>预期　原观战语义保留，退出后相机恢复，符合退款条件时只退款一次</p></details><h3 id="t01C">01C　迁移角色档案过滤</h3>
+<ul>
+<li>SRE 的 RoleIntroScreenRegistry 说明旧 RoleIntroduceScreen 已移除。Core 当前通过 AppleRoleArchiveScreen 和 RoleArchiveCatalog 构建目录。先检查可见性筛选的实际数据流，必要时为玩家目录增加只读过滤入口。无需向下游公开可变列表。</li>
+<li>使用 QihaiFeatureFlags 的玩家和管理员两套判定分别处理 goc_agent、eleven_merchant。检查首页、搜索、类别计数、置顶、直接打开和刷新。管理员权限变更后重新筛选。保留真实角色注册与合法管理能力。</li>
+<li>同步移除 HideUnfinishedRolesIntroMixin 类与 JSON 项，保留 PlayerListTrainingDummyMixin。重跑七海严格检查，目标为 1/1、零违规。若还有其他违规，记录并处理，不提高预算。</li>
+<li><strong>回退</strong>　01B 与 01C 需要同时验收。若换角、救赎或界面回归，停止发布这组 SRE、Core、七海候选，恢复已验证的完整组合。</li>
+</ul>
+<details><summary>01C　验收用例 × 3　·　P0</summary><p>牵头建议　客户端维护者<br>前置任务　01A，联测依赖 01B</p><p><b>T07　档案筛选 / 客户端</b><br>普通玩家搜索和直达 goc_agent 与 eleven_merchant，切换分类、刷新<br>预期　未开放职业按玩家规则隐藏，无计数或置顶泄漏</p><p><b>T08　管理员与实验开关 / 客户端</b><br>对照 QihaiFeatureFlags 分别开启和关闭实验配置，重新进入管理页<br>预期　管理员和普通玩家各自符合对应规则</p><p><b>T09　七海检查 / 构建</b><br>严格检查、编译隔离、专服和客户端加载，并保存训练假人<br>预期　声明为 1 且通过，假人不写入真实玩家存档</p></details><h3 id="t01D">01D　取消奶酪对牛仔完整包的编译依赖</h3>
+<ol type="1">
+<li>在注册完成后调用 HMLModifiers.getModifier，查询 western_cowboy:gigantism。只由牛仔自身执行 CowboyModifiers.register。区分未安装、尚未注册、原已存在、本次新增四种结果。未安装立即关闭该联动，尚未注册只在注册完成时复核。</li>
+<li>修改 CowboyGigantismCompat 和 OtakuRole。锻炼达标或换角时只撤销本次确实新增的效果。已有巨化且绑定后又有新来源的复杂叠加放到 02B 验证，未完成该项前不要宣称所有叠加已修复。</li>
+<li>保留翻滚物理逐 Tick 更新。将巨化的存在性检查和补偿逻辑与翻滚分开，失去职业时清理锁定物品和速度状态。核对 OtakuSkillServer 的异常与非当前职业分支。</li>
+<li>搜索测试、脚本及工作流中的 com.cowboymod、western_cowboy 和 Maven 坐标。删除不再使用的完整包依赖、专用仓库配置及版本变量，再更新工作区 depends_on。保留 Fabric suggests 和有无牛仔的组合验证。只改这条边时清单构建关系从 38 条变为 37 条。</li>
+<li><strong>回退</strong>　先恢复工作区前置关系与可用构件，再退奶酪实现。若多个来源的语义还没确认，在测试环境保留两种玩法对照。</li>
+</ol>
+<details><summary>01D　验收用例 × 3　·　P0</summary><p>牵头建议　奶酪维护者<br>前置任务　01A</p><p><b>T10　无牛仔 / 构建</b><br>不向奶酪提供牛仔构件，构建后只装必需依赖进服<br>预期　能编译和启动，任务、翻滚可用，不持续重试绑定</p><p><b>T11　有牛仔 / 服务端</b><br>玩家已有随机巨化，转为肥宅后锻炼达标<br>预期　保留原有巨化，不重复注册</p><p><b>T12　职业单独授予 / 服务端</b><br>仅职业授予，完成锻炼后再换角，重复清理<br>预期　巨化释放一次，物品与滚动状态恢复</p></details><h2>第二步　让延迟任务和效果知道自己属于谁</h2>
+<h3 id="t02A">02A　从单局控制器派生只读身份</h3>
+<ul>
+<li>复用 SingleMatchGate.Snapshot 的 serverId、roundId、dimension，在 MatchStateApi 增加只读查询。大厅返回空，投票、加载、战斗与结算共享同一个局次，阶段另查。RoleSnapshotId 仍用于职业配置版本。</li>
+<li>首批仅把 HabiRoundSession 的重连 UUID、EntityRoundScope 的实体令牌与新局次关联。双读对照并记录差异，暂时保留旧序列化。异步完成后回到服务器线程，重新获取玩家并核对局次、允许阶段及角色分配序号。A 换成 B 再换回 A 也必须拒绝旧回调。</li>
+<li>先在一个延迟换角或效果释放路径试用，再推广。持久邮件和跨局资产按业务键继续处理。异常时回退读取路径，保留原重连数据。</li>
+</ul>
+<details><summary>02A　验收用例 × 3　·　P0</summary><p>牵头建议　框架维护者<br>前置任务　01B、01C</p><p><b>T13　投票到结算 / 服务端</b><br>记录从投票至结算的局次与阶段，回大厅再开同地图<br>预期　同局不变，大厅为空，新局键不同</p><p><b>T14　延迟回调 / 服务端</b><br>第一局预留回调，第二局同人同地图触发；同局 A 换 B 再换 A 重放<br>预期　旧局和旧角色分配的回调均不写入</p><p><b>T15　开局取消 / 服务端</b><br>投票中止后立刻开新局，触发旧局取消回调，再重启服务<br>预期　新局不被旧回调释放，重启后旧身份无效</p></details><h3 id="t02B">02B　按来源释放修饰符</h3>
+<ul>
+<li>在 WorldModifierComponent 旁集中管理来源。键包含局次、玩家 UUID、修饰符 ID，值为来源集合。来源至少含提供者 ID 和本次授予标识。第一次认领才实际添加，重复认领幂等，最后一次释放才移除。先检查 setModifiers、addModifier、removeModifier 和直接修改可变集合的调用方。</li>
+<li>迁移旧调用时，先把原有生效状态登记为兼容来源。已有职业来源后追加的管理员或随机授予也必须被记录。区分普通释放与明确授权的全量清除。同步客户端最终生效状态，避免重复发包。</li>
+<li>首批只改巨化，按来源的认领和释放均在服务端线程运行。回退前结束当前对局，避免旧实现误读新来源表。默认采用“锻炼只消除肥宅附加效果”的玩法假设。</li>
+</ul>
+<details><summary>02B　验收用例 × 2　·　P0</summary><p>牵头建议　战斗维护者<br>前置任务　01D、02A</p><p><b>T16　职业先授予 / 服务端</b><br>肥宅获得巨化，管理员再授予，先释放职业后释放管理员<br>预期　释放第一项仍有效，最后一项释放才移除</p><p><b>T17　外部先授予 / 服务端</b><br>外部先赋予，同一职业重复认领，先释放外部再重复释放职业<br>预期　中途仍有效，最终无残留，无重复发包</p></details><h3 id="t02C">02C　验证身份遮蔽与复活</h3>
+<ul>
+<li>复用 IdentityRestrictions 和 LustRestrictionService。记录每次遮蔽的来源及对应死亡次数。豁免只影响目标来源和本次死亡，断线、转休息区、换镜头不算复活。死亡后重新判罚不得覆盖已有豁免。</li>
+<li>对照事件结果与现有 reconcile 扫描，统计不一致情况。确认复活、重连和最后一个有效色欲离场都能触发正确同步后，才考虑减少扫描。发现漏清立即恢复原有检查频率。回退时保留同步字段及旧 NBT 读取。</li>
+</ul>
+<details><summary>02C　验收用例 × 3　·　P0</summary><p>牵头建议　职业维护者<br>前置任务　02A</p><p><b>T18　叠加限制 / 多人</b><br>同时有色欲遮蔽和上游惩罚，分别解除，交换顺序再试<br>预期　单独解除不覆盖另一项，全部解除后正确可见</p><p><b>T19　豁免重连 / 多人</b><br>豁免本次死亡，转休息区、重连、重复判罚，再真实复活并死亡<br>预期　同一次死亡保留豁免，新一次重新判断</p><p><b>T20　最后一位来源离场 / 多人</b><br>有效色欲从两名变为一名再归零，复核死亡者界面<br>预期　有来源时保持，归零后清除对应标记，其他限制保留</p></details><h2>第三步　把萃香做成可复制的职业样例</h2>
+<h3 id="t03A">03A　统一状态退出</h3>
+<ul>
+<li>先将 BingSuikaRole 的四份集合收敛到一个清理函数。记录形态、击杀计数、已命中玩家与恢复标记。将短时数据迁到 RoleStateSpec 的 PLAYER 槽位，按角色丢失与局末重置。重连恢复策略以原有行为测试为准。</li>
+<li>明确先恢复实体属性、再释放职业状态。覆盖使用还原物品、换角、玩家重置、局末、断线和服务器关闭。只移除当前职业拥有的属性与冷却，重复触发无副作用。回退时同一局只启用一种写入方式。</li>
+</ul>
+<details><summary>03A　验收用例 × 2　·　P1</summary><p>牵头建议　职业维护者<br>前置任务　02A、02B、02C</p><p><b>T21　形态退出 / 客户端</b><br>变大或变小后分别使用还原物品、换角、重置、结算<br>预期　体型和属性恢复，命中集合、计数按设计重置</p><p><b>T22　重连与跨局 / 多人</b><br>同一玩家中途重连，连续两局重复角色，观察其他玩家<br>预期　重连按已确认策略处理，不带入旧伤害或冷却，不影响旁人</p></details><h3 id="t03B">03B　减少原生接口引用</h3>
+<ul>
+<li>SuikaRoleProvider 现用 fromRole 和 onCommitted。先测试自定义工厂是否会装配 RoleSkillSpec。若不支持，维持旧注册直到装配路径补齐。切换时确保变大、变小的 ID、快捷键、HUD、独立冷却与目标校验一致。注入一个失败的注册事务，确保无残留。</li>
+<li>建立仅有一个技能、一个状态和一个生命周期钩子的测试职业，用 RoleDefinition.builder、RoleHooks、RoleStateSpec 完成。将它放入测试源码或单独验证工程，不进入生产角色池。记录实际需要的 :role-api 类型。仅当样例无需原生类型即可独立编译时，才削减依赖。</li>
+<li>Core 暂时保留 SRE :dev，新增原生实现引用集中在适配代码。若新注册路径不稳定，恢复原注册入口并确认没有第二份监听器。</li>
+</ul>
+<details><summary>03B　验收用例 × 2　·　P1</summary><p>牵头建议　接口维护者<br>前置任务　03A</p><p><b>T23　技能成功与拒绝 / 客户端</b><br>正常和组合键各施放一次，再于冷却期和禁用时重试<br>预期　两个技能各注册一次，HUD 与冷却正确，失败不扣款</p><p><b>T24　注册回滚 / 构建</b><br>最小职业独立编译，模拟注册抛错，检查角色与技能目录<br>预期　失败无半注册，样例不进入发行 JAR</p></details><h2>第四步　拆分可独立维护的业务</h2>
+<h3 id="t04A">04A　处决者掉枪判定</h3>
+<ul>
+<li>给 SRE 增加仅返回决策的入口，传入命中、目标、狂暴及原版结果。VanillaBalance 实现生产规则。经典预设沿用旧逻辑，生产预设缺少对应提供者时在开局前给出明确诊断。</li>
+<li>先在 ProductionBalance.gunDrop 同一输入下比对新旧决定。旧逻辑负责执行，新逻辑只记录差异，禁止双重发放。单独验证 BrokenGunDropUtils。新旧决定一致后再切换唯一执行路径，保留旧判定用于短期回退。</li>
+</ul>
+<details><summary>04A　验收用例 × 2　·　P1</summary><p>牵头建议　平衡维护者<br>前置任务　03B</p><p><b>T25　双预设掉枪 / 服务端</b><br>重启切换两档预设，组合目标与非目标、狂暴与常态，对照旧结果<br>预期　至少八组判定一致，每次最多执行一次应有掉落</p><p><b>T26　损坏枪与缺包 / 服务端</b><br>验证损坏枪路径，再测试缺少原版覆盖包的生产与经典配置<br>预期　损坏枪无重复；生产明确报缺包，经典不新增强依赖</p></details><h3 id="t04B">04B　资产写入保持单点</h3>
+<ul>
+<li>在 LotteryOperations.Service 旁增加邮件、库存只读、额度命令三个小接口，保留旧入口转发。Lottery 统一持久化，牛仔只发送意图。保持 sendOnce 键、回执及失败重试语义。</li>
+<li>区分读取失败和库存为零。扣减失败不发货，写入成功但回执丢失时按原键核对，禁止更换键重发。回退时先暂停消费，核对已入账记录与待发队列，保留新产生的真实交易。</li>
+</ul>
+<details><summary>04B　验收用例 × 2　·　P1</summary><p>牵头建议　资产维护者<br>前置任务　03B</p><p><b>T27　邮件重试 / 故障注入</b><br>测试存档模拟已发送但响应丢失，以同一业务键重试再领取<br>预期　收件记录和到账各一次，未丢失奖励</p><p><b>T28　库存失败 / 故障注入</b><br>在测试替身中模拟库存读失败、空库存、扣减失败与旧接口调用<br>预期　失败与零值不同，未扣减不发货，旧调用保持兼容</p></details><h3 id="t04C">04C　牛仔仓内分包</h3>
+<ul>
+<li>从 NpcAiMod 先移出提醒和管理请求，再分出 NPC 服务、外部通信与邮件适配。CowboyMod 保留职业注册。入口只装配依赖，每个监听器和网络包仅注册一次。</li>
+<li>保持原 mod ID、网络标识符、权限判断、配置与存档路径，继续打一个 JAR。外部服务离线时保留游戏内基础操作。回退按子功能逐个撤回，恢复原装配，严禁同时挂载两套处理器。</li>
+</ul>
+<details><summary>04C　验收用例 × 1　·　P2</summary><p>牵头建议　NPC 维护者<br>前置任务　04B</p><p><b>T29　管理与离线 / 多人</b><br>旧配置启动，管理员、普通玩家分别请求面板，外部服务断开再恢复<br>预期　权限一致，消息一次，离线时基础玩法可用，重连不重复发奖</p></details><h2>第五步　让发布可核对、可回退</h2>
+<h3 id="t05A">05A　扩展接口审计</h3>
+<ul>
+<li>拓扑排序仍由 workspace.manifest.json 的 depends_on 驱动。新增依赖分类时保持旧脚本兼容。运行要求来自构建后 Fabric 元数据，预设要求另建清单，运行可选关系单独进入联动测试。</li>
+<li>扩展 compile-isolation.init.gradle 与 audit_api_consumers.py。扫描所有内容包的成品类归属，覆盖源集编译输入及发布字节码，排除合法共享接口。多包声明同名类先报告冲突。先记录现有引用，再阻止未经声明的新实现引用。</li>
+<li>加正反测试。奶酪按 ID 查询应通过，临时测试样例直接引用 CowboyModifiers 应被拒绝。输出接口变更、受影响模块及需要重测的组合。回退增强项时保留现有严格检查。</li>
+</ul>
+<details><summary>05A　验收用例 × 2　·　P1</summary><p>牵头建议　构建维护者<br>前置任务　01D、03B，最终核对 04A–04C</p><p><b>T30　反例与正例 / 构建</b><br>测试样例分别使用 CowboyModifiers 实现引用和合法 ID 查询<br>预期　前者报出来源、消费仓和类名，后者通过</p><p><b>T31　消费者定位 / 构建</b><br>在测试副本修改角色接口签名，检查报告与下游编译列表<br>预期　列出受影响消费者，未检查仓显示未知</p></details><h3 id="t05B">05B　固定发布组合</h3>
+<ul>
+<li>开发同步可跟随分支。正式候选先固定完整提交、共享依赖哈希和工具链，再按锁定输入检出。构建后记录 API、发行产物、客户端与服务端清单、预设及验证结果。完整记录保存在受控环境。</li>
+<li>Bash、PowerShell 与 Actions 读取相同计划。公开子集只能标记子集通过。使用本包 RELEASE.md 的检查顺序，区分无图形、双客户端和真实多人结果。</li>
+<li>局末先切预生产，再做正式切换。稳定观察建议覆盖 1–2 天和实际高峰，未覆盖高峰时延长。通过后另开清理任务，逐项证明旧入口没有消费者。出现差异按发布手册恢复旧组合。</li>
+</ul>
+<details><summary>05B　验收用例 × 3　·　P0</summary><p>牵头建议　发布维护者<br>前置任务　04A、04B、04C、05A</p><p><b>T32　完整性 / 构建</b><br>从固定提交重建，删去测试清单的一仓或替换同名测试 JAR<br>预期　缺仓或哈希不符禁止正式放行，子集报告明确标记</p><p><b>T33　预生产连续两局 / 多人</b><br>真实专服与至少两名客户端在每个预设各连玩两局，覆盖投票、任务、结算、回放及语音<br>预期　每局一次结算，账本一致，回放可打开，跨局无残留，语音单独记录</p><p><b>T34　整组回退 / 演练</b><br>预生产切回旧双端清单，再检查配置、邮件、资产和下一局<br>预期　旧包校验一致，演练期间交易可对账，无补发或回档损失</p></details></section><section id="checks"><h2>验证、发布与回退</h2>
+<h2>1　先保留原始记录</h2>
+<p>将方案包解压到 appletrain-workspace 的同级目录，两个文件夹分别命名 Appletrain-Plan 和 appletrain-workspace。以下命令在工作区根目录执行。工作区使用纯英文无空格路径，准备 Java 21、Python 3.10+、Git、共享依赖和完整模块，pifu 的相关校验还需 PowerShell 7。优先在独立测试工作区执行，完整构建会写本地 Maven、dist 和构建缓存。</p>
+<p><strong>快照辅助工具。</strong> 它只读取受信任的本地工作区，将结果打印为 JSON。把结果存到工作区外，避免记录文件本身污染 Git 状态。下列文件名仅为示例，每次候选使用独立文件名，避免覆盖历史证据。</p>
+<p>Linux / macOS</p>
+<pre class="bash"><code>python3 -B ../Appletrain-Plan/tools/snapshot.py . &gt; ../before.json
+python3 -B scripts/check_mixin_ratchet.py --workspace . --strict --mod qihai</code></pre>
+<p>Windows PowerShell 7</p>
+<pre class="powershell"><code>python -B ../Appletrain-Plan/tools/snapshot.py . &gt; ../before.json
+python -B scripts/check_mixin_ratchet.py --workspace . --strict --mod qihai</code></pre>
+<p>每条命令分别核对退出码。快照返回 0 表示未发现工具覆盖范围内的异常，1 表示比较时发现差异，2 表示快照有待核问题，3 表示输入错误。七海的初始检查预计失败，完成 01B 与 01C 后应恢复通过。</p>
+<p>快照记录各 Git 仓完整 HEAD 与是否有改动、工作区清单摘要、共享及 dist 目录顶层 JAR 和模块 build/libs 下现有的 *-api.jar 摘要。通过内置 fabric.mod.json 对账成品，识别缺失、重复和版本不符。它不保存未提交补丁，不校验远端来源，不判断所有 API 包是否齐备，也不会核查线上实际安装目录。evidence/baseline.json 是远程源码复核资料，格式与本地快照不同。</p>
+<h2>2　逐仓构建，再执行组合检查</h2>
+<p>开发时使用仓库自带 wrapper，在受影响模块目录执行下列命令。依赖顺序按清单排列，发布了上游接口后应重新构建消费者，注意原坐标下的旧 Loom 映射缓存。</p>
+<pre class="bash"><code># 需要向本地 Maven 提供构件的上游
+./gradlew build publishToMavenLocal --no-daemon
+# 叶子模块
+./gradlew build --no-daemon</code></pre>
+<p>Windows 将 ./gradlew 换成 .\gradlew.bat。以下回到工作区根目录。正常完整构建已经调用 verify_workspace.py。单独复查旧产物前，先确认它们确实来自当前源码。</p>
+<pre class="bash"><code>./build-all.sh
+python3 -B scripts/verify_workspace.py
+python3 -B scripts/audit_api_consumers.py --require-isolation
+python3 -B -m unittest discover -s scripts -p &#39;test_*.py&#39;
+python3 -B verification/closeout/run.py --headless</code></pre>
+<p>Windows 使用 .\build-all.ps1 和 python。任意必测命令失败都要先记录原因。无图形结果 headless-only 不能替代带客户端的 local-pass。重新执行前归档已有 build/closeout 记录，脚本会刷新测试目录。</p>
+<pre class="bash"><code>python3 -B verification/closeout/run.py
+python3 -B ../Appletrain-Plan/tools/snapshot.py . &gt; ../candidate.json
+python3 -B ../Appletrain-Plan/tools/snapshot.py . --compare ../before.json</code></pre>
+<p>比较列出变更字段路径。预期改动逐条关联 PR，非预期漂移先排查。源代码提交相同但成品摘要不同，需检查依赖、工具链和归档时间等，不能仅凭差异认定玩法改变。发布前再和 candidate.json 比较，确认候选未被其他构建覆盖。</p>
+<h2>3　完整候选需要哪些证据</h2>
+<ul>
+<li>工作区与 19 仓完整提交、共享包和接口包摘要、Java 与 Gradle 版本、两套预设、构建日志和实际成品摘要。分开记录服务端和客户端目录，勿把 :api、:role-api、:dev 包装入运行目录。</li>
+<li>build/verification 下的接口消费者、Mixin 清单与校验值，build/closeout/acceptance.json 及日志，另附 34 项验收表。已有自动化不能自动覆盖所有新增场景。</li>
+<li>预生产用独立测试存档。PRODUCTION_V5 和 CLASSIC 分别重启切换，每档至少两名真实客户端连续两局。记录地图轮换、语音、掉线重连、角色成功施放、奖励到账和回放。若要承诺 40 人容量，另做高峰技能负载试验。</li>
+<li>归档完整旧双端包、实际配置和必要存档备份。快照不含这些文件。确定待发奖励、邮件队列与账本检查点，禁止将令牌或玩家隐私数据放入公开附件。</li>
+</ul>
+<h2>4　何时停止与如何恢复</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>触发情况</th>
+<th>即时动作</th>
+<th>复验</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>缺仓、编译失败、严格检查失败或候选摘要异常</td>
+<td>停止晋级，保留失败日志与原部署</td>
+<td>修复后从固定输入重建受影响组合</td>
+</tr>
+<tr class="even">
+<td>身份被误改、角色信息泄漏、跨局残留、掉落异常</td>
+<td>暂停新对局，保留局号、玩家匿名标识和日志</td>
+<td>用原用例及反向顺序复测</td>
+</tr>
+<tr class="odd">
+<td>重复发奖、库存不一致、待发队列不明</td>
+<td>暂停相关消费与重试，保存交易检查点</td>
+<td>按原业务键对账，确认一次到账后再恢复</td>
+</tr>
+<tr class="even">
+<td>客户端与专服不匹配</td>
+<td>停止混用，恢复同一批次双端 JAR 与配置</td>
+<td>先核对哈希，再测试进服与完整结算</td>
+</tr>
+</tbody>
+</table></div>
+<p>回退建议先禁止新开局，结束或安全终止当前局，保留故障成品和最新交易记录。恢复前一批已验证的双端组合及适配配置，核对摘要和存档兼容。禁止直接用旧资产备份覆盖切换后的真实交易。验证登录、换角、任务、结算、邮件、回放和下一局，再恢复对外开放。</p>
+<h2>5　包内自测</h2>
+<p>在方案目录运行 <code>python3 -B tools/test_snapshot.py -v</code>。它仅在临时目录创建测试 Git 仓与模拟 JAR，检验稳定快照、摘要变化、缺仓、脏工作树、版本不符、重复与缺包。六个测试函数的结果保存在 evidence/tool-tests.txt。游戏与正式工作区的验证结果需另行填写。</p>
+</section><section id="map"><h2>现状依赖图</h2><a href="reference/Appletrain-mod-dependencies.png"><img src="reference/Appletrain-mod-dependencies.png" alt="哈比列车 19 模组依赖图"></a></section><section id="files"><h2>证据与源码索引</h2>
+<p>2026-12-18 · 工作区清单 19 个模组，38 条直接构建关系。工作区本身单独计。已读取的 12 个模组共 220 条生产 Mixin 声明。统计只对主资源 fabric.mod.json 引用的各 JSON 配置中 mixins、client、server 数组求和，不能代表每次实际加载量。</p>
+<h2>七海的新增阻塞</h2>
+<p><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/compare/a069f6aa4cd6d70041c4c0d7eea04c0d6114f40a...050390c8f151127f7e6f4dfd9b905789e1029b1e">提交对比</a> 显示七海在原评审后新增了三项跨仓注入。模组版本仍为 2.3。SRE 当前 RoleIntroScreenRegistry 写明旧介绍界面已移除。七海另引用 Core 实现类 RoleChangeServiceImpl，编译隔离也需核验，尚未实测编译结果。</p>
+<p>使用下列工作区提交的原始 check_mixin_ratchet.py、工作区清单、七海的 fabric.mod.json、qihai.mixins.json 与全部 4 个 Mixin 源文件，在临时目录运行严格检查，退出码为 1。没有纳入七海其他 Java 文件，也没有运行全量构建。详见 <a href="evidence/qihai-strict.txt">原始检查输出</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>模组</th>
+<th>清单版本</th>
+<th>复核提交</th>
+<th style="text-align: right;">Mixin</th>
+<th>工作区直接依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>star-rail-express</td>
+<td>5.1.0</td>
+<td><a href="https://github.com/Appletrain/star-rail-express/commit/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508">7245aa5bb4</a></td>
+<td style="text-align: right;">160</td>
+<td>无</td>
+</tr>
+<tr class="even">
+<td>habitrain-core</td>
+<td>2.2.0</td>
+<td><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/commit/1977d6b49969fd5fc34d4bf2f83074555b61275c">1977d6b499</a></td>
+<td style="text-align: right;">42</td>
+<td>star-rail-express</td>
+</tr>
+<tr class="odd">
+<td>habitrain-lottery</td>
+<td>1.3.0</td>
+<td><a href="https://github.com/Appletrain/More-miscellaneous-modifications-for-the-Train/commit/dcf604d23097a9414ee198e8cd2b100bb4566a76">dcf604d230</a></td>
+<td style="text-align: right;">4</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="even">
+<td>habi-role-port</td>
+<td>1.1.0</td>
+<td><a href="https://github.com/Appletrain/habi-role-port/commit/b7f67cf70f3e3c4f3459a810ff7d95c426aa670c">b7f67cf70f</a></td>
+<td style="text-align: right;">1</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="odd">
+<td>train-double-kghua</td>
+<td>3.5.2</td>
+<td><a href="https://github.com/Appletrain/Train-double-kghua/commit/7425cf1e8be031881f55a2af8e27bf4d3f397985">7425cf1e8b</a></td>
+<td style="text-align: right;">3</td>
+<td>star-rail-express, habitrain-core, habitrain-lottery</td>
+</tr>
+<tr class="even">
+<td>habitrain-skins</td>
+<td>1.1.0</td>
+<td><a href="https://github.com/Appletrain/habitrain-skins/commit/fa600244e4688b54db823e92e1856181b1d651a3">fa600244e4</a></td>
+<td style="text-align: right;">1</td>
+<td>star-rail-express, habitrain-lottery</td>
+</tr>
+<tr class="odd">
+<td>pifu-mod</td>
+<td>1.21.1-1.0.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>habitrain-lottery</td>
+</tr>
+<tr class="even">
+<td>vanilla-override</td>
+<td>1.1.0</td>
+<td><a href="https://github.com/Appletrain/vanilla-override/commit/3cf7ac717a915f3cb5d615d1981986467f0254a1">3cf7ac717a</a></td>
+<td style="text-align: right;">0</td>
+<td>star-rail-express, habitrain-core, habi-role-port</td>
+</tr>
+<tr class="odd">
+<td>cheese-role-pack</td>
+<td>1.1.0</td>
+<td><a href="https://github.com/Appletrain/CheeseRolePack/commit/0734f5db12b13420063ad3f4fc766cfaec16ee94">0734f5db12</a></td>
+<td style="text-align: right;">1</td>
+<td>star-rail-express, habitrain-core, train-double-kghua</td>
+</tr>
+<tr class="even">
+<td>paths-role</td>
+<td>1.1.0</td>
+<td><a href="https://github.com/Appletrain/Paths-Role-Addon/commit/a10b4a919ee3c8ef6700fbc6ddae0109cf7e9371">a10b4a919e</a></td>
+<td style="text-align: right;">0</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="odd">
+<td>qihai</td>
+<td>2.3</td>
+<td><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/commit/050390c8f151127f7e6f4dfd9b905789e1029b1e">050390c8f1</a></td>
+<td style="text-align: right;">4</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="even">
+<td>bing</td>
+<td>1.0.3</td>
+<td><a href="https://github.com/Appletrain/Bing/commit/225f43b079d864e0c0cbcf8373bd767ea18b66d0">225f43b079</a></td>
+<td style="text-align: right;">0</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="odd">
+<td>fengliang</td>
+<td>1.1.0</td>
+<td><a href="https://github.com/Appletrain/fengliang/commit/b27a4c6b1d454d74a70979162b7c21c1190bc1c4">b27a4c6b1d</a></td>
+<td style="text-align: right;">4</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="even">
+<td>xiaoyu</td>
+<td>1.1.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="odd">
+<td>tulpa-addon</td>
+<td>1.0.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="even">
+<td>wofen</td>
+<td>1.0.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>star-rail-express, habitrain-core, habitrain-lottery</td>
+</tr>
+<tr class="odd">
+<td>projektred</td>
+<td>1.0.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="even">
+<td>legion</td>
+<td>1.0.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+<tr class="odd">
+<td>morpheus</td>
+<td>1.0.0</td>
+<td>未直接读取</td>
+<td style="text-align: right;">未知</td>
+<td>star-rail-express, habitrain-core</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="evidence/baseline.json">复核快照</a> 的 null 表示未确认。internal_fabric 仅列内部模组相关的声明，不含第三方依赖。清单中的构建关系不等于运行必装关系。以下链接均固定到复核提交。</p>
+<h2>star-rail-express</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/main/java/org/agmas/noellesroles/utils/RoleUtils.java">src/main/java/org/agmas/noellesroles/utils/RoleUtils.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/main/java/org/agmas/noellesroles/client/screen/RoleIntroScreenRegistry.java">src/main/java/org/agmas/noellesroles/client/screen/RoleIntroScreenRegistry.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/api/java/io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi.java">src/api/java/io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/main/java/org/agmas/harpymodloader/component/WorldModifierComponent.java">src/main/java/org/agmas/harpymodloader/component/WorldModifierComponent.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/main/java/org/agmas/harpymodloader/modifiers/HMLModifiers.java">src/main/java/org/agmas/harpymodloader/modifiers/HMLModifiers.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/roleApi/gameplay.api">src/roleApi/gameplay.api</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/api/java/io/wifi/starrailexpress/contract/combat/IdentityRestrictions.java">src/api/java/io/wifi/starrailexpress/contract/combat/IdentityRestrictions.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/main/java/io/wifi/starrailexpress/game/ProductionBalance.java">src/main/java/io/wifi/starrailexpress/game/ProductionBalance.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/api/java/io/wifi/starrailexpress/contract/match/RoleBalancePreset.java">src/api/java/io/wifi/starrailexpress/contract/match/RoleBalancePreset.java</a></li>
+<li><a href="https://github.com/Appletrain/star-rail-express/blob/7245aa5bb40e2af880f1a9cec4b3ddc778ca0508/src/main/java/io/wifi/starrailexpress/util/BrokenGunDropUtils.java">src/main/java/io/wifi/starrailexpress/util/BrokenGunDropUtils.java</a></li>
+</ul>
+<h2>habitrain-core</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/api/java/com/habitrain/core/api/role/v2/RoleAssignmentProtectionApi.java">src/api/java/com/habitrain/core/api/role/v2/RoleAssignmentProtectionApi.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/role/change/RoleChangeServiceImpl.java">src/main/java/com/habitrain/core/role/change/RoleChangeServiceImpl.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/client/gui/RoleArchiveCatalog.java">src/main/java/com/habitrain/core/client/gui/RoleArchiveCatalog.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/client/gui/AppleRoleArchiveScreen.java">src/main/java/com/habitrain/core/client/gui/AppleRoleArchiveScreen.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/game/sre/match/SingleMatchGate.java">src/main/java/com/habitrain/core/game/sre/match/SingleMatchGate.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/api/java/com/habitrain/core/api/match/MatchStateApi.java">src/api/java/com/habitrain/core/api/match/MatchStateApi.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/game/sre/role/HabiRoundSession.java">src/main/java/com/habitrain/core/game/sre/role/HabiRoundSession.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/game/sre/match/MatchEventBridge.java">src/main/java/com/habitrain/core/game/sre/match/MatchEventBridge.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/api/java/com/habitrain/core/api/role/v2/state/RoleStateSpec.java">src/api/java/com/habitrain/core/api/role/v2/state/RoleStateSpec.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/api/java/com/habitrain/core/api/role/v2/skill/RoleSkillSpec.java">src/api/java/com/habitrain/core/api/role/v2/skill/RoleSkillSpec.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/api/java/com/habitrain/core/api/role/v2/definition/RoleDefinition.java">src/api/java/com/habitrain/core/api/role/v2/definition/RoleDefinition.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/api/java/com/habitrain/core/api/role/v2/behavior/RoleTickHooks.java">src/api/java/com/habitrain/core/api/role/v2/behavior/RoleTickHooks.java</a></li>
+<li><a href="https://github.com/Appletrain/StarRail-Express-Further-modifications/blob/1977d6b49969fd5fc34d4bf2f83074555b61275c/src/main/java/com/habitrain/core/game/sre/role/sins/component/LustRestrictionService.java">src/main/java/com/habitrain/core/game/sre/role/sins/component/LustRestrictionService.java</a></li>
+</ul>
+<h2>habitrain-lottery</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/More-miscellaneous-modifications-for-the-Train/blob/dcf604d23097a9414ee198e8cd2b100bb4566a76/src/api/java/com/habitrain/lottery/api/bridge/LotteryOperations.java">src/api/java/com/habitrain/lottery/api/bridge/LotteryOperations.java</a></li>
+<li><a href="https://github.com/Appletrain/More-miscellaneous-modifications-for-the-Train/blob/dcf604d23097a9414ee198e8cd2b100bb4566a76/src/main/java/com/habitrain/lottery/HabiLotteryMod.java">src/main/java/com/habitrain/lottery/HabiLotteryMod.java</a></li>
+</ul>
+<h2>train-double-kghua</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/Train-double-kghua/blob/7425cf1e8be031881f55a2af8e27bf4d3f397985/src/main/java/com/kghua/npcai/NpcAiMod.java">src/main/java/com/kghua/npcai/NpcAiMod.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-double-kghua/blob/7425cf1e8be031881f55a2af8e27bf4d3f397985/src/main/java/com/cowboymod/modifier/CowboyModifiers.java">src/main/java/com/cowboymod/modifier/CowboyModifiers.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-double-kghua/blob/7425cf1e8be031881f55a2af8e27bf4d3f397985/src/main/java/com/kghua/npcai/mailbridge/LotteryMailSender.java">src/main/java/com/kghua/npcai/mailbridge/LotteryMailSender.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-double-kghua/blob/7425cf1e8be031881f55a2af8e27bf4d3f397985/src/main/java/com/cowboymod/CowboyMod.java">src/main/java/com/cowboymod/CowboyMod.java</a></li>
+</ul>
+<h2>vanilla-override</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/vanilla-override/blob/3cf7ac717a915f3cb5d615d1981986467f0254a1/src/main/java/com/habitrain/vanillaoverride/event/VanillaBalance.java">src/main/java/com/habitrain/vanillaoverride/event/VanillaBalance.java</a></li>
+<li><a href="https://github.com/Appletrain/vanilla-override/blob/3cf7ac717a915f3cb5d615d1981986467f0254a1/src/main/java/com/habitrain/vanillaoverride/event/EntityRoundScope.java">src/main/java/com/habitrain/vanillaoverride/event/EntityRoundScope.java</a></li>
+</ul>
+<h2>cheese-role-pack</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/CheeseRolePack/blob/0734f5db12b13420063ad3f4fc766cfaec16ee94/src/main/java/com/cheese/rolepack/compat/CowboyGigantismCompat.java">src/main/java/com/cheese/rolepack/compat/CowboyGigantismCompat.java</a></li>
+<li><a href="https://github.com/Appletrain/CheeseRolePack/blob/0734f5db12b13420063ad3f4fc766cfaec16ee94/src/main/java/com/cheese/rolepack/role/OtakuRole.java">src/main/java/com/cheese/rolepack/role/OtakuRole.java</a></li>
+<li><a href="https://github.com/Appletrain/CheeseRolePack/blob/0734f5db12b13420063ad3f4fc766cfaec16ee94/src/main/java/com/cheese/rolepack/role/OtakuSkillServer.java">src/main/java/com/cheese/rolepack/role/OtakuSkillServer.java</a></li>
+<li><a href="https://github.com/Appletrain/CheeseRolePack/blob/0734f5db12b13420063ad3f4fc766cfaec16ee94/build.gradle">build.gradle</a></li>
+</ul>
+<h2>qihai</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/java/io/qihai/mixin/LastHopeRoleChangeApiLockMixin.java">src/main/java/io/qihai/mixin/LastHopeRoleChangeApiLockMixin.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/java/io/qihai/mixin/LastHopeRoleChangeLockMixin.java">src/main/java/io/qihai/mixin/LastHopeRoleChangeLockMixin.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/java/io/qihai/mixin/client/HideUnfinishedRolesIntroMixin.java">src/main/java/io/qihai/mixin/client/HideUnfinishedRolesIntroMixin.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/java/io/qihai/role/lasthope/LastHopeRoleChangeGuard.java">src/main/java/io/qihai/role/lasthope/LastHopeRoleChangeGuard.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/java/io/qihai/QihaiFeatureFlags.java">src/main/java/io/qihai/QihaiFeatureFlags.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/java/io/qihai/role/QihaiRoleExtensionProvider.java">src/main/java/io/qihai/role/QihaiRoleExtensionProvider.java</a></li>
+<li><a href="https://github.com/Appletrain/Train-Military-Technology-Invasion-DLC/blob/050390c8f151127f7e6f4dfd9b905789e1029b1e/src/main/resources/qihai.mixins.json">src/main/resources/qihai.mixins.json</a></li>
+</ul>
+<h2>bing</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/Bing/blob/225f43b079d864e0c0cbcf8373bd767ea18b66d0/src/main/java/com/bjs/rolepack/role/SuikaRoleProvider.java">src/main/java/com/bjs/rolepack/role/SuikaRoleProvider.java</a></li>
+<li><a href="https://github.com/Appletrain/Bing/blob/225f43b079d864e0c0cbcf8373bd767ea18b66d0/src/main/java/com/bjs/rolepack/role/BingSuikaRole.java">src/main/java/com/bjs/rolepack/role/BingSuikaRole.java</a></li>
+</ul>
+<h2>appletrain-workspace</h2>
+<ul>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/scripts/verify_workspace.py">scripts/verify_workspace.py</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/scripts/check_mixin_ratchet.py">scripts/check_mixin_ratchet.py</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/scripts/audit_api_consumers.py">scripts/audit_api_consumers.py</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/scripts/compile-isolation.init.gradle">scripts/compile-isolation.init.gradle</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/verification/closeout/run.py">verification/closeout/run.py</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/verification/closeout/server/java/WorkspaceGameTest.java">verification/closeout/server/java/WorkspaceGameTest.java</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/.github/workflows/build-all.yml">.github/workflows/build-all.yml</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/workspace.manifest.json">workspace.manifest.json</a></li>
+<li><a href="https://github.com/Appletrain/appletrain-workspace/blob/7c018c39d1998fb30b5d816f5a124112cd9def1d/docs/phase3/verification.md">docs/phase3/verification.md</a></li>
+</ul>
+</section></main></html>

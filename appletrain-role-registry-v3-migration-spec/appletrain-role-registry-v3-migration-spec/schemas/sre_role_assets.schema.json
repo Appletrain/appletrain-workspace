@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Appletrain/star-rail-express/schemas/sre_role_assets.schema.json",
+  "title": "Star Rail Express / HabiTrain Role Client Resource Definition (v3)",
+  "description": "Client-only visual, Nocturnal Sleeper UI theme, sound, and HUD binding placed at assets/<namespace>/sre_roles/<role_path>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "6-digit hex role badge & announcement accent color."
+        },
+        "ticket_stamp_angle_deg": {
+          "type": "number",
+          "default": -11.0,
+          "description": "Nocturnal Sleeper Express cotton-rag ticket stamp angle."
+        },
+        "brass_border_variant": {
+          "type": "string",
+          "enum": ["STANDARD_BRASS", "CRIMSON_KILLER", "VELVET_NEUTRAL", "VIGILANTE_GOLD"],
+          "default": "STANDARD_BRASS"
+        }
+      }
+    },
+    "textures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "badge_icon": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$"
+        },
+        "portrait": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$"
+        }
+      }
+    },
+    "sounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reveal_stinger": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" },
+        "skill_activate": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$" }
+      }
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name_key": { "type": "string" },
+        "intro_key": { "type": "string" },
+        "announcement_key": { "type": "string" }
+      }
+    },
+    "hud_widget": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_/.-]+$",
+      "description": "Optional client HUD renderer ID registered via sre:role_client_bootstrap."
+    }
+  }
+}

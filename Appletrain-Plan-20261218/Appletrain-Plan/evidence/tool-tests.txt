@@ -1,0 +1,11 @@
+test_dirty (__main__.SnapshotTest.test_dirty) ... ok
+test_duplicate (__main__.SnapshotTest.test_duplicate) ... ok
+test_missing_dist (__main__.SnapshotTest.test_missing_dist) ... ok
+test_missing_repo (__main__.SnapshotTest.test_missing_repo) ... ok
+test_repeat_and_change (__main__.SnapshotTest.test_repeat_and_change) ... ok
+test_wrong_version (__main__.SnapshotTest.test_wrong_version) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.561s
+
+OK
