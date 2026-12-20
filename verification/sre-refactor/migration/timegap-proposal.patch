@@ -1,0 +1,68 @@
+--- a/src/main/java/org/agmas/timegap/cca/TimeSlotComponent.java
++++ b/src/main/java/org/agmas/timegap/cca/TimeSlotComponent.java
+@@ -48,4 +48,5 @@
+     /** 读取 5 秒前的位置；历史不足 5 秒时回到最早记录 */
+     public Snapshot getSnapshot5s() {
++        if (!filled && head == 0) return null;
+         int idx = filled ? head : 0;
+         if (dims[idx] == null) return null;
+--- a/src/main/java/org/agmas/timegap/logic/TimeSlotAbilityHandler.java
++++ b/src/main/java/org/agmas/timegap/logic/TimeSlotAbilityHandler.java
+@@ -136,5 +136,5 @@
+     }
+
+-    /** 新一局开始：清空缓刑名单、重置倒走表限购标记 */
++    /** 新一局开始：清空缓刑名单、上一局的位置历史和倒走表限购标记 */
+     private static void onGameInitialized(ServerLevel level) {
+         PENDING.clear();
+@@ -142,5 +142,5 @@
+             TimeSlotComponent c = TimeGapComponents.getTimeSlot(p);
+             if (c != null) {
+-                c.setClockBought(false);
++                c.init();
+             }
+         }
+--- a/src/main/java/org/agmas/timegap/logic/VendelaProjectionHandler.java
++++ b/src/main/java/org/agmas/timegap/logic/VendelaProjectionHandler.java
+@@ -76,5 +76,5 @@
+     /** 生成投影并开启会话，返回生成的投影数 */
+     public static int start(ServerPlayer creator, List<VendelaRecordComponent.Snapshot> snapshots) {
+-        settle(creator.getUUID());
++        if (SESSIONS.containsKey(creator.getUUID())) return 0;
+
+         ServerLevel level = creator.serverLevel();
+@@ -93,8 +93,9 @@
+             proj.setOwner(target);
+             proj.setCreatorUuid(creator.getUUID());
+-            level.addFreshEntity(proj);
++            if (!level.addFreshEntity(proj)) continue;
+             s.projections.add(proj);
+             s.victims.put(target.getUUID(), Boolean.FALSE);
+         }
++        if (s.projections.isEmpty()) return 0;
+         SESSIONS.put(creator.getUUID(), s);
+         LOGGER.info("Projection session started: {} projections for {}", s.projections.size(), creator.getName().getString());
+--- a/src/main/java/org/agmas/timegap/shop/TimeGapShopHandler.java
++++ b/src/main/java/org/agmas/timegap/shop/TimeGapShopHandler.java
+@@ -151,5 +151,10 @@
+                     return false;
+                 }
+-                // 先回溯到自己的记录点，再生成投影
++                int count = VendelaProjectionHandler.start(sp, comp.getSnapshots());
++                if (count <= 0) {
++                    sp.displayClientMessage(Component.translatable("message.timegap.vendela.norecord"), true);
++                    return false;
++                }
++                // 至少创建一份投影后才回溯，拒单时位置保持不变
+                 for (VendelaRecordComponent.Snapshot snap : comp.getSnapshots()) {
+                     if (snap.uuid().equals(sp.getUUID())) {
+@@ -157,9 +162,4 @@
+                         break;
+                     }
+-                }
+-                int count = VendelaProjectionHandler.start(sp, comp.getSnapshots());
+-                if (count <= 0) {
+-                    sp.displayClientMessage(Component.translatable("message.timegap.vendela.norecord"), true);
+-                    return false;
+                 }
+                 comp.setHourglassUsed(true);

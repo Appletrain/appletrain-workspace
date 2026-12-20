@@ -1,0 +1,10 @@
+{
+  "role.probe_a.watch.name": "观察员",
+  "role.probe_a.watch.intro": "标记八格内的两名不同玩家并存活。",
+  "announcement.sre.role.probe_a.watch": "观察员",
+  "skill.probe_a.mark": "标记",
+  "hud.probe_a.progress": "已标记 %s/2",
+  "announcement.star.win.probe_a.watch": "观察员获胜 %s",
+  "game.win.star.probe_a.watch": "观察员获胜 %s",
+  "hud.probe_a.remaining": "标记剩余 %s 秒"
+}

@@ -1,7 +1,6 @@
 """Sequential, offline local acceptance after a complete workspace build."""
 
 import argparse
-from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -9,6 +8,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from closeout_checks import client_result
 from loopback import npc_peer
 
 HERE = Path(__file__).resolve().parent
@@ -34,8 +34,8 @@ def run(label, command, cwd=ROOT):
 
 def cases(path):
     tests = ET.parse(path).findall(".//testcase")
-    if not tests or any(t.find("failure") is not None or t.find("error") is not None for t in tests):
-        raise ValueError(f"Missing or failed GameTests in {path}")
+    if not tests or any(any(t.find(x) is not None for x in ("failure", "error", "skipped")) for t in tests):
+        raise ValueError(f"Missing, failed or skipped GameTests in {path}")
     return len(tests)
 
 
@@ -68,23 +68,6 @@ def server_result(log, profile):
     return {"roles": len(ids), "blocked_checks": int(roster[2]), "step_two": step_two, "step_three": step_three,
             "step_four": sorted(set(step_four)), "npc_handshakes": 2,
             "synthetic": [dict(zip(("players", "samples", "p50_us", "p95_us", "max_us"), map(int, t))) for t in ticks]}
-
-
-def client_result(log):
-    if "[acceptance] Suika client HUD bindings and labels passed" not in log:
-        raise ValueError("Missing client Suika HUD check")
-    replays = re.findall(r"\[acceptance\] replay READY (\S+)", log)
-    ledger = Counter(re.findall(r"\[acceptance\] (\w+) delta=", log))
-    joins = log.count("[acceptance] joined local multiplayer ")
-    switches = log.count("[acceptance] switching to singleplayer ")
-    catalogs = re.findall(r"\[acceptance\] role catalog matched (\d+) roles ([0-9a-f]{64})", log)
-    if len(catalogs) != 5 or len(set(catalogs)) != 1:
-        raise ValueError("Missing or inconsistent multiplayer role catalog")
-    if (len(replays) != 6 or len(set(replays)) != 6 or len(ledger) != 13
-            or set(ledger.values()) != {6} or joins != 5 or switches != 5):
-        raise ValueError("Incomplete replay, ledger or session coverage")
-    return {"replays": replays, "ledger": ledger, "transitions": joins + switches,
-            "roles": int(catalogs[0][0]), "role_catalog_sha256": catalogs[0][1]}
 
 
 def main():
@@ -125,7 +108,7 @@ def main():
                                f"-PbalanceProfile={profile}", *INIT, *BASE], SRE)
         if optional.count("missing executioner gun drop rule") != int(profile == "PRODUCTION_V5"):
             raise ValueError(f"Incorrect missing vanilla_override diagnostic for {profile}")
-        results[label.replace("-", "_")] = cases(SRE / "build/closeout-cheese-only/reports/closeout.xml")
+        results[label.replace("-", "_")] = cases(SRE / f"build/closeout-cheese-only-{profile}/reports/closeout.xml")
         with npc_peer() as port:
             log = run(profile, [WRAPPER, "runServer", "-PlifecycleGameTest", f"-PbalanceProfile={profile}",
                                 f"-PcloseoutBridgePort={port}", *INIT, *BASE], SRE)

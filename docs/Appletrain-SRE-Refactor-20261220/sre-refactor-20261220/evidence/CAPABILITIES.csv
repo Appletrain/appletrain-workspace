@@ -1,0 +1,11 @@
+﻿能力,建议核对入口,公开签名与版本,调用侧,支持状态,顺序与限制,证据,缺口号,负责人
+发现与双侧资源,RoleDiscovery / RolePacks,"RoleBootstrap.register(Context), RoleClientBootstrap.register(Context)",服务端和客户端,已编译，专服已加载,两侧同 ID 的资源，按入口发现。未包含 HUD 运行结论,pilot-registry.json,,Codex
+行为与客户端入口,RoleBehaviorBootstrap / RoleClientBehaviorBootstrap,"RoleBootstrap.Context.service(RoleBindings.class), RoleBindings.bind(RoleDefinition)",服务端,已验证,通过 role-api 与 Core api 绑定，客户端入口独立,review-AB.md,,Codex
+目标动作与授权,RoleBindings / SkillExecutionService,"RoleSkill.skill(...).withTarget().cooldownTicks(200), PlayerParticipation.isActive(Player)",服务端,可编译,服务器复核参与、目标与距离，A04 尚未去重或计时,A.md,F01,Codex
+状态与增量,RoleData / SparseRoleSlotKey,"RoleBindings.state(RoleStateSpec), RoleStateApi.instance().get/set",服务端,注册通过,SyncPolicy.OWNER 与 ROLE_LOST / ROUND_END。增量、掉线重连另验,pilot-registry.json,E03,Codex
+受击与取消,RoleHooks 与公开战斗事件,"RoleCombatHooks.allowDeathByKiller, afterShieldAllowDeathByKiller, onAnyDeath",服务端,已定位，待独立验证,取消与消耗时序须用真实事件核对,A.md,G01,Codex
+同物品两报价,RoleShops 的公开接入与目录映射,"RoleEconomyProfile(List<ShopEntry>), ShopEntry.onBuy(Player)",服务端,原版存在缺口,旧表按物品顺序匹配，删除首档触发错绑,review-AB.md,D01,Codex
+按观察者过滤,Role View 与公开可见性入口,"RoleStateClientApi.instance().read, SyncPolicy.OWNER",双端,可编译,本人成员读取不能证明其他连接没有收到数据,A.md,E03,Codex
+HUD,客户端行为与视图,"RoleClientBootstrap.Context.hud(ResourceLocation,...), RoleStateClientApi.read",客户端,可编译,不在专服入口加载客户端类。双端实测单列,review-AB.md,F02,Codex
+条件胜利,公开胜负回调可表达范围,"RoleBootstrap.Context.registerWinPredicate(ResourceLocation,...), RoleWinHooks.evaluateWin",服务端,注册通过,原链路回调可能二次停局，需唯一候选与完整 ID,pilot-registry.json,C02,Codex
+重载、换角与清理,生命周期和快照,"RoleLifecycleHooks.onLost/onGameEnd, RoleStateSpec.resetOn, RoleCombatHooks.onAnyDeath",双端,已定位,换角、过期、同局重连与无效覆盖分开验证,A.md,F03,Codex

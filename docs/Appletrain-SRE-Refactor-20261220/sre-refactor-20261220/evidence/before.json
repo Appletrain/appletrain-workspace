@@ -1,0 +1,30 @@
+{
+  "before1": {
+    "failed": [
+      "refactorgametest.cuckoovetoisfinal",
+      "refactorgametest.directconfirmationveto",
+      "refactorgametest.singerlastoffer"
+    ],
+    "samples": [
+      "cuckoo=[allow:cuckoo, allow:null] state=STOPPING result=CUSTOM",
+      "start=true active=true queue=0 events=[allow:false, allow:true]",
+      "offers=4 price=500 accepted=true disc=4"
+    ],
+    "tests": 94,
+    "xml": "bf65cf9474ced984f8d29484b9d3a34ec410039b49c5a4dc5fe02995f771299b"
+  },
+  "before2": {
+    "failed": [
+      "refactorgametest.cuckoovetoisfinal",
+      "refactorgametest.directconfirmationveto",
+      "refactorgametest.singerlastoffer"
+    ],
+    "samples": [
+      "cuckoo=[allow:cuckoo, allow:null] state=STOPPING result=CUSTOM",
+      "start=true active=true queue=0 events=[allow:false, allow:true]",
+      "offers=4 price=500 accepted=true disc=4"
+    ],
+    "tests": 94,
+    "xml": "438d9d5a403c1b2510e64f90719f9de90a4bd19332b9e1aa715efcac094ad6bf"
+  }
+}

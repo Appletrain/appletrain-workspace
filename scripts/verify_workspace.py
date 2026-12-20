@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from build_order import build_order
 from release_plan import inventory as release_inventory, read_json, require_full
 from audit_api_consumers import verify as verify_consumers
+from role_boundaries import verify as verify_role_boundaries
 
 
 def declarations(read):
@@ -120,7 +121,7 @@ def main():
     modules = build_order(json.loads((root / "workspace.manifest.json").read_text(encoding="utf-8-sig")))
     dist = root / "dist"
     plan = release_inventory(dist, modules, read_json(root / "workspace.presets.json"))
-    require_full(plan)
+    require_full(plan, local=True)
     jars = {}
     for path in sorted(dist.glob("*.jar")):
         with ZipFile(path) as z:
@@ -142,6 +143,7 @@ def main():
         if roles:
             role_packs[m["id"]] = roles
         sums.append(hashlib.sha256(jar.read_bytes()).hexdigest() + "  dist/" + jar.name)
+    verify_role_boundaries(modules, jars)
     verify_consumers(modules, jars, isolation=True)
     output = root / "build/verification"
     output.mkdir(parents=True, exist_ok=True)

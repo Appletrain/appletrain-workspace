@@ -1,0 +1,21 @@
+{
+  "f7b-load": {
+    "single": "8ab7488620b3936d4ed09d212f73ad22785fbf1a50b6955d4d55355c9f07d177"
+  },
+  "f7b-off": {
+    "single": "645219f93cde1343101c5a36221183d04a37d49c0d03be1f8f190baa8624a013"
+  },
+  "f7b-proof": {
+    "pair_one": "93f03ca3f919f6e29fa6ad2b76e00f457768a82abfd74744b94eef914d239875",
+    "pair_two": "93f03ca3f919f6e29fa6ad2b76e00f457768a82abfd74744b94eef914d239875",
+    "server": "4e5aa51c10e44903092b6531d6d503204d49fae1cd0fead881f458a91767dd1d"
+  },
+  "f7b-run": {
+    "pair_one": "5a28dfce6382381b4c46b867b343afbef2e352d35561c9158a637ac50f069780",
+    "pair_two": "5a28dfce6382381b4c46b867b343afbef2e352d35561c9158a637ac50f069780",
+    "server": "1545f7babef02822bac6476db0baa402ce33858d4d1465737c4f30f9e84d4f64"
+  },
+  "f7b-vote": {
+    "single": "c19667ff58f9fe6d8600eafd0b2b3c4f2d5c620f00f4bac652e195e4c57ab958"
+  }
+}

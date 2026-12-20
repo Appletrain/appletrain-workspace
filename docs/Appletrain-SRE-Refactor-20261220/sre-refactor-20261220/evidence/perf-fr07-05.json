@@ -1,0 +1,1694 @@
+{
+  "aligned": true,
+  "approvedBudget": false,
+  "comparison": {
+    "20": {
+      "jvmBytesPerTick": {
+        "investigate": false,
+        "madPct": 0.4626397015944421,
+        "medianPct": -1.7080053585725248,
+        "mixedDirection": false,
+        "pairedPct": [
+          -0.2912411966834804,
+          -2.170645060166967,
+          -1.7080053585725248
+        ],
+        "rangePct": [
+          -2.170645060166967,
+          -0.2912411966834804
+        ]
+      },
+      "p95Ms": {
+        "investigate": true,
+        "madPct": 3.2069311832094787,
+        "medianPct": 5.070538755267778,
+        "mixedDirection": true,
+        "pairedPct": [
+          -28.45835808940932,
+          5.070538755267778,
+          8.277469938477257
+        ],
+        "rangePct": [
+          -28.45835808940932,
+          8.277469938477257
+        ]
+      },
+      "p99Ms": {
+        "investigate": false,
+        "madPct": 7.013059042726988,
+        "medianPct": -2.2959478597647327,
+        "mixedDirection": true,
+        "pairedPct": [
+          -24.40815912633066,
+          -2.2959478597647327,
+          4.717111182962256
+        ],
+        "rangePct": [
+          -24.40815912633066,
+          4.717111182962256
+        ]
+      },
+      "serverThreadBytesPerTick": {
+        "investigate": false,
+        "madPct": 0.46303331179665075,
+        "medianPct": -1.7072468800764862,
+        "mixedDirection": false,
+        "pairedPct": [
+          -0.290559296235046,
+          -2.170280191873137,
+          -1.7072468800764862
+        ],
+        "rangePct": [
+          -2.170280191873137,
+          -0.290559296235046
+        ]
+      },
+      "view_bytes": {
+        "investigate": false,
+        "madPct": 0.0,
+        "medianPct": 0.0,
+        "mixedDirection": false,
+        "pairedPct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      },
+      "view_packets": {
+        "investigate": false,
+        "madPct": 0.0,
+        "medianPct": 0.0,
+        "mixedDirection": false,
+        "pairedPct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "40": {
+      "jvmBytesPerTick": {
+        "investigate": false,
+        "madPct": 0.2419662351589904,
+        "medianPct": 1.204981428109735,
+        "mixedDirection": false,
+        "pairedPct": [
+          1.204981428109735,
+          1.4469476632687255,
+          0.6066244964822709
+        ],
+        "rangePct": [
+          0.6066244964822709,
+          1.4469476632687255
+        ]
+      },
+      "p95Ms": {
+        "investigate": false,
+        "madPct": 2.679118126173254,
+        "medianPct": -0.08053958935166931,
+        "mixedDirection": true,
+        "pairedPct": [
+          13.884429105013162,
+          -0.08053958935166931,
+          -2.759657715524923
+        ],
+        "rangePct": [
+          -2.759657715524923,
+          13.884429105013162
+        ]
+      },
+      "p99Ms": {
+        "investigate": true,
+        "madPct": 5.447696633252395,
+        "medianPct": 8.049883426576924,
+        "mixedDirection": false,
+        "pairedPct": [
+          15.191097105978574,
+          2.6021867933245297,
+          8.049883426576924
+        ],
+        "rangePct": [
+          2.6021867933245297,
+          15.191097105978574
+        ]
+      },
+      "serverThreadBytesPerTick": {
+        "investigate": false,
+        "madPct": 0.24120430766261314,
+        "medianPct": 1.2042810222242268,
+        "mixedDirection": false,
+        "pairedPct": [
+          1.2042810222242268,
+          1.44548532988684,
+          0.6059911136591684
+        ],
+        "rangePct": [
+          0.6059911136591684,
+          1.44548532988684
+        ]
+      },
+      "view_bytes": {
+        "investigate": false,
+        "madPct": 0.0,
+        "medianPct": 0.0,
+        "mixedDirection": false,
+        "pairedPct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      },
+      "view_packets": {
+        "investigate": false,
+        "madPct": 0.0,
+        "medianPct": 0.0,
+        "mixedDirection": false,
+        "pairedPct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "diagnosticOnly": true,
+  "digests": {
+    "comparison.json": "196dcbd3b17a903213a963cee7e19542ecd73bf8c1b7c64c893ef4ba1defed5f",
+    "inputs.json": "5a3a65f8ce04a4574fc08205cd5076113ec1594a955663cc86864ab45815041f",
+    "plan.json": "8bb289173b2971ac9f91e69272c7b58e5d7d7a2c7111f72da0a2c9dbdfd7d437"
+  },
+  "investigationThresholdPct": 5,
+  "pairsPerSize": 3,
+  "releases": {
+    "new": "51234ce0aac00a62e353a4b9fa1f8e2b9958c39a79c3e6af1929c1619fcd1905",
+    "old": "2509aadbdeb699713dd8810d432ee14191548ac925c5db1cd0a9ec742c5829e3"
+  },
+  "samplesPerWindow": 6000,
+  "warmup": 600,
+  "windows": [
+    {
+      "cca_bytes": 188002,
+      "cca_packets": 3230,
+      "checks": 12000,
+      "collectionMs": 17,
+      "collections": 5,
+      "denied": 6000,
+      "denied_targets": 114000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 7500,
+            "packets": 300,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 14586,
+            "packets": 1122,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 38400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 3400,
+            "packets": 120,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 1600,
+            "packets": 100,
+            "tickets": 0
+          },
+          "starrailexpress:task": {
+            "bytes": 11716,
+            "packets": 188,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 15400,
+            "packets": 200,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 22980121,
+          "tickNs": 273957650,
+          "wallNs": 68398696
+        },
+        "shop": [
+          [
+            239,
+            16,
+            0,
+            50
+          ],
+          [
+            539,
+            16,
+            0,
+            50
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "f25dc68073bd6cca99b0d73cb032fa3756e3cfe561a3071703473ee49d75084b",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "6edd5e18a54d6dd390c504e77a05edeaebb78f5577097a4b47232166018e8560",
+        "launch.json": "89420c45fc4e486d716cf2dd5db67a5650c0fd34c3ced238d0fb4ed4c16ab903",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "713a08f6a558003a15b10a65c26d560c1d7847e59288976296841202e10657f3",
+        "roster.csv": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+        "run.log": "4a6254e37ec70b041406f13e265066046bcf65b187046a0e13149ca58065cf78",
+        "saves.csv": "f0d2619491e6c730ead8939120b91c6788a7fb96abaece65be56e67d44437e3d",
+        "summary.json": "19a51f426d221608488c855265518f62015b1e21ddca40f0fb82adfd663e3e22",
+        "ticks.csv": "adec42cab532958e9083c258f892f5bced43f7411af6417b2a1f21af2fb4b165",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 123334.2,
+      "jvmMiBPerSecond": 260.769,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 273.95765,
+      "over50ms": 1,
+      "p95Ms": 0.570567,
+      "p99Ms": 0.907254,
+      "packets": 56934,
+      "pair": 1,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "2410ae2b4b4ba869e72d59f6da42e0ef30720453bdd9436696195edbd5c777aa",
+        "server": 1,
+        "world": 1
+      },
+      "players": 20,
+      "provider_calls": 863550,
+      "rosterSha256": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 123313.9,
+      "shown": 300,
+      "version": "old",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 114000,
+      "wallSeconds": 2.706,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 201113,
+      "cca_packets": 3438,
+      "checks": 12000,
+      "collectionMs": 7,
+      "collections": 2,
+      "denied": 6000,
+      "denied_targets": 114000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 7500,
+            "packets": 300,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 14729,
+            "packets": 1133,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 38400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 3400,
+            "packets": 120,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 15000,
+            "packets": 300,
+            "tickets": 300
+          },
+          "starrailexpress:task": {
+            "bytes": 11284,
+            "packets": 185,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 15400,
+            "packets": 200,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 20619235,
+          "tickNs": 239572031,
+          "wallNs": 67675192
+        },
+        "shop": [
+          [
+            1,
+            50,
+            1,
+            200
+          ],
+          [
+            239,
+            50,
+            1,
+            50
+          ],
+          [
+            539,
+            50,
+            1,
+            50
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "c3717f525fc55a0a092fdec485fda4e88863eb857340b2698a8fb135b4693213",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "4cfdb5ff4a636b1b421daead0b93df1f5d4add13c414ebb1f75a6f90f2c1bc3b",
+        "launch.json": "290cee4b69b3c0a65fe99c968a3233687890f83855dcc40e3cb39820307ee3b6",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "374d4620c1bc02e713648c91154a120ab6af8390e9a3f83fbef77e9891ab270e",
+        "roster.csv": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+        "run.log": "62736e54c2970998c15be8c13f58845973dcc930f8cb5a6c195a03b20b5815c1",
+        "saves.csv": "3eb06712ca28e63228ddcaa1fd172b2ba8a9942fa1c835bb9cafd502d44cd195",
+        "summary.json": "212cf30d9c8bb0fa65119227105175614a6e90591ce516d01bdc82df954360aa",
+        "ticks.csv": "895ebbc3d430e77764eb72c29ed291f994e2f3149d8ac64ce44fa4afb7cc8d54",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 122975.0,
+      "jvmMiBPerSecond": 293.394,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 239.572031,
+      "over50ms": 1,
+      "p95Ms": 0.408193,
+      "p99Ms": 0.68581,
+      "packets": 57140,
+      "pair": 1,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "2410ae2b4b4ba869e72d59f6da42e0ef30720453bdd9436696195edbd5c777aa",
+        "server": 1,
+        "world": 1
+      },
+      "players": 20,
+      "provider_calls": 863550,
+      "rosterSha256": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 122955.6,
+      "shown": 300,
+      "version": "new",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 114000,
+      "wallSeconds": 2.398,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 200974,
+      "cca_packets": 3429,
+      "checks": 12000,
+      "collectionMs": 21,
+      "collections": 6,
+      "denied": 6000,
+      "denied_targets": 114000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 7500,
+            "packets": 300,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 14586,
+            "packets": 1122,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 38400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 3400,
+            "packets": 120,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 15000,
+            "packets": 300,
+            "tickets": 300
+          },
+          "starrailexpress:task": {
+            "bytes": 11288,
+            "packets": 187,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 15400,
+            "packets": 200,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 21104261,
+          "tickNs": 253745578,
+          "wallNs": 64776816
+        },
+        "shop": [
+          [
+            1,
+            50,
+            1,
+            200
+          ],
+          [
+            239,
+            50,
+            1,
+            50
+          ],
+          [
+            539,
+            50,
+            1,
+            50
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "98a7221c8c4a18d42ca928fe65fd22625011156ec5c7660b66d0bbec67ad35cb",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "d939ad4df5210645576a77c0d6ecc2a49f40541e8dac4276d8d0b2cf98948a36",
+        "launch.json": "290cee4b69b3c0a65fe99c968a3233687890f83855dcc40e3cb39820307ee3b6",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "329a58c77ae9e1f9ccf59d938b45ddb49557567dc342a26a68a33921097ce6a1",
+        "roster.csv": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+        "run.log": "eb7b87c160fcaf5e93c6aa6468d5f1198929f331cd45e624804b1d60c200b795",
+        "saves.csv": "f37d9542ceac8118bb0353a03847e57d53b2fe03908b761d6646128a5d62d034",
+        "summary.json": "811107efdacf5c0e639efccc3f183238665ea434ed01e127addbabce8106823a",
+        "ticks.csv": "7ce78e16c8f488246c66acd50a9676597899c3d5abf1a39f6ddf5cf1e4b9fe92",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 122020.5,
+      "jvmMiBPerSecond": 301.502,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 253.745578,
+      "over50ms": 1,
+      "p95Ms": 0.499146,
+      "p99Ms": 0.811311,
+      "packets": 57131,
+      "pair": 2,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "2410ae2b4b4ba869e72d59f6da42e0ef30720453bdd9436696195edbd5c777aa",
+        "server": 1,
+        "world": 1
+      },
+      "players": 20,
+      "provider_calls": 863550,
+      "rosterSha256": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 122000.9,
+      "shown": 300,
+      "version": "new",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 114000,
+      "wallSeconds": 2.316,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 188363,
+      "cca_packets": 3234,
+      "checks": 12000,
+      "collectionMs": 18,
+      "collections": 5,
+      "denied": 6000,
+      "denied_targets": 114000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 7500,
+            "packets": 300,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 14599,
+            "packets": 1123,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 38400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 3400,
+            "packets": 120,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 1600,
+            "packets": 100,
+            "tickets": 0
+          },
+          "starrailexpress:task": {
+            "bytes": 12064,
+            "packets": 191,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 15400,
+            "packets": 200,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 17839889,
+          "tickNs": 218149136,
+          "wallNs": 59085936
+        },
+        "shop": [
+          [
+            239,
+            16,
+            0,
+            50
+          ],
+          [
+            539,
+            16,
+            0,
+            50
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "d28d026f439e221172c97035134e718803dfe0ee4e05be8a5de286c974b9d000",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "a2456883ea789438aced2d2b6ccb78cac8dea80fd01626662797a5d12b03e555",
+        "launch.json": "89420c45fc4e486d716cf2dd5db67a5650c0fd34c3ced238d0fb4ed4c16ab903",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "5e4bdaac48e9abb5a3c3d63f560c743db1657f26eff70c0a2b34ca4fd1204da7",
+        "roster.csv": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+        "run.log": "1591b4126c18d2cb455ef60921b42d00af05ddd53faf12c6c7cec8e7414d7119",
+        "saves.csv": "55c496fbbe0f21dfd9b2cec0bab7b987fbc76ffae731c1c033db3c07f3b780b7",
+        "summary.json": "fd1b6cd12e0247f64dcd215936cb28befe8380cbc6727a7ea91418222f36aabc",
+        "ticks.csv": "4f31961d585ab60898f1dc6ae79c93dfa7f586c7fdfde232d3fa3a1751181e21",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 124727.9,
+      "jvmMiBPerSecond": 278.38,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 218.149136,
+      "over50ms": 1,
+      "p95Ms": 0.475058,
+      "p99Ms": 0.830376,
+      "packets": 56938,
+      "pair": 2,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "2410ae2b4b4ba869e72d59f6da42e0ef30720453bdd9436696195edbd5c777aa",
+        "server": 1,
+        "world": 1
+      },
+      "players": 20,
+      "provider_calls": 863550,
+      "rosterSha256": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 124707.4,
+      "shown": 300,
+      "version": "old",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 114000,
+      "wallSeconds": 2.564,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 188106,
+      "cca_packets": 3229,
+      "checks": 12000,
+      "collectionMs": 22,
+      "collections": 5,
+      "denied": 6000,
+      "denied_targets": 114000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 7500,
+            "packets": 300,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 14534,
+            "packets": 1118,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 38400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 3400,
+            "packets": 120,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 1600,
+            "packets": 100,
+            "tickets": 0
+          },
+          "starrailexpress:task": {
+            "bytes": 11872,
+            "packets": 191,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 15400,
+            "packets": 200,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 27175897,
+          "tickNs": 244925901,
+          "wallNs": 77547960
+        },
+        "shop": [
+          [
+            239,
+            16,
+            0,
+            50
+          ],
+          [
+            539,
+            16,
+            0,
+            50
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "786172ecfd4fd1614f1a86f6065683fa83bd31966e1168aeb52abe869bc81ca6",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "13368a912843d6b3eaeb42832d46cecf8bd4d0056be2c1ae97d10c0c44b75ce3",
+        "launch.json": "89420c45fc4e486d716cf2dd5db67a5650c0fd34c3ced238d0fb4ed4c16ab903",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "c41436ef046971ccbaecc74e68eb1e4aca8f227913569f4da77cd9423cde7eef",
+        "roster.csv": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+        "run.log": "39575aa272e20b3c897fa0b47a535363779fdd9755de4f45c92c06cb7f7bdc88",
+        "saves.csv": "148782ecec55918f60117691a57972ef56efd1ca2cfaac1bf3c9bff1ea15f9bb",
+        "summary.json": "03e6f098739242ebda0456602a3503d3c4e0b4bff03ebbc2019158e114bb3e97",
+        "ticks.csv": "877b9b4ecb6cf665b534baaeeaf46d67b9f7e3ae6d598bdf0f7e5980f4c5544e",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 126153.0,
+      "jvmMiBPerSecond": 280.104,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 244.925901,
+      "over50ms": 1,
+      "p95Ms": 0.467957,
+      "p99Ms": 0.797946,
+      "packets": 56933,
+      "pair": 3,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "2410ae2b4b4ba869e72d59f6da42e0ef30720453bdd9436696195edbd5c777aa",
+        "server": 1,
+        "world": 1
+      },
+      "players": 20,
+      "provider_calls": 863550,
+      "rosterSha256": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 126132.9,
+      "shown": 300,
+      "version": "old",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 114000,
+      "wallSeconds": 2.577,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 201433,
+      "cca_packets": 3435,
+      "checks": 12000,
+      "collectionMs": 19,
+      "collections": 1,
+      "denied": 6000,
+      "denied_targets": 114000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 7500,
+            "packets": 300,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 14625,
+            "packets": 1125,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 38400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 3400,
+            "packets": 120,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 15000,
+            "packets": 300,
+            "tickets": 300
+          },
+          "starrailexpress:task": {
+            "bytes": 11708,
+            "packets": 190,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 15400,
+            "packets": 200,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 40258666,
+          "tickNs": 257454588,
+          "wallNs": 94934317
+        },
+        "shop": [
+          [
+            1,
+            50,
+            1,
+            200
+          ],
+          [
+            239,
+            50,
+            1,
+            50
+          ],
+          [
+            539,
+            50,
+            1,
+            50
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "c284ae97bb853fdd3073d67de485f1ab9c8140f51b77784f700eca5f4dde83d9",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "d4ca735fc91aec6627fe65abe488dd000adfec0dc81e9bc2b77d675c379e8b2c",
+        "launch.json": "290cee4b69b3c0a65fe99c968a3233687890f83855dcc40e3cb39820307ee3b6",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "75544a251966efdf64f43134413cde2e463f15f59aaeccd664028404b5e718e8",
+        "roster.csv": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+        "run.log": "40578a618fc22092d0a91480c54bb50dd16b5de7fec660e76de2ca9b5b193db1",
+        "saves.csv": "68b53cfbd215753c4cf1a6420dd82b8914587c06e048e812382750d57ef7a0e9",
+        "summary.json": "ed5ce046a2e5862815f4689322c0b5b30c6c0282fa4af6f8484bc76e44b18a1b",
+        "ticks.csv": "31cdc86b7949d8bc0aefb9a16964cbfd50982ce2ec4712a2048f5938ce57676a",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 123998.3,
+      "jvmMiBPerSecond": 260.04,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 257.454588,
+      "over50ms": 2,
+      "p95Ms": 0.506692,
+      "p99Ms": 0.835586,
+      "packets": 57135,
+      "pair": 3,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "2410ae2b4b4ba869e72d59f6da42e0ef30720453bdd9436696195edbd5c777aa",
+        "server": 1,
+        "world": 1
+      },
+      "players": 20,
+      "provider_calls": 863550,
+      "rosterSha256": "0c576cef73e42d6b58a40d87e5ee770d34cb040708d8ec2f709afa88ab226bce",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 123979.5,
+      "shown": 300,
+      "version": "new",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 114000,
+      "wallSeconds": 2.729,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 280422,
+      "cca_packets": 5870,
+      "checks": 12000,
+      "collectionMs": 42,
+      "collections": 9,
+      "denied": 6000,
+      "denied_targets": 234000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 15000,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 29302,
+            "packets": 2254,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 76800,
+            "packets": 1200,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 6800,
+            "packets": 240,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 3200,
+            "packets": 200,
+            "tickets": 0
+          },
+          "starrailexpress:task": {
+            "bytes": 23120,
+            "packets": 376,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 30800,
+            "packets": 400,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 20653410,
+          "tickNs": 392762555,
+          "wallNs": 65220557
+        },
+        "shop": [
+          [
+            239,
+            16,
+            0,
+            100
+          ],
+          [
+            539,
+            16,
+            0,
+            100
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "afaa4b25e14267445981d5d169409311211f968d9272d6f6a4bd79ef87a91a66",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "fc5f1bcf3c82918d98017d00631ae6445b49ed0b72d4dcd44c8e512a5628cab6",
+        "launch.json": "b55f55fb345bea051e67532fea6c1f9e39b8b0a5e4060fcf53d992662afefe3a",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "95776e193811ff4e02a0fee9c2f4a414e4b2ab28df0c038bebd11955a4892dc5",
+        "roster.csv": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+        "run.log": "5a56fba286ce7fd246c0b5a7e80a648b2be346385e07206b8afd5cc6badb9cab",
+        "saves.csv": "d4d709f2ab632c6988022cc0f2e7534ae620ce430ced6be41d3b597284ac8767",
+        "summary.json": "0aa502c6e779a8417b35332d614200e27481331fb5976658c07fdf5284949cd0",
+        "ticks.csv": "08aaf8927821869e240b03d250866edb18f6efc139948ba12ed3068af43c1c8e",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 225879.0,
+      "jvmMiBPerSecond": 382.927,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 392.762555,
+      "over50ms": 2,
+      "p95Ms": 0.599182,
+      "p99Ms": 0.964091,
+      "packets": 200472,
+      "pair": 1,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "c71f09c1cba7ea848bcba33602fa916ec505181b5fcfb33249187a76c203c855",
+        "server": 1,
+        "world": 1
+      },
+      "players": 40,
+      "provider_calls": 3059550,
+      "rosterSha256": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 225852.6,
+      "shown": 300,
+      "version": "old",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 234000,
+      "wallSeconds": 3.375,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 306954,
+      "cca_packets": 6258,
+      "checks": 12000,
+      "collectionMs": 38,
+      "collections": 9,
+      "denied": 6000,
+      "denied_targets": 234000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 15000,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 29198,
+            "packets": 2246,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 76800,
+            "packets": 1200,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 6800,
+            "packets": 240,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 30000,
+            "packets": 600,
+            "tickets": 600
+          },
+          "starrailexpress:task": {
+            "bytes": 22956,
+            "packets": 372,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 30800,
+            "packets": 400,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 20999605,
+          "tickNs": 378359406,
+          "wallNs": 61312154
+        },
+        "shop": [
+          [
+            1,
+            50,
+            1,
+            400
+          ],
+          [
+            239,
+            50,
+            1,
+            100
+          ],
+          [
+            539,
+            50,
+            1,
+            100
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "c492132d50e67f19d842a1827612bda2438780cfd64e6ab9869ae6366e7a0396",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "36b0f8b20d4b65822dc2a51fff58e766c4e4723bc49ceb12bb966eec27425843",
+        "launch.json": "18eed49c8b6ad9b7bad636c62d97ac8fc6ec4faafdc2da81de201c5c360ddb22",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "b68034df7d5133ae11ae67b35ac5a255059f4b18a008b35184e51155668595c3",
+        "roster.csv": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+        "run.log": "acb397fed78e0d2ace0a94fe89171f9a9df12553f69173a84931be269bd810e2",
+        "saves.csv": "ea666cc338628c8601a782c0f3328623ba08e62cd8a5cf7a998fe079368f5618",
+        "summary.json": "3d93623ea5e0d3cf8a3366d6a53ea21b80f9821e8df89e677a0411c176b2e0c6",
+        "ticks.csv": "b893396af164b70a35c66b2bdb9269501251363589da11875eeec9efed913a0d",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 228600.8,
+      "jvmMiBPerSecond": 363.624,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 378.359406,
+      "over50ms": 2,
+      "p95Ms": 0.682375,
+      "p99Ms": 1.110547,
+      "packets": 200864,
+      "pair": 1,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "c71f09c1cba7ea848bcba33602fa916ec505181b5fcfb33249187a76c203c855",
+        "server": 1,
+        "world": 1
+      },
+      "players": 40,
+      "provider_calls": 3059550,
+      "rosterSha256": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 228572.5,
+      "shown": 300,
+      "version": "new",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 234000,
+      "wallSeconds": 3.597,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 306546,
+      "cca_packets": 6268,
+      "checks": 12000,
+      "collectionMs": 38,
+      "collections": 8,
+      "denied": 6000,
+      "denied_targets": 234000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 15000,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 29302,
+            "packets": 2254,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 76800,
+            "packets": 1200,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 6800,
+            "packets": 240,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 30000,
+            "packets": 600,
+            "tickets": 600
+          },
+          "starrailexpress:task": {
+            "bytes": 22444,
+            "packets": 374,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 30800,
+            "packets": 400,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 20551390,
+          "tickNs": 425650766,
+          "wallNs": 65776733
+        },
+        "shop": [
+          [
+            1,
+            50,
+            1,
+            400
+          ],
+          [
+            239,
+            50,
+            1,
+            100
+          ],
+          [
+            539,
+            50,
+            1,
+            100
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "354678e47b460cc222e1578aa765d974e17088cfab13c02f661133e715d3f82e",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "13691b4ecc266750bdb7aa05fb4c04b5414406604ba716bc70604119977393ff",
+        "launch.json": "18eed49c8b6ad9b7bad636c62d97ac8fc6ec4faafdc2da81de201c5c360ddb22",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "dbd0c83f13aa81b43dd4807594a748f5ea8e3263d0aa9b799636aaa055afa546",
+        "roster.csv": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+        "run.log": "28cdfb092cc4c90b62381c90bac7c07879c93c62cbdb8364ffb273a94a082658",
+        "saves.csv": "34d389165fdfe27d85df2cbf317dc57872bf59cafe8deea3389101ec0cf7d9b4",
+        "summary.json": "f215d6dfbd9a9a194441eaefd566415bb69998ffe220ccc53b41dec6a8546e81",
+        "ticks.csv": "e41ef49756913e46e161641b1109c2b8c2c0ac170284778530636da00f4a3341",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 231429.4,
+      "jvmMiBPerSecond": 304.28,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 425.650766,
+      "over50ms": 1,
+      "p95Ms": 0.771669,
+      "p99Ms": 1.265875,
+      "packets": 200896,
+      "pair": 2,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "c71f09c1cba7ea848bcba33602fa916ec505181b5fcfb33249187a76c203c855",
+        "server": 1,
+        "world": 1
+      },
+      "players": 40,
+      "provider_calls": 3059550,
+      "rosterSha256": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 231393.5,
+      "shown": 300,
+      "version": "new",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 234000,
+      "wallSeconds": 4.352,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 280892,
+      "cca_packets": 5863,
+      "checks": 12000,
+      "collectionMs": 39,
+      "collections": 9,
+      "denied": 6000,
+      "denied_targets": 234000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 15000,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 29172,
+            "packets": 2244,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 76800,
+            "packets": 1200,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 6800,
+            "packets": 240,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 3200,
+            "packets": 200,
+            "tickets": 0
+          },
+          "starrailexpress:task": {
+            "bytes": 23720,
+            "packets": 379,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 30800,
+            "packets": 400,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 25366349,
+          "tickNs": 470588925,
+          "wallNs": 73830951
+        },
+        "shop": [
+          [
+            239,
+            16,
+            0,
+            100
+          ],
+          [
+            539,
+            16,
+            0,
+            100
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "ee6d4008e98673cb5ca8907a4c51b80723cea1e94a16ce819fc624bf345394c1",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "373414f54d33e3fa1b638283f05f782b9b58b6fb31be9cdc51364ba858699b21",
+        "launch.json": "b55f55fb345bea051e67532fea6c1f9e39b8b0a5e4060fcf53d992662afefe3a",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "1d06a7ab2edbbb3124d50840c463118c263563ed9e57e6def33eb1a66e52ff28",
+        "roster.csv": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+        "run.log": "70766280541f1ca48317c57ec1beb2f1d0f438a70bc8ef2cd03da1f3e9cda5b0",
+        "saves.csv": "34ca2bff90d776c306ece347504ab1d5077f772bcfe8e0517266873ea10da9a3",
+        "summary.json": "84af90c8d5096ab7eec4149174ba34e45a7ca07b44fb3683055a7749d359b6dd",
+        "ticks.csv": "7a1b085d5f7fdbb646c41874c907fe7b7304527929cc2fece794995b83b40989",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 228128.5,
+      "jvmMiBPerSecond": 323.041,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 470.588925,
+      "over50ms": 2,
+      "p95Ms": 0.772291,
+      "p99Ms": 1.23377,
+      "packets": 200481,
+      "pair": 2,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "c71f09c1cba7ea848bcba33602fa916ec505181b5fcfb33249187a76c203c855",
+        "server": 1,
+        "world": 1
+      },
+      "players": 40,
+      "provider_calls": 3059550,
+      "rosterSha256": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 228096.4,
+      "shown": 300,
+      "version": "old",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 234000,
+      "wallSeconds": 4.041,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 281115,
+      "cca_packets": 5864,
+      "checks": 12000,
+      "collectionMs": 34,
+      "collections": 8,
+      "denied": 6000,
+      "denied_targets": 234000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 15000,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 29107,
+            "packets": 2239,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 76800,
+            "packets": 1200,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 6800,
+            "packets": 240,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 3200,
+            "packets": 200,
+            "tickets": 0
+          },
+          "starrailexpress:task": {
+            "bytes": 24008,
+            "packets": 385,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 30800,
+            "packets": 400,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 27414669,
+          "tickNs": 426038141,
+          "wallNs": 87644969
+        },
+        "shop": [
+          [
+            239,
+            16,
+            0,
+            100
+          ],
+          [
+            539,
+            16,
+            0,
+            100
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "e12aae92a42f1f0aaaa16ad4edcd2c8cdff5bc9c0a1d08283736687f8d7f8b38",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "d820c0b54c5ed90951411aafa4ab93c047f46456e3abfddcc9ad8b2463ef5fea",
+        "launch.json": "b55f55fb345bea051e67532fea6c1f9e39b8b0a5e4060fcf53d992662afefe3a",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "d230d3331290932fe4a0491c1fe8b41f78176ac7275d4bdbe7e05bc713629eab",
+        "roster.csv": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+        "run.log": "97505c22423d3af5ca0cdd1a28fbfe7cb4fe0cb5b7bce65d6716fef69ea29825",
+        "saves.csv": "1b84b48fd1efe4b96d1d174167d3b50b451429265a027d02f4707aa9c2a15f02",
+        "summary.json": "e11ff8adbe5bf819c18bf4ed908d02586008fea135e6f2bf0757227052db1cf9",
+        "ticks.csv": "01b5cac58454d440af56dd759c5822e38e9c541b69474673808c8255acac8e5a",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 226779.5,
+      "jvmMiBPerSecond": 358.634,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 426.038141,
+      "over50ms": 2,
+      "p95Ms": 0.690303,
+      "p99Ms": 1.100165,
+      "packets": 200466,
+      "pair": 3,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "c71f09c1cba7ea848bcba33602fa916ec505181b5fcfb33249187a76c203c855",
+        "server": 1,
+        "world": 1
+      },
+      "players": 40,
+      "provider_calls": 3059550,
+      "rosterSha256": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 226752.5,
+      "shown": 300,
+      "version": "old",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 234000,
+      "wallSeconds": 3.618,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    },
+    {
+      "cca_bytes": 307126,
+      "cca_packets": 6251,
+      "checks": 12000,
+      "collectionMs": 32,
+      "collections": 9,
+      "denied": 6000,
+      "denied_targets": 234000,
+      "diagnostics": {
+        "components": {
+          "starrailexpress:afk": {
+            "bytes": 15000,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:mood": {
+            "bytes": 29042,
+            "packets": 2234,
+            "tickets": 0
+          },
+          "starrailexpress:murder_time_events": {
+            "bytes": 76800,
+            "packets": 1200,
+            "tickets": 0
+          },
+          "starrailexpress:role_data": {
+            "bytes": 6800,
+            "packets": 240,
+            "tickets": 0
+          },
+          "starrailexpress:roles": {
+            "bytes": 95400,
+            "packets": 600,
+            "tickets": 0
+          },
+          "starrailexpress:shop": {
+            "bytes": 30000,
+            "packets": 600,
+            "tickets": 600
+          },
+          "starrailexpress:task": {
+            "bytes": 23284,
+            "packets": 377,
+            "tickets": 0
+          },
+          "starrailexpress:time": {
+            "bytes": 30800,
+            "packets": 400,
+            "tickets": 0
+          }
+        },
+        "save": {
+          "sample": 5339,
+          "server": 6000,
+          "threadCpuNs": 22860086,
+          "tickNs": 392116972,
+          "wallNs": 70115703
+        },
+        "shop": [
+          [
+            1,
+            50,
+            1,
+            400
+          ],
+          [
+            239,
+            50,
+            1,
+            100
+          ],
+          [
+            539,
+            50,
+            1,
+            100
+          ]
+        ]
+      },
+      "digests": {
+        "clocks.csv": "477dfc532edc2f711ff2a29f788ebd0c061dc3dddd3f593f7180647ac967608f",
+        "components.csv": "06b1d8fbcbb501ceccbc3c280c8b5a9a142905a63044a5a80550a98944db0139",
+        "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+        "gc.csv": "534ef151a371337f0da5cce65e49ed21f6860aafc545961b6d0e66be21cb9493",
+        "launch.json": "18eed49c8b6ad9b7bad636c62d97ac8fc6ec4faafdc2da81de201c5c360ddb22",
+        "loaded.txt": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+        "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+        "reports/perf.xml": "7ebb15c82eb4929b0d580efc654bf2a370029a5e7ec850ef04be1fc72e7da1ec",
+        "roster.csv": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+        "run.log": "e956ae9cc1ad7b785f50bf96d2ef4752d378ee292734ac0b6f7ac3ec242f8ffa",
+        "saves.csv": "db9a1f491ccfc9ea3d0d22d2af9af24de740ca4b15f40e922e2945e5a6b84cc0",
+        "summary.json": "ee91caf4099d40167f7bfeec35870017bf075bb602ef569593dbb1a33c91a916",
+        "ticks.csv": "24d77b7b6154ba14a8f1e08ad77507cb16a1adaa72ba2fa7576447c8b6954c5e",
+        "world.txt": "e8120429c422588af4557bc4d9ebe141b05be2ef5830653f102205c0b03f1402"
+      },
+      "grants": 300,
+      "hits": 1200,
+      "jvmBytesPerTick": 228155.2,
+      "jvmMiBPerSecond": 357.463,
+      "leaks": 0,
+      "loadedIdsSha256": "33a908d56ffa7e9bdef590df5e80664c9a5ab7801c4373b148b55ef3f2d50cab",
+      "maxMs": 392.116972,
+      "over50ms": 1,
+      "p95Ms": 0.671253,
+      "p99Ms": 1.188727,
+      "packets": 200857,
+      "pair": 3,
+      "phase": {
+        "fullScans": 1650,
+        "schedule": "c71f09c1cba7ea848bcba33602fa916ec505181b5fcfb33249187a76c203c855",
+        "server": 1,
+        "world": 1
+      },
+      "players": 40,
+      "provider_calls": 3059550,
+      "rosterSha256": "887dfa588b58e5ce983576f30bb3e57bfa498a3b1d769e2b15a1b171c691e2db",
+      "samples": 6000,
+      "serverThreadBytesPerTick": 228126.6,
+      "shown": 300,
+      "version": "new",
+      "view_bytes": 95400,
+      "view_packets": 600,
+      "viewer_targets": 234000,
+      "wallSeconds": 3.652,
+      "withdrawn": 300,
+      "world": "minecraft:overworld 0"
+    }
+  ]
+}

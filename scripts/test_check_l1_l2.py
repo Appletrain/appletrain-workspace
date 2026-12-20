@@ -11,6 +11,27 @@ import check_l1_l2 as check
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_network_thread_disconnect_requires_scoped_cleanup(self):
+        for module, owner in check.DISCONNECT_OWNER.items():
+            for site in ("ServerPlayConnectionEvents.DISCONNECT.register(callback)",
+                         "import static net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT;",
+                         "var event = net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents . DISCONNECT;"):
+                errors = []
+                list(check.source_edges(module, "Listener.java", site, errors))
+                self.assertEqual(len(errors), 1)
+                errors = []
+                list(check.source_edges(module, owner + ".java", site, errors))
+                self.assertFalse(errors)
+            errors = []
+            list(check.source_edges(module, "Listener.java", "ClientPlayConnectionEvents.DISCONNECT.register(cb);"
+                                    "/* ServerPlayConnectionEvents.DISCONNECT */", errors))
+            self.assertFalse(errors)
+        pool = [None, "net/fabricmc/fabric/api/networking/v1/ServerPlayConnectionEvents", (7, 1),
+                "DISCONNECT", "Levent;", (12, 3, 4), (9, 2, 5)]
+        self.assertTrue(check.raw_disconnect(pool))
+        pool[3] = "JOIN"
+        self.assertFalse(check.raw_disconnect(pool))
+
     def test_direction_checks_provided_alias_and_maven_version(self):
         modules = {check.SRE: dict(layer=1, status="active", version="5", depends_on=[]),
                    check.CORE: dict(layer=2, status="active", depends_on=[check.SRE])}

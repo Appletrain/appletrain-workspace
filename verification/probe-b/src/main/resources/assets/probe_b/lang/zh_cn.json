@@ -1,0 +1,13 @@
+{
+  "role.probe_b.watch.name": "援护者",
+  "role.probe_b.watch.intro": "对准一名队友按援护键。接下来 80 刻内，队友首次受到有效的非致命伤害时，你们都会收到提示。",
+  "role.probe_b.watch.goal": "协助乘客阵营获胜。",
+  "announcement.sre.role.probe_b.watch": "你是援护者。",
+  "key.categories.probe_b": "援护者",
+  "key.probe_b.mark": "援护瞄准的队友",
+  "message.probe_b.bound.owner": "援护已生效，持续 80 刻。",
+  "message.probe_b.bound.target": "接下来 80 刻内，你将受到队友援护。",
+  "message.probe_b.triggered.owner": "队友受击，援护已触发。",
+  "message.probe_b.triggered.target": "你受到伤害，队友已收到提示。",
+  "message.probe_b.rejected": "当前无法援护该目标。"
+}

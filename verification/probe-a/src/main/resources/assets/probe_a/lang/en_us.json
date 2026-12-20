@@ -1,0 +1,10 @@
+{
+  "role.probe_a.watch.name": "Observer",
+  "role.probe_a.watch.intro": "Mark two different players within eight blocks and stay alive.",
+  "announcement.sre.role.probe_a.watch": "Observer",
+  "skill.probe_a.mark": "Mark",
+  "hud.probe_a.progress": "Marked %s/2",
+  "announcement.star.win.probe_a.watch": "The observer wins %s",
+  "game.win.star.probe_a.watch": "The observer wins %s",
+  "hud.probe_a.remaining": "Mark expires in %s s"
+}

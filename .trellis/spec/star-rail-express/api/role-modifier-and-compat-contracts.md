@@ -137,6 +137,9 @@
 - **回归** `CoinDisplayContractTest` 检查钱包入口和动画清除，`BuiltinSkillGameTest` 验证双人转移、敛财与存折，牛仔 `gameplayAndAssetsSelfTest` 检查强运和已退役的 Mixin。新增界面或扣款入口须复用相应策略，避免下游再次针对私有渲染方法或字段序号注入。
 
 ### 4.3 游戏模式、6 步击杀管线与核心事件总表
+- **弹道与命中** 两种假左轮均调用 `GunTracers.broadcastFake`，只广播表现。愚者和雇佣兵的处刑枪在合法扣扳机时遵守开火裁决及消音规则，激活后才以 `GunTracers.broadcastVisual` 广播射线，处决仍须通过各自的目标校验。`WeaponRaycastUtils.tracePlayers` 以眼睛到最近碰撞点为准，检查实体、方块和建造墙。毒针射程为 15 格，松手即时判定。
+- **疯魔护盾与临时生命** `ArmorRules.bypassesPsychoArmor` 区分巫毒、恋人殉情与纵火。普通疯魔护盾和滞时鬼的临时生命单独均不拦截这三种死因。`vanilla_override` 在 `PlayerEliminationEvents.BEFORE_KILL` 同时检查普通及强制死亡，只有当前仍是滞时鬼、由本人中枪触发、未满 300 tick 且正在疯魔时才豁免。标记者和到期强制结算都不能获得该豁免。
+- **刽子手疯魔** 原生和覆写商店在 `startFrenzy()` 成功后取 `GameConstants.ITEM_COOLDOWNS` 中 `TMMItems.PSYCHO_MODE` 的购买冷却，和普通杀手共用配置。覆写左轮的射击间隔仍为 75 tick。
 - **处决者掉枪**　服务端先取得 `AllowShootRevolverDrop` 的三态结果。仅对生效的生产处决者调用 `RoleBalancePreset.decideGunDrop`，输入为是否命中、是否悬赏目标、是否狂暴和原判定。原版覆盖包声明 `providesGunDropRule()`，命中目标或处于狂暴时保留枪，命中非目标且未狂暴时掉枪。经典预设沿用原判定。生产预设缺少提供者时启动日志提示安装或更新 `vanilla_override`。短期回退可加 `-Dstarrailexpress.legacyGunDrop=true` 并重启。物品扣除与普通枪、损坏枪二选一的生成均由 `GunShootPayload` 单次执行。
 - **强制答题状态** 附属用 `ServerPacketPreconditions.hasPendingForcedProblemSet(uuid, gameTime)` 只读查询。SRE 的 `ModPacketsReciever` 独占 `ProblemSetEventC2SPacket` 接收器，交卷时消费状态。重复注册会受 Fabric 初始化顺序影响，可能在类型尚未注册时中止启动。过期、交卷与重复查询由 `Overhaul500VerificationTest` 覆盖。
 - **开局与结算** `beforeInitializeGame` → `initializeGame` → `afterInitializeGame` → `recordPlayerStats` → `gameStarted` → `tickServerGameLoop`。选角模式在 `isRoleSelectionPending()` 期间推迟统计。正常结算先 `OnGameEnd` → `GameMode.recordWinStats` → `RoleMethodDispatcher.onEndGame`，再清人数、调用模式 `finalizeGame`、结束回放、写战绩、展示回放。取消开局不走正常结算。

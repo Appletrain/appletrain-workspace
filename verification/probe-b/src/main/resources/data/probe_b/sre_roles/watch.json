@@ -1,0 +1,12 @@
+{
+  "faction": "starrailexpress:civilian",
+  "spawn": { "weight": 100, "min_players": 4, "max_count": 1 },
+  "components": {
+    "starrailexpress:shop_catalog": {
+      "initial_coins": 51,
+      "entries": [
+        { "offer_id": "refresh", "item": "minecraft:glow_berries", "cost": 17 }
+      ]
+    }
+  }
+}

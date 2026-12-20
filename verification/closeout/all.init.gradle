@@ -46,7 +46,7 @@ gradle.beforeProject { p ->
         def bridgePort = p.findProperty('closeoutBridgePort')?.toInteger()
         if (!(profile in ['PRODUCTION_V5', 'CLASSIC'])) throw new GradleException('Unknown balance profile')
         def dir = "closeout-${client ? 'client' : 'server'}-${profile}"
-        if (cheeseOnly) dir = 'closeout-cheese-only'
+        if (cheeseOnly) dir = "closeout-cheese-only-${profile}"
         if (coreOnly) dir = "closeout-core-${profile}"
         if (server && !cheeseOnly && bridgePort) dir += '-loopback'
         if (client) {

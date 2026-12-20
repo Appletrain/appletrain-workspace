@@ -1,0 +1,363 @@
+{
+  "boundaries": {
+    "FR07": {
+      "compiledFixture": "5bd56b43e03a1988c555f6c92a5547ddabd50f41506846c1b4151282642f2360",
+      "input": "a27447103777dca53a3aed788f59c269807d29fd894085dd2e04c3bfefe51ba7",
+      "label": "edge07b",
+      "source": "5feaba323251f7f497c2a363b268c05ca94158e793401496e62e14156fe61e19",
+      "windows": [
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "3ccb35f4df3e4c3a75890eddbe9e659f19e6a67d5fcd82093e9d487ce1b02d57",
+            "launch.json": "0d5b0da4c37045d5e99da5d6aadac702755652dd5f9f3e555eabad0a3cc1cffd",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "139aa70d88c1e9b96d8c7095a1b2f57a0abca72dfb204a1a3c122e821deaba97"
+          },
+          "installed": true,
+          "loaded": 20,
+          "observations": {
+            "cast": true,
+            "consumed": true,
+            "jumped": true,
+            "paid": false,
+            "rejectedMove": true,
+            "retryChanged": true,
+            "session": true,
+            "stale": true
+          },
+          "passed": false,
+          "profile": "CLASSIC",
+          "roles": 260
+        },
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "4894d98dba6654c20d71b22e207163377fda3fa030ff7fa8e92c7ce21621ba1f",
+            "launch.json": "5e11e55e8de86f21035e19bdaeeb07cf80c36dfadece299132a21f073f85efd0",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "c0014384aa951c4209ca475ba2e001cbcb06888894822a7497556f80b56eb327"
+          },
+          "installed": true,
+          "loaded": 20,
+          "observations": {
+            "cast": true,
+            "consumed": true,
+            "jumped": true,
+            "paid": false,
+            "rejectedMove": true,
+            "retryChanged": true,
+            "session": true,
+            "stale": true
+          },
+          "passed": false,
+          "profile": "PRODUCTION_V5",
+          "roles": 262
+        }
+      ]
+    },
+    "old": {
+      "compiledFixture": "2bf4a07683f9e5d5ffe267b4cba76ded543a788d1066fb484c0b1135f660e10e",
+      "input": "9d437f81f4ed60bc6e6ef9d20c11d0496a82e92601a8e39b74610d759d389b22",
+      "label": "edge00b",
+      "source": "5feaba323251f7f497c2a363b268c05ca94158e793401496e62e14156fe61e19",
+      "windows": [
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "3ccb35f4df3e4c3a75890eddbe9e659f19e6a67d5fcd82093e9d487ce1b02d57",
+            "launch.json": "9db8ffbf678e706eb2164ebfc57c435971c2354990e0c8d799b9c8cfe59a4ccd",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "ca428f13d81d882ed5db6da2fbb96ad184d59fca86a680479aa19301d835dcff"
+          },
+          "installed": true,
+          "loaded": 20,
+          "observations": {
+            "cast": true,
+            "consumed": true,
+            "jumped": true,
+            "paid": false,
+            "rejectedMove": true,
+            "retryChanged": true,
+            "session": true,
+            "stale": true
+          },
+          "passed": false,
+          "profile": "CLASSIC",
+          "roles": 260
+        },
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "4894d98dba6654c20d71b22e207163377fda3fa030ff7fa8e92c7ce21621ba1f",
+            "launch.json": "eb0118fdb2d3387297bb33ad30f9e50b9926c3ba9e0dbdf8f862c17d572fabe4",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "c0ba1f774fc7638046bda710ab2776141c4631c2147d906cbcebafde3482474f"
+          },
+          "installed": true,
+          "loaded": 20,
+          "observations": {
+            "cast": true,
+            "consumed": true,
+            "jumped": true,
+            "paid": false,
+            "rejectedMove": true,
+            "retryChanged": true,
+            "session": true,
+            "stale": true
+          },
+          "passed": false,
+          "profile": "PRODUCTION_V5",
+          "roles": 262
+        }
+      ]
+    },
+    "proposal": {
+      "compiledFixture": "5bd56b43e03a1988c555f6c92a5547ddabd50f41506846c1b4151282642f2360",
+      "input": "a92905337e4b5d2f15e3e0eef3ec662e192753e4873d767c6a61f0ffd7bbd4fa",
+      "label": "fix07",
+      "result": "eb9098f8ba083b2b08d4e2743d5b14e7e3e3078e54abc01c8832566ade3cae90",
+      "source": "5feaba323251f7f497c2a363b268c05ca94158e793401496e62e14156fe61e19",
+      "windows": [
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "3ccb35f4df3e4c3a75890eddbe9e659f19e6a67d5fcd82093e9d487ce1b02d57",
+            "launch.json": "f6b63aa9d2e1c5ca1d44777cb798625b94e6194ad4d9c3e01b22aa130e36f3e6",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "a9d1a32c9adcf500b2221a083d56f6b351790b7d30a54f0ce25a29d35a8c3865"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 260
+        },
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "4894d98dba6654c20d71b22e207163377fda3fa030ff7fa8e92c7ce21621ba1f",
+            "launch.json": "372b3b3b81558753a977404c1798572811bfaa20221c8c694c8c7569c15a5c5e",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "aeb5c8ba26e6617387fbdab12ebb25c7f89ac78889f8e1ff607055712af60fe8"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 262
+        }
+      ]
+    }
+  },
+  "normal": {
+    "FR07": {
+      "compiledFixture": "5bd56b43e03a1988c555f6c92a5547ddabd50f41506846c1b4151282642f2360",
+      "input": "a27447103777dca53a3aed788f59c269807d29fd894085dd2e04c3bfefe51ba7",
+      "label": "m07d",
+      "result": "cf62c2c159493b664741e9c7e1c84af5c3c0ddf8bdb1c5cee695143985940c16",
+      "source": "5feaba323251f7f497c2a363b268c05ca94158e793401496e62e14156fe61e19",
+      "windows": [
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "3ccb35f4df3e4c3a75890eddbe9e659f19e6a67d5fcd82093e9d487ce1b02d57",
+            "launch.json": "995eb82bcd37e8fe75bfd88d4f05f49700026a89e5187499c60809e7933358a7",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "fd88cc015911ecaf017b1bf83d627c5662b34c081f1bc12e8428e5beec5c5c45"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 260
+        },
+        {
+          "classpathEntries": 176,
+          "digests": {
+            "catalogue.txt": "219b0b01c4e802e166198312c9edb5b4d1c7160fbf67dc5999b31033e6aa0034",
+            "launch.json": "53909af41699334e9aaf433b2c9587b69549b791d8f58d4a62c03a6ca698645e",
+            "loaded.txt": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+            "reports/perf.xml": "49ec6cfb7c2d93b90864f1aa1d89118e43f10a4d17b7caf4fa4bcd5b5b16f855"
+          },
+          "installed": false,
+          "loaded": 19,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 258
+        },
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "4894d98dba6654c20d71b22e207163377fda3fa030ff7fa8e92c7ce21621ba1f",
+            "launch.json": "1798caa37ec73902a45653dc1427e5c96022b561356ceeff2a09f486dbeeadeb",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "f3c85db019de4900f1c12f02d90740cb0e2dfb6fe2869c2258c89b5a9c06ebaf"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 262
+        },
+        {
+          "classpathEntries": 176,
+          "digests": {
+            "catalogue.txt": "f0656b59760335ae728b2f164e8394458389a5e1ffb260d26a99447fcf556e2f",
+            "launch.json": "89e3e3f64cf08582c162062e44de0429daab9852edc7f0a6aaa92a60fc7cb434",
+            "loaded.txt": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+            "reports/perf.xml": "b1cee6ff5daa819ca590a2678062d13513b0e2e8736b14ecfae3211082e1e3cb"
+          },
+          "installed": false,
+          "loaded": 19,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 260
+        }
+      ]
+    },
+    "old": {
+      "compiledFixture": "2bf4a07683f9e5d5ffe267b4cba76ded543a788d1066fb484c0b1135f660e10e",
+      "input": "9d437f81f4ed60bc6e6ef9d20c11d0496a82e92601a8e39b74610d759d389b22",
+      "label": "m00b",
+      "result": "3ae0f7dbfc2d8e7a4bf9043959ec0ae8d77e70425e3a2a94114619ccfc3345b6",
+      "source": "5feaba323251f7f497c2a363b268c05ca94158e793401496e62e14156fe61e19",
+      "windows": [
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "3ccb35f4df3e4c3a75890eddbe9e659f19e6a67d5fcd82093e9d487ce1b02d57",
+            "launch.json": "ac75e728b7522dacd117e312dbf2a9ae0625db0f9d5e882c5ad0ee49ff4b40ee",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "5e08943849d5233b047c1a80d67bccf82b726ae3e97902f58865ab86445862fe"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 260
+        },
+        {
+          "classpathEntries": 176,
+          "digests": {
+            "catalogue.txt": "219b0b01c4e802e166198312c9edb5b4d1c7160fbf67dc5999b31033e6aa0034",
+            "launch.json": "948da6bbf57f0d869a2df6db8accc89d9082cffeacd455f285e7cfbfaf2bdb56",
+            "loaded.txt": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+            "reports/perf.xml": "db9832c623c798ca5b9bc9d69146f0b23e93a05c8e0b25f21b69cda0bf34349e"
+          },
+          "installed": false,
+          "loaded": 19,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 258
+        },
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "4894d98dba6654c20d71b22e207163377fda3fa030ff7fa8e92c7ce21621ba1f",
+            "launch.json": "abfc1e7fd5d2395842936645cdc154229b9a85ba0f887dfe6f8746b1defcc2cd",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "4a19c14cde52598bca576b4503e9af492f98cb7d5e00f61b65c4ebbb36322708"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 262
+        },
+        {
+          "classpathEntries": 176,
+          "digests": {
+            "catalogue.txt": "f0656b59760335ae728b2f164e8394458389a5e1ffb260d26a99447fcf556e2f",
+            "launch.json": "6810e5f0ec90147186a2e6adca85b727525c41d8e0abbe63b899d0f3e16b3404",
+            "loaded.txt": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+            "reports/perf.xml": "fc1c280ce5ce68d5aed88aebb8774bf1eee5b35c9a1d3e6d093439455d251c53"
+          },
+          "installed": false,
+          "loaded": 19,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 260
+        }
+      ]
+    },
+    "proposal": {
+      "compiledFixture": "5bd56b43e03a1988c555f6c92a5547ddabd50f41506846c1b4151282642f2360",
+      "input": "a92905337e4b5d2f15e3e0eef3ec662e192753e4873d767c6a61f0ffd7bbd4fa",
+      "label": "fix07-normal",
+      "result": "fddf69b803e40ba2a9c8869b33a451e11bae2f7c65c4d53e2f718cec7021529a",
+      "source": "5feaba323251f7f497c2a363b268c05ca94158e793401496e62e14156fe61e19",
+      "windows": [
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "3ccb35f4df3e4c3a75890eddbe9e659f19e6a67d5fcd82093e9d487ce1b02d57",
+            "launch.json": "d0caa971bef1a417e3dc1f448f3fc4cd3c3e2c2f72b24155f1691de84bb5048c",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "33d7ae80b194121aa07964c98cb5c22f6d88e714bcd3fd31cf1b64bd7f303c9e"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 260
+        },
+        {
+          "classpathEntries": 176,
+          "digests": {
+            "catalogue.txt": "219b0b01c4e802e166198312c9edb5b4d1c7160fbf67dc5999b31033e6aa0034",
+            "launch.json": "de84936365bc9a0b1e987895a88f25712118d18f05886f9134a0aab1f4187390",
+            "loaded.txt": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+            "reports/perf.xml": "251ce3370426883c08f9c66bd2478fbb3325e76acf59141521c9fa224c90dc4b"
+          },
+          "installed": false,
+          "loaded": 19,
+          "passed": true,
+          "profile": "CLASSIC",
+          "roles": 258
+        },
+        {
+          "classpathEntries": 177,
+          "digests": {
+            "catalogue.txt": "4894d98dba6654c20d71b22e207163377fda3fa030ff7fa8e92c7ce21621ba1f",
+            "launch.json": "a7a4539751703649db4adcaf8bf950773f9854e993c18b26fb03d9dc281a4442",
+            "loaded.txt": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+            "reports/perf.xml": "209bd5bb77733bc62c0a85dda52b990fc8c702ba388864d20244e9d5d1e590c3"
+          },
+          "installed": true,
+          "loaded": 20,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 262
+        },
+        {
+          "classpathEntries": 176,
+          "digests": {
+            "catalogue.txt": "f0656b59760335ae728b2f164e8394458389a5e1ffb260d26a99447fcf556e2f",
+            "launch.json": "b6e827c7d33837b5bbc0c7c2ae83c1f4ccf09c3323c1ec9a4418aaf12f6d4e29",
+            "loaded.txt": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+            "reports/perf.xml": "7e0be95bbe6b25fb8736aaef73b1be5d7c95323b0783b2ab2eb58737af89c0b6"
+          },
+          "installed": false,
+          "loaded": 19,
+          "passed": true,
+          "profile": "PRODUCTION_V5",
+          "roles": 260
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "dev": "1883ce0a13cf4db45b0174fcb8f6a0874e9936e39ac3e833e52844af58d63224",
+    "jar": "10c660ec30605bfbcfbc17c321e6ce8221c051a303edf6400d05f2e2af0d6a83",
+    "roleV3BoundaryXml": "2fc6e1f4e902b2bf509e893474f0f2189f7d9a39bb89172c08c343eb25abd8c1",
+    "sources": "a66ee209d9e08e1ee1eaad8e6de207c95e1c2e32b2354ce63d26c439ec4ae407"
+  },
+  "releaseEligible": false,
+  "scope": "isolated-only",
+  "trial": {
+    "prepare_proposal.py": "f73398412910a7cf619844d54d8940eddbcab7cc5a2d545d82f220b5e262aa10",
+    "timegap-proposal.patch": "141d920f16662ca12f08fd1cc0a67f72727c273459347c41873ac235f11890da",
+    "trial.py": "f93c85c57cb96079c05e703d8e34829de85d73bdc826493b9e4ff145ce9eea40"
+  }
+}

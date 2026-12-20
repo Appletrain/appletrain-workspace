@@ -1,0 +1,13 @@
+{
+  "role.probe_b.watch.name": "Support",
+  "role.probe_b.watch.intro": "Aim at a teammate and press the support key. You will both be notified of their first successful nonlethal hit within 80 ticks.",
+  "role.probe_b.watch.goal": "Help the passengers win.",
+  "announcement.sre.role.probe_b.watch": "You are Support.",
+  "key.categories.probe_b": "Support",
+  "key.probe_b.mark": "Support the teammate in your sights",
+  "message.probe_b.bound.owner": "You are supporting a teammate for 80 ticks.",
+  "message.probe_b.bound.target": "A teammate is supporting you for 80 ticks.",
+  "message.probe_b.triggered.owner": "Your teammate was hit. Your support has ended.",
+  "message.probe_b.triggered.target": "You were hit. Your teammate has been notified.",
+  "message.probe_b.rejected": "You cannot support that player right now."
+}

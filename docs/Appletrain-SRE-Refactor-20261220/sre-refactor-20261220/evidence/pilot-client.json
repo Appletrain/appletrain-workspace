@@ -1,0 +1,33 @@
+{
+  "combo": "A-PILOT-1220",
+  "config": "7a7d3c6ff569e5998efe4169f6af7fedd43bee57193ea8e84e2a79bd28e0c5a6",
+  "fixture": "5add7eeca86b2e450ed9d09cca19e4f4e4b3299273c80fe3def69361e92975fa",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+  "mods": {
+    "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+    "a4qa-vote.jar": "daf44cff74415180cd6b516c6c2b9c641acfc47364101e8cea9a772f71e2358b",
+    "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+    "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+    "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+    "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+    "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+    "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+    "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+    "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+    "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+    "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+    "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+    "habitrain_core-2.2.0.jar": "c7412512f9419dc39b18d0d5ff6ebd50a0a03e1e0c5885bc1a2241fe5c51ffab",
+    "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+    "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+    "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+    "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+    "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+    "star_rail_express-5.1.0.jar": "83dc41f25b1a2107ce4fa8739748e213ef762a047a1236fa0c770fecc3ac5751",
+    "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+    "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+  },
+  "preset": "CLASSIC",
+  "reportHash": "2f9acb02faa121bb2a3621951f57b4c690655337edee2e5ac350be2b3be88ea8",
+  "result": "PASS"
+}

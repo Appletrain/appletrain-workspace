@@ -1,0 +1,39 @@
+{
+  "h7-classic": {
+    "single": "da52ee9913a765d49955d4c756977079352add930b1f37f2adec47f6bb622a09"
+  },
+  "h7-prod": {
+    "single": "5e1503467139546c879612c293cf77635e3974d208b4fec1d213cf18adf96ab4"
+  },
+  "h7-world-classic": {
+    "single": "e33e323436c9f469657cbcdca354ff1a5dc432ba496f2e9c274a7a52a64d07ac"
+  },
+  "h7-world-prod": {
+    "single": "ddc7b3879f9fdc006f1110ea9a6daf0339f7172f2a11a5ea86621d68f53ee749"
+  },
+  "hp7e-back": {
+    "pair_one": "6ec001c36a3f6d0262b26afe3ced3b6d3b2569fd2a6bf42c4790c8439af01791",
+    "pair_two": "6ec001c36a3f6d0262b26afe3ced3b6d3b2569fd2a6bf42c4790c8439af01791",
+    "server": "b3ede171c71cd9ec9924e4d79d58ebd97e5c5b1ece3249286349d65916843c7a"
+  },
+  "hp7e-classic": {
+    "pair_one": "0534177059627cd456126dc6f36541a15a998d66243427308b01c1c0e5c9d8a1",
+    "pair_two": "0534177059627cd456126dc6f36541a15a998d66243427308b01c1c0e5c9d8a1",
+    "server": "e837de9fc384911aa8ae24c0d84eb4d3645e675dda9cb2b3c29243111f33cb10"
+  },
+  "hp7e-prod": {
+    "pair_one": "e4b148aabfb370a01cde66071ee44215ca3cf947cadc74d4661a572fae979578",
+    "pair_two": "e4b148aabfb370a01cde66071ee44215ca3cf947cadc74d4661a572fae979578",
+    "server": "b73b7161c91acc566468081afcb35a97152460b1984818f9ee2a997eb24956c2"
+  },
+  "hp7e-tax-new": {
+    "pair_one": "0534177059627cd456126dc6f36541a15a998d66243427308b01c1c0e5c9d8a1",
+    "pair_two": "0534177059627cd456126dc6f36541a15a998d66243427308b01c1c0e5c9d8a1",
+    "server": "e837de9fc384911aa8ae24c0d84eb4d3645e675dda9cb2b3c29243111f33cb10"
+  },
+  "hp7e-tax-old": {
+    "pair_one": "6ec001c36a3f6d0262b26afe3ced3b6d3b2569fd2a6bf42c4790c8439af01791",
+    "pair_two": "6ec001c36a3f6d0262b26afe3ced3b6d3b2569fd2a6bf42c4790c8439af01791",
+    "server": "b3ede171c71cd9ec9924e4d79d58ebd97e5c5b1ece3249286349d65916843c7a"
+  }
+}

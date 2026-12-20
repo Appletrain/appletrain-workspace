@@ -21,6 +21,7 @@
 
 ### 2.2 双套图集异步烘焙、24-bit 深度裁剪与 5-stem / 独立深缓冲音频
 - **`HabiKineticAtlas`（2x DPI 矢量与字体图集）** & **`HabiTunnelAtlas`（32 张进服三幕图集）**：后台守护线程烘焙为原生字节序 RGBA，渲染线程按时间预算渐进 `_texSubImage2D` 上传并在上传后置空 CPU 缓冲；`dispose()` 递增 `generation` 取消在途 Future、关闭 GL 纹理并释放 `sharedUploadScratch`。
+- `CpuImage.takeArgb` 会原地转换像素并接管数组。仅在 `Graphics2D.dispose()` 后传入本次烘焙独占的紧密排列 `TYPE_INT_ARGB` 整图，之后不可复用原图。子图、预乘透明度和共享缓冲不能走此路径。用 `HabiLoadingPerfStage1Test` 检查数组复用、字节序和遮罩透明度。
 - **`HabiKineticGfx`（虚拟 `1920x1080` 合批渲染器）**：使用 **24-bit 深度缓冲**做多边形/星形裁剪（而非 Stencil），保证 Vanilla/Sodium/Iris 通用；`beginFrame()`/`endFrame()` 必须在 `try/finally` 配对恢复 GL 状态。
 - **`HabiBootAudioEngine`（48kHz 立体声 5-stem 混音 + OpenAL Keepalive）**：声源走 `SoundSource.MASTER` 绕开 SRE 对 `MUSIC` 的静音锁；通过 `habitrain_core.accesswidener` 读取 `SoundManager.soundEngine`，`prewarmSoundEngine()` 配合 `SoundEnginePrewarmMixin` 在首次重载无缝保活；`habitrain-openal-keepalive` 每 35ms 泵送防欠载。
 - **`HabiTunnelOpenAlPlayer`（进服独立深缓冲 OpenAL 后端）**：直接分配原生 OpenAL 声源与 **28 × 128ms = 3.584s** 硬件队列 + 高优后台线程每 20ms 续填，彻底免疫 `SoundEngine#stopAll()` 打断及进世界 GC/编译卡顿；按 `AL_SAMPLE_OFFSET` 频谱延迟线锁相驱动 14 段 EQ；`SoundEnginePrewarmMixin` 在 `destroy()`/`emergencyShutdown()` 前同步释放并随 `loadLibrary()` 重建。

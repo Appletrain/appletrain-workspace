@@ -1,0 +1,27 @@
+{
+  "revision": "20261220-1",
+  "approved": false,
+  "presets": {"CLASSIC": [], "PRODUCTION_V5": ["vanilla-override"]},
+  "modules": [
+    {"id": "bing", "dir": "mods/bing", "repo": "Appletrain/Bing", "mod_id": "b_js", "version": "1.0.3"},
+    {"id": "cheese-role-pack", "dir": "mods/cheese-role-pack", "repo": "Appletrain/CheeseRolePack", "mod_id": "cheeserolepack", "version": "1.1.0"},
+    {"id": "fengliang", "dir": "mods/fengliang", "repo": "Appletrain/fengliang", "mod_id": "fengliang", "version": "1.1.0"},
+    {"id": "habi-role-port", "dir": "mods/habi-role-port", "repo": "Appletrain/habi-role-port", "mod_id": "habi_role_port", "version": "1.1.0"},
+    {"id": "habitrain-core", "dir": "mods/habitrain-core", "repo": "Appletrain/StarRail-Express-Further-modifications", "mod_id": "habitrain_core", "version": "2.2.0"},
+    {"id": "habitrain-lottery", "dir": "mods/habitrain-lottery", "repo": "Appletrain/More-miscellaneous-modifications-for-the-Train", "mod_id": "habitrain_lottery", "version": "1.3.0"},
+    {"id": "habitrain-skins", "dir": "mods/habitrain-skins", "repo": "Appletrain/habitrain-skins", "mod_id": "habitrain_skins", "version": "1.1.0"},
+    {"id": "legion", "dir": "mods/legion", "repo": "Appletrain/legion", "mod_id": "legion", "version": "1.0.0"},
+    {"id": "morpheus", "dir": "mods/morpheus", "repo": "Appletrain/morpheus", "mod_id": "morpheus", "version": "1.0.0"},
+    {"id": "paths-role", "dir": "mods/paths-role", "repo": "Appletrain/Paths-Role-Addon", "mod_id": "pathsrole", "version": "1.1.0"},
+    {"id": "pifu-mod", "dir": "mods/pifu-mod", "repo": "Appletrain/pifu-mod", "mod_id": "pifu", "version": "1.21.1-1.0.0"},
+    {"id": "projektred", "dir": "mods/projektred", "repo": "Appletrain/projektred", "mod_id": "projektred", "version": "1.0.0"},
+    {"id": "qihai", "dir": "mods/qihai", "repo": "Appletrain/Train-Military-Technology-Invasion-DLC", "mod_id": "qihai", "version": "2.3"},
+    {"id": "star-rail-express", "dir": "mods/star-rail-express", "repo": "Appletrain/star-rail-express", "mod_id": "starrailexpress", "version": "5.1.0"},
+    {"id": "timegap", "dir": "mods/timegap", "repo": "Appletrain/timegap", "mod_id": "timegap", "version": "1.0.0"},
+    {"id": "train-double-kghua", "dir": "mods/train-double-kghua", "repo": "Appletrain/Train-double-kghua", "mod_id": "western_cowboy", "version": "3.5.2"},
+    {"id": "tulpa-addon", "dir": "mods/tulpa-addon", "repo": "Appletrain/TulpaAddon", "mod_id": "tulpaaddon", "version": "1.0.0"},
+    {"id": "vanilla-override", "dir": "mods/vanilla-override", "repo": "Appletrain/vanilla-override", "mod_id": "vanilla_override", "version": "1.1.0"},
+    {"id": "wofen", "dir": "mods/wofen", "repo": "Appletrain/wofen", "mod_id": "wofen", "version": "1.0.0"},
+    {"id": "xiaoyu", "dir": "mods/xiaoyu", "repo": "Appletrain/xiaoyu-addon", "mod_id": "xiaoyu", "version": "1.1.0"}
+  ]
+}

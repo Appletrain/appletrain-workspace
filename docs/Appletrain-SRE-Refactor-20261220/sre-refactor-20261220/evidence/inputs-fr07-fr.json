@@ -1,0 +1,26 @@
+{
+  "f7r-load": {
+    "single": "c0e581741f5b1c194b96156f877b663afa23e680d98c081d7402270a45816966"
+  },
+  "f7r-off": {
+    "single": "645219f93cde1343101c5a36221183d04a37d49c0d03be1f8f190baa8624a013"
+  },
+  "f7r-proof": {
+    "pair_one": "2ab4ec80efbe8b11751f0b6732590c91e817df89168d2b7f4bdde8fe86b2511a",
+    "pair_two": "2ab4ec80efbe8b11751f0b6732590c91e817df89168d2b7f4bdde8fe86b2511a",
+    "server": "a78fd7eb43fafb0944c8b3c2818649737abcbe50cf8e864f5c81fe747ffed036"
+  },
+  "f7r-return": {
+    "pair_one": "2ab4ec80efbe8b11751f0b6732590c91e817df89168d2b7f4bdde8fe86b2511a",
+    "pair_two": "2ab4ec80efbe8b11751f0b6732590c91e817df89168d2b7f4bdde8fe86b2511a",
+    "server": "a78fd7eb43fafb0944c8b3c2818649737abcbe50cf8e864f5c81fe747ffed036"
+  },
+  "f7r-run": {
+    "pair_one": "ed37d9e2d77f351d66e7f8c8acea15a55761db8dd5d7e49f7bb5e6deb794fc74",
+    "pair_two": "ed37d9e2d77f351d66e7f8c8acea15a55761db8dd5d7e49f7bb5e6deb794fc74",
+    "server": "553710f9995d12c0205de225b6db20bc996e6579ebac3c72bd0e8a0246191acb"
+  },
+  "f7r-vote": {
+    "single": "c19667ff58f9fe6d8600eafd0b2b3c4f2d5c620f00f4bac652e195e4c57ab958"
+  }
+}

@@ -1,0 +1,39 @@
+// Run the two original opt-in Core methods in the same classpath as :test without replacing its XML.
+gradle.beforeProject { p ->
+    p.pluginManager.withPlugin('java') {
+        if (p != gradle.rootProject) return
+        p.afterEvaluate {
+            p.tasks.register('sceneCorpusTest', Test) {
+                def path = System.getenv('HABITRAIN_SCENE_SAMPLES')
+                if (!path) throw new GradleException('Set HABITRAIN_SCENE_SAMPLES to the captured V2 corpus')
+                def samples = p.file(path)
+                def suite = p.tasks.named('test').get()
+                dependsOn p.tasks.named('stageTestRuntime')
+                useJUnitPlatform()
+                testClassesDirs = suite.testClassesDirs
+                classpath = suite.classpath
+                maxParallelForks = 1
+                inputs.dir(samples)
+                environment 'HABITRAIN_SCENE_SAMPLES', samples.absolutePath
+                workingDir = p.file('build/scene-corpus-test')
+                filter {
+                    includeTestsMatching 'com.habitrain.core.api.scene.asset.SceneAssetBenchmarkTest.realCorpus*'
+                    includeTestsMatching 'com.habitrain.core.api.scene.asset.SceneDeltaBenchmarkTest.realCorpus*'
+                }
+                doFirst {
+                    def files = samples.listFiles()?.findAll { it.name.endsWith('.hscene') }
+                    if (files?.collect { it.name }?.sort() != ['open_platform.hscene', 'station_hall.hscene']
+                            || !files.every { it.isFile() && it.length() > 0 }) {
+                        throw new GradleException('Expected both complete staged captures in the V2 corpus')
+                    }
+                    workingDir.mkdirs()
+                }
+                afterSuite { description, result ->
+                    if (!description.parent && (result.testCount != 2 || result.successfulTestCount != 2)) {
+                        throw new GradleException('Both realCorpus tests must execute and pass')
+                    }
+                }
+            }
+        }
+    }
+}

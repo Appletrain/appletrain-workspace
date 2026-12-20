@@ -1,0 +1,79 @@
+{
+  "budgetSha256": "76e130117d8209c398b3d3fbf726f2c132fd58d435758526d0de2d6c6799a280",
+  "combination": "FR07-896a634b3a64",
+  "diagnosticOnly": true,
+  "registeredSha256": "a2b772421a421e36ff71efe1ee902999f43fa31f70557207b5e27dc382fba7df",
+  "releaseApproved": false,
+  "trialStartOrder": {
+    "20": {
+      "p95Ms": {
+        "newFirstPct": 10.850822067806194,
+        "oldFirstPct": -4.788206720439548
+      },
+      "p99Ms": {
+        "newFirstPct": 5.964818434616574,
+        "oldFirstPct": -5.823701891482393
+      }
+    },
+    "40": {
+      "p95Ms": {
+        "newFirstPct": -8.962353763530587,
+        "oldFirstPct": -1.0428628622867377
+      },
+      "p99Ms": {
+        "newFirstPct": -2.705002327137068,
+        "oldFirstPct": 3.153618725942053
+      }
+    }
+  },
+  "trialTailCounts": {
+    "20": {
+      "new": {
+        "samples": 48000,
+        "slow300": 2400,
+        "slow300FirstHalf": 1942,
+        "slow300WithView": 657,
+        "slow60": 480,
+        "slow60FirstHalf": 365,
+        "slow60WithView": 90,
+        "windows": 8,
+        "withView": 4800
+      },
+      "old": {
+        "samples": 48000,
+        "slow300": 2400,
+        "slow300FirstHalf": 1939,
+        "slow300WithView": 671,
+        "slow60": 480,
+        "slow60FirstHalf": 353,
+        "slow60WithView": 98,
+        "windows": 8,
+        "withView": 4800
+      }
+    },
+    "40": {
+      "new": {
+        "samples": 48000,
+        "slow300": 2400,
+        "slow300FirstHalf": 1872,
+        "slow300WithView": 561,
+        "slow60": 480,
+        "slow60FirstHalf": 352,
+        "slow60WithView": 80,
+        "windows": 8,
+        "withView": 4800
+      },
+      "old": {
+        "samples": 48000,
+        "slow300": 2400,
+        "slow300FirstHalf": 1869,
+        "slow300WithView": 546,
+        "slow60": 480,
+        "slow60FirstHalf": 340,
+        "slow60WithView": 77,
+        "windows": 8,
+        "withView": 4800
+      }
+    }
+  }
+}

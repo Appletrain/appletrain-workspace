@@ -58,6 +58,7 @@
 
 ### 2.2 归档存储、并发限流、语音授权隔离与 38 个回放包
 - **热区布局（`ReplayArchive`）**：`<world>/habitrain/replay-archive/{rounds/<uuid>.round, maps/<sha>.map, voice/<uuid>.voice, quarantine/, limit-bytes.txt, record-voice.txt, .writer.lock}`；魔数 `HRP1`/`HRP2`（含视觉）；默认热区 `5 GiB`（`[1 MiB .. 1024 GiB]`）；坏文件移入 `quarantine/` 防 LRU 卡死；写入配额不足时依次剥离视觉流与语音以保底保留 3D 回放；启动通过 `loadLatest()` 恢复最新局至 `ReplayBoardService.latest`。
+- **展板跨重启顺序**　`restoreLatestFromArchive` 装入的快照只用作启动时的回退。恢复世界的时钟可能早于旧局的 `playbackAnchorTick`。首次实时发布仍须校验服务器实例和递增的发布序号，仅对同一次启动产生的两份实时快照比较时刻。异步地图补齐只能更新同一局。验证时检查旧局已加载、两端能打开与新结算局号一致的回放、第二局能继续发布。GameTest 会创建新的世界时钟，旧二进制回退演练须等时钟自然超过旧局时刻，并记录等待条件。
 - **隐私与会话授权（`ReplayVoiceDelivery` / `ReplayBoardService` / `ExportMatchSessions`）**：
   - `admin` = OP4 或单人房主（修改设置额外过 `MenuGateService`）；`ReplayVoiceDelivery.forRecipient()` 对管理员发原始语音，对非管理员逐句经 `ReplayVoiceAudibilityResolver` 裁切为本人当时合法可听片段。
   - 38 个回放网络包：`ReplayPackets`（17，含 `HRV2` gzip 尾块）、`ReplayArchivePackets`（12，含热配额 CAS 与冷归档同步/配置/放行）、`ReplayBoardSettingsPackets`（4，含乐观锁）、`VisualPackets`（5）。

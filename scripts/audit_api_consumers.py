@@ -32,6 +32,10 @@ DESCRIPTOR = re.compile(r"L([a-zA-Z_$][\w$]*(?:/[\w$]+)+)[;<]")
 
 
 def constant_pool(data):
+    return constant_pool_end(data)[0]
+
+
+def constant_pool_end(data):
     """Read JVMS 4.4 entries needed for type and method dependencies. Skip numeric constants."""
     if data[:4] != b"\xca\xfe\xba\xbe":
         raise ValueError("Invalid class file")
@@ -66,7 +70,7 @@ def constant_pool(data):
         else:
             raise ValueError(f"Unexpected constant tag {tag}")
         index += 1
-    return pool
+    return pool, cursor
 
 
 def references(pool):

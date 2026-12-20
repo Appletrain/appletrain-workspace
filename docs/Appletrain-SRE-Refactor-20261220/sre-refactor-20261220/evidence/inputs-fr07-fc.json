@@ -1,0 +1,26 @@
+{
+  "f7c-load": {
+    "single": "8ab7488620b3936d4ed09d212f73ad22785fbf1a50b6955d4d55355c9f07d177"
+  },
+  "f7c-off": {
+    "single": "645219f93cde1343101c5a36221183d04a37d49c0d03be1f8f190baa8624a013"
+  },
+  "f7c-proof": {
+    "pair_one": "fab8666725a5ebf29891f98eda33ef5ff7bf7ae345e8e4da7a0acc3117bc6805",
+    "pair_two": "fab8666725a5ebf29891f98eda33ef5ff7bf7ae345e8e4da7a0acc3117bc6805",
+    "server": "e94cacfbe1d730dfe6ab4691c9e68ab8d5703c1578f19af2ae3a25b8a70b7a86"
+  },
+  "f7c-return": {
+    "pair_one": "fab8666725a5ebf29891f98eda33ef5ff7bf7ae345e8e4da7a0acc3117bc6805",
+    "pair_two": "fab8666725a5ebf29891f98eda33ef5ff7bf7ae345e8e4da7a0acc3117bc6805",
+    "server": "e94cacfbe1d730dfe6ab4691c9e68ab8d5703c1578f19af2ae3a25b8a70b7a86"
+  },
+  "f7c-run": {
+    "pair_one": "8698c7ec12cb6649f6245b1e7e06b155f4f0a4b678b9e793b243f484eaf40443",
+    "pair_two": "8698c7ec12cb6649f6245b1e7e06b155f4f0a4b678b9e793b243f484eaf40443",
+    "server": "b71906e28f0246ae0604ffe5d3026c78420ee913ae8f5ba63ab22447d2c9f8ed"
+  },
+  "f7c-vote": {
+    "single": "c19667ff58f9fe6d8600eafd0b2b3c4f2d5c620f00f4bac652e195e4c57ab958"
+  }
+}

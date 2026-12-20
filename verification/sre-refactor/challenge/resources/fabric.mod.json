@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_challenge_test",
+  "version": "1.0.0",
+  "custom": {"appletrain:verification": true},
+  "mixins": ["challenge.audit.json"],
+  "entrypoints": {
+    "server": ["test.challenge.ChallengeServer"],
+    "fabric-gametest": ["test.challenge.ChallengeServer"],
+    "client": ["test.challenge.ChallengeClient"]
+  },
+  "depends": {"starrailexpress": "*", "habitrain_core": "*"}
+}

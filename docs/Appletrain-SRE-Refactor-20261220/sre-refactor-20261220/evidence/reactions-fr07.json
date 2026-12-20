@@ -1,0 +1,559 @@
+{
+  "batches": {
+    "r00a": {
+      "groups": {
+        "base": {
+          "classpath": "8e657d7d49be538474fd1a8cc585157e068fa2ef95f21b59fa7fbece19e118a4",
+          "entries": 177,
+          "graceLogs": {
+            "CLASSIC": {
+              "expired": 5,
+              "sourcedOfThree": 0,
+              "survivedAfterSourceGone": 0,
+              "trainDeaths": 0
+            },
+            "PRODUCTION_V5": {
+              "expired": 5,
+              "sourcedOfThree": 0,
+              "survivedAfterSourceGone": 0,
+              "trainDeaths": 0
+            }
+          },
+          "serverResults": [
+            {
+              "failed": [
+                "clearHidesHistory",
+                "priorSessionIntact",
+                "offlineNoMove",
+                "offlineNoSession",
+                "sourceEliminated",
+                "sourceDisconnected",
+                "historyEmpty",
+                "noSkillOnEmptyHistory",
+                "noPassiveOnEmptyHistory"
+              ],
+              "passed": false,
+              "profile": "CLASSIC",
+              "sha256": {
+                "checks.txt": "fff16a4e0ea3031d536dcece0ee0a0102c72999fc0911e62daa65941f12493de",
+                "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+                "launch.json": "d6bcd9341806f832f165f4d558d593376cea31440658548c1205e1a6ae843069",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "727abed153f1a74e519cee65322b3b2b79e799b191abb50bc894bd009e60197a",
+                "run.log": "d56b352b5c9a10acd5f7587aec1a76899bb78fd0680f76f21064df5978118909"
+              }
+            },
+            {
+              "failed": [
+                "clearHidesHistory",
+                "priorSessionIntact",
+                "offlineNoMove",
+                "offlineNoSession",
+                "sourceEliminated",
+                "sourceDisconnected",
+                "historyEmpty",
+                "noSkillOnEmptyHistory",
+                "noPassiveOnEmptyHistory"
+              ],
+              "passed": false,
+              "profile": "PRODUCTION_V5",
+              "sha256": {
+                "checks.txt": "fff16a4e0ea3031d536dcece0ee0a0102c72999fc0911e62daa65941f12493de",
+                "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+                "launch.json": "fda9d78b0196e81ddfef49f2026f9af2d43440c06328af0bc2e7a6e276439403",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "7b5f10d5fa1505b028c1eec3d4a085f8bf7bfeb037834089455abe584c5c8213",
+                "run.log": "c288d0913a70e12e5a76f37eab92b502e83cda7b71a195a98b9f5c9979a18fea"
+              }
+            }
+          ]
+        },
+        "proposal2": {
+          "classpath": "541549ea1c83efa96b28d5c90a853c69f4850f753c54f862ea1e276f27137345",
+          "entries": 177,
+          "graceLogs": {
+            "CLASSIC": {
+              "expired": 2,
+              "sourcedOfThree": 3,
+              "survivedAfterSourceGone": 2,
+              "trainDeaths": 0
+            },
+            "PRODUCTION_V5": {
+              "expired": 2,
+              "sourcedOfThree": 3,
+              "survivedAfterSourceGone": 2,
+              "trainDeaths": 0
+            }
+          },
+          "serverResults": [
+            {
+              "failed": [],
+              "passed": true,
+              "profile": "CLASSIC",
+              "sha256": {
+                "checks.txt": "8e6f358700ee72e64c630059f0ecc310e3d0aace95b0b8324c851635b08e8769",
+                "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+                "launch.json": "7089735a33218702f1da79bb0737422ff89484d784a25d94d73967d504d9881a",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "dcc7e74c72e743db184253c0a5ae6155e82654732053a1c90ae440a5dca05bcd",
+                "run.log": "01abdffeb5c1121c33c6a04c26e7463f899770875885d4d784710aa03283213e"
+              }
+            },
+            {
+              "failed": [],
+              "passed": true,
+              "profile": "PRODUCTION_V5",
+              "sha256": {
+                "checks.txt": "8e6f358700ee72e64c630059f0ecc310e3d0aace95b0b8324c851635b08e8769",
+                "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+                "launch.json": "5a80b26e33428b4935b758142330a8be808e86c21b1ee6f9ec1b46d762ef8125",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "2a9e245def61db3160e2f50d231accc7a7697bc1f08cf5722b716e54681c0f73",
+                "run.log": "45b51d43ed95be3348f4c19612f503728b36a1d8dc842567de5e79a6945d16c0"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "eebc300b86e649f07d44a643c8b4df443a65fb13fe8c989e1f42ef19a01bed3d",
+      "launchLog": "3f99b0f3af032c9c8db1a02d84e68870f6a3bb08ba063bd0f2d7f2f579d8c3de",
+      "releasePin": "2509aadbdeb699713dd8810d432ee14191548ac925c5db1cd0a9ec742c5829e3",
+      "results": "64d587e12ff1aa11e5a07c57c36184f0f995a870c4d0ac4f03b8e5c6c4529e45"
+    },
+    "r07b": {
+      "groups": {
+        "FR07": {
+          "classpath": "e31c0e89e2c3e71a177ffe806cd71444bd5df0f9f8c39c629950a6ae7f2757b3",
+          "entries": 177,
+          "graceLogs": {
+            "CLASSIC": {
+              "expired": 5,
+              "sourcedOfThree": 0,
+              "survivedAfterSourceGone": 0,
+              "trainDeaths": 0
+            },
+            "PRODUCTION_V5": {
+              "expired": 5,
+              "sourcedOfThree": 0,
+              "survivedAfterSourceGone": 0,
+              "trainDeaths": 0
+            }
+          },
+          "serverResults": [
+            {
+              "failed": [
+                "clearHidesHistory",
+                "priorSessionIntact",
+                "offlineNoMove",
+                "offlineNoSession",
+                "sourceEliminated",
+                "sourceDisconnected",
+                "historyEmpty",
+                "noSkillOnEmptyHistory",
+                "noPassiveOnEmptyHistory"
+              ],
+              "passed": false,
+              "profile": "CLASSIC",
+              "sha256": {
+                "checks.txt": "fff16a4e0ea3031d536dcece0ee0a0102c72999fc0911e62daa65941f12493de",
+                "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+                "launch.json": "b929fe5ce9616fcb19ee0bb8d95d78cbf15e0e4eb350be00cfaa3b5dee6693a3",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "3714785f87ed7d433ba69157702ed764ace857001679bb9b6d9ada1f39469238",
+                "run.log": "4ef6cc4a5289e1cd1b7dbdb9acb9fedfd48d1a22ec7d5bdf192c3d9b5cdba50f"
+              }
+            },
+            {
+              "failed": [
+                "clearHidesHistory",
+                "priorSessionIntact",
+                "offlineNoMove",
+                "offlineNoSession",
+                "sourceEliminated",
+                "sourceDisconnected",
+                "historyEmpty",
+                "noSkillOnEmptyHistory",
+                "noPassiveOnEmptyHistory"
+              ],
+              "passed": false,
+              "profile": "PRODUCTION_V5",
+              "sha256": {
+                "checks.txt": "fff16a4e0ea3031d536dcece0ee0a0102c72999fc0911e62daa65941f12493de",
+                "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+                "launch.json": "0e9ae990c987dc754168c84a2fb445c6d2f5a8d5f798eb7b20359614cb9fc8cd",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "675980b08c527196e3ba63335d557e28a6fc0936eb7b08d236cb6bdebfea9e03",
+                "run.log": "836ebbf6f0a72400d3691337c08cd128b3d15a3a9ca72c10bd3abc793bbcfd0f"
+              }
+            }
+          ]
+        },
+        "proposal": {
+          "classpath": "6d8313da3a6a933936f59db7d7c1a3e305385b443c919c40aa0233e3228a25b9",
+          "entries": 177,
+          "graceLogs": {
+            "CLASSIC": {
+              "expired": 4,
+              "sourcedOfThree": 0,
+              "survivedAfterSourceGone": 0,
+              "trainDeaths": 0
+            },
+            "PRODUCTION_V5": {
+              "expired": 4,
+              "sourcedOfThree": 0,
+              "survivedAfterSourceGone": 0,
+              "trainDeaths": 0
+            }
+          },
+          "serverResults": [
+            {
+              "failed": [
+                "sourceEliminated",
+                "sourceDisconnected"
+              ],
+              "passed": false,
+              "profile": "CLASSIC",
+              "sha256": {
+                "checks.txt": "65dc819246bdb9eb8111ebd601f238ede91dd041af6dc58f4328b0a664453491",
+                "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+                "launch.json": "d96201e06943f3f6c27b704e8190151ad6173317fdb3a0138d019736e3287456",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "9d2131eb070405e2496a09f38877903868328d21fcae4ae748f26e8d3aac2530",
+                "run.log": "373fd8c3af4637f4935c7aa0d47ea4b622ea514b80703457f52c9b8df8347b15"
+              }
+            },
+            {
+              "failed": [
+                "sourceEliminated",
+                "sourceDisconnected"
+              ],
+              "passed": false,
+              "profile": "PRODUCTION_V5",
+              "sha256": {
+                "checks.txt": "65dc819246bdb9eb8111ebd601f238ede91dd041af6dc58f4328b0a664453491",
+                "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+                "launch.json": "5c4630085826f1bf478907a86265bf4bc9929ef89413b7ed2ed6d20bf959f2c8",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "3865c07c9561a96b465c416c8d40b6a02f4c62488886ec69aee2b70a1771d71f",
+                "run.log": "83667694017f4bceb5a980df1d98729e0514f18cdb352813d78b7bc77788a435"
+              }
+            }
+          ]
+        },
+        "proposal2": {
+          "classpath": "7304e2c33669f4912f362b1c9881aa2a71511308608efff3afdc3ddec9257db2",
+          "entries": 177,
+          "graceLogs": {
+            "CLASSIC": {
+              "expired": 2,
+              "sourcedOfThree": 3,
+              "survivedAfterSourceGone": 2,
+              "trainDeaths": 0
+            },
+            "PRODUCTION_V5": {
+              "expired": 2,
+              "sourcedOfThree": 3,
+              "survivedAfterSourceGone": 2,
+              "trainDeaths": 0
+            }
+          },
+          "serverResults": [
+            {
+              "failed": [],
+              "passed": true,
+              "profile": "CLASSIC",
+              "sha256": {
+                "checks.txt": "8e6f358700ee72e64c630059f0ecc310e3d0aace95b0b8324c851635b08e8769",
+                "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+                "launch.json": "fe5a0e46b22e546d601856c40d2fecdc20caf2d6a82111dcbbd3dfea53e4f2c3",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "51de32234e35a79afc4e51acdccc9085f600a97af8866a7bf871b249cd66369d",
+                "run.log": "6ccdf7db0cbe027bfdb1080ed6a92c11b84bdf5044be1823fb54453791b07d6a"
+              }
+            },
+            {
+              "failed": [],
+              "passed": true,
+              "profile": "PRODUCTION_V5",
+              "sha256": {
+                "checks.txt": "8e6f358700ee72e64c630059f0ecc310e3d0aace95b0b8324c851635b08e8769",
+                "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+                "launch.json": "c1f6002714e9de4e2fc9854a9285ed13f9db55923addbb1793904aff0e00f7de",
+                "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+                "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+                "reports/perf.xml": "0ce1f56d26d50261485e73c5cab42a33bb9e598a9522b23fe12eb9d31d848b1d",
+                "run.log": "d5e71fa09696373e0736289d9302221428584c4196c08ba68e6c57ca3d7a4906"
+              }
+            }
+          ]
+        }
+      },
+      "inputs": "d454b363984b43fe44f1b6c0cabab0d50ffd38d3ce27c5358011bf18abb9dc6e",
+      "launchLog": "b05d12da733f28f216ba7f3dd16724c9f83848f2363b6237a2dc4bd5ccf34cb2",
+      "releasePin": "51234ce0aac00a62e353a4b9fa1f8e2b9958c39a79c3e6af1929c1619fcd1905",
+      "results": "ff9dd8eaab9687dd8f0b906cfa19bc613a7490e31767758a6756087ad77aa896"
+    }
+  },
+  "combination": "FR07-896a634b3a64",
+  "experimentalOnly": true,
+  "fixtures": "53b40e5ddfe3bc717b7d4bdf24c2f3d9365042112d0c5c5e12df778e6b8716ab",
+  "images": {
+    "proposal": {
+      "changedEntries": [
+        "org/agmas/timegap/cca/TimeSlotComponent$Snapshot.class",
+        "org/agmas/timegap/cca/TimeSlotComponent.class",
+        "org/agmas/timegap/logic/TimeSlotAbilityHandler.class",
+        "org/agmas/timegap/logic/VendelaProjectionHandler.class",
+        "org/agmas/timegap/shop/TimeGapShopHandler$5.class"
+      ],
+      "dev": "1883ce0a13cf4db45b0174fcb8f6a0874e9936e39ac3e833e52844af58d63224",
+      "log": "ae8561a974069e410b0c7204903ef5c6eb7a91875a22de73aefa36ffd5737a48",
+      "main": "10c660ec30605bfbcfbc17c321e6ce8221c051a303edf6400d05f2e2af0d6a83",
+      "sources": {
+        "src/main/java/org/agmas/timegap/cca/TimeSlotComponent.java": "9564cbcf28115dd69aecbbbbc9b12075cdda9dc3700f6e5d4e680ec851360092",
+        "src/main/java/org/agmas/timegap/logic/TimeSlotAbilityHandler.java": "3405928ee3dda805025ed6538b8f2f7909c6783d992d7897e41249b0688e7853",
+        "src/main/java/org/agmas/timegap/logic/VendelaProjectionHandler.java": "40c3e5af33dc565c3c0927d38f228a4710114773d19f0541b8cbb7e8fb42cfd3",
+        "src/main/java/org/agmas/timegap/shop/TimeGapShopHandler.java": "d3161c6acc0fa2fff917e099219ff94af4bf85bb55d9cac8111258007801e979"
+      },
+      "tests": 3
+    },
+    "proposal2": {
+      "changedEntries": [
+        "org/agmas/timegap/cca/TimeSlotComponent$Snapshot.class",
+        "org/agmas/timegap/cca/TimeSlotComponent.class",
+        "org/agmas/timegap/logic/TimeSlotAbilityHandler$Pending.class",
+        "org/agmas/timegap/logic/TimeSlotAbilityHandler.class",
+        "org/agmas/timegap/logic/VendelaProjectionHandler.class",
+        "org/agmas/timegap/shop/TimeGapShopHandler$5.class"
+      ],
+      "dev": "16b2f68333842f86221aca7516f0b810599a0d23a1db57825fe3cd8100fcbada",
+      "log": "c98f3b91ce783cfa8167752e8be5843c7d3b18d9118736c9ad58d4b6d4373655",
+      "main": "5844cf624ddc909ecbf19a1a0027160dcd7110f6383e21c03c67cf2cf4455f86",
+      "sources": {
+        "src/main/java/org/agmas/timegap/cca/TimeSlotComponent.java": "9564cbcf28115dd69aecbbbbc9b12075cdda9dc3700f6e5d4e680ec851360092",
+        "src/main/java/org/agmas/timegap/logic/TimeSlotAbilityHandler.java": "ed7983f7a54c54a133b092d23da573ee0d50948700fae4fb772e66ae4a8332a2",
+        "src/main/java/org/agmas/timegap/logic/VendelaProjectionHandler.java": "40c3e5af33dc565c3c0927d38f228a4710114773d19f0541b8cbb7e8fb42cfd3",
+        "src/main/java/org/agmas/timegap/shop/TimeGapShopHandler.java": "d3161c6acc0fa2fff917e099219ff94af4bf85bb55d9cac8111258007801e979"
+      },
+      "tests": 3
+    }
+  },
+  "observations": [
+    "sample99",
+    "sample100",
+    "sample101",
+    "crossDimensionDenied",
+    "clearHidesHistory",
+    "fivePassiveRewinds",
+    "activeThenLethal",
+    "secondLethal",
+    "priorSessionIntact",
+    "offlineNoMove",
+    "offlineNoSession",
+    "offlineNoCharge",
+    "aliveBeforeExpiry",
+    "resolvedAfterExpiry",
+    "sourceEliminated",
+    "sourceDisconnected",
+    "sourceAlive",
+    "sourceMissing",
+    "historyEmpty",
+    "ordinaryDeathControl",
+    "noSkillOnEmptyHistory",
+    "noPassiveOnEmptyHistory",
+    "priorGraceCleared"
+  ],
+  "releaseApproved": false,
+  "retainedTrial": {
+    "diagnosticOnly": true,
+    "inputs": "1942563259aaf71608cd44e76f2886337e3743f4966131e2edecfcd6f0206b3d",
+    "observations": {
+      "original": [
+        {
+          "failed": [
+            "clearHidesHistory",
+            "priorSessionIntact",
+            "offlineNoMove",
+            "offlineNoSession",
+            "sourceEliminated",
+            "sourceDisconnected",
+            "historyEmpty",
+            "noSkillOnEmptyHistory",
+            "noPassiveOnEmptyHistory",
+            "priorGraceCleared"
+          ],
+          "passed": false,
+          "profile": "CLASSIC",
+          "sha256": {
+            "checks.txt": "02e7b51cd02322e25d868a87f9c99dd343eb91fd3acd2b07ef3c0d266fd954c2",
+            "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+            "launch.json": "c9e3ed3eebf298339ac725261d5ac554f4288b1a807c0d5a0a5805f7150e5304",
+            "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+            "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+            "reports/perf.xml": "0f1fa105e33f5e0b61c919848fc0185b1da1ef2dcad0bf024a2c9c5de899c979",
+            "run.log": "a63d89710739c9b2aa9ad2cd7fb4f5cad005fbf9c46bd0355494163bf6e34f3e"
+          }
+        },
+        {
+          "failed": [
+            "clearHidesHistory",
+            "priorSessionIntact",
+            "offlineNoMove",
+            "offlineNoSession",
+            "sourceEliminated",
+            "sourceDisconnected",
+            "historyEmpty",
+            "noSkillOnEmptyHistory",
+            "noPassiveOnEmptyHistory",
+            "priorGraceCleared"
+          ],
+          "passed": false,
+          "profile": "PRODUCTION_V5",
+          "sha256": {
+            "checks.txt": "02e7b51cd02322e25d868a87f9c99dd343eb91fd3acd2b07ef3c0d266fd954c2",
+            "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+            "launch.json": "36591a5e4ebf8d9000e159785eefaf829d473196282f3af1d16785203ab90b2a",
+            "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+            "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+            "reports/perf.xml": "9f9965beb8df0d0a035e96e79e78d732604972d182d8819e7a5e7249a29d05ff",
+            "run.log": "fad857e0325f600a804b57d38e7823d236f48b37f5c669ed4df2226e413acf24"
+          }
+        }
+      ],
+      "trial-1": [
+        {
+          "failed": [
+            "sourceEliminated",
+            "sourceDisconnected",
+            "noPassiveOnEmptyHistory"
+          ],
+          "passed": false,
+          "profile": "CLASSIC",
+          "sha256": {
+            "checks.txt": "01c7403af3dae744f4eeb361a4c2216b98504e60f7cf86fe3e9f34ac69b154b5",
+            "config/starrailexpress.json": "3cc4a38c1ea4fa6a175c0552c65021d7fa04638ee6c28124bf3a09ff7dda6b64",
+            "launch.json": "d66cc325b7b004af84970e612851b532f913713f2a3e1b3acc73b5dc2d0ebc5b",
+            "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+            "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+            "reports/perf.xml": "e715ffce16910619359cd83cc90bbe51afaf55c3cc5a8e026ea51158ed153429",
+            "run.log": "2a9528f9a9131e2c955a09a5a2ca20df8705e7ae13946dacca72789fc9ad979b"
+          }
+        },
+        {
+          "failed": [
+            "sourceEliminated",
+            "sourceDisconnected",
+            "noPassiveOnEmptyHistory"
+          ],
+          "passed": false,
+          "profile": "PRODUCTION_V5",
+          "sha256": {
+            "checks.txt": "01c7403af3dae744f4eeb361a4c2216b98504e60f7cf86fe3e9f34ac69b154b5",
+            "config/starrailexpress.json": "caee1265ff3ab3ff16684f1da23511173d858cd033e7ba513e6d6eea7caad43e",
+            "launch.json": "8faaa83b16f4d56e0f2b5e38251865e9a435481d16921ca1aeb1690171bc1026",
+            "loaded.txt": "e8d4c6f6cc0f8e9a97ff3bfc5b153e1d5d969a33ffccf5d0f01abce865983b3f",
+            "loopback.hosts": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9",
+            "reports/perf.xml": "4c0c56551827eaf0d4eae249da57276637dd515d9ae4a4aedab92a33116cd031",
+            "run.log": "d38868ac19397e15bc95430be731d5de103235b98145e3f2cb4c63249a09b2ed"
+          }
+        }
+      ]
+    },
+    "results": "c135745bcf866b3bcccc6c79df188719e3c62c59525a77d43db72cca82710974",
+    "tag": "r07a"
+  },
+  "runner": "fda0cd8e71b53477bae28cd5f92da3bea1fad578dc3fbc35807d30515504aad0",
+  "sourceReproduction": {
+    "identical": true,
+    "initialPatch": "ebbca0ad8ef55835ae5c5382ff53ca2193e92ea3cc44bf6a1e27ea3c67a7cfd2",
+    "initialScript": "a471f481f9e76717aaab84dc60bdfb65960c7ee3b6aabb93fab42d03ad9e023a",
+    "inputsVerified": 62
+  },
+  "sourceTools": {
+    "prepare_proposal.py": "f73398412910a7cf619844d54d8940eddbcab7cc5a2d545d82f220b5e262aa10",
+    "prepare_rewind.py": "c321f05a7599a35b49111d71d90a196a28d14f12c268259e25b192231cf44c68",
+    "timegap-keep-source.patch": "a1612bcaac69efab56e1eb17969e97249d2355267fc3ba740ce95196c355e203",
+    "timegap-proposal.patch": "141d920f16662ca12f08fd1cc0a67f72727c273459347c41873ac235f11890da"
+  },
+  "taggedChecks": {
+    "fix07b": {
+      "boundaries": true,
+      "inputs": "891109733aaadad79a2a4647d065715c27723662c6c9876505d3b476d5c08f68",
+      "outcomes": [
+        {
+          "items": 4,
+          "loadedSha256": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+          "profile": "CLASSIC",
+          "roles": 260,
+          "timegap": true,
+          "workspaceMods": 20,
+          "xmlSha256": "9e604544217b12b9b3d025c4c3bc52de90000670e680af68e52488f16a809e47"
+        },
+        {
+          "items": 4,
+          "loadedSha256": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+          "profile": "PRODUCTION_V5",
+          "roles": 262,
+          "timegap": true,
+          "workspaceMods": 20,
+          "xmlSha256": "5f297dc60cc954a45ae978b65646b0b76c0f690825c0c19fcc28bb5fee5b13cb"
+        }
+      ],
+      "results": "a40b8b711556a860bc20284ea3a28064db0565f6674256f4f2e38d678de7ca49",
+      "variant": "proposal2"
+    },
+    "fix07b-normal": {
+      "boundaries": false,
+      "inputs": "891109733aaadad79a2a4647d065715c27723662c6c9876505d3b476d5c08f68",
+      "outcomes": [
+        {
+          "items": 4,
+          "loadedSha256": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+          "profile": "CLASSIC",
+          "roles": 260,
+          "timegap": true,
+          "workspaceMods": 20,
+          "xmlSha256": "97861a4a10c332e1123ae1fc26d29ead56b09310927775e0cb76e56f503c1c55"
+        },
+        {
+          "items": 0,
+          "loadedSha256": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+          "profile": "CLASSIC",
+          "roles": 258,
+          "timegap": false,
+          "workspaceMods": 19,
+          "xmlSha256": "62b03a5fee2d0728fd2261a05a84afa3bd2bd74c19260c01f2284a5d4f9dd172"
+        },
+        {
+          "items": 4,
+          "loadedSha256": "15ba462ac394ab198844fbdd593c9f002fdc7c20b92d5bca9e9d282762245e70",
+          "profile": "PRODUCTION_V5",
+          "roles": 262,
+          "timegap": true,
+          "workspaceMods": 20,
+          "xmlSha256": "65c0716afc6a760b7cc66408d3c139febc716de653286a3e3a6a60c73874a6db"
+        },
+        {
+          "items": 0,
+          "loadedSha256": "36daa3d4be0a85b73e080f76eedca6dd5590bca9b30b866bbd180a20a8e33f43",
+          "profile": "PRODUCTION_V5",
+          "roles": 260,
+          "timegap": false,
+          "workspaceMods": 19,
+          "xmlSha256": "45f3cc3502841280b92ff398ea08290d75ee7bcf2410b038e3d10dbd43a41ffd"
+        }
+      ],
+      "results": "269d8e71224d6d56e894fcaf6baadc6b481703f57aa3d0ab5f1ab83da27f1a60",
+      "variant": "proposal2"
+    }
+  }
+}

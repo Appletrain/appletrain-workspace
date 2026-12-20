@@ -1,0 +1,845 @@
+{
+  "approvedBudget": false,
+  "java": [
+    "openjdk version \"21.0.12\" 2026-07-21",
+    "OpenJDK Runtime Environment (build 21.0.12+8-1-deb13u1-Debian)",
+    "OpenJDK 64-Bit Server VM (build 21.0.12+8-1-deb13u1-Debian, mixed mode, sharing)"
+  ],
+  "jfr": "whole JVM recording, not the active window",
+  "new": {
+    "benchmark": {
+      "20": {
+        "indexedIteratorSamples": 0,
+        "jvmBytesPerTick": -18.007,
+        "legacyIteratorSamples": 404,
+        "p95Ms": -7.025,
+        "p99Ms": -7.914,
+        "serverThreadBytesPerTick": -18.011
+      },
+      "40": {
+        "indexedIteratorSamples": 0,
+        "jvmBytesPerTick": -18.46,
+        "legacyIteratorSamples": 699,
+        "p95Ms": -3.708,
+        "p99Ms": 3.943,
+        "serverThreadBytesPerTick": -18.46
+      },
+      "cpuCount": 24,
+      "directory": "performance-ploov8i7",
+      "heap": "3G",
+      "inputsSha256": "a99a7095954c3afb7b81f685ebaa8ff1e15f3b80cea6c34ed374bdc7feebfea2",
+      "pairs": [
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 68,
+              "pauseMaxMs": 21.011,
+              "pauseTotalMs": 393.609
+            },
+            "sha256": {
+              "perf-memory.csv": "5a7420f542789efaf908d42f152927c5271f681fc01b8775378b91843c4383a3",
+              "perf.jfr": "8282cf5a50242d662c9fd3a4150e9db13cbd3d5581a01a4ac8e8cd9de69e7738",
+              "reports/perf.xml": "9975ce3909daeaa3fcceee92ac2a55ca4954e141f6f585eaf4b6a98302aaecc3",
+              "summary.json": "e2392f89ccc3ec2d22d4128a71838948ae3d6ae890657877bd1f3c08f7f0c5bb",
+              "ticks.csv": "ae3e055e98fba8b98bb9350f0f32835d6e04f8d5ffbc0bc37aef14185c0a3970"
+            },
+            "window": {
+              "jvmBytesPerTick": 120596.8,
+              "jvmMiBPerSecond": 268.331,
+              "maxMs": 214.241825,
+              "over50ms": 1,
+              "p95Ms": 0.497527,
+              "p99Ms": 0.846793,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 120575.7,
+              "wallSeconds": 2.572
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 167.73,
+              "inventoryIteratorSamples": 125,
+              "pauseCount": 73,
+              "pauseMaxMs": 20.947,
+              "pauseTotalMs": 405.946
+            },
+            "sha256": {
+              "perf-memory.csv": "99d1e756909d7da04952b5c3d248450e2c6174e6cc29289a4140310617e18c7a",
+              "perf.jfr": "50a0ffe228eaba14af2e866b52595ddaa7ebe39036c973908e41a19eea22b30d",
+              "reports/perf.xml": "44239e5fe06866c358d0d6444c34349551f0a08a4712d5265858b738232887db",
+              "summary.json": "21abbc53148a88d4a42b752c1ac243cb8324e20f7f920510e406eac0d2325ee6",
+              "ticks.csv": "5e4630ab8979d1eda564759938f0a9055e23b922353b74cdb919e3b15c361974"
+            },
+            "window": {
+              "jvmBytesPerTick": 146209.1,
+              "jvmMiBPerSecond": 303.552,
+              "maxMs": 236.473682,
+              "over50ms": 2,
+              "p95Ms": 0.559596,
+              "p99Ms": 0.980435,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 146190.5,
+              "wallSeconds": 2.756
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 1,
+          "players": 20
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 68,
+              "pauseMaxMs": 19.859,
+              "pauseTotalMs": 407.008
+            },
+            "sha256": {
+              "perf-memory.csv": "02f068a01ee41a4876374567685e8f0c1aeaaada06bc425c9899b82f60781eaa",
+              "perf.jfr": "d263053ab18d5a9d0d3b4a60d0a093daf4fea924ed27fb7d1a89216dc3787459",
+              "reports/perf.xml": "e5eccd2ef18d97f1a87f0407654d6ce694770d1a227f49ccac409e65d5c23bb0",
+              "summary.json": "a426ad2ef059cee242cc33e497d8b76743e39987a8a67212b09c8eb0c8522ef9",
+              "ticks.csv": "69ab6ba34c238c1312e5e6ec54c41bf3ad35170a3f7c2e9d7736fd61b29a1f4a"
+            },
+            "window": {
+              "jvmBytesPerTick": 120435.3,
+              "jvmMiBPerSecond": 264.562,
+              "maxMs": 261.785596,
+              "over50ms": 2,
+              "p95Ms": 0.520043,
+              "p99Ms": 0.960071,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 120414.2,
+              "wallSeconds": 2.605
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 151.259,
+              "inventoryIteratorSamples": 139,
+              "pauseCount": 54,
+              "pauseMaxMs": 26.799,
+              "pauseTotalMs": 369.973
+            },
+            "sha256": {
+              "perf-memory.csv": "f99920afc24d22ca5cc1593800c33e69fe752cfebcdf59e8a298cbce02332626",
+              "perf.jfr": "43aeb84c684e3dfad352ba99bdfd6ee6c2287a8e45693802bfe084a6a59a7b65",
+              "reports/perf.xml": "4cbd5efe50908920f8ac8cbad00aaa0a5140b23d7c8865e27a8b1724d5c281d0",
+              "summary.json": "c6d5287a7e1dde8f2863013593e53e0855693430ea964594a39b819c6e104e7e",
+              "ticks.csv": "7125db37bc8a27eb317b85f226ae4e17c013cbea1acad790b34bf94da632af60"
+            },
+            "window": {
+              "jvmBytesPerTick": 148154.4,
+              "jvmMiBPerSecond": 277.982,
+              "maxMs": 265.376891,
+              "over50ms": 1,
+              "p95Ms": 0.559335,
+              "p99Ms": 0.903606,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 148131.7,
+              "wallSeconds": 3.05
+            }
+          },
+          "order": [
+            "indexed",
+            "legacy"
+          ],
+          "pair": 2,
+          "players": 20
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 71,
+              "pauseMaxMs": 18.953,
+              "pauseTotalMs": 412.189
+            },
+            "sha256": {
+              "perf-memory.csv": "1efc6744c7c4fab67a19d3cce9effbc2458e9bbbaa1344017f06b714e810da6e",
+              "perf.jfr": "393617d022e49479235344944940b08238db92528d1b68731fb84c1e85a1a6c2",
+              "reports/perf.xml": "f4d65d971e02065dc6140ce1fc171c95205014bc85f5e7834ebcce1e063a0dbc",
+              "summary.json": "64313db9473539a8f0e03f509d61f83299651196cee59b853b3a3e5886667a5b",
+              "ticks.csv": "08c25fd113dd28a645500aac13a2e34773682a62f2ba13098ae2f58a53f6b5e3"
+            },
+            "window": {
+              "jvmBytesPerTick": 120823.2,
+              "jvmMiBPerSecond": 271.097,
+              "maxMs": 214.290645,
+              "over50ms": 1,
+              "p95Ms": 0.516739,
+              "p99Ms": 0.856539,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 120804.3,
+              "wallSeconds": 2.55
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 166.666,
+              "inventoryIteratorSamples": 140,
+              "pauseCount": 67,
+              "pauseMaxMs": 23.862,
+              "pauseTotalMs": 404.911
+            },
+            "sha256": {
+              "perf-memory.csv": "eb1b1826cd925e3d1f9b9ce3138b7a16e84915aa76f68a4339189a50eb3f1960",
+              "perf.jfr": "a0da9d87179b85cf3a85f2ce68314a3b33ab385e565cfb92f34de5bad748022b",
+              "reports/perf.xml": "75458e4702557a081aaddd30b1b75a24ff0aed129ec478af5525ebd094a600e7",
+              "summary.json": "3c360332d45b423191f0947158c3128766d5badd201e41bc453100ce8dbbc860",
+              "ticks.csv": "bad8ef89af17cceccf270984ca35c7891854cd05d6d69f5e722d5815f86fa27c"
+            },
+            "window": {
+              "jvmBytesPerTick": 147358.7,
+              "jvmMiBPerSecond": 301.71,
+              "maxMs": 330.878374,
+              "over50ms": 1,
+              "p95Ms": 0.554341,
+              "p99Ms": 0.930155,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 147341.5,
+              "wallSeconds": 2.795
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 3,
+          "players": 20
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 72,
+              "pauseMaxMs": 19.196,
+              "pauseTotalMs": 428.072
+            },
+            "sha256": {
+              "perf-memory.csv": "efb5db1e36f1b2f67f459a3deed20abc83d81eac2595757b2b720282f5281422",
+              "perf.jfr": "d86a44ddd9143831052cf4cafa4ae1b421b33e286ee660c09f545b7a8deca908",
+              "reports/perf.xml": "3a2e122ff58d3ad507b7612f2268379d8b9a1ce8e9c4a4e008ea55cf8a64e225",
+              "summary.json": "09071f44ad65d4147612c7b1be59bffa75fde08639401a23f910fcb12e29b384",
+              "ticks.csv": "8bbc6b838438b98ab290696a9cbd4c2c1b0fc081c6d884a1a2ed6bcfacddabdf"
+            },
+            "window": {
+              "jvmBytesPerTick": 223103.3,
+              "jvmMiBPerSecond": 363.689,
+              "maxMs": 347.655607,
+              "over50ms": 2,
+              "p95Ms": 0.650962,
+              "p99Ms": 1.199018,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 223074.4,
+              "wallSeconds": 3.51
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 312.788,
+              "inventoryIteratorSamples": 242,
+              "pauseCount": 76,
+              "pauseMaxMs": 14.411,
+              "pauseTotalMs": 428.095
+            },
+            "sha256": {
+              "perf-memory.csv": "e627472f9ceb23f0db369c6c49f8b86b8a7f5aaf8822ea7f53c5578108eb87bc",
+              "perf.jfr": "d8e9d88e0e2ee307cd9072a7c8a80d0700de365ee62aa97e6ca46c658dc1e9fb",
+              "reports/perf.xml": "8f7f7cd6f235c78ed80105e1a2be86c35df2307b111c88c72249a60963dd82de",
+              "summary.json": "22c0fc40573bb67f08c0706ef83c709090b6362013308334c7ea414470a202e3",
+              "ticks.csv": "50cbc51c9d288835d403d70445e643608ba4112ffb1f3c65a8d9cdd38717ae99"
+            },
+            "window": {
+              "jvmBytesPerTick": 276467.4,
+              "jvmMiBPerSecond": 438.053,
+              "maxMs": 330.618176,
+              "over50ms": 2,
+              "p95Ms": 0.676028,
+              "p99Ms": 1.153531,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 276438.5,
+              "wallSeconds": 3.611
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 1,
+          "players": 40
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 77,
+              "pauseMaxMs": 15.858,
+              "pauseTotalMs": 435.607
+            },
+            "sha256": {
+              "perf-memory.csv": "2b8fc750746bbc1d0414c2121e7e47fdba64e6cc43bdbbcd4daf0979d93a3e74",
+              "perf.jfr": "956dd77429716a8c72bf4831b72176294d572c20d31bcd71b70e28bee5d3b396",
+              "reports/perf.xml": "6a609237012de5ddd428e33e4aa55af85093d72d2bae4d5e20d37888d0f701c9",
+              "summary.json": "03b55f105d2f4720035a476c3d827bbdffe3f4519a1c5acb119a4771b5cf5631",
+              "ticks.csv": "6ab7c15c26eda9eca824537bc9d4df2e85d404e7ed924d9bc261fd3ba33146c7"
+            },
+            "window": {
+              "jvmBytesPerTick": 224673.5,
+              "jvmMiBPerSecond": 351.116,
+              "maxMs": 384.825273,
+              "over50ms": 1,
+              "p95Ms": 0.670697,
+              "p99Ms": 1.030858,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 224647.3,
+              "wallSeconds": 3.661
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 316.671,
+              "inventoryIteratorSamples": 220,
+              "pauseCount": 76,
+              "pauseMaxMs": 18.173,
+              "pauseTotalMs": 447.812
+            },
+            "sha256": {
+              "perf-memory.csv": "a7cf04c1d6e310b047c7807716e4a9ba994a3b995777241ccfd5fa02d1e9280e",
+              "perf.jfr": "2be7fa854a4423ef73384a25e77f7ab941ae30ac3c49bcf7eff2a83cdab3fe7e",
+              "reports/perf.xml": "ccf62a1a8627f3c982320c74308d553881c07cdd32a36ff19dc1a1bd81556070",
+              "summary.json": "5c0bdbe48297ff8398d98356b3a1ab2a56a2a0d1c29e240cdaa6c018f1e2b545",
+              "ticks.csv": "19650c5c71a4c478bc0c6d1ca1a895fe360fd0d39ed76c6f71fd1079af6ea2ec"
+            },
+            "window": {
+              "jvmBytesPerTick": 275537.7,
+              "jvmMiBPerSecond": 412.272,
+              "maxMs": 377.453998,
+              "over50ms": 2,
+              "p95Ms": 0.729885,
+              "p99Ms": 1.177222,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 275504.9,
+              "wallSeconds": 3.824
+            }
+          },
+          "order": [
+            "indexed",
+            "legacy"
+          ],
+          "pair": 2,
+          "players": 40
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 63,
+              "pauseMaxMs": 28.357,
+              "pauseTotalMs": 399.729
+            },
+            "sha256": {
+              "perf-memory.csv": "1e4801ad566b35fe77d34d66a5a63dea28a2b931c1277a47d4a18a2f4ec9fa51",
+              "perf.jfr": "a0522bff6387403f569f6ecbb950f9f96c1ad3cb6079109a7747d352a0620048",
+              "reports/perf.xml": "ae85cec64f678c665da13e2aa02572038a9f5dada90464b4e7444d692e9cb81d",
+              "summary.json": "9f5d32f93b31231a90721e8d873d3163d49c8e4b8d951e328f720e0eea87bd5f",
+              "ticks.csv": "89e73ff02280bff13f1aca161f594eb92c6fbd3e16af6166e2872af093a8fd7c"
+            },
+            "window": {
+              "jvmBytesPerTick": 228775.4,
+              "jvmMiBPerSecond": 316.485,
+              "maxMs": 368.762518,
+              "over50ms": 1,
+              "p95Ms": 0.712735,
+              "p99Ms": 1.152297,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 228740.3,
+              "wallSeconds": 4.136
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 312.194,
+              "inventoryIteratorSamples": 237,
+              "pauseCount": 87,
+              "pauseMaxMs": 16.898,
+              "pauseTotalMs": 470.689
+            },
+            "sha256": {
+              "perf-memory.csv": "41aa4effa6ef3aabc4de124cb9fee9c116f16185efce0cbcdaedfde4e21e69a4",
+              "perf.jfr": "6a8fd43555f45a03374f5be1dabaff0852a8235b969669dc2a805294c5ed896a",
+              "reports/perf.xml": "384a21d8613c4fcd152141a4d208879116a823702195509449a5679aa8d6614b",
+              "summary.json": "36352ef6760c992efbc27034fac3a062f24215e18d4dc368ffc919600a3fcf14",
+              "ticks.csv": "44d30a03cc55bba86b0fb3de67e47de3fa737143afefeb7f5983bbb69cf2eaa9"
+            },
+            "window": {
+              "jvmBytesPerTick": 276331.7,
+              "jvmMiBPerSecond": 432.985,
+              "maxMs": 370.225943,
+              "over50ms": 2,
+              "p95Ms": 0.648101,
+              "p99Ms": 1.053571,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 276299.3,
+              "wallSeconds": 3.652
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 3,
+          "players": 40
+        }
+      ],
+      "runtimeJars": 171
+    },
+    "check": {
+      "cpuCount": 24,
+      "directory": "performance-jaj1j82c",
+      "heap": "3G",
+      "inputsSha256": "7d7dcf01f567984bf8837f7b64e32340f7e74da26690f46185fe226c7eb8168d",
+      "runtimeJars": 171,
+      "skinLifecycle": "passed",
+      "xmlSha256": "82ef998a85e4635f99ac81c7e4bd7df88f05cb290d8b2a8eb1edc2f9f826a34f"
+    },
+    "devJars": 19,
+    "l1Dev": "20ea322bd6b0f72de9f86f9aef836a5257d67dfa90495c543f20575461e07c76",
+    "manifest": "51234ce0aac00a62e353a4b9fa1f8e2b9958c39a79c3e6af1929c1619fcd1905",
+    "pinnedSha256": "44bc187ef237e1fa186dda9c765ec73349d377fad4423de8f6ac7b67f1c74d35",
+    "releaseJars": 20,
+    "script": "ffc62e8cee0dd4e746200f1c1ebce12959c4e88398d1308ed6c3f65ee951ad27"
+  },
+  "old": {
+    "benchmark": {
+      "20": {
+        "indexedIteratorSamples": 0,
+        "jvmBytesPerTick": -16.609,
+        "legacyIteratorSamples": 449,
+        "p95Ms": -10.597,
+        "p99Ms": -19.801,
+        "serverThreadBytesPerTick": -16.611
+      },
+      "40": {
+        "indexedIteratorSamples": 0,
+        "jvmBytesPerTick": -17.247,
+        "legacyIteratorSamples": 704,
+        "p95Ms": 10.017,
+        "p99Ms": 1.956,
+        "serverThreadBytesPerTick": -17.251
+      },
+      "cpuCount": 24,
+      "directory": "performance-x1goqjuk",
+      "heap": "3G",
+      "inputsSha256": "f4b9fcc892dd356aec46f22c626130dd42f4284091f1320f1df841df883414ce",
+      "pairs": [
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 55,
+              "pauseMaxMs": 25.149,
+              "pauseTotalMs": 368.418
+            },
+            "sha256": {
+              "perf-memory.csv": "a9b0e4438b8bca3e3ad3840dbd20dd6a747bbc136c7ffb5d04d43157ab824f5e",
+              "perf.jfr": "7938a8e829334696dbc541ac8bafbad35deb068c8b3584114ff00917a1ab1a77",
+              "reports/perf.xml": "37ed2e35076e1f96c5dc65cae209e029b269d5337e390d9fff82861291bdafe3",
+              "summary.json": "d6f8c393b398143ba8813107b67d5d9987879f84e1fd9b3b8d692bc80f31f3f7",
+              "ticks.csv": "3c626d6e2ab18ef28b4929a4c468db0eb1725709592d07f2262310d4de7a079e"
+            },
+            "window": {
+              "jvmBytesPerTick": 127554.9,
+              "jvmMiBPerSecond": 250.654,
+              "maxMs": 250.817286,
+              "over50ms": 1,
+              "p95Ms": 0.519508,
+              "p99Ms": 0.790209,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 127532.9,
+              "wallSeconds": 2.912
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 162.634,
+              "inventoryIteratorSamples": 145,
+              "pauseCount": 75,
+              "pauseMaxMs": 19.679,
+              "pauseTotalMs": 448.886
+            },
+            "sha256": {
+              "perf-memory.csv": "ce8c0a864186e38c426fd9aa157dd445436b1aba11593763589c9f1c73608c7b",
+              "perf.jfr": "ed1e16299d68b68a03807bffbd5368441c4a246447293a56d94c4c6c164f11f2",
+              "reports/perf.xml": "0959bd1d050722865faa205916eaeb0a7a1ddf5572d516f81116be86387cef2f",
+              "summary.json": "6aa5ffc22c49a056c346c8c0ab3dccb77266fef95ea6267e2bf7eed9768b7df8",
+              "ticks.csv": "eaa395ca7d8c5fbd8218cc47678ec6385aa805ee1b0ff754d2a367cd9c60aa50"
+            },
+            "window": {
+              "jvmBytesPerTick": 151295.7,
+              "jvmMiBPerSecond": 288.394,
+              "maxMs": 261.56627,
+              "over50ms": 2,
+              "p95Ms": 0.597298,
+              "p99Ms": 0.985309,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 151275.8,
+              "wallSeconds": 3.002
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 1,
+          "players": 20
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 68,
+              "pauseMaxMs": 21.731,
+              "pauseTotalMs": 413.083
+            },
+            "sha256": {
+              "perf-memory.csv": "f463f5012d26e857b0caeefb181351f0343590601d3151cf822aaa425065d069",
+              "perf.jfr": "5216a2d88112a67d9f5d74e65918e2c430d6f988f69f6143e16460afc5498758",
+              "reports/perf.xml": "0d0b24084e7b4bbde445c849719641ee118deb4729106e4c901e8131565b7cb8",
+              "summary.json": "b540ce3603a481d123836cab07c7647350f5a773dab96e7a50d114f269d49ec2",
+              "ticks.csv": "e41e465f287cd84e2ef75267efb41bb41a715a9e8380405bef21a9d05797655c"
+            },
+            "window": {
+              "jvmBytesPerTick": 122650.7,
+              "jvmMiBPerSecond": 229.675,
+              "maxMs": 328.555882,
+              "over50ms": 1,
+              "p95Ms": 0.61279,
+              "p99Ms": 1.000428,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 122630.2,
+              "wallSeconds": 3.056
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 152.89,
+              "inventoryIteratorSamples": 152,
+              "pauseCount": 71,
+              "pauseMaxMs": 19.532,
+              "pauseTotalMs": 414.354
+            },
+            "sha256": {
+              "perf-memory.csv": "4f293039f7c2d83d1ff5b6679ee72538a7a858bf41945d7e453b61d9094696b3",
+              "perf.jfr": "9ea911c1c9802651f1b343d79d08e36fbf9f042ec669e729e72a0196bd16ec2b",
+              "reports/perf.xml": "8467b77741a6911c42373d250d88ef01191b84e002cbb46953f162808c6ccfe3",
+              "summary.json": "16897928abad2ada74738ab350b3e8e4ab764a202506346f80d80f045388fd70",
+              "ticks.csv": "bca033f1063ede0093e8bd332cd2baac797695d90e9e10954a332df52b791206"
+            },
+            "window": {
+              "jvmBytesPerTick": 153505.0,
+              "jvmMiBPerSecond": 287.883,
+              "maxMs": 229.499934,
+              "over50ms": 1,
+              "p95Ms": 0.548554,
+              "p99Ms": 0.898335,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 153484.3,
+              "wallSeconds": 3.051
+            }
+          },
+          "order": [
+            "indexed",
+            "legacy"
+          ],
+          "pair": 2,
+          "players": 20
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 64,
+              "pauseMaxMs": 24.817,
+              "pauseTotalMs": 352.595
+            },
+            "sha256": {
+              "perf-memory.csv": "334f30a78d5a8ee680b9868d477d8f3a755943b12f1eaedef6d27bd6b9208e63",
+              "perf.jfr": "067be4f27dbee799ffd0b81277f0cdca0dff7ad44aee0fa57db0826cf775ab34",
+              "reports/perf.xml": "1c52c7cced52322c1a19b7996fe576fcfdfcaff718a52cc3205bfafb550a98f6",
+              "summary.json": "fc063088785b39e6e4c4dfbf0be21894f698b1c28c8147a6848c56d78a1acacf",
+              "ticks.csv": "250b5d35fa53c5c0c5764a04aaa7ce1107cff9c050122f425e4544f673943547"
+            },
+            "window": {
+              "jvmBytesPerTick": 128311.1,
+              "jvmMiBPerSecond": 244.271,
+              "maxMs": 232.10571,
+              "over50ms": 1,
+              "p95Ms": 0.538338,
+              "p99Ms": 0.804292,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 128289.9,
+              "wallSeconds": 3.006
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 160.388,
+              "inventoryIteratorSamples": 152,
+              "pauseCount": 65,
+              "pauseMaxMs": 20.806,
+              "pauseTotalMs": 391.705
+            },
+            "sha256": {
+              "perf-memory.csv": "56ed4f9349a781e916ff80c4ba8e4c3a745b6825bacdcc0f5d4c061ffc623564",
+              "perf.jfr": "8bcb9b098712a78780a959913e11f503b8ba14bdd373fc580f9ac7797de2eecb",
+              "reports/perf.xml": "198106f3287607d75b5dca867002d8ab4e2b32a9dfcb5127b5cfb1837980620a",
+              "summary.json": "a305ea830065d9b767732347c770ea0b4d5b41d6dabf81dd5130b9e6f32d2bdf",
+              "ticks.csv": "0cd0419e3d7dfc96408919b8a68f0223cbb08748ad75ce7f3c19dd2bfa42cf8a"
+            },
+            "window": {
+              "jvmBytesPerTick": 153866.5,
+              "jvmMiBPerSecond": 271.172,
+              "maxMs": 209.171675,
+              "over50ms": 1,
+              "p95Ms": 0.60215,
+              "p99Ms": 1.104682,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 153845.1,
+              "wallSeconds": 3.247
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 3,
+          "players": 20
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 69,
+              "pauseMaxMs": 24.179,
+              "pauseTotalMs": 403.928
+            },
+            "sha256": {
+              "perf-memory.csv": "b004fdea4eb6565450feff78aecc05a80e13d108a5543aedbfc74afbbce37709",
+              "perf.jfr": "9f0131cce83e8b621012970530d8e6c576a55a0e5739a0dd95e3fe3f97b8bce0",
+              "reports/perf.xml": "3a6d98add0057a5d0489a5df3eb08158a924073f2d87dea03574930ccbed822f",
+              "summary.json": "08001c222132c59250329ac18752a92d0e79703abd7858172d7886827b332a3c",
+              "ticks.csv": "e52c173501d76c9b7193193fef34b7bca7679710512c3feb35074383dac07d2b"
+            },
+            "window": {
+              "jvmBytesPerTick": 228519.3,
+              "jvmMiBPerSecond": 327.731,
+              "maxMs": 345.934662,
+              "over50ms": 1,
+              "p95Ms": 0.681865,
+              "p99Ms": 1.112936,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 228483.2,
+              "wallSeconds": 3.99
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 329.467,
+              "inventoryIteratorSamples": 204,
+              "pauseCount": 78,
+              "pauseMaxMs": 21.244,
+              "pauseTotalMs": 436.032
+            },
+            "sha256": {
+              "perf-memory.csv": "55c7142c19217821d0a38169224348cf5b4b17838ffe73a74a7402e551a2caf3",
+              "perf.jfr": "4673d6c9bfbbc5e3f5f0ad0c8d84f0eb0be60df98680a4a50b955518c529b169",
+              "reports/perf.xml": "a343bb2f78a7a379067bcc239a5518bf248bda63753fcf8bdea3e5216be48d04",
+              "summary.json": "6087032eb7e98b00a07ed8bd87c42f176504e362bbbc0e8db85633e8979660c6",
+              "ticks.csv": "00e7994ac63533b97e15b3f170726bba6309ad4d9c8e1488cd4ecf4016a76ad5"
+            },
+            "window": {
+              "jvmBytesPerTick": 276147.8,
+              "jvmMiBPerSecond": 440.846,
+              "maxMs": 317.817747,
+              "over50ms": 1,
+              "p95Ms": 0.619782,
+              "p99Ms": 1.091582,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 276115.6,
+              "wallSeconds": 3.584
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 1,
+          "players": 40
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 63,
+              "pauseMaxMs": 25.471,
+              "pauseTotalMs": 375.334
+            },
+            "sha256": {
+              "perf-memory.csv": "b9cab0789cade0fbbd38f6f874e473f65bd338cb23f6b2a2a02f9b3e3031bb40",
+              "perf.jfr": "2242cec3353f4438567c6b9c91d503b1d2283c114de30ce1e978b72507cd099a",
+              "reports/perf.xml": "b7ff897e2fc05b256288972c78a7ffeda3d7c00e52746008ded83657095d0b38",
+              "summary.json": "b7b82ddf5d7718d03654065cc7223027eef3b3a4e3cbc4f061868de18d653531",
+              "ticks.csv": "cac1f680497c4a056ed6ba994e79ad2e1ecdd9332dd1d6efa1cd15387a3b9a29"
+            },
+            "window": {
+              "jvmBytesPerTick": 229168.8,
+              "jvmMiBPerSecond": 304.403,
+              "maxMs": 391.833046,
+              "over50ms": 1,
+              "p95Ms": 0.775763,
+              "p99Ms": 1.168469,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 229132.2,
+              "wallSeconds": 4.308
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 272.488,
+              "inventoryIteratorSamples": 251,
+              "pauseCount": 74,
+              "pauseMaxMs": 21.44,
+              "pauseTotalMs": 448.64
+            },
+            "sha256": {
+              "perf-memory.csv": "ee24232565a76babb9c78bb39134b02e0ca3abcda7e4fc378b2d1baeabf00358",
+              "perf.jfr": "41931d6eef84f52b18e1d5d48ab5dae2a6eaecf5b10569058692f4c7a0bd1ddb",
+              "reports/perf.xml": "b3fd0c51a6a333e7bcf797ae4a7256c9751b3d1c10ea0706882858d3752e723b",
+              "summary.json": "abb03cf71435ea5ddcca69b66f39dacd5817cebd755825a4757a7e27fb35d368",
+              "ticks.csv": "d5cbee4a659606545f435ad3da75dd0d364b77d37fa0bf64951fab1e79f7a57e"
+            },
+            "window": {
+              "jvmBytesPerTick": 275932.5,
+              "jvmMiBPerSecond": 405.18,
+              "maxMs": 393.607932,
+              "over50ms": 1,
+              "p95Ms": 0.688521,
+              "p99Ms": 1.046186,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 275901.3,
+              "wallSeconds": 3.897
+            }
+          },
+          "order": [
+            "indexed",
+            "legacy"
+          ],
+          "pair": 2,
+          "players": 40
+        },
+        {
+          "indexed": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 0.0,
+              "inventoryIteratorSamples": 0,
+              "pauseCount": 77,
+              "pauseMaxMs": 18.775,
+              "pauseTotalMs": 447.052
+            },
+            "sha256": {
+              "perf-memory.csv": "20ff54db6bac24f27c7d6b016fa5c9e4f4c8da76da71055dc9966316b309bb58",
+              "perf.jfr": "24c489f590b7c90ad554a5edaae92a478daf3fb2247190f73e32ce3ad6956c77",
+              "reports/perf.xml": "db979386eb2f4e5893d6862eff442921ac15b52a788b910b985520131264e1c0",
+              "summary.json": "857e5a0326522d0c3b56a460b9146f6946b7d33ce381991f2f755528f14aaeb2",
+              "ticks.csv": "6fb690aeb4ede5134e0a5a94418598f689fc082b5249a05bd3f8ceb615864f57"
+            },
+            "window": {
+              "jvmBytesPerTick": 223820.6,
+              "jvmMiBPerSecond": 336.878,
+              "maxMs": 400.735078,
+              "over50ms": 2,
+              "p95Ms": 0.682678,
+              "p99Ms": 1.04727,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 223789.1,
+              "wallSeconds": 3.802
+            }
+          },
+          "legacy": {
+            "jfr": {
+              "inventoryIteratorEstimatedMiB": 424.265,
+              "inventoryIteratorSamples": 249,
+              "pauseCount": 64,
+              "pauseMaxMs": 29.929,
+              "pauseTotalMs": 409.115
+            },
+            "sha256": {
+              "perf-memory.csv": "02d8a6ee88f6af1334d0008159195bfab550281361ca5e6dd6e3ef087f5654bb",
+              "perf.jfr": "4bb7d215c8e2a3594f08e8bbe15a9720f1724feb45a36543071441986cc64be1",
+              "reports/perf.xml": "5dfa9a1fdc20708e3e79a7b6bc0ab50245d0e6928b0fd31fee79de284925cd0b",
+              "summary.json": "32076338084f006c55a36a783e82f9be7be90da8518ebffac652b3a696128b9b",
+              "ticks.csv": "fb5fa5b1e216d22635bdeb988d62b3d4c50f4e631b14793bc8d408575e235288"
+            },
+            "window": {
+              "jvmBytesPerTick": 278333.7,
+              "jvmMiBPerSecond": 397.519,
+              "maxMs": 392.351915,
+              "over50ms": 1,
+              "p95Ms": 0.713072,
+              "p99Ms": 1.166909,
+              "samples": 6000,
+              "serverThreadBytesPerTick": 278299.0,
+              "wallSeconds": 4.006
+            }
+          },
+          "order": [
+            "legacy",
+            "indexed"
+          ],
+          "pair": 3,
+          "players": 40
+        }
+      ],
+      "runtimeJars": 171
+    },
+    "check": {
+      "cpuCount": 24,
+      "directory": "performance-ac8hba8u",
+      "heap": "3G",
+      "inputsSha256": "c7bfe88794370f0b8aef9ff6578843f024b2c84a022f3b275b5ff8b0db5be984",
+      "runtimeJars": 171,
+      "skinLifecycle": "passed",
+      "xmlSha256": "efe69d59381389685ded0a86f620cbbbe98e5b9414eb359da9c3e4daf7b53421"
+    },
+    "devJars": 19,
+    "l1Dev": "95580f7f3b85f3493f2153b9383ec70f7e68264556d4b9844fd32126e4e02d99",
+    "manifest": "2509aadbdeb699713dd8810d432ee14191548ac925c5db1cd0a9ec742c5829e3",
+    "pinnedSha256": "e2d6c25b1db3621a6d529f627cbcdcdbccf26cde07bb2767b3f653afe2204068",
+    "releaseJars": 20,
+    "script": "ffc62e8cee0dd4e746200f1c1ebce12959c4e88398d1308ed6c3f65ee951ad27"
+  },
+  "order": [
+    "old-check",
+    "new-check",
+    "new-benchmark",
+    "old-benchmark"
+  ],
+  "profile": "PRODUCTION_V5",
+  "subject": "V6 skin lifecycle and paired skin scans within each workspace, NOT a role-view comparison"
+}

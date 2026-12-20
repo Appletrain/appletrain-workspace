@@ -1,0 +1,11 @@
+﻿能力,建议核对入口,公开签名与版本,调用侧,支持状态,顺序与限制,证据,缺口号,负责人
+发现与双侧资源,RoleDiscovery / RolePacks,,,,,,,
+行为与客户端入口,RoleBehaviorBootstrap / RoleClientBehaviorBootstrap,,,,,,,
+目标动作与授权,RoleBindings / SkillExecutionService,,,,,,,
+状态与增量,RoleData / SparseRoleSlotKey,,,,,,,
+受击与取消,RoleHooks 与公开战斗事件,,,,,,,
+同物品两报价,RoleShops 的公开接入与目录映射,,,,,,,
+按观察者过滤,Role View 与公开可见性入口,,,,,,,
+HUD,客户端行为与视图,,,,,,,
+条件胜利,公开胜负回调可表达范围,,,,,,,
+重载、换角与清理,生命周期和快照,,,,,,,

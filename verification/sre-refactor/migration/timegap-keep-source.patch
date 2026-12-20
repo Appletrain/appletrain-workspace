@@ -1,0 +1,25 @@
+--- a/src/main/java/org/agmas/timegap/logic/TimeSlotAbilityHandler.java
++++ b/src/main/java/org/agmas/timegap/logic/TimeSlotAbilityHandler.java
+@@ -5,5 +5,4 @@
+ import io.wifi.starrailexpress.cca.SREAbilityPlayerComponent;
+ import io.wifi.starrailexpress.cca.SREGameWorldComponent;
+-import io.wifi.starrailexpress.event.AfterShieldAllowPlayerDeath;
+ import io.wifi.starrailexpress.event.AfterShieldAllowPlayerDeathWithKiller;
+ import io.wifi.starrailexpress.event.OnGameInitialized;
+@@ -58,5 +57,5 @@
+         RoleSkill.register(TimeSlotRole.TIME_SLOT, def);
+
+-        AfterShieldAllowPlayerDeath.EVENT.register(TimeSlotAbilityHandler::onLethalNoKiller);
++        // 该事件也会收到无来源伤害，此时 killer 为 null。只在这里决定是否回溯。
+         AfterShieldAllowPlayerDeathWithKiller.EVENT.register(TimeSlotAbilityHandler::onLethal);
+         OnGameInitialized.EVENT.register(TimeSlotAbilityHandler::onGameInitialized);
+@@ -78,9 +77,4 @@
+     }
+
+-    /** 被动：无来源版本（摔死、中毒、自杀式惩罚等） */
+-    private static boolean onLethalNoKiller(Player victim, ResourceLocation reason) {
+-        return onLethal(victim, null, reason);
+-    }
+-
+     /** 被动：致死伤害时回溯、拦下死亡并进入缓刑。返回 true 表示放行（正常死亡） */
+     private static boolean onLethal(Player victim, Player killer, ResourceLocation reason) {

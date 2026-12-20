@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "core-api.jar": "4d5cf842a5b47da15992a5615a9056f63e3e4da5c5f099270e4cba0ade167e4c",
+    "core.jar": "14d94c8c33906205110821d480b4b0f804f48d811e840fe1a3d80d19a043c19e",
+    "sre-api.jar": "47b91713ed668c77fca1066890a49a3d42205d990e53dab596dfc52604427191",
+    "sre-role-api.jar": "9253b2e34bd009f6157de8d4acbdeb9810373f84bfa0a3db297e791395e7ee0d",
+    "sre.jar": "68d4fd16c97d5fb1c55017e42bac6c0870e344fdf22b472cc38adbda23a52709"
+  },
+  "schema": 1,
+  "sources": {
+    "habitrain-core": {
+      "commit": "3ae3b75d2dbbee46e1589617c6760253b6aebfb8",
+      "count": 1727,
+      "sha256": "1f85e920c98016556bf72e93adad89c6aec4751e86f970414708575113d0542d"
+    },
+    "star-rail-express": {
+      "commit": "5438f88f836f50a34361abee8631f9c24f5fe66e",
+      "count": 4971,
+      "sha256": "69abb82c5f29daa8a90885b919678880e6548504417fba0192bf8554c4d225f4"
+    }
+  }
+}

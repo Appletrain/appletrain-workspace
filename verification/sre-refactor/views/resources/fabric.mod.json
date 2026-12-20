@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_view_test",
+  "version": "1.0.0",
+  "custom": {"appletrain:verification": true},
+  "entrypoints": {
+    "server": ["test.views.ViewServer"],
+    "fabric-gametest": ["test.views.ViewServer"],
+    "client": ["test.views.ViewClient"]
+  },
+  "depends": {"starrailexpress": "*", "habitrain_core": "*"}
+}

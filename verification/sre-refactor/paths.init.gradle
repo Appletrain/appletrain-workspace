@@ -1,0 +1,24 @@
+// Capture the actual remapped files selected by Loom for either isolated consumer.
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+gradle.beforeProject { p ->
+    if (p != gradle.rootProject) return
+    p.pluginManager.withPlugin('java') {
+        p.tasks.register('probePaths') {
+            dependsOn('build')
+            doLast {
+                def entries = { files ->
+                    files.files.findAll { it.isFile() }.collect { f ->
+                        [name: f.name, sha256: MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString()]
+                    }
+                }
+                def main = p.sourceSets.main
+                def result = [compile: entries(p.tasks.compileJava.classpath), runtime: entries(main.runtimeClasspath)]
+                def file = p.layout.buildDirectory.file('reports/probe-paths.json').get().asFile
+                file.parentFile.mkdirs()
+                file.setText(JsonOutput.prettyPrint(JsonOutput.toJson(result)), 'UTF-8')
+            }
+        }
+    }
+}

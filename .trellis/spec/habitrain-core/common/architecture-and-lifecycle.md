@@ -61,6 +61,7 @@ Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 
 - **必须先停异步池再清静态态**：先 `shutdown` + `awaitStopped`（`ServerFileTasks`、`SceneCapture/Staging/Transfer`）→ 复位 `ServerMatchContext.GATE` & `ServerVoicePermissions.stop()` → 保存脏配置 → 清 `ConfigManager.setServer(null)` & `GameUtils.isStartingGame = false` → 停止全部维度活跃 `GameMode` / 投票 / 加载协调器 → 清全部静态状态（含 `EffectOwnershipTracker`、`RoleAssignmentProtectionApi`、角色快照/归档/握手、`C2SRateLimiter`、`ConfigSubmissionService`、`ShaderRuleRevalidation`）与 `CoreLifecycleScope.run(clearActiveModes / resetLifecycle)` → 解绑 `RuntimeRoleServer`。
 
 ### 3.3 `JOIN` 严格下发顺序（依赖顺序不可颠倒）
+- 维修模式在 Fabric 默认 JOIN 前后分别注册 `habitrain_core:repair_revoke`、`habitrain_core:repair_restore`。前者收回创造权限并释放旧锁，后者只在安全大厅归还库存。下列默认阶段内的顺序照常执行。
 - 入口先用 `FakePlayerGuards` 跳过假玩家。
 1. `ShaderRuleRevalidation.onPlayerJoin` → 初始化 `LAST_VIEW(camera, dim)` → `HabiComponents.clearLeftoverRoundStateOnJoin(player)`（按 `HabiRoundSession.currentRoundId` 清理旧残局或保留同局可重连组件）。
 2. 语音分组（先查 `VoiceChatPresence.isLoaded()` + 捕 `Throwable`）：无对局走 `queueLobbyGroupJoin`，进行中且旁观/淘汰/休息区走 `TrainVoicePlugin.addPlayer`。
@@ -68,7 +69,17 @@ Core 2.2.0 已移除 `HabiUpstreamUiMixinCanceller` 和对应的 `mixinsquared` 
 4. **角色快照握手顺序**：**`RoleSnapshotPayload.sendTo` 必须先于 `RoleManifestPayload`**（客户端握手报告依赖 snapshot 哈希）；若 `round != null && pending != null`，向新进玩家单发当前对局 manifest 而不覆盖全服缓存；随后 `RoleStateServiceImpl.sendCurrentStateTo(uuid)` 推权限过滤后的原子全量快照。
 5. 地图/投票/场景：`MapFileMonitor.buildMapIntroPayload` + `MapVoteProfileStore` 分片 → `ModeMapVoteOrchestrator.onPlayerJoin` → `MapVoteLoadCoordinator.onPlayerJoin` → `SceneRuntimeCoordinator.onPlayerJoin`。
 
+#### 维修记录与异常
+
+进入维修前将原库存、效果、游戏模式与参与状态写入世界的 `data/habitrain_repair_pending_restores.dat`。仍用版本 1，旧记录可无 `ParticipationDimension` 和 `PriorParticipating`，新记录的两个可选字段必须同时存在。玩家原版标签 `habitrain_core:repair_active` 单独标记本次授权。文件不可读或标记失败时拒绝新授权。丢失快照时只收回有标记的授权，并保留故障文件以便核对。管理员的无标记创造模式不受此规则影响。
+
+即使玩家表尚有旧实体，断线、再次断线和停服也必须等下一次真实 JOIN。计时器不领取待撤权记录。归还前检查所有维度的 STARTING、INITIATING、ACTIVE、STOPPING，以及玩家旁观、淘汰和休息状态。只能向记录的来源维度写回参与选择。写入失败保留内存记录，间隔 100 tick 重试。损坏文件、未知版本和重复 UUID 需要保留原件并人工核对。退出时撤销刷新间隙临时保留的飞行。
+
+恢复记录与原版玩家存档分别写入。遇到进程在领取与玩家保存之间中断，必须先核对玩家存档和配套备份。回退旧包前应结束维修、清点所有待恢复记录和标签，旧包不会处理新增的来源字段和标记。
+
 ### 3.4 跨维、追踪、`DISCONNECT` 与 `ModTickHandler` / `GameLifecycleHandler`
+
+断线从 `com.habitrain.core.internal.ServerDisconnect` 进入，先按连接或局内作用域区分清理，再在主线程检查旧登录与服务器代次。重连的首份角色快照在服务器玩家表可见后补发，旧实体不得替新实体消费快照。详见[对局契约](../../star-rail-express/common/round-contracts.md)。
 - `AFTER_PLAYER_CHANGE_WORLD`：刷新 `LAST_VIEW`、重发 `CustomTaskBlockPayload` 与角色状态/词条同步、清空场景选区、重置跨维 `ScenePreloadCoordinator`。
 - `EntityTrackingEvents.START/STOP_TRACKING`：仅当 `observer.isSpectator()` 且目标为 `Player` 时入队 `PENDING_ROLE_STATE`（避免存活玩家跨 64m 触发 O(N) 重推）；`END_SERVER_TICK` 发现退出旁观时必须重置 `LAST_VIEW` 并重推状态清客户端残留镜像。
 - `DISCONNECT`：经 `LifecycleCleanup` 清理 20+ 按玩家索引的子系统（`SlothComponent`、`mode.onPlayerLeave`、待加入语音、`EffectOwnershipTracker`、`SlownessReapplyManager`、`RepairModeManager`、`OptionVoteManager`、`RoleForceApi`、`RoleActionServiceImpl`、`ServerVoicePermissions`/`RoleCapabilityServiceImpl`、`RoleHandshakeGate`、`LAST_VIEW`/`PENDING_ROLE_STATE`、`C2SRateLimiter`、`ConfigSubmissionService`、`ShaderRuleRevalidation`、`TaskManager.unbindOwner`（不删 `activeCustomTasks` 支持重连恢复）及 6 个 Scene 服务端服务）。

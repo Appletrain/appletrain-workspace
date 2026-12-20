@@ -189,7 +189,11 @@ public final class WorkspaceGameTest implements FabricGameTest {
                         if (group < 2) rounds.prepare();
                         GameUtils.setForcedReadyPlayers(actors.stream().map(TestPlayer::getUUID).toList());
                         GameUtils.trueStartGame(world, mode, 6000);
+                        helper.assertTrue(game.getGameStatus() == SREGameWorldComponent.GameStatus.STARTING,
+                                "Start confirmation rejected for group " + group);
                         GameUtils.initializeGame(world);
+                        helper.assertTrue(game.getGameStatus() == SREGameWorldComponent.GameStatus.ACTIVE,
+                                "Round initialization failed for group " + group);
                         areas.setPlayArea(actors.getFirst().getBoundingBox().inflate(100, 30, 100));
                         if (group == 0) {
                             game.isSkillAvailable = false;

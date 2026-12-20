@@ -1,0 +1,8 @@
+{
+  "theme": { "primary_color": "#45A380" },
+  "localization": {
+    "name_key": "role.probe_a.watch.name",
+    "intro_key": "role.probe_a.watch.intro",
+    "announcement_key": "announcement.sre.role.probe_a.watch"
+  }
+}

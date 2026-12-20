@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 from release_plan import deployment, digest, inventory, require_full
-from release import checkout_repo, revision, archive, restore, shared_inputs, validate_acceptance
+from release import checkout_repo, revision, archive, restore, shared_inputs, validate_acceptance, verify_wrapper, WRAPPER
 
 
 def jar(folder, name, mod_id, version="1", **kwargs):
@@ -28,6 +28,58 @@ class CandidateTests(unittest.TestCase):
         self.presets = {'PRODUCTION_V5': ['addon'], 'CLASSIC': []}
         jar(self.dist, 'base.jar', 'base', provides=['base_api'])
         jar(self.dist, 'addon.jar', 'addon', depends={'base_api': '*'}, suggests={'optional': '*'})
+
+    def test_start_contract_must_match_for_both_inventory_and_actual_install(self):
+        marker = 'starrailexpress_lifecycle_v2'
+        info = inventory(self.dist, self.mods, self.presets)
+        pair = self.root / 'pair'
+        modules = [dict(id=mod, mod_id=mod, version='1', depends_on=[])
+                   for mod in ('starrailexpress', 'habitrain_core')]
+        presets = {k: [] for k in self.presets}
+        for engine, bridge in ((False, False), (True, False), (False, True), (True, True)):
+            for folder in (self.dist, pair):
+                jar(folder, 'renamed.jar', 'starrailexpress', provides=[marker] if engine else [])
+                jar(folder, 'bridge.jar', 'habitrain_core', depends={marker: '*'} if bridge else {})
+            if engine == bridge:
+                inventory(pair, modules, presets)
+                deployment(self.dist, info, 'client')
+            else:
+                with self.assertRaisesRegex(ValueError, 'Incompatible start lifecycle'):
+                    inventory(pair, modules, presets)
+                with self.assertRaisesRegex(ValueError, 'Incompatible start lifecycle'):
+                    deployment(self.dist, info, 'server')
+        jar(self.dist, 'duplicate.jar', 'habitrain_core')
+        with self.assertRaisesRegex(ValueError, 'Duplicate upstream'):
+            deployment(self.dist, info, 'client')
+
+    def test_ignored_wrapper_does_not_make_a_reproducible_lock(self):
+        repo = self.root / 'timegap'
+        repo.mkdir()
+        def git(*args):
+            subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+        git('init', '-q')
+        (repo / '.gitignore').write_text('*.jar\n')
+        for name in WRAPPER:
+            file = repo / name
+            file.parent.mkdir(exist_ok=True, parents=True)
+            file.write_bytes(b'fixture')
+        git('add', '.')
+        git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'wrapper')
+        with self.assertRaisesRegex(ValueError, 'wrapper missing from HEAD.*gradle-wrapper.jar'):
+            verify_wrapper(repo)
+
+    def test_verification_packages_cannot_be_deployed_as_external_dependencies(self):
+        info = inventory(self.dist, self.mods, self.presets)
+        for mod_id in ('probe_a', 'probe_b', 'sre_lifecycle_pair'):
+            jar(self.dist, 'renamed.jar', mod_id)
+            with self.assertRaisesRegex(ValueError, 'Verification mod'):
+                deployment(self.dist, info, 'server')
+        child = jar(self.root, 'child.jar', 'different_name', custom={'appletrain:verification': True})
+        outer = jar(self.dist, 'renamed.jar', 'container', jars=[{'file': 'META-INF/jars/role.jar'}])
+        with ZipFile(outer, 'a') as archive:
+            archive.write(child, 'META-INF/jars/role.jar')
+        with self.assertRaisesRegex(ValueError, 'different_name.*role.jar'):
+            deployment(self.dist, info, 'client')
 
     def test_T32_subset_cannot_pass_as_full_or_hide_missing_repo(self):
         (self.dist / 'addon.jar').unlink()
@@ -77,10 +129,17 @@ class CandidateTests(unittest.TestCase):
             validate_acceptance(result, self.presets, ['hash'])
         for profile in self.presets:
             result[profile] = dict(roles=1, step_four=['T25', 'T26', 'T27', 'T28', 'T29'])
+            result['core_' + profile] = 1
         with self.assertRaisesRegex(ValueError, 'client checks'):
             validate_acceptance(result, self.presets, ['hash'])
         result['status'] = 'headless-only'
         validate_acceptance(result, self.presets, ['hash'])
+        with self.assertRaisesRegex(ValueError, 'local acceptance'):
+            validate_acceptance(dict(result, artifacts=[]), self.presets, [])
+        for invalid in (-1, 0, True):
+            result['CLASSIC']['roles'] = invalid
+            with self.assertRaisesRegex(ValueError, 'server checks'):
+                validate_acceptance(result, self.presets, ['hash'])
 
     def test_lock_includes_pifu_vendor_fallback_only(self):
         jar(self.root / 'shared-libs', 'other.jar', 'other')
@@ -124,7 +183,8 @@ class CandidateTests(unittest.TestCase):
         (pair / 'server/ledger').write_text('new transaction')
         backup, target = self.root / 'backup', self.root / 'restored'
         archive(pair, backup)
-        restore(backup, target)
+        external = digest(backup / 'files.json')
+        restore(backup, target, manifest_sha256=external)
         self.assertEqual((target / 'client/config/profile.json').read_text(), 'old')
         self.assertFalse((target / 'server/ledger').exists())
         self.assertEqual((pair / 'server/ledger').read_text(), 'new transaction')
@@ -134,3 +194,21 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'profile.json'):
             restore(backup, self.root / 'bad')
         self.assertFalse((self.root / 'bad').exists())
+        index = backup / 'files.json'
+        changed = json.loads(index.read_bytes())
+        changed['client/config/profile.json'] = digest(backup / 'client/config/profile.json')
+        index.write_text(json.dumps(changed))
+        with self.assertRaisesRegex(ValueError, 'files.json'):
+            restore(backup, self.root / 'bad', manifest_sha256=external)
+        self.assertFalse((self.root / 'bad').exists())
+
+    def test_backup_rejects_partial_lifecycle_upgrade(self):
+        pair = self.root / 'mixed'
+        for side in ('client', 'server'):
+            mods = pair / side / 'mods'
+            jar(mods, 'engine.jar', 'starrailexpress', provides=['starrailexpress_lifecycle_v2'])
+            jar(mods, 'core.jar', 'habitrain_core')
+            (pair / side / 'config').mkdir()
+        with self.assertRaisesRegex(ValueError, 'lifecycle'):
+            archive(pair, self.root / 'backup')
+        self.assertFalse((self.root / 'backup').exists())

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_reverse_test",
+  "version": "1.0.0",
+  "custom": {"appletrain:verification": true},
+  "entrypoints": {
+    "main": ["test.reverse.Signals"],
+    "server": ["test.reverse.ReverseServer"],
+    "fabric-gametest": ["test.reverse.ReverseServer"],
+    "client": ["test.reverse.ReverseClient"]
+  },
+  "depends": {"starrailexpress": "*", "habitrain_core": "*"}
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "T33",
+  "combination": null,
+  "upstreamSha256": null,
+  "candidateSha256": null,
+  "reviewer": null,
+  "passed": null,
+  "evidence": null,
+  "profiles": {
+    "CLASSIC": {
+      "restart": null,
+      "restartEvidence": null,
+      "humans": [
+        null,
+        null
+      ],
+      "rounds": [
+        {
+          "number": 1,
+          "match": null,
+          "vote": null,
+          "map": null,
+          "tasks": null,
+          "skills": null,
+          "shop": null,
+          "reconnect": null,
+          "visibility": null,
+          "settlements": null,
+          "ledger": null,
+          "replay": null,
+          "voice": null,
+          "nextRound": null,
+          "evidence": null
+        },
+        {
+          "number": 2,
+          "match": null,
+          "vote": null,
+          "map": null,
+          "tasks": null,
+          "skills": null,
+          "shop": null,
+          "reconnect": null,
+          "visibility": null,
+          "settlements": null,
+          "ledger": null,
+          "replay": null,
+          "voice": null,
+          "evidence": null
+        }
+      ]
+    },
+    "PRODUCTION_V5": {
+      "restart": null,
+      "restartEvidence": null,
+      "humans": [
+        null,
+        null
+      ],
+      "rounds": [
+        {
+          "number": 1,
+          "match": null,
+          "vote": null,
+          "map": null,
+          "tasks": null,
+          "skills": null,
+          "shop": null,
+          "reconnect": null,
+          "visibility": null,
+          "settlements": null,
+          "ledger": null,
+          "replay": null,
+          "voice": null,
+          "nextRound": null,
+          "evidence": null
+        },
+        {
+          "number": 2,
+          "match": null,
+          "vote": null,
+          "map": null,
+          "tasks": null,
+          "skills": null,
+          "shop": null,
+          "reconnect": null,
+          "visibility": null,
+          "settlements": null,
+          "ledger": null,
+          "replay": null,
+          "voice": null,
+          "evidence": null
+        }
+      ]
+    }
+  }
+}

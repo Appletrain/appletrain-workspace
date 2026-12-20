@@ -51,6 +51,8 @@
 
 ### 2.3 投票开局遮罩
 
+地图作者保存在 `MapVoteEntry.author`，每张地图独立，空值省略，单行最多 64 个 UTF-16 代码单元。通过 Mod Menu 的 `MapVoteProfileScreen` 填写或清空，单改作者需保留现有地图介绍及其覆盖状态。仅开局主登车票左下角按 `winningMapId` 和 `ConfigManager.getSyncedMapAuthor` 显示服务端已同步的作者。未同步或没有署名时保留整行细则。复用加入及保存时的配置同步，旧版投票资料包编码不变。
+
 `OptionVoteState.update` 收到地图结果后开启 `VoteLaunchSession`，确认进入 `STARTING` 才显示 `VoteLaunchTransitionScreen`。收到中止包时，即使尚未开屏也要清空等待。`VoteLaunchOverlayState.clear()` 同时释放活动标志、相机和环境音的宽限期，允许重复执行。`scheduleGrace(0L)` 只处理相机和活动标志，不能独自完成中止清理。成功转场保留相机 7 秒、环境音 500 毫秒的独立宽限期。
 
 用 `SceneAmbientLifecycleTest` 校验两种屏蔽均解除。按 [客户端联调说明](../../../../mods/habitrain-core/verification/lifecycle/README.md#客户端投票和重试) 运行真实界面与集成服，检查收到中止后的首个客户端 tick 和下一轮投票。单独检查服务端 `LOBBY` 或客户端 `screen == null` 都会漏掉残留会话。
@@ -72,6 +74,7 @@
 - **`ClientConfigSubmission`**：即使单机主机也走 C2S 增量补丁（`protocol=1`, `MAX_BYTES=30_000`），单飞提交、15s 超时/断线保留草稿、`CONFLICT` 呈现放弃并重载选项。
 
 ### 4.2 车票背包、票券商店、角色档案册与 `InventoryMenuClientApi`
+- **职业英文 ID** 用 `U` 打开档案后，`RoleArchiveCatalog` 优先匹配完整 `namespace:path` 和英文路径，结果区分命名空间。详情页即使在紧凑布局下也保留 ID，悬停显示全名，点击复制。扩大搜索范围只清空筛选条件，保留搜索词与职业可见性限制。
 - `TicketInventoryLayer`（候车票券大厅）与 `TicketMenuTray`（局内印章册）：保留上游隐藏按钮避免破坏第三方 Mixin；`InventoryMenuEntryPatcher` 恢复 SRE 5.0.0 移除的 `map_rotation` 入口；`TicketMenuAdapter` 接入 `InventoryMenuClientApi`（API `2.5`）的 `hubEntries()` 与 `inGameEntries()`（如 `habitrain_lottery` 衣柜入口）。
 - **午夜卧铺·列车长机密乘务卷宗（`AppleRoleArchiveScreen` / `ArchiveLamp` / `ArchiveHardware3D` / `ArchiveItemModel3D` / `ArchiveMaterial` / `DecoArt` / `RoleArchiveBackdrop` / `RoleArchiveEdgeFx` / `RoleArchiveCatalog` / `RoleArchiveTabs` / `ArchiveSounds` / `RoleArchiveScreenshotSelfTest`）**：在 `HabiTrainCoreClient` 注册至 L1 `RoleIntroScreenRegistry`，全面替代已移除的上游 `RoleIntroduceScreen`；采用纯程序化 3D 网格（`DefaultVertexFormat.BLOCK` VBO，独立正交深度域 `DepthBase ∈ [145, 178]` 前后显式清空 `GL_DEPTH_BUFFER_BIT`，对 `blocks.png-atlas` 零像素占用）与核心着色器（`archive_lamp`、`archive_item`、`archive_material`）驱动材质与机械动画：
   - **左上角四段关节式 3D 旋压黄铜台灯（无悬浮提示）、关灯态单车窗由右至左 3D 掠过灯光与无缝交接光场、丁达尔微尘（`ArchiveLamp` + `ArchiveMaterial` + `RoleArchiveBackdrop` + `ArchiveHardware3D` + `ArchiveItemModel3D` + `archive_lamp` + `archive_item` + `archive_material`）**：每次进入界面默认处于**开灯状态**（`lampOn = true`，`lampPower = 1.0f`，台灯热区不弹出任何悬浮提示 Tooltip）；底座微缩至 `0.85x` 并向左上锚定，确保与深蓝皮革台账左上角 L 型黄铜包角及车票列在任意镜头机位下留有 `>= 18~22px` 胡桃木桌面净空；万向节球头以阻尼惯量实时朝向鼠标指针，开灯时驱动柔和聚光锥 + 漫射暖光池持续照亮约 `70%` 屏幕空间，并在台账之上渲染 56 颗受 `pow(beamField, 1.55) * smoothstep(0.08, 0.28, beamField)` 严格门控的暖金色空气微尘（`F6` 简洁模式自动关闭）；点击台灯切换至**关灯状态**（`lampOn = false`，`NightWindow.x = darknessFactor()` 从 `0 -> 1` 平滑过渡，开灯态恒为 `0.0f` 保持 100% 原貌不变）时，钨丝灯泡熄灭为冷灰烟熏玻璃，改由 `ArchiveLamp.computeTrainMoonlightState` 驱动 `NightWindow` 与 3D 网格 `NightMoon` 核心着色器 uniform，按真实 3D 车窗孔径射线投射与三灯周期晶格（`k ∈ {-1, 0, +1}`）模拟列车疾驰掠过轨旁路灯时单扇拱顶卧铺车窗投射进来的清冷光线：画面内任意时刻严格**不超过 1 个车窗倒影（`<= 1`）**，单向由右侧入场、掠过桌面与卷宗向左侧滑出消失（零左右往复摇摆），同时具备近窄远宽的 3D 透视梯形扩张、随入射角由右倾→正立→左倾连续旋转的射线斜切、3D 厚窗框壁厚遮挡缩窄与内嵌窗棂视差，并在前一束窗影滑出左缘余晖消退的同时由右侧平滑升起下一盏路灯的窗框漫射预兆光与斜向空气光束完成完整无缝的 C1 光线交接，且全桌面 3D 金属卡钳/包角/倒角物品/火漆与皮革纹理法线同步随掠过光线转向响应。

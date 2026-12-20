@@ -33,6 +33,9 @@ public final class PairClient implements ClientModInitializer {
     private int originalMinimum;
     private UUID previous;
     private UUID opening;
+    private final Set<String> priorRecords = Set.of(System.getProperty("pair.previous", "").split(","));
+    private boolean priorBoardSeen;
+    private long waitStarted;
 
     @Override public void onInitializeClient() {
         ClientSessionLifecycle.registerParticipant("pairTest", ctx -> {
@@ -74,10 +77,23 @@ public final class PairClient implements ClientModInitializer {
         }
         if (endings == replays) return;
         if (endings != replays + 1 || endings > 2) throw new AssertionError("Duplicate settlement");
+        if (waitStarted == 0) waitStarted = System.nanoTime();
+        if (System.nanoTime() - waitStarted > 90_000_000_000L) {
+            throw new AssertionError("Replay timed out, round=" + endings + " priorBoard=" + priorBoardSeen
+                    + " mapReady=" + ClientReplayBoard.mapAvailable()
+                    + " phase=" + (opening == null ? "waiting" : ReplayHistoryClient.phase(opening))
+                    + " open=" + (client.screen instanceof ReplayHistoryScreen));
+        }
         if (opening == null) {
             UUID available = ClientReplayBoard.availableRound();
             if (!ClientReplayBoard.mapAvailable() || available == null || available.equals(new UUID(0, 0))
                     || available.equals(previous)) return;
+            // A restored world advertises the old board until the current capture is published.
+            if (priorRecords.contains(available.toString())) {
+                if (!priorBoardSeen) Files.writeString(Path.of("prior-board"), "ignored");
+                priorBoardSeen = true;
+                return;
+            }
             opening = available;
             client.setScreen(ReplayHistoryScreen.open(null, opening.toString(), false));
         } else if (ReplayHistoryClient.phase(opening) == ReplayHistoryClient.Phase.READY
@@ -85,6 +101,7 @@ public final class PairClient implements ClientModInitializer {
             client.screen.onClose();
             previous = opening;
             opening = null;
+            waitStarted = 0;
             Files.writeString(Path.of("replay" + ++replays), previous.toString());
         }
     }

@@ -1,0 +1,32 @@
+{
+  "e7a-a04": {
+    "single": "6a35eb586fa35058bda2174740d8063cc82d7cebba632f0b16c8a17093398939"
+  },
+  "e7a-base": {
+    "single": "645219f93cde1343101c5a36221183d04a37d49c0d03be1f8f190baa8624a013"
+  },
+  "e7a-legacy": {
+    "pair_one": "604daf777cf1175ddd8dd66d4611c9d073651c81949029fe6505dadb44ca8554",
+    "server": "cf0bab903120b698a77d9a434b78e02d53530e5e708c8845e51e026cdf10a010"
+  },
+  "e7a-reverse": {
+    "pair_one": "4263f10ca3c65606408015e90a989a6319ac996915afbe2c0b2221740e154d00",
+    "server": "4773691e0a7e669b41df742acd78260417c99f96cbf4979f5538953bce2a18e8"
+  },
+  "e7a-shop": {
+    "pair_one": "914630a7cdba2b41aa39f28b5e83c35d36b66215e3b730bcb6ffd3f05f5bd679",
+    "pair_two": "914630a7cdba2b41aa39f28b5e83c35d36b66215e3b730bcb6ffd3f05f5bd679",
+    "server": "cf0bab903120b698a77d9a434b78e02d53530e5e708c8845e51e026cdf10a010"
+  },
+  "e7a-views": {
+    "pair_one": "e4f887203fc64821fdeabb9ab2b7310df09aa51dc570c6a26e78130c6ec4e65f",
+    "pair_two": "e4f887203fc64821fdeabb9ab2b7310df09aa51dc570c6a26e78130c6ec4e65f",
+    "server": "67663cbacf95d8473f6b1330a8f4f792a11844c62f68a2b02871d1111d3cf0a8"
+  },
+  "e7a-vote": {
+    "single": "c19667ff58f9fe6d8600eafd0b2b3c4f2d5c620f00f4bac652e195e4c57ab958"
+  },
+  "e7a-world": {
+    "single": "67ca23338a86c022ddf72c90502bab481f56cfbc9032a0b1b1fcb5b85328556e"
+  }
+}

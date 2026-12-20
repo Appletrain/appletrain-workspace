@@ -243,6 +243,18 @@
       "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "Morpheus dream-puppeteer killer role addon (GPL-3.0; Appletrain/morpheus, branch main, private). Scheme A, SRE 5.0.0."
+    },
+    {
+      "id": "timegap",
+      "dir": "mods/timegap",
+      "layer": 4,
+      "status": "active",
+      "repo": "Appletrain/timegap",
+      "branch": "master",
+      "mod_id": "timegap",
+      "version": "1.0.0",
+      "depends_on": ["star-rail-express", "habitrain-core"],
+      "notes": "TimeGap role addon (GPL-3.0; Appletrain/timegap, branch master, private). Adapted to Scheme A, SRE 5.1.0, Habitrain Core 2.2.0, and Role Registry v3."
     }
   ]
 }

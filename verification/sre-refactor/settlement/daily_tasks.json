@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "randomEnabled": false,
+  "randomPick": 3,
+  "tasks": [
+    {
+      "id": "play_matches",
+      "enabled": true,
+      "pinned": true,
+      "title": "Settlement verification",
+      "description": "Complete three matches",
+      "type": "play_match",
+      "target": 3,
+      "matchResult": "any",
+      "singleMatch": false,
+      "rewards": [{"kind": "green_apples", "id": "", "amount": 60}],
+      "rewardLabel": "60 green apples",
+      "delivery": "direct"
+    }
+  ]
+}

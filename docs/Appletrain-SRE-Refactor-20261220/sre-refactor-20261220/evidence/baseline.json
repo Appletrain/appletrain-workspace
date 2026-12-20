@@ -1,0 +1,859 @@
+{
+  "buildAndRuntime": {
+    "mods": {
+      "bing": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/bing",
+        "environment": "*",
+        "id": "b_js",
+        "jar": "Bing-1.0.3.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/Bing",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.16.9",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "d4cd852be9301cf250ee627e1cf3455d3c50c1d99a27d5729f0b97de35052e3a",
+        "version": "1.0.3"
+      },
+      "cheese-role-pack": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/cheese-role-pack",
+        "environment": "*",
+        "id": "cheeserolepack",
+        "jar": "CheeseRolePack-1.1.0.jar",
+        "optional": {
+          "western_cowboy": ">=3.5.0"
+        },
+        "provides": [],
+        "repo": "Appletrain/CheeseRolePack",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "sre_resource": ">=1.0.3",
+          "starrailexpress": ">=5.1.0",
+          "wathe": "*"
+        },
+        "sha256": "d6997c8c40cffe61df554e445c9d76c5120b52067797f16bc2e023f179a10ad3",
+        "version": "1.1.0"
+      },
+      "fengliang": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/fengliang",
+        "environment": "*",
+        "id": "fengliang",
+        "jar": "fengliang-1.1.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/fengliang",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "9aa955ffd3425cd6e29244cbcd8753d932a07d423905fc3dec19210bb8338dd8",
+        "version": "1.1.0"
+      },
+      "habi-role-port": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/habi-role-port",
+        "environment": "*",
+        "id": "habi_role_port",
+        "jar": "habi_role_port-1.1.0.jar",
+        "optional": {
+          "voicechat": "*"
+        },
+        "provides": [],
+        "repo": "Appletrain/habi-role-port",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.16.0",
+          "habitrain_core": ">=2.2.0",
+          "minecraft": "~1.21.1",
+          "ratatouille": "*",
+          "starrailexpress": ">=5.1.0",
+          "wathe": "*"
+        },
+        "sha256": "f03a45fe01804b05984f55eee45b0666a38df8306737183079c6b1cb752003e3",
+        "version": "1.1.0"
+      },
+      "habitrain-core": {
+        "build": [
+          "star-rail-express"
+        ],
+        "dir": "mods/habitrain-core",
+        "environment": "*",
+        "id": "habitrain_core",
+        "jar": "habitrain_core-2.2.0.jar",
+        "optional": {
+          "modmenu": "*",
+          "voicechat": "*"
+        },
+        "provides": [
+          "habitrain_taskapi"
+        ],
+        "repo": "Appletrain/StarRail-Express-Further-modifications",
+        "runtime": {
+          "cardinal-components-base": ">=6.1.3",
+          "cardinal-components-entity": ">=6.1.3",
+          "cardinal-components-scoreboard": ">=6.1.3",
+          "cardinal-components-world": ">=6.1.3",
+          "datasync_minecraft": ">=0.10.2",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "playeranimator": ">=2.0.4",
+          "starrailexpress": ">=5.1.0",
+          "starrailexpress_coin_api": "*"
+        },
+        "sha256": "c7412512f9419dc39b18d0d5ff6ebd50a0a03e1e0c5885bc1a2241fe5c51ffab",
+        "version": "2.2.0"
+      },
+      "habitrain-lottery": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/habitrain-lottery",
+        "environment": "*",
+        "id": "habitrain_lottery",
+        "jar": "habitrain_lottery-1.3.0.jar",
+        "optional": {
+          "modmenu": "*"
+        },
+        "provides": [
+          "habitrain_lottery_skin_api",
+          "habitrain_lottery_player_api",
+          "habitrain_lottery_daily_api",
+          "habitrain_lottery_skin_effects"
+        ],
+        "repo": "Appletrain/More-miscellaneous-modifications-for-the-Train",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.1",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "bfa4b5f87e1ed56c34577aa81040669aa6163bfd0a5315d3de62413b27034f54",
+        "version": "1.3.0"
+      },
+      "habitrain-skins": {
+        "build": [
+          "star-rail-express",
+          "habitrain-lottery"
+        ],
+        "dir": "mods/habitrain-skins",
+        "environment": "*",
+        "id": "habitrain_skins",
+        "jar": "habitrain_skins-1.1.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/habitrain-skins",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.1",
+          "habitrain_lottery": ">=1.3.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "player-animator": ">=2.0.4"
+        },
+        "sha256": "f184d747d0fe411fcfcc1f0bb444bbf51d2b4ed39de37f21695a3f68fbaebcda",
+        "version": "1.1.0"
+      },
+      "legion": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/legion",
+        "environment": "*",
+        "id": "legion",
+        "jar": "Legion-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/legion",
+        "runtime": {
+          "cardinal-components-base": ">=6.0.0",
+          "cardinal-components-entity": ">=6.0.0",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "4257a08ffb73e26652a122cd24a404d5045bcae686cefbade2860e99ab372134",
+        "version": "1.0.0"
+      },
+      "morpheus": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/morpheus",
+        "environment": "*",
+        "id": "morpheus",
+        "jar": "Morpheus-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/morpheus",
+        "runtime": {
+          "cardinal-components-base": ">=6.0.0",
+          "cardinal-components-entity": ">=6.0.0",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "geckolib": ">=4.9.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "8b07e817e4a2b4e0651af45a37636c992e130560afeae08cf2e24e67fd598d8a",
+        "version": "1.0.0"
+      },
+      "paths-role": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/paths-role",
+        "environment": "*",
+        "id": "pathsrole",
+        "jar": "Paths-Role-1.1.0.jar",
+        "optional": {
+          "skinlayers3d": "*",
+          "voicechat": "*"
+        },
+        "provides": [],
+        "repo": "Appletrain/Paths-Role-Addon",
+        "runtime": {
+          "cardinal-components-base": ">=6.1.3",
+          "cardinal-components-entity": ">=6.1.3",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "geckolib": ">=4.6.3",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0",
+          "wathe": "*"
+        },
+        "sha256": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1",
+        "version": "1.1.0"
+      },
+      "pifu-mod": {
+        "build": [
+          "habitrain-lottery"
+        ],
+        "dir": "mods/pifu-mod",
+        "environment": "*",
+        "id": "pifu",
+        "jar": "pifu-1.21.1-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/pifu-mod",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.1",
+          "habitrain_lottery": ">=1.3.0",
+          "habitrain_lottery_skin_api": "*",
+          "java": ">=21",
+          "minecraft": "1.21.1"
+        },
+        "sha256": "1b1eb030ab3d17b793e7c73467b4303bdb099feb2eca2af3587abcaa6a34cf85",
+        "version": "1.21.1-1.0.0"
+      },
+      "projektred": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/projektred",
+        "environment": "*",
+        "id": "projektred",
+        "jar": "ProjektRed-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/projektred",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "ed9284d7f926170feb3ceafbfe866284a9246f7f202e578cdc23ecf563660aa0",
+        "version": "1.0.0"
+      },
+      "qihai": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/qihai",
+        "environment": "*",
+        "id": "qihai",
+        "jar": "qihai3.4.1.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/Train-Military-Technology-Invasion-DLC",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "2b54f851bc606026a02796a20455ef008d52b9f990a8d4ffb3c79b68026cc954",
+        "version": "2.3"
+      },
+      "star-rail-express": {
+        "build": [],
+        "dir": "mods/star-rail-express",
+        "environment": "*",
+        "id": "starrailexpress",
+        "jar": "star_rail_express-5.1.0.jar",
+        "optional": {
+          "exposure_polaroid": "*",
+          "modmenu": "*",
+          "sodium": ">=0.8.2",
+          "sodium-extra": "*"
+        },
+        "provides": [
+          "starrailexpress_coin_api",
+          "noellesroles",
+          "stupid_express"
+        ],
+        "repo": "Appletrain/star-rail-express",
+        "runtime": {
+          "architectury": "*",
+          "cloth-config": "*",
+          "exposure": "*",
+          "minecraft": "1.21.1",
+          "sre_resource": "*",
+          "voicechat": "*",
+          "wathe": "*"
+        },
+        "sha256": "83dc41f25b1a2107ce4fa8739748e213ef762a047a1236fa0c770fecc3ac5751",
+        "version": "5.1.0"
+      },
+      "timegap": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/timegap",
+        "environment": "*",
+        "id": "timegap",
+        "jar": "TimeGap-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/timegap",
+        "runtime": {
+          "cardinal-components-base": ">=6.0.0",
+          "cardinal-components-entity": ">=6.0.0",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "441abf6998da59ab2d520abd917b9a38b121d8c5979fdd91a1f9b699374a5dc7",
+        "version": "1.0.0"
+      },
+      "train-double-kghua": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core",
+          "habitrain-lottery"
+        ],
+        "dir": "mods/train-double-kghua",
+        "environment": "*",
+        "id": "western_cowboy",
+        "jar": "western_cowboy-3.5.2.jar",
+        "optional": {
+          "voicechat": "*"
+        },
+        "provides": [],
+        "repo": "Appletrain/Train-double-kghua",
+        "runtime": {
+          "cardinal-components-base": ">=6.1.3",
+          "cardinal-components-entity": ">=6.1.3",
+          "cardinal-components-scoreboard": ">=6.1.3",
+          "cardinal-components-world": ">=6.1.3",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "habitrain_lottery": ">=1.3.0",
+          "habitrain_lottery_daily_api": ">=1",
+          "habitrain_lottery_player_api": ">=1",
+          "habitrain_lottery_skin_api": ">=1",
+          "habitrain_lottery_skin_effects": ">=1",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0",
+          "starrailexpress_coin_api": "*",
+          "wathe": ">=1.3.2-"
+        },
+        "sha256": "dd8cd4dd3ceb8941f832f833544f311ab746fc27752fb5057ac64a21df872a43",
+        "version": "3.5.2"
+      },
+      "tulpa-addon": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/tulpa-addon",
+        "environment": "*",
+        "id": "tulpaaddon",
+        "jar": "TulpaAddon-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/TulpaAddon",
+        "runtime": {
+          "cardinal-components-base": ">=6.0.0",
+          "cardinal-components-entity": ">=6.0.0",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habitrain_core": ">=2.2.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "a0e23bc51c9311c01e956bafb6110c9f74efde3784e25f4a72f8729b6c61076f",
+        "version": "1.0.0"
+      },
+      "vanilla-override": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core",
+          "habi-role-port"
+        ],
+        "dir": "mods/vanilla-override",
+        "environment": "*",
+        "id": "vanilla_override",
+        "jar": "vanilla_override-1.1.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/vanilla-override",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "habi_role_port": ">=1.1.0",
+          "habitrain_core": ">=2.2.0",
+          "minecraft": "~1.21.1",
+          "starrailexpress": ">=5.1.0"
+        },
+        "sha256": "1c0f1fb585fc7e19686d001f59fbdb9c0566523f7aaa99b37dfd53b34f3820ad",
+        "version": "1.1.0"
+      },
+      "wofen": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core",
+          "habitrain-lottery"
+        ],
+        "dir": "mods/wofen",
+        "environment": "*",
+        "id": "wofen",
+        "jar": "Wofen-1.0.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/wofen",
+        "runtime": {
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "geckolib": ">=4.9.2",
+          "habitrain_core": ">=2.2.0",
+          "habitrain_lottery": ">=1.3.0",
+          "java": ">=21",
+          "minecraft": "~1.21.1",
+          "ratatouille": "*",
+          "starrailexpress": ">=5.1.0",
+          "wathe": "*"
+        },
+        "sha256": "0e1d1e25d075e8566ebd0b8be71adec6a826a256b5edce1684ba337431bddb2f",
+        "version": "1.0.0"
+      },
+      "xiaoyu": {
+        "build": [
+          "star-rail-express",
+          "habitrain-core"
+        ],
+        "dir": "mods/xiaoyu",
+        "environment": "*",
+        "id": "xiaoyu",
+        "jar": "xiaoyu-1.1.0.jar",
+        "optional": {},
+        "provides": [],
+        "repo": "Appletrain/xiaoyu-addon",
+        "runtime": {
+          "cloth-config": "*",
+          "fabric-api": "*",
+          "fabricloader": ">=0.18.2",
+          "geckolib": ">=4.9.2",
+          "habitrain_core": ">=2.2.0",
+          "minecraft": "1.21.1",
+          "starrailexpress": ">=5.1.0",
+          "wathe": "*"
+        },
+        "sha256": "9b9f8e8ed73c0768de5f0f57fe0ee88e901164809801b5616fa37dc64df3c84b",
+        "version": "1.1.0"
+      }
+    },
+    "optional_tests": [
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "cheese-role-pack",
+        "provider": "western_cowboy"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "paths-role",
+        "provider": "skinlayers3d"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "paths-role",
+        "provider": "voicechat"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habi-role-port",
+        "provider": "voicechat"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habitrain-core",
+        "provider": "modmenu"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habitrain-core",
+        "provider": "voicechat"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habitrain-lottery",
+        "provider": "modmenu"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "star-rail-express",
+        "provider": "exposure_polaroid"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "star-rail-express",
+        "provider": "modmenu"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "star-rail-express",
+        "provider": "sodium"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "star-rail-express",
+        "provider": "sodium-extra"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "train-double-kghua",
+        "provider": "voicechat"
+      }
+    ],
+    "presets": {
+      "CLASSIC": [],
+      "PRODUCTION_V5": [
+        "vanilla-override"
+      ]
+    },
+    "scope": "full",
+    "sides": {
+      "client": {
+        "Bing-1.0.3.jar": "d4cd852be9301cf250ee627e1cf3455d3c50c1d99a27d5729f0b97de35052e3a",
+        "CheeseRolePack-1.1.0.jar": "d6997c8c40cffe61df554e445c9d76c5120b52067797f16bc2e023f179a10ad3",
+        "Legion-1.0.0.jar": "4257a08ffb73e26652a122cd24a404d5045bcae686cefbade2860e99ab372134",
+        "Morpheus-1.0.0.jar": "8b07e817e4a2b4e0651af45a37636c992e130560afeae08cf2e24e67fd598d8a",
+        "Paths-Role-1.1.0.jar": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1",
+        "ProjektRed-1.0.0.jar": "ed9284d7f926170feb3ceafbfe866284a9246f7f202e578cdc23ecf563660aa0",
+        "TimeGap-1.0.0.jar": "441abf6998da59ab2d520abd917b9a38b121d8c5979fdd91a1f9b699374a5dc7",
+        "TulpaAddon-1.0.0.jar": "a0e23bc51c9311c01e956bafb6110c9f74efde3784e25f4a72f8729b6c61076f",
+        "Wofen-1.0.0.jar": "0e1d1e25d075e8566ebd0b8be71adec6a826a256b5edce1684ba337431bddb2f",
+        "fengliang-1.1.0.jar": "9aa955ffd3425cd6e29244cbcd8753d932a07d423905fc3dec19210bb8338dd8",
+        "habi_role_port-1.1.0.jar": "f03a45fe01804b05984f55eee45b0666a38df8306737183079c6b1cb752003e3",
+        "habitrain_core-2.2.0.jar": "c7412512f9419dc39b18d0d5ff6ebd50a0a03e1e0c5885bc1a2241fe5c51ffab",
+        "habitrain_lottery-1.3.0.jar": "bfa4b5f87e1ed56c34577aa81040669aa6163bfd0a5315d3de62413b27034f54",
+        "habitrain_skins-1.1.0.jar": "f184d747d0fe411fcfcc1f0bb444bbf51d2b4ed39de37f21695a3f68fbaebcda",
+        "pifu-1.21.1-1.0.0.jar": "1b1eb030ab3d17b793e7c73467b4303bdb099feb2eca2af3587abcaa6a34cf85",
+        "qihai3.4.1.jar": "2b54f851bc606026a02796a20455ef008d52b9f990a8d4ffb3c79b68026cc954",
+        "star_rail_express-5.1.0.jar": "83dc41f25b1a2107ce4fa8739748e213ef762a047a1236fa0c770fecc3ac5751",
+        "vanilla_override-1.1.0.jar": "1c0f1fb585fc7e19686d001f59fbdb9c0566523f7aaa99b37dfd53b34f3820ad",
+        "western_cowboy-3.5.2.jar": "dd8cd4dd3ceb8941f832f833544f311ab746fc27752fb5057ac64a21df872a43",
+        "xiaoyu-1.1.0.jar": "9b9f8e8ed73c0768de5f0f57fe0ee88e901164809801b5616fa37dc64df3c84b"
+      },
+      "server": {
+        "Bing-1.0.3.jar": "d4cd852be9301cf250ee627e1cf3455d3c50c1d99a27d5729f0b97de35052e3a",
+        "CheeseRolePack-1.1.0.jar": "d6997c8c40cffe61df554e445c9d76c5120b52067797f16bc2e023f179a10ad3",
+        "Legion-1.0.0.jar": "4257a08ffb73e26652a122cd24a404d5045bcae686cefbade2860e99ab372134",
+        "Morpheus-1.0.0.jar": "8b07e817e4a2b4e0651af45a37636c992e130560afeae08cf2e24e67fd598d8a",
+        "Paths-Role-1.1.0.jar": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1",
+        "ProjektRed-1.0.0.jar": "ed9284d7f926170feb3ceafbfe866284a9246f7f202e578cdc23ecf563660aa0",
+        "TimeGap-1.0.0.jar": "441abf6998da59ab2d520abd917b9a38b121d8c5979fdd91a1f9b699374a5dc7",
+        "TulpaAddon-1.0.0.jar": "a0e23bc51c9311c01e956bafb6110c9f74efde3784e25f4a72f8729b6c61076f",
+        "Wofen-1.0.0.jar": "0e1d1e25d075e8566ebd0b8be71adec6a826a256b5edce1684ba337431bddb2f",
+        "fengliang-1.1.0.jar": "9aa955ffd3425cd6e29244cbcd8753d932a07d423905fc3dec19210bb8338dd8",
+        "habi_role_port-1.1.0.jar": "f03a45fe01804b05984f55eee45b0666a38df8306737183079c6b1cb752003e3",
+        "habitrain_core-2.2.0.jar": "c7412512f9419dc39b18d0d5ff6ebd50a0a03e1e0c5885bc1a2241fe5c51ffab",
+        "habitrain_lottery-1.3.0.jar": "bfa4b5f87e1ed56c34577aa81040669aa6163bfd0a5315d3de62413b27034f54",
+        "habitrain_skins-1.1.0.jar": "f184d747d0fe411fcfcc1f0bb444bbf51d2b4ed39de37f21695a3f68fbaebcda",
+        "pifu-1.21.1-1.0.0.jar": "1b1eb030ab3d17b793e7c73467b4303bdb099feb2eca2af3587abcaa6a34cf85",
+        "qihai3.4.1.jar": "2b54f851bc606026a02796a20455ef008d52b9f990a8d4ffb3c79b68026cc954",
+        "star_rail_express-5.1.0.jar": "83dc41f25b1a2107ce4fa8739748e213ef762a047a1236fa0c770fecc3ac5751",
+        "vanilla_override-1.1.0.jar": "1c0f1fb585fc7e19686d001f59fbdb9c0566523f7aaa99b37dfd53b34f3820ad",
+        "western_cowboy-3.5.2.jar": "dd8cd4dd3ceb8941f832f833544f311ab746fc27752fb5057ac64a21df872a43",
+        "xiaoyu-1.1.0.jar": "9b9f8e8ed73c0768de5f0f57fe0ee88e901164809801b5616fa37dc64df3c84b"
+      }
+    },
+    "unknown": []
+  },
+  "combo": "A-BASE20-1220",
+  "manifest": "0e916e979c24d750f6b67bb0a980f0410c5df1162d7dda2ff1a8c1455627ed4c",
+  "order": [
+    "star-rail-express",
+    "habitrain-core",
+    "habi-role-port",
+    "habitrain-lottery",
+    "train-double-kghua",
+    "bing",
+    "cheese-role-pack",
+    "fengliang",
+    "habitrain-skins",
+    "legion",
+    "morpheus",
+    "paths-role",
+    "pifu-mod",
+    "projektred",
+    "qihai",
+    "timegap",
+    "tulpa-addon",
+    "vanilla-override",
+    "wofen",
+    "xiaoyu"
+  ],
+  "released": false,
+  "shared": {
+    "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+    "TACZ-Refabricated-1.21.1-0.7.0-forge1.1.8-hotfix.jar": "75f7570de3f3982679b5f47e7fcd299252c0fd9bd584021a4f968c056ca47c6a",
+    "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+    "automodpack-mc1.21.1-fabric-4.0.6.jar": "0c636c2788dc1828691a4289cbcbe58a38534e4a53d08cb2d2f334facab0d3cb",
+    "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+    "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+    "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+    "lambdynamiclights-api-4.8.10+1.21.1.jar": "94e955443ce3817f798c74cbbbb4973e7b55c8b6dec12808b9378e74376b2eb9",
+    "mae-1.1.1.jar": "4c756f8197b201c5f90850d68b88f1c3414fceb827f53138ab4c1472b06b4d12",
+    "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+    "simplebedrockmodel-fabric-2.3.0.1+mc1.21.1.jar": "8e5a006c01636565a80c8563655370c0a8776523e999a46a9ef8a26d8e80b21c",
+    "sodium-fabric-0.8.12+mc1.21.1.jar": "9ad11a616d1ca759867de8a5bbafcde5ab50b68dbd674110c7b90aeea251b793",
+    "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+    "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+    "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+  },
+  "sources": {
+    "@workspace": {
+      "dirtyPaths": 17,
+      "files": 157,
+      "head": "22be31f08366223324fa14b0b30455ba6f7231a2",
+      "sourceSha256": "de6ea3de1a4e9135e541e555fa232a568d5dfa1996455825a98385b86e28401d"
+    },
+    "bing": {
+      "dirtyPaths": 0,
+      "files": 22,
+      "head": "bbd3c3ba27b17634b7ccd4752c5f48ddc1929c63",
+      "sourceSha256": "e4c3d7c3eec24964f608f00dc744e0bf8d0800789c520af50708f0b09e566311"
+    },
+    "cheese-role-pack": {
+      "dirtyPaths": 4,
+      "files": 142,
+      "head": "198f52e88a5c587b584cf9fef8bf9a682210e470",
+      "sourceSha256": "54d941d003175f3d92a58896c9069195d6a2522d27392e16900ba9edc55864b2"
+    },
+    "fengliang": {
+      "dirtyPaths": 0,
+      "files": 158,
+      "head": "7ea5ca643a0a216e27bd841922fea01e8a362719",
+      "sourceSha256": "87c6f7457d1e33ac8c2e9839c413160ef73e84822aa41963ac2bc50e7b1e35f9"
+    },
+    "habi-role-port": {
+      "dirtyPaths": 12,
+      "files": 115,
+      "head": "f88b8a2183f7541038f37ecac2c0d67a61be670d",
+      "sourceSha256": "326d0168a691a61f6377903a3f586cfd6d3d2d8c263b12cbd66f158d70f6948a"
+    },
+    "habitrain-core": {
+      "dirtyPaths": 18,
+      "files": 1723,
+      "head": "b7de8f28ca39a2a903a4a398ada5e6f238ccebf6",
+      "sourceSha256": "6a9489e830e1ff38727f1a24e06ddd50e239a7881762518e230c427e65f08922"
+    },
+    "habitrain-lottery": {
+      "dirtyPaths": 0,
+      "files": 581,
+      "head": "c5821c1f37f0c52e203eca5c68a3eb313e0e2ddf",
+      "sourceSha256": "fffa88ba5aaaf01dc8a6a0666d7d759aa3a7faa6b38f9a2688fe66904fc53df9"
+    },
+    "habitrain-skins": {
+      "dirtyPaths": 0,
+      "files": 328,
+      "head": "dc66c2dd9a287b52672b29ae429e642ef78b3857",
+      "sourceSha256": "b4bc0e3cc5c322df2865b885a30c153dfc2d5a4152130e4e5f90884e0b647a73"
+    },
+    "legion": {
+      "dirtyPaths": 0,
+      "files": 69,
+      "head": "566ac512cf06a5cd986d95f58c762524e9d0d15b",
+      "sourceSha256": "93aa9eaa1339d841f0ff72449820390eeb1cf6a699900eb9c97eba818f283e13"
+    },
+    "morpheus": {
+      "dirtyPaths": 0,
+      "files": 81,
+      "head": "d522a0c89ce8554537d5783ea2f43b4a8999be5b",
+      "sourceSha256": "d2f861a281d0d3cac23647bef5ffa4476d7f2738707b923bb4184dd2ce04f68f"
+    },
+    "paths-role": {
+      "dirtyPaths": 8,
+      "files": 266,
+      "head": "70cd2e14575daea6c025bd0d6cee02a8f89ca0a8",
+      "sourceSha256": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865"
+    },
+    "pifu-mod": {
+      "dirtyPaths": 1,
+      "files": 2556,
+      "head": "856258e81e4fd02cdbb1e4b03f618c7645c9f518",
+      "sourceSha256": "944ef2ec185a51936360de26e06ff387cd7246e0e8473dfa5c7d8d0c9f503bb8"
+    },
+    "projektred": {
+      "dirtyPaths": 0,
+      "files": 60,
+      "head": "e249e7356b2210e36c9025b34ef349eb0d2f8e3d",
+      "sourceSha256": "87ab9773957c7fd759cc313fbb532cb33540713cad9377e1974befce1a2e54f2"
+    },
+    "qihai": {
+      "dirtyPaths": 0,
+      "files": 341,
+      "head": "27c7ec2f8466f295e1ff0383d9f6633ff1658f2f",
+      "sourceSha256": "68575f491d398803d4d8eb0cd879442636232fc22e829444adb742f26009bd85"
+    },
+    "star-rail-express": {
+      "dirtyPaths": 51,
+      "files": 4949,
+      "head": "346966e39e4ccda52cecf8c8a40afdece043b091",
+      "sourceSha256": "6f6da4a110808f892fa81effc58a580b710d0cedb91e1e283c5d18db8a2f103b"
+    },
+    "timegap": {
+      "dirtyPaths": 30,
+      "files": 62,
+      "head": "6f89d3512877252737cedcb5cae6fa302bfda77b",
+      "sourceSha256": "f411454d4ee0671099bfc091bb5051eb1c4ddbab94029a1eabc0497ea451da75"
+    },
+    "train-double-kghua": {
+      "dirtyPaths": 3,
+      "files": 978,
+      "head": "f4f7b349908fbcb789ca9444ec79ba82cc119c24",
+      "sourceSha256": "9c2fbc785e0cd578c36d2c8466496b2b3798a17ab03119de0ad5ea2fa4ebc791"
+    },
+    "tulpa-addon": {
+      "dirtyPaths": 0,
+      "files": 61,
+      "head": "7208ac407a92fe0e78ef5d15318519ea730bdb03",
+      "sourceSha256": "13802384b0a166556200b19bfa908da84ac9cc318d1c933adcbad891c3330889"
+    },
+    "vanilla-override": {
+      "dirtyPaths": 15,
+      "files": 144,
+      "head": "958fe81e93d39f14a0fc2116f9570b54c76c5cbe",
+      "sourceSha256": "44901e28c4acd6ce4b84f8bf1c6053d1e0d9c5504a7e0d2030c2b51f7325a5f4"
+    },
+    "wofen": {
+      "dirtyPaths": 0,
+      "files": 153,
+      "head": "2c48935abd4eb2f957f272f46727aef6deb24d61",
+      "sourceSha256": "2ee1eacbfc6bf95dd0964715b5368b6aecfcbff8060d2cf1664186bca2d350a1"
+    },
+    "xiaoyu": {
+      "dirtyPaths": 0,
+      "files": 323,
+      "head": "09d90b8bb3bc7d5e02236d0b40bd94b5f390c5a2",
+      "sourceSha256": "d7c8c101c5560ca542f44b5b97ac615410593ccb617eca3f31a36e96850fb1bc"
+    }
+  },
+  "wrapperSupplement": {
+    "mods/timegap/gradle/wrapper/gradle-wrapper.jar": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "g7e-both": {
+    "single": "eaad22a763a8ae8c54f84f60ba9d6c6732f2971e2db0f9606e3b5bec7e4045d9"
+  },
+  "g7e-classic-ab": {
+    "pair_one": "7ed74772e8e0913d6813ef4fda335003755aafc95c80641ac74685ab3f6f2163",
+    "pair_two": "7ed74772e8e0913d6813ef4fda335003755aafc95c80641ac74685ab3f6f2163",
+    "server": "a32b0795d062b7feee5a4e2df328c32093bd0a3b4bbc6947fe374bc3cdcfd817"
+  },
+  "g7e-classic-ba": {
+    "pair_one": "7ed74772e8e0913d6813ef4fda335003755aafc95c80641ac74685ab3f6f2163",
+    "pair_two": "7ed74772e8e0913d6813ef4fda335003755aafc95c80641ac74685ab3f6f2163",
+    "server": "a32b0795d062b7feee5a4e2df328c32093bd0a3b4bbc6947fe374bc3cdcfd817"
+  },
+  "g7e-classic-late": {
+    "pair_one": "a764930a63fd57340cb8caed5b6fbc5c0895279359a98e63d91889d4b1c9dbf9",
+    "pair_two": "a764930a63fd57340cb8caed5b6fbc5c0895279359a98e63d91889d4b1c9dbf9",
+    "server": "803bdac2a27b243be3a93ffbddd03bec26d95f03928d5f1a9b2285b59b37e65c"
+  },
+  "g7e-load": {
+    "single": "c8d55f429ae8d7112dbbc7a71e976d6fe97e0bc8051d10ad03978ed5544cb860"
+  },
+  "g7e-off": {
+    "single": "645219f93cde1343101c5a36221183d04a37d49c0d03be1f8f190baa8624a013"
+  },
+  "g7e-off-a": {
+    "pair_one": "a27bc36ff54f5ec22c02c0ceeb63a9e4791079bdf20074084733d1efde880ea8",
+    "pair_two": "a27bc36ff54f5ec22c02c0ceeb63a9e4791079bdf20074084733d1efde880ea8",
+    "server": "062228b5e8bbcfb7aceb918daa2dd523f40e29d74f4dfda633c699cfb213aa8d"
+  },
+  "g7e-off-b": {
+    "pair_one": "c896770b236205d6a6a4baf57b46bef53948327c3643f2b65d31cd4a022b226b",
+    "pair_two": "c896770b236205d6a6a4baf57b46bef53948327c3643f2b65d31cd4a022b226b",
+    "server": "4a3140165ae871efbb7823d5fa8f449b56a5579e868b2a34b65272da3b9f246e"
+  },
+  "g7e-only-a": {
+    "single": "c0500782b08d43f26c192f34bbf9b72953cd6472b71e69400c5ee2e5e13fa794"
+  },
+  "g7e-only-b": {
+    "single": "1756daba90ed0dee8b27861ce65cb0f10c94917b74c17749d902b4914bded250"
+  },
+  "g7e-prod-ab": {
+    "pair_one": "95835127f7eba620abcef7181ac5d444cec9acc53dbedc45fcd4ccd16605e78f",
+    "pair_two": "95835127f7eba620abcef7181ac5d444cec9acc53dbedc45fcd4ccd16605e78f",
+    "server": "9a16434c392ced238df6c1833cddb305d07591b26be49a8350d7ea569e45ea87"
+  },
+  "g7e-prod-ba": {
+    "pair_one": "95835127f7eba620abcef7181ac5d444cec9acc53dbedc45fcd4ccd16605e78f",
+    "pair_two": "95835127f7eba620abcef7181ac5d444cec9acc53dbedc45fcd4ccd16605e78f",
+    "server": "9a16434c392ced238df6c1833cddb305d07591b26be49a8350d7ea569e45ea87"
+  },
+  "g7e-prod-late": {
+    "pair_one": "e7489ded979152ff996ed46dd0e10a1e519c28c20e38c521e439105fd722d076",
+    "pair_two": "e7489ded979152ff996ed46dd0e10a1e519c28c20e38c521e439105fd722d076",
+    "server": "684ec98beb4e506090a11f894f521a766445bf19749fa3d730d7462a644a790c"
+  },
+  "g7e-proof": {
+    "pair_one": "922011ec13b59363bd2413a85bbbdf685ff11c04601fbf2f1dff035a2362e89d",
+    "pair_two": "922011ec13b59363bd2413a85bbbdf685ff11c04601fbf2f1dff035a2362e89d",
+    "server": "b4e626d3d5de4cbf31ad0fd0d30bd3daae16d9e66d2b522de96f40fe0d19c39b"
+  },
+  "g7e-run": {
+    "pair_one": "b8c2ad9500370b371ef1a6d9bf07a469948a9606cef63f4ed4d58e63f1c06675",
+    "pair_two": "b8c2ad9500370b371ef1a6d9bf07a469948a9606cef63f4ed4d58e63f1c06675",
+    "server": "5f657e2b8fc4ab78544ea478568110c9feeef8df640e1d10bcbae41ff678d3a9"
+  },
+  "g7e-vote": {
+    "single": "eb084c4dcbcdf72a61afa969e0b208c88a377f3b6b92d3ff6e718d3a23cae19c"
+  }
+}

@@ -99,7 +99,9 @@ public class WorkspaceRound implements ClientModInitializer {
 
     @SuppressWarnings("unchecked")
     private void openRoster(Minecraft client) throws Exception {
-        var field=client.getConnection().getClass().getDeclaredField("playerInfoMap");
+        String fieldName=net.fabricmc.loader.api.FabricLoader.getInstance().getMappingResolver()
+                .mapFieldName("intermediary", "net.minecraft.class_634", "field_3693", "Ljava/util/Map;");
+        var field=client.getConnection().getClass().getDeclaredField(fieldName);
         field.setAccessible(true);
         roster=(java.util.Map<UUID,PlayerInfo>)field.get(client.getConnection());
         seen.clear();page=0;
@@ -182,8 +184,13 @@ public class WorkspaceRound implements ClientModInitializer {
                 }).join();
                 probe.clear(p);check(probe.peek(p)==null,"clear");
                 SRE.LOGGER.info("[acceptance] real slot backend and thread guard passed");
-                check(io.wifi.starrailexpress.game.ProductionBalance.enabled()
-                        && io.wifi.starrailexpress.game.ProductionBalance.preset()!=null,"production preset");
+                var profile = io.wifi.starrailexpress.SREConfig.instance().balanceProfile;
+                boolean production = profile == io.wifi.starrailexpress.SREConfig.BalanceProfile.PRODUCTION_V5;
+                check(profile.name().equals(System.getProperty("closeout.profile", "PRODUCTION_V5"))
+                        && io.wifi.starrailexpress.game.ProductionBalance.enabled() == production
+                        && (io.wifi.starrailexpress.game.ProductionBalance.preset() != null) == production,
+                        "Unexpected client preset or override " + profile);
+                SRE.LOGGER.info("[acceptance] client profile={} override={}", profile.name(), production);
                 var original=game.getRole(p);
                 var roles=io.wifi.starrailexpress.api.TMMRoles.ROLES;
                 SRE.LOGGER.info("[acceptance] registered {} roles {}",roles.size(),roles.keySet().stream().collect(java.util.stream.Collectors.groupingBy(x->x.getNamespace(),java.util.stream.Collectors.counting())));
@@ -334,11 +341,13 @@ public class WorkspaceRound implements ClientModInitializer {
                     client.options.framerateLimit().set(60);
                     SRE.LOGGER.info("[acceptance] window {}x{} gui {}",client.getWindow().getWidth(),client.getWindow().getHeight(),client.getWindow().getGuiScale());
                     check(client.getWindow().getWidth()==1920 && client.getWindow().getHeight()==1080,"window size");
-                    var title=Minecraft.class.getDeclaredMethod("createTitle");title.setAccessible(true);
+                    String methodName=net.fabricmc.loader.api.FabricLoader.getInstance().getMappingResolver()
+                            .mapMethodName("intermediary", "net.minecraft.class_310", "method_24287", "()Ljava/lang/String;");
+                    var title=Minecraft.class.getDeclaredMethod(methodName);title.setAccessible(true);
                     check(title.invoke(client).toString().contains("StarRailExpress 5.1.0"),"wrong window title");
 
                     if (visit==0) {
-                        if(host==null) launchHost();
+                        if(host==null && !Boolean.getBoolean("closeout.externalHost")) launchHost();
                         var min=io.wifi.starrailexpress.api.GameMode.class.getDeclaredField("minPlayerCount");
                         min.setAccessible(true);
                         min.setInt(SREGameModes.MURDER,1);

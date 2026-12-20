@@ -1,0 +1,209 @@
+{
+  "aboveLimit": [
+    [
+      20,
+      "p95Ms"
+    ]
+  ],
+  "control": {
+    "comparison.json": "b8491472ead1547bde61d65769141f6fb96cfacb9b35fc9ebaaf077b06b0a594",
+    "inputs.json": "f96368f1d4a6c094fd39723c899d1c48aec1c4238e728c554983509ae45f98d3",
+    "plan.json": "c1e0f7adc461e49e6be9fd5d551a6cb57b09f979f43aca183db5d96fce4c75a5"
+  },
+  "decision": "review",
+  "isolationBudget": {
+    "medianLimitPct": 5,
+    "metrics": [
+      "p95Ms",
+      "p99Ms",
+      "serverThreadBytesPerTick",
+      "jvmBytesPerTick",
+      "view_packets",
+      "view_bytes"
+    ],
+    "pairs": 8,
+    "permissionErrors": 0,
+    "releaseApproved": false,
+    "sameVersionMedianAbsLimitPct": 5,
+    "scope": "isolated-only"
+  },
+  "metrics": {
+    "20": {
+      "jvmBytesPerTick": {
+        "decision": "pass",
+        "madPct": 0.4814408357286466,
+        "medianFraction": "840201454417625/2132403517783507",
+        "medianPct": 0.39401616411276563,
+        "noiseFraction": "263084945742400/440608177246157",
+        "noiseMedianAbsPct": 0.5970950139570852,
+        "rangePct": [
+          -5.031404447086849,
+          5.945875259490006
+        ]
+      },
+      "p95Ms": {
+        "decision": "review",
+        "madPct": 10.448431660717558,
+        "medianFraction": "367883318675/71401435647",
+        "medianPct": 5.152323834128074,
+        "noiseFraction": "864595619675/74999282293",
+        "noiseMedianAbsPct": 11.528051912514053,
+        "rangePct": [
+          -18.89068070522476,
+          18.072847346413333
+        ]
+      },
+      "p99Ms": {
+        "decision": "review",
+        "madPct": 8.21812823953696,
+        "medianFraction": "3975267203/10115904710",
+        "medianPct": 0.39297198984785614,
+        "noiseFraction": "11904322178225/468335163216",
+        "noiseMedianAbsPct": 25.418382204059764,
+        "rangePct": [
+          -15.00107110891066,
+          28.84205663985966
+        ]
+      },
+      "serverThreadBytesPerTick": {
+        "decision": "pass",
+        "madPct": 0.4847439048177762,
+        "medianFraction": "277201599097550/710526419486847",
+        "medianPct": 0.3901355269769549,
+        "noiseFraction": "4980786541453000/8368196422453731",
+        "noiseMedianAbsPct": 0.5952043056838918,
+        "rangePct": [
+          -5.029391954732037,
+          5.945274481286318
+        ]
+      },
+      "view_bytes": {
+        "decision": "pass",
+        "madPct": 0.0,
+        "medianFraction": "0",
+        "medianPct": 0.0,
+        "noiseFraction": "0",
+        "noiseMedianAbsPct": 0.0,
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      },
+      "view_packets": {
+        "decision": "pass",
+        "madPct": 0.0,
+        "medianFraction": "0",
+        "medianPct": 0.0,
+        "noiseFraction": "0",
+        "noiseMedianAbsPct": 0.0,
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "40": {
+      "jvmBytesPerTick": {
+        "decision": "pass",
+        "madPct": 0.9743758594613203,
+        "medianFraction": "-66585278381669/98549600882865",
+        "medianPct": -0.6756524408537337,
+        "noiseFraction": "1180770624203575/2386940847547053",
+        "noiseMedianAbsPct": 0.4946794661530878,
+        "rangePct": [
+          -1.9093820113758828,
+          0.976643188893121
+        ]
+      },
+      "p95Ms": {
+        "decision": "review",
+        "madPct": 12.491161370303816,
+        "medianFraction": "-4559610550/4366298247",
+        "medianPct": -1.044273728468462,
+        "noiseFraction": "4803481118925/252556571386",
+        "noiseMedianAbsPct": 19.019426390547174,
+        "rangePct": [
+          -23.45506374780027,
+          24.25495315234032
+        ]
+      },
+      "p99Ms": {
+        "decision": "review",
+        "madPct": 5.996212772019123,
+        "medianFraction": "74547444160/27108354429",
+        "medianPct": 2.7499804296586357,
+        "noiseFraction": "3325606562060/161749487963",
+        "noiseMedianAbsPct": 20.560229302368665,
+        "rangePct": [
+          -22.683197088071754,
+          10.475732701698922
+        ]
+      },
+      "serverThreadBytesPerTick": {
+        "decision": "pass",
+        "madPct": 0.9724473915237145,
+        "medianFraction": "-2003565236883775/2955156928021984",
+        "medianPct": -0.6779894556140709,
+        "noiseFraction": "14213934560114150/28631143598606991",
+        "noiseMedianAbsPct": 0.49645011597810257,
+        "rangePct": [
+          -1.9082356791027872,
+          0.9766304643300316
+        ]
+      },
+      "view_bytes": {
+        "decision": "pass",
+        "madPct": 0.0,
+        "medianFraction": "0",
+        "medianPct": 0.0,
+        "noiseFraction": "0",
+        "noiseMedianAbsPct": 0.0,
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      },
+      "view_packets": {
+        "decision": "pass",
+        "madPct": 0.0,
+        "medianFraction": "0",
+        "medianPct": 0.0,
+        "noiseFraction": "0",
+        "noiseMedianAbsPct": 0.0,
+        "rangePct": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "noisy": [
+    [
+      20,
+      "p95Ms"
+    ],
+    [
+      20,
+      "p99Ms"
+    ],
+    [
+      40,
+      "p95Ms"
+    ],
+    [
+      40,
+      "p99Ms"
+    ]
+  ],
+  "permissionErrors": 0,
+  "releaseApproved": false,
+  "releases": {
+    "new": "51234ce0aac00a62e353a4b9fa1f8e2b9958c39a79c3e6af1929c1619fcd1905",
+    "old": "2509aadbdeb699713dd8810d432ee14191548ac925c5db1cd0a9ec742c5829e3"
+  },
+  "trial": {
+    "comparison.json": "f2f2ec05edf4b3d111411bf46dc8a3fc27ece7e99fa4c7ad2b31fc8f844a238b",
+    "inputs.json": "58870e7f85759c47ee6cdc3e8cab46802d2c51c369737c460b92b59cc567396c",
+    "plan.json": "e9a47c2eec94e98892f3db8a020d0e0f91bc382b36aa7dba53931b1fa1d9d56d"
+  }
+}

@@ -1,0 +1,39 @@
+// Load after Core's lifecycle probe. Keep every capture in a new, server-only world.
+gradle.beforeProject { p ->
+    p.pluginManager.withPlugin('java') {
+        if (p != gradle.rootProject || !p.hasProperty('lifecycleGameTest')) return
+        p.afterEvaluate {
+            def run = p.findProperty('sceneRun')
+            if (!(run ==~ /scene-[A-Za-z0-9_-]+/)) throw new GradleException('Use -PsceneRun=scene-<new-id>')
+            def root = p.file(p.findProperty('sceneRoot') ?: '../../verification/sre-refactor/scene')
+            def suite = p.sourceSets.gametest
+            suite.java.srcDir(new File(root, 'java'))
+            suite.resources.setSrcDirs([new File(root, 'resources')])
+            // Retain the real Core runtime and test player, but do not schedule unrelated votes or rounds.
+            def coreProbe = p.file('../habitrain-core/verification/lifecycle/resources')
+            p.configurations.runtimeOnly.dependencies.removeAll {
+                it instanceof FileCollectionDependency && it.files.files == [coreProbe].toSet()
+            }
+            p.loom.runs.server.runDir("build/${run}")
+            p.loom.runs.server.vmArg('-Dfabric-api.gametest.report-file=reports/scene.xml')
+            // Gradle --offline does not cover DataSync's startup connectivity probe in the game JVM.
+            p.loom.runs.server.vmArg('-Ddatasync.login_autofetch.disable=true')
+            p.loom.runs.server.vmArg('-Dhttps.proxyHost=127.0.0.1')
+            p.loom.runs.server.vmArg('-Dhttps.proxyPort=1')
+            p.tasks.named('runServer') {
+                doFirst {
+                    def dir = p.file("build/${run}").toPath()
+                    java.nio.file.Files.createDirectories(dir)
+                    if (dir.toRealPath() != dir.toAbsolutePath().normalize()) {
+                        throw new GradleException("Refusing linked scene directory ${run}")
+                    }
+                    for (def name in ['world', 'reports', 'samples', 'staged']) {
+                        if (java.nio.file.Files.exists(dir.resolve(name), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                            throw new GradleException("Refusing to reuse ${run}. Set a new -PsceneRun")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

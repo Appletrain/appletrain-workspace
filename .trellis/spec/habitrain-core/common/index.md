@@ -9,6 +9,7 @@
 
 | 文档 | 内容摘要 | 何时阅读 |
 | --- | --- | --- |
+| [L1 与 Core 对局契约](../../star-rail-express/common/round-contracts.md) | 开局预约、断线回调寿命、角色分配、商店与胜负协议 | 修改对局桥接、异步角色工作或购买时 |
 | [Architecture & Lifecycle](./architecture-and-lifecycle.md) | 包职责划分、Fabric 6 类 entrypoint、`onInitialize()` 装配序、`LifecycleEventsRegistrar`（`SERVER_STARTED`/`SERVER_STOPPING`/`JOIN`/`DISCONNECT`/追踪）、`LifecycleCleanup`、`ROLE-RT-13` 隐私边界 | 改动启动顺序、新增持久化/异步服务或增删状态管理器时 |
 | [Mixins & SRE Compatibility](./mixins-and-sre-compat.md) | 3 份 `required: true` Mixin 清单（共 42 项）、Access Widener、`HabiMixinPlugin` 禁触主类红线、`RoleCatalogBridgeSpi` 目标守卫、根目录 `assets/` 与内置语言包、`verifyProductionMixins` 两级验收 | 编写或调整任何 Mixin、升级 SRE 版本前必读 |
 | [Network, Config, Task & Vote](./network-config-task-vote.md) | 103 个网络包与 `C2SReceiverRegistrar` 限流/权限矩阵、`S1RoleWireBoundaryTest`、服务端根命令、4 份 JSON 配置与草稿提交协议 v1、任务引擎与投票状态机 | 新增 C2S/S2C 包、改配置项、改命令、改任务或投票逻辑时 |

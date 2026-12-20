@@ -1,0 +1,553 @@
+{
+  "artifacts": {
+    "fabric-loader": {
+      "0.18.2": {
+        "classes": 748,
+        "sha256": "3ab7f6b1732170394e77c9f31f8b598928f8766546f9849482431ddbd21f1acd"
+      },
+      "0.19.3": {
+        "classes": 763,
+        "sha256": "73eed8c34bbad0320a2a3cba5346351e822f74f82b3f3c060574068474132958"
+      }
+    },
+    "sponge-mixin": {
+      "0.16.5+mixin.0.8.7": {
+        "classes": 1007,
+        "sha256": "bf65996f6edd93ba4061a175e2c814205c1ba694357a1e5a336c7ba5078ca376"
+      },
+      "0.17.3+mixin.0.8.7": {
+        "classes": 1028,
+        "sha256": "9e90efec71d2bad5b96c9089f019d14a8603227d3c5f408d12f53fae89d99d41"
+      }
+    }
+  },
+  "combination": "FR07-896a634b3a64",
+  "forcedVersionInit": "c5e5ddc9b12de23df2a79be9cadb609f98f85cd5b81e0025d78f7ecaf4648e19",
+  "higherVersionProperty": "-Ploader_version=0.19.3",
+  "isolated": "a51746b3283ebfca69dedfceda7e7682a37d72f6184d30e1aebf2f7bb89c7a30",
+  "module": "paths-role",
+  "original": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1",
+  "releaseApproved": false,
+  "runs": {
+    "aligned": {
+      "changedVsFR07": [
+        "META-INF/MANIFEST.MF"
+      ],
+      "compileClasses": {
+        "compileJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1007,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 22,
+              "unsharedMatched": 0
+            }
+          }
+        },
+        "compileRoleV3Boundary": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1007,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 22,
+              "unsharedMatched": 0
+            }
+          }
+        },
+        "compileTestJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1007,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 22,
+              "unsharedMatched": 0
+            }
+          }
+        }
+      },
+      "compileReport": "4dd881795eef6693be48fe91af360554a0e0714a83a69718f5c4e54548eb63f6",
+      "dev": "4dfb65ebbaedb0a5e95c119e01c886585fc02e07d35a7dee728eb27e42781fd8",
+      "inputs": 266,
+      "log": "01c2a237b7b72a9c0c291f5fb01506bb6b74a2d1985c56eef0ce7d48451d8c4d",
+      "main": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1",
+      "manifest": {
+        "Fabric-Loader-Version": "0.18.2",
+        "Fabric-Mixin-Version": "0.16.5+mixin.0.8.7"
+      },
+      "runtimeLoader": "0.18.2",
+      "source": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865",
+      "tests": {
+        "roleV3BoundaryTest": 3,
+        "test": 15
+      },
+      "xml": {
+        "roleV3BoundaryTest/TEST-appletrain.verification.roles.ProductionBoundaryTest.xml": "9790b42f7f9a4a56b496e122f5ad9edf1253189bf0fd0e177e1ce2433b6e8bb7",
+        "test/TEST-org.agmas.pathsrole.PathsRoleAuditTest.xml": "de42a93acd73635e6af5fbd4913156736138d019ba6fafc7005f3a3b7520e236",
+        "test/TEST-org.agmas.pathsrole.SheerHeartModelAuditTest.xml": "35d0985946bcaa02bd673de12d270702980fe1ab3031315a90d9847aabd833d2"
+      }
+    },
+    "aligned2": {
+      "changedVsFR07": [
+        "META-INF/MANIFEST.MF"
+      ],
+      "compileClasses": {
+        "compileJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1007,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 22,
+              "unsharedMatched": 0
+            }
+          }
+        },
+        "compileRoleV3Boundary": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1007,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 22,
+              "unsharedMatched": 0
+            }
+          }
+        },
+        "compileTestJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1007,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 22,
+              "unsharedMatched": 0
+            }
+          }
+        }
+      },
+      "compileReport": "4dd881795eef6693be48fe91af360554a0e0714a83a69718f5c4e54548eb63f6",
+      "dev": "4dfb65ebbaedb0a5e95c119e01c886585fc02e07d35a7dee728eb27e42781fd8",
+      "inputs": 266,
+      "log": "5a5b2b3fdea51d2cd939999470af4f9221bb7ce561bb1feeb428732554efb5f7",
+      "main": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1",
+      "manifest": {
+        "Fabric-Loader-Version": "0.18.2",
+        "Fabric-Mixin-Version": "0.16.5+mixin.0.8.7"
+      },
+      "runtimeLoader": "0.18.2",
+      "source": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865",
+      "tests": {
+        "roleV3BoundaryTest": 3,
+        "test": 15
+      },
+      "xml": {
+        "roleV3BoundaryTest/TEST-appletrain.verification.roles.ProductionBoundaryTest.xml": "5745d47822934b73cc2eb49f6c3b4eaf53000425aae7371c1d6d4d5e0ae7a276",
+        "test/TEST-org.agmas.pathsrole.PathsRoleAuditTest.xml": "460c7f9b990d1de75286ad45ff00d15fb676d358eb3eb97c7b8514d3f3a7f217",
+        "test/TEST-org.agmas.pathsrole.SheerHeartModelAuditTest.xml": "aa8fd1209a32e7c9e2df14f235d4ab4289beaa5187468bb96e337b8c083df000"
+      }
+    },
+    "control": {
+      "changedVsFR07": [],
+      "compileClasses": {
+        "compileJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        },
+        "compileRoleV3Boundary": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        },
+        "compileTestJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 748,
+              "unshared": 1,
+              "unsharedMatched": 1
+            },
+            "0.19.3": {
+              "matched": 747,
+              "unshared": 16,
+              "unsharedMatched": 0
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        }
+      },
+      "compileReport": "adda2e41c377d98db57d76bcdb1392fdcb90b3fe7e6be0062a5fe301a86343cd",
+      "dev": "4dfb65ebbaedb0a5e95c119e01c886585fc02e07d35a7dee728eb27e42781fd8",
+      "inputs": 266,
+      "log": "f29d7844c7aa8730f816e94ebd89c2d178d8710abec3b0e0bd063c8ced26d2d6",
+      "main": "a51746b3283ebfca69dedfceda7e7682a37d72f6184d30e1aebf2f7bb89c7a30",
+      "manifest": {
+        "Fabric-Loader-Version": "0.19.3",
+        "Fabric-Mixin-Version": "0.17.3+mixin.0.8.7"
+      },
+      "runtimeLoader": "0.19.3",
+      "source": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865",
+      "tests": {
+        "roleV3BoundaryTest": 3,
+        "test": 15
+      },
+      "xml": {
+        "roleV3BoundaryTest/TEST-appletrain.verification.roles.ProductionBoundaryTest.xml": "f508b038d7474bc15dd1e5724162ca1ef96fc0954f553bc52dee9650cdcd0aed",
+        "test/TEST-org.agmas.pathsrole.PathsRoleAuditTest.xml": "10f1303043410ac3097914b7a4e1db94b8b094be736273842ae6d0b3907edbc9",
+        "test/TEST-org.agmas.pathsrole.SheerHeartModelAuditTest.xml": "3161104a6048f3d594f2f16629e118fc322f5238733981f79a3b8b0ff8cd9cb6"
+      }
+    },
+    "runtime193a": {
+      "changedVsFR07": [],
+      "compileClasses": {
+        "compileJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 747,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.19.3": {
+              "matched": 763,
+              "unshared": 16,
+              "unsharedMatched": 16
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        },
+        "compileRoleV3Boundary": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 747,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.19.3": {
+              "matched": 763,
+              "unshared": 16,
+              "unsharedMatched": 16
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        },
+        "compileTestJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 747,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.19.3": {
+              "matched": 763,
+              "unshared": 16,
+              "unsharedMatched": 16
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        }
+      },
+      "compileReport": "fc7151271b8f20ce23584ca71e029b9afdf1dc30e36530b8a1f01c272190c9d9",
+      "dev": "4dfb65ebbaedb0a5e95c119e01c886585fc02e07d35a7dee728eb27e42781fd8",
+      "inputs": 266,
+      "log": "bce543ee2b238bb0a51b329bd0cfa97bcbdc87c3bbeb13ad8b058012b90c0b0a",
+      "main": "a51746b3283ebfca69dedfceda7e7682a37d72f6184d30e1aebf2f7bb89c7a30",
+      "manifest": {
+        "Fabric-Loader-Version": "0.19.3",
+        "Fabric-Mixin-Version": "0.17.3+mixin.0.8.7"
+      },
+      "runtimeLoader": "0.19.3",
+      "source": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865",
+      "tests": {
+        "roleV3BoundaryTest": 3,
+        "test": 15
+      },
+      "xml": {
+        "roleV3BoundaryTest/TEST-appletrain.verification.roles.ProductionBoundaryTest.xml": "d2640e73050f76816045149e04695774330017ab746d64215caea7731758d37b",
+        "test/TEST-org.agmas.pathsrole.PathsRoleAuditTest.xml": "082c5b747909154a575c04ee67b7b58f48a42adf678478ca5e9889bdca1c3d07",
+        "test/TEST-org.agmas.pathsrole.SheerHeartModelAuditTest.xml": "0f9dc33a443be17118e6580a520042472c44d128740ac649744ceefe4639bafd"
+      }
+    },
+    "runtime193b": {
+      "changedVsFR07": [],
+      "compileClasses": {
+        "compileJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 747,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.19.3": {
+              "matched": 763,
+              "unshared": 16,
+              "unsharedMatched": 16
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        },
+        "compileRoleV3Boundary": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 747,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.19.3": {
+              "matched": 763,
+              "unshared": 16,
+              "unsharedMatched": 16
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        },
+        "compileTestJava": {
+          "fabric-loader": {
+            "0.18.2": {
+              "matched": 747,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.19.3": {
+              "matched": 763,
+              "unshared": 16,
+              "unsharedMatched": 16
+            }
+          },
+          "sponge-mixin": {
+            "0.16.5+mixin.0.8.7": {
+              "matched": 1006,
+              "unshared": 1,
+              "unsharedMatched": 0
+            },
+            "0.17.3+mixin.0.8.7": {
+              "matched": 1028,
+              "unshared": 22,
+              "unsharedMatched": 22
+            }
+          }
+        }
+      },
+      "compileReport": "fc7151271b8f20ce23584ca71e029b9afdf1dc30e36530b8a1f01c272190c9d9",
+      "dev": "4dfb65ebbaedb0a5e95c119e01c886585fc02e07d35a7dee728eb27e42781fd8",
+      "inputs": 266,
+      "log": "c29be23f226956f18e433717f34c38ce7c253bb63a1a517a67fa974ca5e0e9ae",
+      "main": "a51746b3283ebfca69dedfceda7e7682a37d72f6184d30e1aebf2f7bb89c7a30",
+      "manifest": {
+        "Fabric-Loader-Version": "0.19.3",
+        "Fabric-Mixin-Version": "0.17.3+mixin.0.8.7"
+      },
+      "runtimeLoader": "0.19.3",
+      "source": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865",
+      "tests": {
+        "roleV3BoundaryTest": 3,
+        "test": 15
+      },
+      "xml": {
+        "roleV3BoundaryTest/TEST-appletrain.verification.roles.ProductionBoundaryTest.xml": "27434a4dc3c59a58d087044c9b9ababf23b16bddd0deaf328fbf4fd4c3853b55",
+        "test/TEST-org.agmas.pathsrole.PathsRoleAuditTest.xml": "cdc5dfe2fae4f69d9f0c7a9741feebc3bfb3ee09464994a85eabe281cd041fbb",
+        "test/TEST-org.agmas.pathsrole.SheerHeartModelAuditTest.xml": "d68d34c7bcf9fa42862daaf58ba193d24edeab92b575d1595a34202ceb036b79"
+      }
+    }
+  },
+  "technicalOnly": true
+}

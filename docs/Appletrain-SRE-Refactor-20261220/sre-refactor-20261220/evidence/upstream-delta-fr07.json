@@ -1,0 +1,961 @@
+{
+  "fromSnapshot": "A-BASE20-1220",
+  "releaseApproved": false,
+  "repos": {
+    "habitrain-core": {
+      "added": 4,
+      "afterTree": "4906841b5484ec87de5c087016941c903b7ed831ad5e8b44756615ef9eaf332a",
+      "beforeTree": "6a9489e830e1ff38727f1a24e06ddd50e239a7881762518e230c427e65f08922",
+      "changed": 48,
+      "initialHead": "b7de8f28ca39a2a903a4a398ada5e6f238ccebf6",
+      "isolatedHead": "bf7e84a47288584300e11f1265c0c34ecc9380be",
+      "patchBytes": 169355,
+      "patchSha256": "7be9a57a5c96645b15cd5cc8e2875d442319bcbeae2e467d5506f902573bed6b",
+      "paths": {
+        "src/api/java/com/habitrain/core/api/role/v3/definition/RoleEconomyProfile.java": {
+          "after": "73fbdffa91be5af2309f9d4ba68558b15caf76663a204dd2d95522ee79a658db",
+          "alreadyModified": false,
+          "before": "7685601490cf0d85289f263ad3ca5e0c9436cb03edfe4aec059e521010e5b8f2"
+        },
+        "src/main/java/com/habitrain/core/C2SReceiverRegistrar.java": {
+          "after": "4f983485653fc4e28b20f15fb3f7e02e24c612bba65d3fc4064b46660867a0ed",
+          "alreadyModified": false,
+          "before": "6bdcac6e2751b6176338db092ae691ceef7446c1d4ff59254d45d684459161e8"
+        },
+        "src/main/java/com/habitrain/core/LifecycleEventsRegistrar.java": {
+          "after": "3af08dc1a6cc7fbbe59e84a84ae0183d7225e5ddc3a4ee6c977d39d2bb6830bf",
+          "alreadyModified": false,
+          "before": "d759f306d302f5df8b58ced1a6ff58b6b0a35c2ac679e750317fec9e0ef88109"
+        },
+        "src/main/java/com/habitrain/core/NetworkRegistrar.java": {
+          "after": "ec19d4b2535190c26ee4f2ad99ff992bbbe4ba695dceabbb1b80cfc7770e9dcf",
+          "alreadyModified": false,
+          "before": "1ca324e4fa6bcab22eb98709e2f7150ba7ac103cefbbeab2e2105207140a3a46"
+        },
+        "src/main/java/com/habitrain/core/client/gui/GameEndTransitionScreen.java": {
+          "after": "f5cd30a5a867b0e207ffb6b5ed3b0886e0b534b106064cf83a88d47f7b55b9cb",
+          "alreadyModified": false,
+          "before": "60fd36012d726a374741b4e111625c8665c1bb132f86576c5b20d6f9a63ee21f"
+        },
+        "src/main/java/com/habitrain/core/client/gui/TicketShopItem.java": {
+          "after": "1307fede5297bddf67659420d7fcd2d6ebb2b4098b71a5d46961930e412cfc75",
+          "alreadyModified": false,
+          "before": "0f8a5f6f65c5c20777218445a5a24f1ccac285315769783976f781b1658071d1"
+        },
+        "src/main/java/com/habitrain/core/client/gui/TicketShopRenderer.java": {
+          "after": "f26650819d142236e7cc7f917c83c7f7b76b00524e2f518338c4260f76ad78c2",
+          "alreadyModified": false,
+          "before": "d3c06e1ab40fa4ba309c704eda77e85352df1b330fd788f6c0e9d43f7a5c3a1f"
+        },
+        "src/main/java/com/habitrain/core/game/sre/map/MapVoteLoadCoordinator.java": {
+          "after": "4f49452206dd1b0f20b39bd241478c7af19c789bec0a2cf5f50e3cbcec0f139c",
+          "alreadyModified": false,
+          "before": "9805196ab9c52f1aea4e9597e95bb73c07b1849ab3f44d6d7cd3318888b9e7f9"
+        },
+        "src/main/java/com/habitrain/core/game/sre/match/GameEndTransitionCoordinator.java": {
+          "after": "a5f4829a147d2116cd3a2d034a61dc5c89aac45e6b446f432b5728a58e59dcee",
+          "alreadyModified": false,
+          "before": "8b1da97c159d8cbcf36f3d7b8bdd5301f69b93c4e281f4b4b11d1446a6ca7b79"
+        },
+        "src/main/java/com/habitrain/core/game/sre/match/MatchLifecycleHooks.java": {
+          "after": "16ef64bcc05a35bbeea6c4839987c4e2e95b451903215d4c5711e0c51d1a13d4",
+          "alreadyModified": false,
+          "before": "af152a927e06e2a462f5ea20ec5d4f15c56971ee3b56b588ad68567911156197"
+        },
+        "src/main/java/com/habitrain/core/game/sre/match/MatchSettlementFactory.java": {
+          "after": "892c1e8816278760978bc8c6517609b71e7109c2d943289f61577727fa096ad7",
+          "alreadyModified": false,
+          "before": "fa3739b864f962d854a40f2a6457fa3458f0db08a062fd282137846e86ed33a4"
+        },
+        "src/main/java/com/habitrain/core/game/sre/match/SingleMatchGate.java": {
+          "after": "cf06aea3e1a27d2d2c9c7157c5967c7a68908bf898ad0d363d041e4752f633af",
+          "alreadyModified": false,
+          "before": "d2dd8ee43fabb11f833baffba56432199e142f99b0e5adacf577b0a0517ab160"
+        },
+        "src/main/java/com/habitrain/core/game/sre/mode/RepairModeManager.java": {
+          "after": "26dd0ebc01f0e7928f575295eca794cc66d53ef20dde64367bbae030fd627afc",
+          "alreadyModified": false,
+          "before": "8515b230aa28925390885651ab70565ee383daa19bffd92b5288bcb289d88c8f"
+        },
+        "src/main/java/com/habitrain/core/game/sre/mode/SREGameModeBase.java": {
+          "after": "34126dcda91f716a4ac74fc86fb0b79fef903df1b7939f4c77955100c9a84d5a",
+          "alreadyModified": false,
+          "before": "c8b0d86ed79163f88c4c2e1aa07a97dd7cacd5616eaa14063c0c31a30b70cb43"
+        },
+        "src/main/java/com/habitrain/core/game/sre/mode/SREGameStateProvider.java": {
+          "after": "3ee095af2ef42d7e6eee6f5ae914abb2570c2bd4c85d5232c9dedd85abac55ec",
+          "alreadyModified": false,
+          "before": "e40e10eb2afb1698e1d5575019fc8649e0da93c96b3667c4e0dd962a3457f9c2"
+        },
+        "src/main/java/com/habitrain/core/game/sre/mode/SREModeStartAdapter.java": {
+          "after": "358a70258819cd7b48c05a38a170bfc78c7f8f6296f883d1a06667c8cd0df4d6",
+          "alreadyModified": false,
+          "before": "acb32d244e4b1f266dea95deab46db39083eb398543e4dd7671d5baa34957289"
+        },
+        "src/main/java/com/habitrain/core/game/sre/modifier/virtue/TemperanceVirtue.java": {
+          "after": "1751c0eadb1d158bdce3cdd5b7d0d663802657af56eb533c86272872d40e3102",
+          "alreadyModified": false,
+          "before": "0b92c9a790000cd4d196d7ff1dd469120dc5f7bbd1385db4cb75c7c7be513114"
+        },
+        "src/main/java/com/habitrain/core/game/sre/replay/MatchReplayRecorder.java": {
+          "after": "81ae2526973164b1e9bec76790a06d906939ecf8a324615e92551921ca19cedf",
+          "alreadyModified": false,
+          "before": "87bf51dfcaa3d2419865637633646e982e6be05874b67a31d992aa252c5eb40a"
+        },
+        "src/main/java/com/habitrain/core/game/sre/replay/ReplayArchiveService.java": {
+          "after": "a446858e854b8df71ea28679edc8e8e6b9e3bac42491434bc9e5bc8f6801c6ed",
+          "alreadyModified": false,
+          "before": "0efb921827b68841b346737fdf596571208d091fc701e903e3c031da7579c200"
+        },
+        "src/main/java/com/habitrain/core/game/sre/replay/ReplayBoardService.java": {
+          "after": "5c0ba8ec4d47bafefb487b64134dd31a827dc9c1059231b63f2a26f946fd8edc",
+          "alreadyModified": false,
+          "before": "435ebe9f7e973024860dc98a4de8e6c95b780ec2fd8737bdfa8aafcb2cc16108"
+        },
+        "src/main/java/com/habitrain/core/game/sre/rest/EliminatedRestAreaService.java": {
+          "after": "54140e23307acebbc0f23c81c9cc8cd8c716a439853655a7392b9c48e530966d",
+          "alreadyModified": false,
+          "before": "917e38935508b37c07f7c90257af9dbf256094fc88b83be03da2b22d95d2740d"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/RoleCommerceHooks.java": {
+          "after": "c35ae33d16b2363eb66dd8d6b7d975b68796632f606a728c5c56ab7a783d50af",
+          "alreadyModified": false,
+          "before": "3c06919b4384b806934d64d6a559626ee0ceb821e048afd0d805d1911c98e08f"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/drone/DroneOperatorService.java": {
+          "after": "7bd63a44ae7d1b0a05b7a7de711e8852e20c10b60156ff0ebf26b31382315009",
+          "alreadyModified": false,
+          "before": "2427f3ce7a7be6b89288b9ecc65bd5da89e0c74e1446bb57cdb15f5665892fe8"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/idiot/IdiotService.java": {
+          "after": "a07988f22c417f095c346df8af9b7f9a531c725baf923ac05b91ce82fdb413d5",
+          "alreadyModified": false,
+          "before": "9a2b8cf9df3660fa6beecaac7915b0fe6353d06de359410d038826ef8574e60b"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/shop/AppleShopComponent.java": {
+          "after": "6fbba95be1619585c593e16640a3c81b1d26b4d38951030f72b893c68bedd0d3",
+          "alreadyModified": false,
+          "before": "55d8faf28826d8a8e2f10403ebcdf2340fd504619f2c81037f364145d41df6c2"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/shop/AppleShopSignature.java": {
+          "after": "fb9381eefb625f067b98e1c798c09acc1363224e440244e4910c471c0de636b1",
+          "alreadyModified": false,
+          "before": "2b71e6093635e3725ed1a7a2f133df74bbc13e39b5eea191e1b263dd47083ce4"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/sins/component/LustRestrictionService.java": {
+          "after": "7eaa1ddd5c6224263711b2f99b80ca4f76a8858f8e71b8831322996f5d53ec7b",
+          "alreadyModified": false,
+          "before": "4cb5e866ff4157daa1bc2be2e1106228dfef6c53e33c7fd5b4055b899ba22ec4"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/sins/win/SinVictoryHooks.java": {
+          "after": "4e8c19720769d237017a6aa93a432407198102f61df1a40b4bb51befd0398d91",
+          "alreadyModified": false,
+          "before": "5febb20633188048dd60553a33381004b486db70e6700d8fbe5d3c7710c7a640"
+        },
+        "src/main/java/com/habitrain/core/game/sre/role/tailor/DollTailorService.java": {
+          "after": "d912424954bd6eb2a3f33fa14092cd62a131d01e9a3e56a6941da65f17fe20ff",
+          "alreadyModified": false,
+          "before": "eb2d7a717bcc8ede7187c07b4c4e13d22d802fa0d8a0d98e48f8fc841735c3c8"
+        },
+        "src/main/java/com/habitrain/core/internal/ServerDisconnect.java": {
+          "after": "375b413f14c9b6e90296a5c15c59937fd9077c9a49bb7a334b76692f9a0fce00",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/com/habitrain/core/network/AppleShopBuyPayload.java": {
+          "after": "2835f296be926976cb7ffb9676cc3c906b871407bf9a38d5a30f75f59d71776d",
+          "alreadyModified": false,
+          "before": "fb5be8aace0031ea9ea2a55855dc6063d54c1aa776350e65d3e92a9b15c18d46"
+        },
+        "src/main/java/com/habitrain/core/network/GameEndTransitionPayload.java": {
+          "after": "baef948bcd8747ce01ed812381d6f132142650fa7035ac48f38f5ace4997e485",
+          "alreadyModified": false,
+          "before": "5e98eaf670fa0e14a75257bfcd95ed9a43d7f0256d46d1b473c85cc302369166"
+        },
+        "src/main/java/com/habitrain/core/network/RoleWireIds.java": {
+          "after": "44802677308734879bb32800f33676573c8b1a69cd9ce1034da38937e26fee26",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/com/habitrain/core/role/behavior/RoleEventDispatcher.java": {
+          "after": "1fcb13a901a08d07ca1717b4af0715f33c7027f22f44f73a78522bb272093ace",
+          "alreadyModified": false,
+          "before": "7bef86727d65e0c6139116436c90368127a6fd2cf8a0221c15d464e0e325a746"
+        },
+        "src/main/java/com/habitrain/core/scene/client/replay/ReplayBoardTexts.java": {
+          "after": "2662bce0a2080d53e3efbe45595fb65ef27d59646c71f901b9b24d6d0e7da9e9",
+          "alreadyModified": false,
+          "before": "c89d1d5ebbda2c4092b0c3783649bb82e2bda9646c97ae7d246176ba42010c15"
+        },
+        "src/main/resources/fabric.mod.json": {
+          "after": "e0f058298ee455614d44523a2291a05d370efafb2d82b2f50c450bbcd6889efe",
+          "alreadyModified": false,
+          "before": "cff28c223ae4e0083a17e2a5242ad580da6267adf49b28539dbedf465ff5c7b2"
+        },
+        "src/test/java/com/habitrain/core/game/sre/match/SingleMatchGateTest.java": {
+          "after": "7b59063d67b9b2d486450f3557e99b1dd6589ef14f224126d67367f96ea98219",
+          "alreadyModified": false,
+          "before": "45859b2a7b5f40e4068d4e943229e8bc0ab39166c38fcf6296f7bdf866c055b7"
+        },
+        "src/test/java/com/habitrain/core/game/sre/mode/RepairModeManagerTest.java": {
+          "after": "c501cf1a68e73c5f041020667e38578dadd1f3e77f5b509d4796ef5433798e23",
+          "alreadyModified": false,
+          "before": "313c899b2c60d8c2505bd6f3f832ee39c242a9939e0fefd861a47c5783c84d63"
+        },
+        "src/test/java/com/habitrain/core/game/sre/modifier/virtue/TemperanceVirtueTest.java": {
+          "after": "ab81683bef83595a571f2e850ffa25006cf2aa3138d462ee904b907660558a61",
+          "alreadyModified": false,
+          "before": "a43d9f58814354995101d454cea3dd2b31ef82cb53400d5a5606d5dc60a45024"
+        },
+        "src/test/java/com/habitrain/core/game/sre/replay/ReplayArchiveFallbackTest.java": {
+          "after": "4805178ab16a56a27fbdb0ee7e6a37e9db4f6a093e7c3b2db222e359d619d77d",
+          "alreadyModified": false,
+          "before": "602bc783df171bf6fa87e9bafd788e5147c0ff7eaa947def4b3b901581c0ab99"
+        },
+        "src/test/java/com/habitrain/core/game/sre/role/SnakeFruitRuntimeTest.java": {
+          "after": "d5c6e405bc95fbb3d561559b4685ec617016452262afd0bcbeab44a49f46f79b",
+          "alreadyModified": false,
+          "before": "7090eefec91577d8b0fc53c375942ae8118c999f289292eb015729fe6b4f86e5"
+        },
+        "src/test/java/com/habitrain/core/game/sre/role/sins/component/LustRestrictionStateTest.java": {
+          "after": "97dd0abccb84fac1cd830fce38d22772c1d315a24ad077047853181f405d4ba1",
+          "alreadyModified": false,
+          "before": "af31bbcd42e5cdc8b4278484980a99ad37724b38984fe3320399a0684db3ab63"
+        },
+        "src/test/java/com/habitrain/core/internal/ServerDisconnectTest.java": {
+          "after": "0f29c8af48ad565ab5280d4f8a03a1fcb1348bb238d4fa58eb906e094f9d1169",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/test/java/com/habitrain/core/network/RoleWireIdsTest.java": {
+          "after": "e90e71f8a60052bcca52b31f4a3518a4cf1a6db41a9c6a5da280f44a75443f66",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/test/java/com/habitrain/core/verification/NativeGuardVerifier.java": {
+          "after": "2c9e71f87fccd823054ecfd642eb27a13a0744aa9f331d542a153730324a8421",
+          "alreadyModified": false,
+          "before": "83d66d9bb6c166b94c8d8f4f60972d78d7e27e0ee0e1856e0fa8d7de8a26ada7"
+        },
+        "verification/lifecycle/client/java/com/habitrain/core/client/CoreVoteClientProbe.java": {
+          "after": "f21d25d6c107a8c6aede3a5c0a7e1a9125825f9ebffb4d36b42b23bbd25e5c5f",
+          "alreadyModified": false,
+          "before": "bd16d24179305ee5c49bcb9cb7a482aad968c3474f016b1209696be94cc6a2b2"
+        },
+        "verification/lifecycle/java/io/wifi/starrailexpress/game/CoreRestAreaGameTest.java": {
+          "after": "7631559cb9ed2125efc8708ba0d1dc699a39e2ec46e24efa4b6efb134aaac692",
+          "alreadyModified": false,
+          "before": "db90744c37cd8ff5a55d9fb49adbaeac1103ea7b64215bbc64810695aa13a791"
+        },
+        "verification/lifecycle/java/io/wifi/starrailexpress/game/CoreVoteProbe.java": {
+          "after": "b5fca2f5ca95a5dbba03a61505d58093f122825bfdcaeaa415ab04f5c447ac5b",
+          "alreadyModified": false,
+          "before": "830d5bda5e2dcc950e3c7a10e8d36609cce285965e6dd8b11d9195d5a7f299d5"
+        }
+      },
+      "preExisting": 0,
+      "roundTrip": "byte-identical in throwaway old-copy"
+    },
+    "star-rail-express": {
+      "added": 22,
+      "afterTree": "fad449237c625424b31113c74934b1e6ded5e8c5b1379d75aea2beaf2b95dfb1",
+      "beforeTree": "6f6da4a110808f892fa81effc58a580b710d0cedb91e1e283c5d18db8a2f103b",
+      "changed": 137,
+      "initialHead": "346966e39e4ccda52cecf8c8a40afdece043b091",
+      "isolatedHead": "561f06bf5c55748637d330a1237d2e8de6cf8524",
+      "patchBytes": 407862,
+      "patchSha256": "c5883beb52d55de1598026e3c968e4c419a8e06f6c9333585c14675804cacd0b",
+      "paths": {
+        "src/api/java/io/wifi/starrailexpress/contract/match/GameLifecycleEvents.java": {
+          "after": "3641e421c917a2687ef7d0661ebf4ddf3bd621c0670e31a158ddbc5b93364f1b",
+          "alreadyModified": false,
+          "before": "8eac4adc3b816d3fd445da035a1a1598fc828d4913e4da51ffa14442f4b3326e"
+        },
+        "src/clienttest/java/io/wifi/starrailexpress/client/WorldCycleTest.java": {
+          "after": "f279973af725a60020bd283f7d6998886c82eb009920fec5420381fda469f13c",
+          "alreadyModified": false,
+          "before": "08b11a884694f45acaf8a2e5fbf3ae1b41f46c4987db6ecc01b9215ed8b76067"
+        },
+        "src/gametest/java/io/wifi/starrailexpress/api/registry/OfferTestPacks.java": {
+          "after": "45a67ac6f923ac5a43cdd6cff7c67a6eaa1e049dc5e83729a967920ff8a91739",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/LifecycleGameTest.java": {
+          "after": "3307566e6ca7d455af65f4b5b190d94a962b385a702133be7ad56f2081b741ab",
+          "alreadyModified": false,
+          "before": "b303386ca6979edc8f603d7e3ec5660bb33761b8978ec4d7c8513aafcbdb044a"
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/MapResetPerformanceGameTest.java": {
+          "after": "a80dc602e41a8201a2b0b49ccd0a5ef16aaa47a5b3d526b97fb4e4cd3f74aafb",
+          "alreadyModified": false,
+          "before": "c798dacc9ce74f7192fb85b57e77544399083b6b72110635b67cf30b6ee479ab"
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/OfferGameTest.java": {
+          "after": "7ee5c93db10faea895a3e8c32cfdeb147fdcda36e24e6b05990426c3a61f0bbd",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/RefactorGameTest.java": {
+          "after": "e83215edee569b60e562257af7c686b9304c416b1a76f79188a88f3468655b22",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/S3GameplayAndNetworkGameTest.java": {
+          "after": "3ba7807996208692ef90c81422d88b070124fff64c6d1bfc206e682cb1572967",
+          "alreadyModified": false,
+          "before": "eca5a7d39203dd19de1165d8ad4e60f489a22e657d0a03a53d48f72e11cfa056"
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/StartOwnershipGameTest.java": {
+          "after": "c94e418a366e50ac0091ef0dfab564dfc01383070be4fff4afbb8da92d14cc37",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/WinResolutionGameTest.java": {
+          "after": "c1da0f58dbbc8e6d7763dbddee2c3881092c2a4e174e33ecdcf76779cab43078",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/java/io/wifi/starrailexpress/game/WinnerIdentityGameTest.java": {
+          "after": "8b059246453e73983ea8bd627cf62187fa401ed4aa77b9fd5916f59daee9c0a5",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/lottery.init.gradle": {
+          "after": "79af0c477be19a577b559fbf5cbdfc70ea646639ec7e973635f0f9bdd13180a9",
+          "alreadyModified": false,
+          "before": "60ad7e25f0ec022f73fd307bbe2a61dc039ec535a0fc52febfc1a0ad390f8892"
+        },
+        "src/gametest/resources/data/alpha/sre_roles/blood.json": {
+          "after": "038d8f168f093c5c2f79aa3e93c615ac44b69db7713caa30266d4ec19edbbc72",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/resources/data/alpha/sre_roles/watch.json": {
+          "after": "038d8f168f093c5c2f79aa3e93c615ac44b69db7713caa30266d4ec19edbbc72",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/resources/data/beta/sre_roles/watch.json": {
+          "after": "038d8f168f093c5c2f79aa3e93c615ac44b69db7713caa30266d4ec19edbbc72",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/gametest/resources/fabric.mod.json": {
+          "after": "0527fa7ef4b16b686166748dac0a7212727a21a5622c0df07c545389adefd854",
+          "alreadyModified": false,
+          "before": "034946edbb9181b352b4bf1a256793a7ea16c43e112c6802c8d23f3d5a269e11"
+        },
+        "src/main/java/io/wifi/starrailexpress/PlayerJoinUtils.java": {
+          "after": "dbeb357b2076310b122044699ff764e7734f1f0b067b2e549b033ef52229af0d",
+          "alreadyModified": false,
+          "before": "34c49068f4c87f12fa82ee871f208657b82b8b5feba38e2e49d99aace8e9fc72"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/CustomWinnerRole.java": {
+          "after": "e13b8154ecc9f491a0666a0bf6aeb8ebeb7e1583588c5240aa766d546de00656",
+          "alreadyModified": false,
+          "before": "dc0049c95825b7bd0bd51485eb0cd3275c1e4e277ab8edc04d086405a52a1042"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/registry/OfferBindings.java": {
+          "after": "62e2e4276eab618f69465b233b9f4aa5b97e304905c3c4d0aa47411ae5999cab",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/api/registry/RoleCatalogSync.java": {
+          "after": "c62b61996208f0733d9b9e5da52364efae9e5b554ce9feca91809771497da4d2",
+          "alreadyModified": false,
+          "before": "c62ac08bc37f82aeb131109d00e21efc8adb44aad82429c221f9d3c6cfb66bb2"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/registry/RoleComponents.java": {
+          "after": "1f9d73dcb49e84dac9a7f0aa5e26e8ec4fd7704fd019bd996c9943c0fbeccffc",
+          "alreadyModified": false,
+          "before": "f88bed8948875a3ecc9b10f96c13cd22bb4249360174ebff30024b1693a3264b"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/registry/RoleFileDefinition.java": {
+          "after": "b801fe737470b551cc443171993ae007f8611289216506d372bc71e88521433a",
+          "alreadyModified": false,
+          "before": "a173cc50e4a904d8e65e2a95990b7cc6283fe61c0c38e3433b96e31464d97577"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/registry/RolePacks.java": {
+          "after": "da7fa4142840e85a4243d477943a40c7e2dd8a17d4dbdde2d41efa1260531caf",
+          "alreadyModified": false,
+          "before": "0271e20681e3dbc85edf2414167e49b4e8a423416dad3842933f2584b0099e62"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/registry/RoleShops.java": {
+          "after": "18a5e0d173afd243f6a32adc6b47e1825f1e4a5a7da8ad68ea732575e481fb9a",
+          "alreadyModified": false,
+          "before": "7ac095968c2aea66af8699b70be26ce9103b9714601f162fb6ed5ddcaeaf0ea1"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/replay/GameReplayData.java": {
+          "after": "6b659e1aa0b92a4b024bddeae2331f3649e8b867cf483d7ffa516b0fdab6d130",
+          "alreadyModified": false,
+          "before": "f9965608489f0a73ae93a485484bf0ce0b030b329f243461d50a3ee51109f5e8"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/replay/GameReplayManager.java": {
+          "after": "7abfc3397b03a7abe3a80c1a1032ad5864948d758efa7aea1eecf9b12b745eaa",
+          "alreadyModified": false,
+          "before": "8b83e80c2e25ecbe93c1d2576f69ef9769a973a95e00863f6c047c124acbac25"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/replay/ReplaySession.java": {
+          "after": "791b29451e1eae7187a68a6a849e841f47912c52f229dd7d57bc010a82436dde",
+          "alreadyModified": false,
+          "before": "cb2cddba476eee1c44458e7a7f4c3652ef8dd43d575c03635dd0c182993e3942"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/role/RoleSeats.java": {
+          "after": "c094395f080bc0d8beeb3e6642f109578d0ec557c519e7b6142bcfc011fe7ff5",
+          "alreadyModified": false,
+          "before": "9f4d569439835bcd3ba03aa59fe88ca46e32804ccff3fe022da4da4efe09ce75"
+        },
+        "src/main/java/io/wifi/starrailexpress/api/role/RoleVoiceService.java": {
+          "after": "e1c5f23eb5800ffec7fc9f1c11e2d28ee49e24295a36891a0f78a38bb2a49551",
+          "alreadyModified": false,
+          "before": "0250b7f6ba65f4f0a29b47db3bc64df1f01ca03f4a247666488bd4f7059d9544"
+        },
+        "src/main/java/io/wifi/starrailexpress/backpack/BackpackManager.java": {
+          "after": "aaa60861e62710ef4240c4240abbf98e30df82c6eb9854efb1b5c12f88778818",
+          "alreadyModified": false,
+          "before": "395d9396a06be3b248183a2441558eb9ead4f6bd47494354ef8081af9dd6e978"
+        },
+        "src/main/java/io/wifi/starrailexpress/cca/SREGameRoundEndComponent.java": {
+          "after": "004ea39252c690185fb32ad34b34f49abec22ef79eeada6e5e9a76e046b34004",
+          "alreadyModified": false,
+          "before": "db5e1cb6c6baf89addf7ecbaee832b9e859e4fa5bad53e90f889b7d09ed70297"
+        },
+        "src/main/java/io/wifi/starrailexpress/cca/SREGameWorldComponent.java": {
+          "after": "f23dc9918819141ceda479256caaca0187f061e68c76c204e830ab6e4e9e3760",
+          "alreadyModified": true,
+          "before": "54ecb0c1484a3a7e234935cbfdd8712a7bbb79dfd035b1284e2ce0a282185c94"
+        },
+        "src/main/java/io/wifi/starrailexpress/cca/SREPlayerShopComponent.java": {
+          "after": "527e5d69b9848de53ffbcb70a95f2e44b9aca39429752b46bafc3625c2a0fbf9",
+          "alreadyModified": false,
+          "before": "9dc98c9ea74b92b31f6bb1e056ee6eaced6d86f12b16855c86871b04424d3676"
+        },
+        "src/main/java/io/wifi/starrailexpress/client/gui/RoundTextRenderer.java": {
+          "after": "bf05e6bb39e72c9a349a0ce1c5b1dea615e3c0d2c3bcec3dda0fb16936bc8feb",
+          "alreadyModified": false,
+          "before": "e009dffbcf0fd0ab2e2fac8fa6105755c8785c9abc7f45fec2c315914b5dee8f"
+        },
+        "src/main/java/io/wifi/starrailexpress/client/gui/screen/ingame/LimitedInventoryScreen.java": {
+          "after": "d4f6f74aca34f5986fc7f497e7294b4eebbca5fe75f68828e50ae79c054e8b8d",
+          "alreadyModified": false,
+          "before": "6f39e05ee56394a3c5d82f94080edffcb614b1e7f0110e2a5653caca5422b628"
+        },
+        "src/main/java/io/wifi/starrailexpress/content/block_entity/EntityInteractionBlockEntity.java": {
+          "after": "596975215bf91adfe4f06dd4cc6fc84f68ccdffe503ddfde17ea50851d9df90b",
+          "alreadyModified": false,
+          "before": "ff2a1cdf19899cde68703db3d60a3a4f96c342bb0c4bbfaf3c3af5a8bb865ab9"
+        },
+        "src/main/java/io/wifi/starrailexpress/content/command/StreamingSpectatorCommand.java": {
+          "after": "34bf4baaea61dfb7c72a3a043d7cfe37c5c92aed52438a75036291b4d0ae7ebd",
+          "alreadyModified": false,
+          "before": "6a6ca11c78fe5ce93870ff0314df3ba22daf93b0e19039b516088f196fcca71f"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/EndEvaluation.java": {
+          "after": "b946252cade5a18f9968c2228457ba30de8dd5a5c08da9824006c6ae6cc83f70",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/game/GameLifecycleManager.java": {
+          "after": "da60ea6269c41be2a7441520bb5e48a842d1f19a994e611a769573d21405a2bb",
+          "alreadyModified": false,
+          "before": "0d17788a2ba86ca5bdc1843efa2fe25dc993895de8e473e4f45315922c1dd27c"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/GameSession.java": {
+          "after": "9d31bc4f28a47951902cd4d89acf16f8e87e8627e07f19d547d9bed1b116ab03",
+          "alreadyModified": false,
+          "before": "e4b924763a78ba10d2249ae90f1ffe060ae656f0a75e4d88949ad38573a95c72"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/GameUtils.java": {
+          "after": "aa84818f5aa8ca9d7e91a19f0d87cb5f853f33be894f5d797b827fd54db90a50",
+          "alreadyModified": false,
+          "before": "8c26d81c1a46cc15d8e6550b71a8c64e56f2ae9e7b9afda6986f56ac12008518"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/RoundOutcome.java": {
+          "after": "2f87962daa013838f4f4afd571e5fb3bb63ee2f30eeac5e7a8e6aeefa9147664",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/game/ServerDisconnect.java": {
+          "after": "dcade762968c7dbdb3df2d6045731d23acf187afdc9d30eb4640d78b0c9ad95f",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java": {
+          "after": "1bfc18feb7b2fcad12402769a132af91a4bee2a6a655aa4788b307fc037e2b36",
+          "alreadyModified": false,
+          "before": "32ed29bf581ccb4f64e58aaacd0ea5e5aeb30d43e06318ba7c8906329144d023"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/ShopContent.java": {
+          "after": "3963fe30e613838be8fc59c47d12029deec35fd7c60cd155f00a394e33dc076a",
+          "alreadyModified": false,
+          "before": "00520cbcf861cfd8e9c9a1b03896a709971a3f6a7b4cf893b954c6695f4d4da7"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/ShopRound.java": {
+          "after": "4579f4708b24907ba6c92e3e9f84fee6ba395a077f9759f0cefe4f4c71e467b9",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/game/SuccessfulShopEffectScope.java": {
+          "after": "ce7c51ead5138169997176cf641a2a711c892161979683632da3d4d2eff0c05a",
+          "alreadyModified": false,
+          "before": "9ecb1ba7ca384548e3455cdcce747ae8ff23907e877e3a16c019ab9d181a240e"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/WinnerIds.java": {
+          "after": "2d64a55ee876430d262c844559d3382c0feadeea8ce54875803a8413f0a12fca",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/game/modes/SREEvilWarGameMode.java": {
+          "after": "ffa05d4a3c21958c407c9c038eb9b7e6a445a1c5c98dba92128c589816087527",
+          "alreadyModified": false,
+          "before": "a4dfc1fd6eb093cddecf32804b7ae2b7e592413dacde5acc4e3f2be0941eaa53"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/modes/SREMurderGameMode.java": {
+          "after": "a9a97bfa72b084959762011fb3443f2fb5a7f2383aa86b6f2c461def3dcdbb59",
+          "alreadyModified": false,
+          "before": "f9df76aea0598fa1bb22c50d0036e2142862656c4a319a4b9e4a686e99dbc8c6"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/modes/SRESuperLooseEndGameMode.java": {
+          "after": "d2812b5feab1119a9505edcf5527d62cf741dac7b9de7529e9c7d222fca5e263",
+          "alreadyModified": false,
+          "before": "544f63f0941dbf846c4458568cb236606eedd7b99878837307ea776532809120"
+        },
+        "src/main/java/io/wifi/starrailexpress/game/modes/SRETntTagGameMode.java": {
+          "after": "fc6c91a719a7f3987605408d6647e5e3d94de1408dc1f512de48b36d0fe1b78e",
+          "alreadyModified": false,
+          "before": "8416b8a1c3841d39450f51c35927bdf3b9027826af39d917cb05c730f3c09966"
+        },
+        "src/main/java/io/wifi/starrailexpress/internal/BuiltinSeatHooks.java": {
+          "after": "53d0ab17d630b0bb2d10e3d5de0820b2de100a6ff6bb5106f2f3117b569d6404",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/network/original/StoreBuyPayload.java": {
+          "after": "fea9accc02d119af27075218e4a957552aa8ce1aa1036ddd58bb237a4e3648f4",
+          "alreadyModified": false,
+          "before": "ba8b53aafc5da583c9703cd1841f25f6e4fc5d06de844937d869d892cbd163eb"
+        },
+        "src/main/java/io/wifi/starrailexpress/network/original/StoreOfferBuyPayload.java": {
+          "after": "612595a0efc49936af01972f426919fbc4b174331960222687d258201da2b2d6",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/register/PlayerConnectionHooks.java": {
+          "after": "cb75024135d3c1a084c0f1027c96d8f7afa6dd6ad92d2cd5dc3c6b875db9e0af",
+          "alreadyModified": false,
+          "before": "48893c57eabcd348dc674c5529c5a7075e73474703aa5b57f506861572e115f4"
+        },
+        "src/main/java/io/wifi/starrailexpress/register/SREEventRegister.java": {
+          "after": "4cea5528cf6f2f97114aa27c0f1b06298c1608b348098c863cef93a8c3d0b070",
+          "alreadyModified": false,
+          "before": "4836342b29ae4177432cb0038f70a68af193bc5bfa94d36a0aa7dfbdebc98179"
+        },
+        "src/main/java/io/wifi/starrailexpress/register/SREPayloadRegister.java": {
+          "after": "448e73ba91f61f86a8274ed92eb62115e6dc64a488b5979d9f4d6e10b2f3d95f",
+          "alreadyModified": false,
+          "before": "069c0a29546f5768d27783eda4364d97275da69abaa4c1e6a8cf4f1b58541e28"
+        },
+        "src/main/java/io/wifi/starrailexpress/register/SREReceiverRegister.java": {
+          "after": "65c2941d052746aad718c349845cadfa9fdefa0ebf186fe72335399dc5f86c39",
+          "alreadyModified": false,
+          "before": "e1ad53ab80dd832f4d8083acbb849ab06117ebef5d40897489e2ec7af1ca5777"
+        },
+        "src/main/java/io/wifi/starrailexpress/shop/OfferKey.java": {
+          "after": "70a0a0bb8d267bc46a923ce85730eeaf4a79fb247ba3ed48c206042d02d5b49c",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/io/wifi/starrailexpress/shop/ShopPriceSyncServer.java": {
+          "after": "604927f4453876d1b974f25b62371ed394ba9d9815f93de188a902fb444fb3eb",
+          "alreadyModified": false,
+          "before": "85fd6854ac509c6cf098fa9a69d6fe9e39703e86fb6c44617aea713190f1036c"
+        },
+        "src/main/java/io/wifi/starrailexpress/shop/ShopPurchaseCooldownTracker.java": {
+          "after": "58bb43494b8b7520a5049b4f3cffb9716e3b021a03d64633eb336928738b1a13",
+          "alreadyModified": false,
+          "before": "119cf936d9873750711009195eb1d6251d4924697e50267d0bcff600e1d612ad"
+        },
+        "src/main/java/io/wifi/starrailexpress/shop/client/ShopPriceClientCache.java": {
+          "after": "711011740e3e4bf205fe27fdce524d61dfe05613ee2d7bc338ffc19145551947",
+          "alreadyModified": false,
+          "before": "f546dfe8a84f46b8f4dee8f62371059028d0c9d0789c621230869e404c43a2f1"
+        },
+        "src/main/java/io/wifi/starrailexpress/stats/PlayerStatsManager.java": {
+          "after": "83d9eaf484ae8736a0fc822e25e9c27fd6a4e88571ee2a528d9ec6c99ebbba2f",
+          "alreadyModified": false,
+          "before": "2c2475d3f8d646fb3b38e66813bf8a2c3e8e1da5ca412ea37576cce24968035b"
+        },
+        "src/main/java/io/wifi/starrailexpress/util/ShopEntry.java": {
+          "after": "ad435dcb4337bcdbba850d7ef9a0ca08a3573428bef2e99ec11440df369f1c7e",
+          "alreadyModified": false,
+          "before": "7452df5f15fecc356e6da78735c6b0f94b3e69f8459d7d8e80a116d5cdb60473"
+        },
+        "src/main/java/net/exmo/sre/meeting/MeetingManager.java": {
+          "after": "bd58777151022d4a6ad8609b84d164da86219e2df8dd13c798e072add380abc1",
+          "alreadyModified": false,
+          "before": "f92e4608772d2ea0b7c091644b9d693332fd0a11a611922dc9eb89b554399921"
+        },
+        "src/main/java/net/exmo/sre/mod_whitelist/server/network/ModWhitelistServerNetworkHandler.java": {
+          "after": "05755081a3362fe0c985f9d614387db7db97983cdc1a1c9710b6c4af8ce2397d",
+          "alreadyModified": false,
+          "before": "6f9f53d4c54385c22619c44973a79dc1550f2a1f483cbc16470de83b7e35cee8"
+        },
+        "src/main/java/net/exmo/sre/record/MatchRecord.java": {
+          "after": "20cd02d51652712e3b93ee55799c41107ccec17c76673a7a3f96da355bf5223e",
+          "alreadyModified": false,
+          "before": "0703e921d28f5c1942f2cc881735fd31242250aeb5c876aa5354db2e01fb2dc9"
+        },
+        "src/main/java/net/exmo/sre/record/MatchRecordService.java": {
+          "after": "ec8fd538339b588eae0e650ae3805b05053409f4f1938231ac060aa3bc8bdbf1",
+          "alreadyModified": false,
+          "before": "4111ac51bf9aaff429cd32cbf6ccf6e6eab3d9ab07aaae955cd69f9ca6d99779"
+        },
+        "src/main/java/org/agmas/noellesroles/CustomWinnerClass.java": {
+          "after": "896b903c5a088ebb499e4b32bd82aac5c86173231f2176fdf8224bccf17ed276",
+          "alreadyModified": false,
+          "before": "d7a834761fd8405a39152203ea9f221d13ffbd4ee08eb2f3aaf9dcd2076a6832"
+        },
+        "src/main/java/org/agmas/noellesroles/client/NativeRoleSeats.java": {
+          "after": "ab448885c3f15aa983d6f2b747cf0ce627b75527a5dedc59a126dca0bfd415c9",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/main/java/org/agmas/noellesroles/client/NoellesrolesClient.java": {
+          "after": "8c772183d10ab7f90711f86ff53613ffaec427a22d67f7f1a91c367c9619b419",
+          "alreadyModified": false,
+          "before": "91156a6ae47a95ce52ea3f06379d2941e4817d0f9fb44cf48edcd2970614cb29"
+        },
+        "src/main/java/org/agmas/noellesroles/commands/GameUtilsCommand.java": {
+          "after": "b12d3b33bb5c4a8d8331aaa4d0f329cb048b73dd1e0fb5b9a01d7ef032e35f28",
+          "alreadyModified": false,
+          "before": "fe9dc4802d331670146851071057d353384cdcc3e8b23a342625fb74d72ad021"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/builder/BuilderPlayerComponent.java": {
+          "after": "7272484995fdea438d2f0883f454e8ff18a79273adbf377140796371a8307144",
+          "alreadyModified": false,
+          "before": "df4be8604a15e9b39def6616df497b68f66ec2d088a5c9e88dc9e87b41a42405"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/fool/TarotAssemblyManager.java": {
+          "after": "e042c821b4ab6ef6b537798ecf9361af339e952f2d92bba1cfda0e0821060302",
+          "alreadyModified": true,
+          "before": "2ac73e5f67ab525451d550973700db7ad062ae73cb81084f64031e9f7db01544"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/hoan_meirin/HoanMeirinFistPunchHandler.java": {
+          "after": "f21e7cacdce67abd8e2074aa3d443a834fbd1b72575a04190957f2ac0c6ee53f",
+          "alreadyModified": false,
+          "before": "8fa26308a750295aa1be85e35f2e82643a4969795d01347efdbf38fbc8243453"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/leather_pig/LeatherPigPlayerComponent.java": {
+          "after": "d479449059b4aa4288e2ba685847dbd55ee53be601daab7dbe0f570033df35d2",
+          "alreadyModified": false,
+          "before": "075c0de6dc682f7b435a934975de289c1553a252a14b8ebc2cc67c14f42aec78"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/noise_maker/NoiseMakerPlayerComponent.java": {
+          "after": "d59fe98074c71f8bc19d0f4c317ed941416bcc524947527b4441e7e59f1eb5c6",
+          "alreadyModified": false,
+          "before": "aea98763b6b9edad9323fcc094f8b28d458b8b2163d200b5f95f6090b01b5d91"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/photographer/PhotographerFrameEvents.java": {
+          "after": "cdb0c2eeb20390127e136fe60648340c888f764232e0860f98aaa20dfb1f8acd",
+          "alreadyModified": false,
+          "before": "8b7b3652c0fb16205a87b129f4edfd6d650c7ad1e66222d8030930348b08b804"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/return_traveler/ReturnTravelerPlayerComponent.java": {
+          "after": "58035c3d3c12734ee02feab1cba7f2ce794940fb78b34618f88504bc1f24942f",
+          "alreadyModified": false,
+          "before": "c80dfe0ac0617c347e6ecbd051a84ca4c43baf68203fced98b5966fb768f2567"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/salted_fish/SaltedFishPlayerComponent.java": {
+          "after": "fdc3df056105283304ace0484ce39acb18a71c42e2686a0405f1bd005d696fef",
+          "alreadyModified": false,
+          "before": "51d41de2af680ab7feec556731eef959fa16011cbe752ef457fb0cbda300dcb1"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/singer/SingerPlayerComponent.java": {
+          "after": "eb5d228e41964fce7e41a12e68e1ead9155833ef8c51e0f8397ab24ee2e2b59d",
+          "alreadyModified": false,
+          "before": "34446bb5e654c50b713b5b1b0039ba1538d6d1f5a4a967d0125a6420036352c4"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/innocence/veteran/VeteranKnifeHandler.java": {
+          "after": "78a691504d6a6474b1c004e1608db99a432975762520e70eed086db2600abade",
+          "alreadyModified": false,
+          "before": "ed3985658829764756bf5613ca9001a091b52af079a5c21968393771d7f8ba9b"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/dream/DreamPlayerComponent.java": {
+          "after": "6af786ecd2d09bdddb3cbac38489358cfe6b8698984129367de67c361d96d54d",
+          "alreadyModified": false,
+          "before": "d49fdcc2e34091a5ece32be1e42df36decd9b6f5e108da9711273d64297d1110"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/embalmer/EmbalmerPlayerComponent.java": {
+          "after": "e80c8c94a7915b9a88461e910c79eb3262d6924b90accea23a5a790d5fff4cde",
+          "alreadyModified": false,
+          "before": "e42d5f3d5c119a16ef588f3d8026df43ee7bb2bf186b70dc16d82a73cbd10d17"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/manipulator/InControlCCA.java": {
+          "after": "51c822753896c7f62b91488f6c64df19b246eff7de077d89845df58d0fda065e",
+          "alreadyModified": false,
+          "before": "cca721861e3b045adbd4575d7adf18d0ccb277d947fb5a49ca6efa49466f88cb"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/ninja/NinjaPlayerComponent.java": {
+          "after": "4e635a1223c8c78b45077051982b44fa0d71cf51eca92bc46baecbeeda3e6292",
+          "alreadyModified": false,
+          "before": "f76582206479ae3816377416a652141676b1d3dc07247359a2ae42953bb0534e"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/nostalgist/NostalgistPlayerComponent.java": {
+          "after": "0e24a6c2fdbb8b739097ad70757319f5cc6b4d20b0857a55ee33073e69d29120",
+          "alreadyModified": false,
+          "before": "89318344635056811d5c925705b53ccfc1804fea0ccfa9415a29110699de9983"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/shadow_falcon/ShadowFalconPlayerComponent.java": {
+          "after": "984f27eb08e0354b37181d6ad5b24ffbcae36ab00ff737d36e4958e2c2673abb",
+          "alreadyModified": false,
+          "before": "2dc2e0ea5b49afc5ed542344fdb7acd5cf7ccc47879a05480a051ac0d899f929"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/silencer/SilencerPlayerComponent.java": {
+          "after": "4ff405336e1ea5b1c52bb4c51f7a9c32684b9d6b5f1785ca3d5b914e76baf2ac",
+          "alreadyModified": false,
+          "before": "4f96334c3614ee937237ddaf31c12978786858a3e0e0988f846ef78570abd5af"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/undead_lord/UndeadLordHandler.java": {
+          "after": "719202c27fd2510a1a65b86ca3893d69642ad1df881ecfa869a4b52e1d817056",
+          "alreadyModified": false,
+          "before": "5c20fd38475bb4004370a59c22abc1cb5c05c8b6e2dfccc93bb365783225870a"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/warlock/WarlockDomainManager.java": {
+          "after": "2163df6ba445f4235560b8e86cc0f3a063342a31fe66c507ae2f8e0392c99562",
+          "alreadyModified": false,
+          "before": "8a3b66d2239bc174fd33d5d90c342951f30811799781a68b50bb9f43a279bceb"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/water_ghost/WaterGhostPlayerComponent.java": {
+          "after": "d723334f4b501e10dc93647c73bc17ceba2c075c17a2590aaa057585a8d86f4d",
+          "alreadyModified": false,
+          "before": "d47e1d4801fc34f1f528990cafe1929932a76fa02fff796a89b731439d7f71f8"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/wraith_assassin/WraithAssassinPlayerComponent.java": {
+          "after": "af04027dccf23e78f466eed1641ca5a6e677e170c9aa76d21228b53bcfc0b713",
+          "alreadyModified": false,
+          "before": "f7ca0acf3c288c92c03cdd4d67112eecf89abf4206521ad7de36980fa5d73778"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/killer/youlu/YouluPlayerComponent.java": {
+          "after": "39825694fc823081f8fb81b6b5530fdcccfb18327fa343bbf5e706b0beaf5f26",
+          "alreadyModified": false,
+          "before": "c358a426c70bed352538e7c1ffc28e6c4d230323ef06fbf8bc35f3c9e969e945"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/amon/AmonEventHandler.java": {
+          "after": "54a722a661af08e9a5bfe923b5bef1fc46ddd2491a5ebe7b64c6f911dc48ceab",
+          "alreadyModified": false,
+          "before": "29424bd6c5c6084c6de992ccac4e52218c0401447c0d56ca627431608da8bfbb"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/amon/AmonPlayerComponent.java": {
+          "after": "ca3707d271362dff1d60e461492c9d415b2c67d9868087b88e7508d6050e7683",
+          "alreadyModified": false,
+          "before": "c09692deb30db7301beed67a551bb512e0fedecd9f567b2dca078e0d3b5ca0fd"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/candlebearer/CandleBearerPlayerComponent.java": {
+          "after": "390f6b83aed2bca48026b2cc9d080bce54d263b445aac90a15afb0f008bff447",
+          "alreadyModified": true,
+          "before": "72b85283bf2b3e33fda901c0b4e91f855cf3df6ef5c4db89ccdb6761ce703478"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/cuckoo/CuckooPlayerComponent.java": {
+          "after": "08b110f5dfb80a7231ba7a09917884cdabd357a72fd7b0bb0b3b392576358fde",
+          "alreadyModified": false,
+          "before": "3d9f29e72b219ec77b9edbddea3f51d84471324476bddf0b03921bfdfaf7cb66"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/doomedsinner/DoomedSinnerPlayerComponent.java": {
+          "after": "69f3b8e43eddb2a39bbb840b4bdd249a9639073e35a808f7ff1de339f4e6c695",
+          "alreadyModified": false,
+          "before": "261634fac34b2de61322664693975634e1ac897b0e454035ed81020559b063c7"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/gambler/GamblerHandler.java": {
+          "after": "d0ced3c82ae97d218bccd7fd9cd496557449f7718c84bef4b5583b3e7c8daa74",
+          "alreadyModified": false,
+          "before": "1574003e255a80f6bdc060ce2a1355487a0c7e08eadb25492cb118fa8a1a767a"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/infected/InfectedWinChecker.java": {
+          "after": "8b0fc7e02e70546f85e7be8b1ed8ba7afc7734fdca26279d0a9163d1f3b11d38",
+          "alreadyModified": false,
+          "before": "76cdda677896dd94a3cb607950b6bee65dbcc17b5ab1a58e7ca37ceb6c3ad084"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/mafia/MafiaManager.java": {
+          "after": "4b92fadb01cf7d128bfacc4d6235471018278dbc9647b2f578764d05c4ad6ed6",
+          "alreadyModified": false,
+          "before": "a6e99dfb5adbab0d85a71ba0cd80f7c265a533dbfa92d2f9f2f6963c2a5030c0"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/monokuma/MonokumaEventHandler.java": {
+          "after": "83fa8d3159ba4bf90c09dd0c5389ea907c348b91e539e3f5a84280d66faf2c74",
+          "alreadyModified": false,
+          "before": "517caa25572394fd760d70c8d13de9da446090e612c72204dedfcebeb44d251f"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/mortician/MorticianBodyMakerPlayerComponent.java": {
+          "after": "21a8c11fe17585472a10a4485cd54c3a04062c758e0b9b8a6052bb29bcbb7d2c",
+          "alreadyModified": false,
+          "before": "8f6f55b72f22115a1c77f3af1ad24bad38eb37bfdd05c7790a496c4152b385db"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/panda/PandaComponent.java": {
+          "after": "15ba8bb9719b5df9339d4f1ccdeb9614b6f6a24a6f132f4e1bfb81b3be64f328",
+          "alreadyModified": false,
+          "before": "f8e2f5ae9c4c4e40a2ec18aa0f52c175e2687fd6b3d1a1ae45f09704655556f8"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/pelican/PelicanManager.java": {
+          "after": "ad90e51da6e94e44700d4702ddd6564f5af7c2251110372ab129eec9f5654d69",
+          "alreadyModified": false,
+          "before": "7e44fa0084b606184a3cb94eb6390ee3324bafac4803fd9d4fa561b68de6ca25"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/pelican/PelicanPlayerComponent.java": {
+          "after": "2516f980530f26b2be30ce34572f32e1edea74aec42e20080d40b029252899a5",
+          "alreadyModified": false,
+          "before": "9828096db194dc2e753617103dbe6f8b4f5b6c8c22f8be8a54d4ed9509c31672"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/puppeteer/PuppeteerPlayerComponent.java": {
+          "after": "6b986c60e3ca0dddc7ffc5bf8eaee186e3022a4ad3fb3a3f1d2bb9252b16f582",
+          "alreadyModified": false,
+          "before": "045c7857f869d27bb17dac8ff389d84ec6f5e01323f76c3e03721948c46527cf"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/raven/RavenPlayerComponent.java": {
+          "after": "d90e10bfc21560746624af9d90415556ca60b7dd1a3c0cd844d08c508c1e5a84",
+          "alreadyModified": false,
+          "before": "79168b51cb8017f1c45c1cf6a0c7b124931afdedf39486b51540e5b97586cc6a"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/reasoner/ReasonerPlayerComponent.java": {
+          "after": "a2f731ee29fc3e9cee72adc48917ee6f4491ad5ae3cd2844fac652b8a98ed422",
+          "alreadyModified": false,
+          "before": "0a34ca2af8c2bf06c6b0b9e194ab0881544b173d5d8a254ba83739a298b74b7b"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/recorder/RecorderPlayerComponent.java": {
+          "after": "bb7869016d17b5db69013876cb7c893981f7fac9bc46c04fad2337bae4d0fcfe",
+          "alreadyModified": false,
+          "before": "4386cac03a65650db3ec7d210342bda5deb39e6e68fea1292b4316c5c98ad6b1"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/thief/ThiefPlayerComponent.java": {
+          "after": "02d5c37c2814d7c5cff996df7f75fce9e5c0615614e441b4c3cd53c8299b8704",
+          "alreadyModified": false,
+          "before": "7ab9aba9c192e4f9ca23b27285dcf739a4f5fac89f7708071b762aa3f7a1567f"
+        },
+        "src/main/java/org/agmas/noellesroles/game/roles/neutral/wayfarer/WayfarerPlayerComponent.java": {
+          "after": "054ffd6ba84dc84a73451f689519b132966b95429526b320ba11217d9ae71eaa",
+          "alreadyModified": false,
+          "before": "d7b749e90be061f33813e4d32dada85f57ebf0096ddcd9413a6b4ecf08f8755f"
+        },
+        "src/main/java/org/agmas/noellesroles/init/RoleShopHandler.java": {
+          "after": "f4bd0033f5912309c29143b8f9f23790cc08ab51f7a0b57c291e8ba9ee141379",
+          "alreadyModified": true,
+          "before": "815fd04c819d9bc8453e542ba239905d36086ce30a604aa7c9bf4f166cd593e9"
+        },
+        "src/main/java/org/agmas/noellesroles/init/SyncedPlayerEffectService.java": {
+          "after": "f9492709ab677671ef2973563fc44161bbf613f92a7b0ef42fe0fc34c49b2d2b",
+          "alreadyModified": false,
+          "before": "1f88d36b7cd5e2f0bc0b240cb5447986f404ac2d3027c9ce6c6633cf36a39005"
+        },
+        "src/main/java/org/agmas/noellesroles/init/events/NRGameStateEvents.java": {
+          "after": "33f9aaba5b180fed7a0cf9543bd5e2a9197eea5d913c6e7b2bcb9f74c0784924",
+          "alreadyModified": false,
+          "before": "7947444e15fabf20e60871a5501aabc5f26953d367830e66edb2153696dc9ea1"
+        },
+        "src/main/java/org/agmas/noellesroles/role/ModMeetingRoleEvents.java": {
+          "after": "9faa40dd26dcbe84643c843da8ec2c9e26d9b77191910bf3b76084a72674b948",
+          "alreadyModified": false,
+          "before": "c544a1f6507e81c70e1797f49b47862b27f8129f309e034d92b0785392cc4aff"
+        },
+        "src/main/java/org/agmas/noellesroles/utils/RoleUtils.java": {
+          "after": "59f789049dd01c07450b7c4e6f513ecb6654955c4ebc6c4f9e1c59883d2ef500",
+          "alreadyModified": false,
+          "before": "0da21a7d31fdb783d6fde517488487ac96423e88dae22da3b36c1a350b0a2add"
+        },
+        "src/main/java/pro/fazeclan/river/stupid_express/modifier/lovers/LoversWinCheckEvent.java": {
+          "after": "2829721d4c1dfabc2e107f20e876777996ecc55c2bc56cd119fae2e72bfe13e2",
+          "alreadyModified": false,
+          "before": "ef042ed17654a0ed4ee159a42dd84812c9d5f9204df4f3a7cd26cdebc2bd03ff"
+        },
+        "src/main/java/pro/fazeclan/river/stupid_express/role/arsonist/ArsonistWinChecker.java": {
+          "after": "f8143dfb96fc0f347f1e82ee3e677f21c2a2fdda8797e4f62983ed7032aa13d0",
+          "alreadyModified": false,
+          "before": "541ff4bfa1bd1ff33912e8aff3b6c5e317af361eca8b55a1fda8babfb0ed7e98"
+        },
+        "src/main/resources/assets/starrailexpress/lang/en_us.json": {
+          "after": "069d4ccf024f580c4939642df5a596235e5e98634b1dc91699d14db00342fc14",
+          "alreadyModified": false,
+          "before": "3cd51361d8c1c1d78e3ea5909b688693456f98e09eee768dfc8a4c013c052ce0"
+        },
+        "src/main/resources/assets/starrailexpress/lang/zh_cn.json": {
+          "after": "b9712e4d3be8af9905cd7946247ed8fd2995a057b7c3f56347a0f7b9b4e22828",
+          "alreadyModified": false,
+          "before": "8ddc6f90b0263763a734566e695bbd0bfacf7dc52797a2486aa7a1d9885b9f90"
+        },
+        "src/main/resources/assets/starrailexpress/lang/zh_tw.json": {
+          "after": "9297a1530673cb0a2a54e4693bb059736553329457ad81412c4b649eb957f77b",
+          "alreadyModified": false,
+          "before": "862785d4682e5f9550b0c615477bf42ba45ca65f331300f6e8a54dfe20062665"
+        },
+        "src/main/resources/data/noellesroles/sre_roles/musician_phantom.json": {
+          "after": "bc55d9a4e22e322d2eedd1896581e63596252f7540dc10138c7e643fb85ebcb1",
+          "alreadyModified": false,
+          "before": "f29cb1260b791fdaa1fce44c54618f5b54b888e3d6dd26ad0b41547c755fd802"
+        },
+        "src/main/resources/data/noellesroles/sre_roles/nutritionist.json": {
+          "after": "0c3f872d2295b835bcc3d3e60c0669c15912215b3fcc566174931e8faf83dfd0",
+          "alreadyModified": false,
+          "before": "650a55fa678200a152cd5a12bbc8ff21cc190e278fdf7db196d375900f61429f"
+        },
+        "src/main/resources/data/noellesroles/sre_roles/singer.json": {
+          "after": "0b6d5fde156354a77173746b301223aeb5666a827cbd0b21ffb87c7e3d1d37a7",
+          "alreadyModified": false,
+          "before": "e03b81c55973fe09fa694eb0a1feb19bdf15ac61c8d5c56e26978416a4525478"
+        },
+        "src/main/resources/fabric.mod.json": {
+          "after": "b8cb1235dffddd569390c437eb445272b97915cc507f6d994c2bae92a5eaa7cd",
+          "alreadyModified": false,
+          "before": "7c95d1b0ca924ac994557f7bb7a2de03b977249ea5d40d3aede5ff863c9d8efc"
+        },
+        "src/roleApi/README.md": {
+          "after": "31e077b43210d010098c08fb9f17d481c0c082ff945c311e4c649eb2c71d0f8f",
+          "alreadyModified": false,
+          "before": "aa0492caf785cadf7ceb04d96d90dccb79fdacf996c503cef19af4ee8657c2b6"
+        },
+        "src/roleApi/gameplay.api": {
+          "after": "f9cb7a37d1d0acc77f7027ff37bc4b526b5a967579c3e3ec43400db39ae57361",
+          "alreadyModified": true,
+          "before": "e024b360a350a8ab89b7f3ab2fed243d274df89c6f8f89a6f96f4ff0bdce7d8c"
+        },
+        "src/test/java/io/wifi/starrailexpress/BugfixRegressionContractTest.java": {
+          "after": "09bf0000fcc82d0a64db0385145c23a3fc6de7ae81b7619ea90046d8519529be",
+          "alreadyModified": false,
+          "before": "bc54558c7e7d693b0b2c8b338fa54c876c9a06a6f4fd577f561bbb6684003de7"
+        },
+        "src/test/java/io/wifi/starrailexpress/api/registry/OfferBindingsTest.java": {
+          "after": "9819ca33c886db79789a92a9ea34acacee50c5fdc04711467fd3798edb248e8a",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/test/java/io/wifi/starrailexpress/game/GameStartRollbackTest.java": {
+          "after": "1bfd0e697e7da9fdd3ba183a0b3a6bc87adb0a693a98579de9eed7ac11b17ef4",
+          "alreadyModified": false,
+          "before": "9ad5a2e52bd71e4723dc0fd4f17addecf1d44a0bbf37be53b60b93094f151134"
+        },
+        "src/test/java/io/wifi/starrailexpress/game/RoundLifecycleContractTest.java": {
+          "after": "5e6d13e98984864b1a6de6352fadb965345fd07a860f54909abaaccce8105ad0",
+          "alreadyModified": false,
+          "before": "b6add0851c1c00dcbef35de872c16888574b0afa8937cd4bc398e5afe5ea7f72"
+        },
+        "src/test/java/io/wifi/starrailexpress/game/ShopRoundTest.java": {
+          "after": "404e2636c939bb856770e7d74bebac27e89eca05ad3469ad695d32ccd041513a",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/test/java/io/wifi/starrailexpress/game/WinnerIdsTest.java": {
+          "after": "56a3c369b18dd3f059a01bfbfbde8a253d18afa1741c97245b1909cf25b93e93",
+          "alreadyModified": false,
+          "before": null
+        },
+        "src/test/java/io/wifi/starrailexpress/stats/PlayerStatsManagerSnapshotTest.java": {
+          "after": "cd38286c6f8ac26a7ee52c861ab692891699ce4939eadd0bd0542e2cc5e79cdf",
+          "alreadyModified": false,
+          "before": "6f3e7ff1ab28d1536990e9c347045c3888ff4a32df2acc9c69495f9645c543cd"
+        }
+      },
+      "preExisting": 5,
+      "roundTrip": "byte-identical in throwaway old-copy"
+    }
+  },
+  "technicalOnly": true,
+  "toSnapshot": "FR07-896a634b3a64"
+}

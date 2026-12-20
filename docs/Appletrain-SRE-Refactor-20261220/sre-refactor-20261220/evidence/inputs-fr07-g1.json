@@ -1,0 +1,18 @@
+{
+  "g7s-both": {
+    "single": "eaad22a763a8ae8c54f84f60ba9d6c6732f2971e2db0f9606e3b5bec7e4045d9"
+  },
+  "g7s-load": {
+    "single": "c8d55f429ae8d7112dbbc7a71e976d6fe97e0bc8051d10ad03978ed5544cb860"
+  },
+  "g7s-proof": {
+    "pair_one": "8004e262f887f1f92cb3c04416a221025951beedbfb2fd86e86a6addd4f28e1a",
+    "pair_two": "8004e262f887f1f92cb3c04416a221025951beedbfb2fd86e86a6addd4f28e1a",
+    "server": "d4b2f54d357bc14a2ddd15651d56e6cd01dd3f34fb0c3e6d8412dbc281d0c194"
+  },
+  "g7s-run": {
+    "pair_one": "521a66fca4d6856a7bf736bb1a966242ab76b60182eac2776a5959327da833b4",
+    "pair_two": "521a66fca4d6856a7bf736bb1a966242ab76b60182eac2776a5959327da833b4",
+    "server": "b7d033474226043c50a24d0cea65b51b37f50b39d3ed0c0b8dc067c1997dca89"
+  }
+}

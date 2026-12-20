@@ -1,0 +1,35 @@
+// Load after src/gametest/lottery.init.gradle. All files belong to this verification run.
+gradle.beforeProject { p ->
+    p.pluginManager.withPlugin('java') {
+        if (p != gradle.rootProject || !p.hasProperty('lifecycleGameTest')) return
+        p.afterEvaluate {
+            def run = p.findProperty('settlementRun') ?: 'c04-01'
+            if (!(run ==~ /c04-[A-Za-z0-9_-]+/)) throw new GradleException('Use a new c04-<run> name')
+            def root = p.file(p.findProperty('settlementRoot') ?: '../../verification/sre-refactor/settlement')
+            def suite = p.sourceSets.gametest
+            suite.java.srcDir(new File(root, 'java'))
+            suite.resources.setSrcDirs([new File(root, 'resources')])
+            for (def module in ['habitrain-core', 'habitrain-lottery']) {
+                def dev = p.fileTree("../${module}/build/devlibs") { include '*-dev.jar' }.singleFile
+                suite.compileClasspath += p.files(dev)
+            }
+            p.loom.runs.server.runDir("build/${run}")
+            p.loom.runs.server.vmArg('-Dfabric-api.gametest.report-file=reports/settlement.xml')
+            p.tasks.named('runServer') {
+                doFirst {
+                    def dir = p.file("build/${run}")
+                    java.nio.file.Files.createDirectories(dir.toPath())
+                    if (!dir.toPath().toRealPath().equals(dir.toPath().toAbsolutePath().normalize())) {
+                        throw new GradleException('Use an isolated, non-symlink run directory')
+                    }
+                    if (new File(dir, 'world').exists() || new File(dir, 'reports').exists()) {
+                        throw new GradleException("Refusing to reuse ${run}. Set a new -PsettlementRun")
+                    }
+                    def config = new File(dir, 'world/habitrain_lottery/config/daily_tasks.json')
+                    java.nio.file.Files.createDirectories(config.parentFile.toPath())
+                    java.nio.file.Files.copy(new File(root, 'daily_tasks.json').toPath(), config.toPath())
+                }
+            }
+        }
+    }
+}

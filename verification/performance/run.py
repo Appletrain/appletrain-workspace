@@ -16,17 +16,21 @@ import xml.etree.ElementTree as ET
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SRE = ROOT / 'mods/star-rail-express'
+GAME_PROFILE = 'PRODUCTION_V5'
+VM_DEFAULTS = ('-Xmx3G', '-Dmax.bg.threads=3')
 QUOTAS = {'A': (256, 512), 'B': (128, 512), 'C': (256, 256), 'D': (128, 256)}
 
 
-def prepare(output, client):
+def prepare(output, client, *, sre=SRE, source=None):
     cp = output / ('client.args' if client else 'server.args')
     wrapper = 'gradlew.bat' if os.name == 'nt' else './gradlew'
     with (output / 'prepare.log').open('w', encoding='utf-8') as log:
-        subprocess.run([wrapper, 'preparePerformance', '--no-daemon', '--offline', '--max-workers=4',
+        subprocess.run([wrapper, 'preparePerformance', '--no-daemon', '--offline',
+                        '--max-workers=1' if source else '--max-workers=4',
                         '--console=plain', '-PlifecycleClientTest' if client else '-PlifecycleGameTest',
                         '-I', HERE.parent / 'closeout/all.init.gradle', '-I', HERE / 'perf.init.gradle',
-                        f'-PperfClasspath={cp}'], cwd=SRE, stdout=log, stderr=subprocess.STDOUT, check=True)
+                        *([f'-PperfSource={source}'] if source else []),
+                        f'-PperfClasspath={cp}'], cwd=sre, stdout=log, stderr=subprocess.STDOUT, check=True)
     return cp
 
 
@@ -52,7 +56,8 @@ def manifest(output, cp, args):
     (output / 'inputs.json').write_text(json.dumps(lock, indent=2) + '\n', encoding='utf-8')
 
 
-def run_java(directory, cp, client, vm_args, game_args, recording, preferences=None, restart=False):
+def run_java(directory, cp, client, vm_args, game_args, recording, preferences=None, restart=False, *,
+             sre=SRE, profile=GAME_PROFILE):
     side = 'client' if client else 'server'
     config = directory / 'config'
     config.mkdir(exist_ok=restart)
@@ -63,12 +68,13 @@ def run_java(directory, cp, client, vm_args, game_args, recording, preferences=N
         (directory / 'options.txt').write_text(options, encoding='ascii')
     if preferences is not None:
         (config / 'habitrain_core-client.json').write_text(json.dumps(preferences, indent=2) + '\n', encoding='utf-8')
-    (config / 'starrailexpress.json').write_text('{"balanceProfile":"PRODUCTION_V5"}', encoding='utf-8')
+    (config / 'starrailexpress.json').write_text(json.dumps({'balanceProfile': profile}, separators=(',', ':')),
+                                                encoding='utf-8')
     (config / 'npcai-server.json').write_text('{"web_bridge":{"enabled":false}}', encoding='utf-8')
     (config / 'voicechat').mkdir(exist_ok=restart)
     (config / 'voicechat/voicechat-server.properties').write_text('bind_address=127.0.0.1\nport=0\n', encoding='ascii')
-    command = ['java', '@' + str(cp), '-Xmx3G', '-Dmax.bg.threads=3',
-               '-Dfabric.dli.config=' + str(SRE / '.gradle/loom-cache/launch.cfg'), '-Dfabric.dli.env=' + side,
+    command = ['java', '@' + str(cp), *VM_DEFAULTS,
+               '-Dfabric.dli.config=' + str(sre / '.gradle/loom-cache/launch.cfg'), '-Dfabric.dli.env=' + side,
                '-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.Knot' + side.title(), *vm_args]
     name = 'restart' if restart else 'perf'
     if recording:
@@ -84,16 +90,16 @@ def run_java(directory, cp, client, vm_args, game_args, recording, preferences=N
     return json.loads(result.stdout)
 
 
-def check_gametest(directory):
+def check_gametest(directory, expected='skinscanbenchmark.activewindow'):
     cases = ET.parse(directory / 'reports/perf.xml').findall('.//testcase')
     if len(cases) != 1 or any(cases[0].find(status) is not None for status in ('failure', 'error', 'skipped')):
         raise ValueError(f'Expected one successful GameTest in {directory.name}')
-    if cases[0].get('name') != 'skinscanbenchmark.activewindow':
+    if cases[0].get('name') != expected:
         raise ValueError('Unexpected GameTest')
 
 
-def tick_summary(directory, samples):
-    check_gametest(directory)
+def tick_summary(directory, samples, *, expected='skinscanbenchmark.activewindow'):
+    check_gametest(directory, expected)
     with (directory / 'ticks.csv').open(encoding='ascii') as source:
         rows = list(csv.DictReader(source))
     if len(rows) != samples:

@@ -1,0 +1,21 @@
+package example;
+
+import io.wifi.starrailexpress.game.WinnerIds;
+import io.wifi.starrailexpress.network.original.StoreOfferBuyPayload;
+import io.wifi.starrailexpress.shop.OfferKey;
+
+/** Copied to a temporary .java file. Every statement must fail for its own missing member. */
+final class ForbiddenMembers {
+    void check(StoreOfferBuyPayload order) {
+        WinnerIds.bind(null, null);
+        WinnerIds.canonical(null);
+        WinnerIds.resolve(null, null);
+        new OfferKey(null, "test");
+        order.key().cooldown(null);
+        new StoreOfferBuyPayload(null, 0, null);
+        StoreOfferBuyPayload.receive(order, null);
+        Object type = StoreOfferBuyPayload.ID;
+        order.displayedPrice();
+        order.token();
+    }
+}

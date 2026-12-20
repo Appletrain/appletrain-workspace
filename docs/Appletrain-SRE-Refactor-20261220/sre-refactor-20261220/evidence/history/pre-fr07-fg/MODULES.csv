@@ -1,0 +1,21 @@
+﻿仓库,层,模组ID,版本,构建前置,建议批次,核查点,代表用例,状态,责任人,证据
+star-rail-express,L1,starrailexpress,5.1.0,-,基础,会话、停局、报价、过滤视图、原生扩展,单装与 Core 组合各跑完整局，角色 API 签名受保护,待复核,,evidence/MIGRATION.csv
+habitrain-core,L2,habitrain_core,2.2.0,star-rail-express,基础,v3 托管、投票租约、快照和桥接,投票与原生命令竞态，角色例子只靠公开编译面,待复核,,evidence/MIGRATION.csv
+habi-role-port,L3,habi_role_port,1.1.0,star-rail-express habitrain-core,首批,选择已移植角色做预编译兼容对照,旧包加载、技能、改角、结束清理,待复核,,evidence/MIGRATION.csv
+habitrain-lottery,L3,habitrain_lottery,1.3.0,star-rail-express habitrain-core,首批,奖励链与玩家数据按既有业务键对账,成功、取消与重试，奖励和记录各按政策发生,待复核,,evidence/MIGRATION.csv
+train-double-kghua,L3,western_cowboy,3.5.2,star-rail-express habitrain-core habitrain-lottery,玩法,复核 NPC 与真人事件边界及可选联动,无目标、目标离线、重进与 AI 任务清理,待复核,,evidence/MIGRATION.csv
+vanilla-override,L4,vanilla_override,1.1.0,star-rail-express habitrain-core habi-role-port,首批,预设覆盖冲突与加载次序,生产有覆盖、经典无该额外覆盖，检查差异表,待复核,,evidence/MIGRATION.csv
+paths-role,L4,pathsrole,1.1.0,star-rail-express habitrain-core,首批,选稀疏槽角色做生命周期基准,只读不分配、改角重置、脏数据增量与重连,受阻,,evidence/MIGRATION.csv
+cheese-role-pack,L4,cheeserolepack,1.1.0,star-rail-express habitrain-core,首批,以公开 ID 查询跨包能力,提供者有无两组，无实现包依赖,待复核,,evidence/MIGRATION.csv
+timegap,L4,timegap,1.0.0,star-rail-express habitrain-core,首批,核对新纳入构建的模组、入口与打包,锁定和实际产物一致，冷启动、使用技能及退局,受阻,,evidence/MIGRATION.csv
+qihai,L4,qihai,2.3,star-rail-express habitrain-core,玩法,复核武器、自定义物品与场景切换,取消伤害、训练与正式对局状态隔离,待复核,,evidence/MIGRATION.csv
+xiaoyu,L4,xiaoyu,1.1.0,star-rail-express habitrain-core,玩法,复活、可见性、旁观与客户端表现,死亡后复活、旁观切换、退服重连,待复核,,evidence/MIGRATION.csv
+wofen,L4,wofen,1.0.0,star-rail-express habitrain-core habitrain-lottery,玩法,武器链与角色技能触发次序,命中、取消伤害、联动缺席时行为,待复核,,evidence/MIGRATION.csv
+fengliang,L4,fengliang,1.1.0,star-rail-express habitrain-core,角色,角色与修饰符的组合优先级,叠加与移除修饰符，下一局无旧效果,待复核,,evidence/MIGRATION.csv
+bing,L4,b_js,1.0.3,star-rail-express habitrain-core,角色,做小角色包的最小接入对照,注册、施放、换角与撤装各一次,待复核,,evidence/MIGRATION.csv
+tulpa-addon,L4,tulpaaddon,1.0.0,star-rail-express habitrain-core,角色,中立角色结局与自定义赢家,并发胜利、被否决与结束记录归属,待复核,,evidence/MIGRATION.csv
+legion,L4,legion,1.0.0,star-rail-express habitrain-core,角色,多角色共存与状态命名空间,同局两角色互换，状态不串,待复核,,evidence/MIGRATION.csv
+morpheus,L4,morpheus,1.0.0,star-rail-express habitrain-core,角色,控制关系和目标失效清理,目标离线、死亡、转角与强制停局,待复核,,evidence/MIGRATION.csv
+projektred,L4,projektred,1.0.0,star-rail-express habitrain-core,角色,检查杀手阵营与观察权限,对敌我和旁观分别比对显示字段,待复核,,evidence/MIGRATION.csv
+habitrain-skins,L4,habitrain_skins,1.1.0,star-rail-express habitrain-lottery,表现,隔离外观资源与角色逻辑,离线工作台、切装和重连，专服不加载 UI,待复核,,evidence/MIGRATION.csv
+pifu-mod,L4,pifu,1.21.1-1.0.0,habitrain-lottery,表现,核对第三方外观依赖与客户端配置,资源缺失诊断、切世界重置和外观同步,待复核,,evidence/MIGRATION.csv

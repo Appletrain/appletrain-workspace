@@ -1,0 +1,1307 @@
+{
+  "apiImpact": {
+    "changed": [
+      "com/habitrain/core/api/role/v3/definition/RoleEconomyProfile",
+      "io/wifi/starrailexpress/contract/match/GameLifecycleEvents",
+      "io/wifi/starrailexpress/contract/match/GameLifecycleEvents$StartReservation",
+      "io/wifi/starrailexpress/contract/match/GameLifecycleEvents$StartResolution",
+      "io/wifi/starrailexpress/game/WinnerIds",
+      "io/wifi/starrailexpress/network/original/StoreOfferBuyPayload",
+      "io/wifi/starrailexpress/shop/OfferKey",
+      "io/wifi/starrailexpress/util/ShopEntry"
+    ],
+    "consumers": [
+      "bing",
+      "cheese-role-pack",
+      "fengliang",
+      "habi-role-port",
+      "habitrain-core",
+      "habitrain-lottery",
+      "legion",
+      "morpheus",
+      "paths-role",
+      "projektred",
+      "qihai",
+      "timegap",
+      "train-double-kghua",
+      "tulpa-addon",
+      "vanilla-override",
+      "wofen",
+      "xiaoyu"
+    ],
+    "optional_tests": [
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "cheese-role-pack",
+        "provider": "western_cowboy"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "paths-role",
+        "provider": "skinlayers3d"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "paths-role",
+        "provider": "voicechat"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habi-role-port",
+        "provider": "voicechat"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habitrain-core",
+        "provider": "modmenu"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habitrain-core",
+        "provider": "voicechat"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "habitrain-lottery",
+        "provider": "modmenu"
+      },
+      {
+        "cases": [
+          "present",
+          "absent"
+        ],
+        "consumer": "train-double-kghua",
+        "provider": "voicechat"
+      }
+    ],
+    "presets": [
+      "CLASSIC",
+      "PRODUCTION_V5"
+    ],
+    "recompile": [
+      "habitrain-core",
+      "habi-role-port",
+      "habitrain-lottery",
+      "train-double-kghua",
+      "bing",
+      "cheese-role-pack",
+      "fengliang",
+      "habitrain-skins",
+      "legion",
+      "morpheus",
+      "paths-role",
+      "pifu-mod",
+      "projektred",
+      "qihai",
+      "timegap",
+      "tulpa-addon",
+      "vanilla-override",
+      "wofen",
+      "xiaoyu"
+    ],
+    "unknown": []
+  },
+  "artifacts": {
+    "Bing-1.0.3.jar": "d4cd852be9301cf250ee627e1cf3455d3c50c1d99a27d5729f0b97de35052e3a",
+    "CheeseRolePack-1.1.0.jar": "d6997c8c40cffe61df554e445c9d76c5120b52067797f16bc2e023f179a10ad3",
+    "Legion-1.0.0.jar": "4257a08ffb73e26652a122cd24a404d5045bcae686cefbade2860e99ab372134",
+    "Morpheus-1.0.0.jar": "8b07e817e4a2b4e0651af45a37636c992e130560afeae08cf2e24e67fd598d8a",
+    "Paths-Role-1.1.0.jar": "a51746b3283ebfca69dedfceda7e7682a37d72f6184d30e1aebf2f7bb89c7a30",
+    "ProjektRed-1.0.0.jar": "ed9284d7f926170feb3ceafbfe866284a9246f7f202e578cdc23ecf563660aa0",
+    "TimeGap-1.0.0.jar": "441abf6998da59ab2d520abd917b9a38b121d8c5979fdd91a1f9b699374a5dc7",
+    "TulpaAddon-1.0.0.jar": "a0e23bc51c9311c01e956bafb6110c9f74efde3784e25f4a72f8729b6c61076f",
+    "Wofen-1.0.0.jar": "0e1d1e25d075e8566ebd0b8be71adec6a826a256b5edce1684ba337431bddb2f",
+    "fengliang-1.1.0.jar": "9aa955ffd3425cd6e29244cbcd8753d932a07d423905fc3dec19210bb8338dd8",
+    "habi_role_port-1.1.0.jar": "f03a45fe01804b05984f55eee45b0666a38df8306737183079c6b1cb752003e3",
+    "habitrain_core-2.2.0.jar": "77100cdcd8eadadad7c488b4a1f769e386f44ea0e2695fdef3cf6375ad73d1b5",
+    "habitrain_lottery-1.3.0.jar": "bfa4b5f87e1ed56c34577aa81040669aa6163bfd0a5315d3de62413b27034f54",
+    "habitrain_skins-1.1.0.jar": "f184d747d0fe411fcfcc1f0bb444bbf51d2b4ed39de37f21695a3f68fbaebcda",
+    "pifu-1.21.1-1.0.0.jar": "1b1eb030ab3d17b793e7c73467b4303bdb099feb2eca2af3587abcaa6a34cf85",
+    "qihai3.4.1.jar": "2b54f851bc606026a02796a20455ef008d52b9f990a8d4ffb3c79b68026cc954",
+    "star_rail_express-5.1.0.jar": "e4e9128db026d22e588c0749b6eaa58d0ea93f2dcd1595922d36d7214bfedcaa",
+    "vanilla_override-1.1.0.jar": "1c0f1fb585fc7e19686d001f59fbdb9c0566523f7aaa99b37dfd53b34f3820ad",
+    "western_cowboy-3.5.2.jar": "dd8cd4dd3ceb8941f832f833544f311ab746fc27752fb5057ac64a21df872a43",
+    "xiaoyu-1.1.0.jar": "9b9f8e8ed73c0768de5f0f57fe0ee88e901164809801b5616fa37dc64df3c84b"
+  },
+  "build": {
+    "bing": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "499e8608926f99dee4a1865c6607ab7535f10b80b7fc1e4071258f7a825539ea",
+        "tests": 3
+      }
+    },
+    "cheese-role-pack": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "11d959cefab11e8bb343a131fe322280580d6dd051bcdf601b07b47421cb36d9",
+        "tests": 3
+      },
+      "test": {
+        "files": 3,
+        "sha256": "2b451598cb12390b1134835719a04e962058c2a9615b1262998347010ae930d5",
+        "tests": 8
+      }
+    },
+    "fengliang": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "c818e64167abfe7f15ea25c4a8edbd8c438d3309c03e67e12e0aae862cef4c78",
+        "tests": 3
+      },
+      "test": {
+        "files": 1,
+        "sha256": "f5966ea2dafb2673fd8f2e3e6eb679f03ccd44ff8f028d59c15cadb6af36f8be",
+        "tests": 10
+      }
+    },
+    "habi-role-port": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "f641578ab5e0d41cccaa41c4bbd318d9bdaa8a589cb36c57b6b4b6d5bd2e08ba",
+        "tests": 3
+      },
+      "test": {
+        "files": 7,
+        "sha256": "e94b7a6206d3ff032267b873a783dc540d04a413d5fa199119bfb0986dd698e0",
+        "tests": 19
+      }
+    },
+    "habitrain-core": {
+      "apiRuntimeRegressionTest": {
+        "files": 4,
+        "sha256": "11e00cfff606eff58b768378e6a2f11bde3cd65dbb418b3bce107a1204049d8d",
+        "tests": 36
+      },
+      "greedPouchTest": {
+        "files": 2,
+        "sha256": "d3a206f1e831ec013c603f49131f2f50ed2bfb12eed57d812d0c25c3ec3716ba",
+        "tests": 8
+      },
+      "headlessClinitTest": {
+        "files": 1,
+        "sha256": "8358e39dbffc353ef13628db807da5245710be8dc64dacc7226d1f0675dad391",
+        "tests": 1
+      },
+      "replacementRoleBootstrapTest": {
+        "files": 1,
+        "sha256": "6b9936f3f38d231387892edaebde593ef1a4254df365e734a2fd253dceafca1b",
+        "tests": 8
+      },
+      "sceneCorpusTest": {
+        "files": 2,
+        "sha256": "13ee632b5b39100aee10cf71bb2861b38693a38d2fc9676c6a3156b824fa9528",
+        "tests": 2
+      },
+      "test": {
+        "files": 371,
+        "sha256": "09c82dd20aa066dc5d4190eaa59bb5e804d228d9e43caeb35da4bb0c58206fc1",
+        "tests": 2185
+      }
+    },
+    "habitrain-lottery": {
+      "skinInventoryTest": {
+        "files": 1,
+        "sha256": "eb99db56b7817923f2a23d4a816c470d1edf2cfdf0ff7f20b910033d1fd6a865",
+        "tests": 2
+      },
+      "test": {
+        "files": 155,
+        "sha256": "d87513040e8b09a1099f36cdaa67c00606d12afa61ecda26d123754f047dfb16",
+        "tests": 698
+      }
+    },
+    "habitrain-skins": {
+      "test": {
+        "files": 26,
+        "sha256": "960db5f9000bfc954185ab4ea9b00518d8e3378c58483328069ead6bdc7249c3",
+        "tests": 118
+      }
+    },
+    "legion": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "12fbd03a984a6a5112f63b61a914764c784667bf544aea6ed27553d0ee7ff5c9",
+        "tests": 3
+      }
+    },
+    "morpheus": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "fbb5d8cdc3e772dc55e452d24160e5e4933351748a993e89b034f01fdf996435",
+        "tests": 3
+      }
+    },
+    "paths-role": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "14d28993b2a169a53c33d6cde2828b755cc2ec3ddae3d9858afde2ac79e36566",
+        "tests": 3
+      },
+      "test": {
+        "files": 2,
+        "sha256": "ff2219fd0d22ad9da42e68170e88cb2ce95add58787b5dce46a6ae8274a17ca1",
+        "tests": 15
+      }
+    },
+    "pifu-mod": {},
+    "projektred": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "5d5c4b8e41ba6c3816a532a5dceb7a0f792e59ac5acdba6e99bd9307224779d7",
+        "tests": 3
+      }
+    },
+    "qihai": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "9cc56ba2f78e08bbaced9d0b486db42d1d637974387b21eae129dbc8d0888f50",
+        "tests": 3
+      },
+      "test": {
+        "files": 6,
+        "sha256": "dd44b8e1e6dc8cf4c8054caf389cf072d80de1d2cfaf73b5f58f3398213812b9",
+        "tests": 24
+      }
+    },
+    "star-rail-express": {
+      "headlessClinitTest": {
+        "files": 1,
+        "sha256": "c0d3f2f66ac6e76b25a1e91dd3fda47ded2fed353d42bc2bf4104263a003a935",
+        "tests": 1
+      },
+      "test": {
+        "files": 80,
+        "sha256": "fc403d9b3dcabf51ae5e2b4c65dde9ed791cfbf3107dc8a3c8d543b887413801",
+        "tests": 358
+      }
+    },
+    "timegap": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "e84083ea7a840c97292aca26ff672c4d5d5eb8dbf19ec92caddfe8e3d07e878e",
+        "tests": 3
+      }
+    },
+    "train-double-kghua": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "de28e843e6797ca2bdea308231911bc743e17da195aef4f9dd787649cab01869",
+        "tests": 3
+      }
+    },
+    "tulpa-addon": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "1bedee4d002dcf15bbbbfe70e91230af0a1179e37bf6b7a3cc8d43beef40b61a",
+        "tests": 3
+      }
+    },
+    "vanilla-override": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "0eb7176ddd81894084407f354129d5946ecd94787c7583496b481598f8a97c54",
+        "tests": 3
+      },
+      "test": {
+        "files": 13,
+        "sha256": "27cb225c893931c21862458f9d56b6926b7bedf61629b1b53373c88e544943f6",
+        "tests": 43
+      }
+    },
+    "wofen": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "8439b3ff60c7ee5ecbfeb26d5f9640d8b9c193915fbaf41dd6b784d2396d21e4",
+        "tests": 3
+      }
+    },
+    "xiaoyu": {
+      "roleV3BoundaryTest": {
+        "files": 1,
+        "sha256": "9f7f6b82da4341171a9319fcdd0a645878fb40b09e760a68c6300cced650ab0f",
+        "tests": 3
+      },
+      "test": {
+        "files": 15,
+        "sha256": "9d3e2fbbaf3027867651c848ae99f742f2065ce0c10b985f15246391639efa5e",
+        "tests": 103
+      }
+    }
+  },
+  "buildLogSha256": "9757707bb6cf9afae1e1671ab70f09a6d679d54169a249aca34d2c9189b7f98d",
+  "combination": "FR07-896a634b3a64",
+  "extraCheckCounts": {
+    "closeout": 2,
+    "launcher": 39,
+    "ledgers": 5,
+    "migration": 11,
+    "performance": 27,
+    "scripts": 95
+  },
+  "extraReports": {
+    "fr07-abi-cache.log": "1b5c14dd2aebaf659849947e323e3d226bce0a160cdbaa69fe2b6a9943e741e1",
+    "fr07-abi-dev.log": "100d65e0ef61dfc343c2299824983f8b2c5ee25df66364c171e68a58f3cd4508",
+    "fr07-negative-abi.json": "61eefd7ba9cacf13dda82614573b22d188593c0475a36d48598af287616ad68a",
+    "fr07-paths-insight.log": "51a55e3de1138d437e67ea0cd385122890cb27ee0845184df8f4504debf87026",
+    "fr07-recheck.log": "df24ad00a75f8fddb95e114d355c7e9884d396660226d07646cb5ef7b4e6d0bd",
+    "fr07-scenes-proof.txt": "322c5c40a1e7eda393012d86cc97ef5de8c3045142bb3f6c7f7d2dca26bcf844",
+    "fr07-strict-api.json": "b4eb12587d750bc9a58affe6548379fe30706a150de65c66e0b0e415d03f9f18",
+    "fr07-verify-all.log": "d779178c1e381908a46788c46ab403640a7116ff145286d86bed3ce7615a4f30",
+    "g03-all07b.json": "0429b3fc929877e3fe206598a0971468c71410248dac0e6d9dfb5c234a4e7922",
+    "g03-both07b.json": "2887f22890852793d4abe4868206ccfa968d552b274f71a55677b8e5221f8765",
+    "g04-migration-fr07.log": "b86d01fc1182f3626ef77e7f5679693418fb92cef88d6e413f941c6000c24335",
+    "gate-fr07.log": "57d9cc35f43f774cd026d82048b99a4b541d26ec328ec39b4fb159a405573edc",
+    "v0fr07.log": "04669aaf2007c8e96831dbd9f496d11dbb88bac3c388ca54b646d84dcb82dd29"
+  },
+  "ledgerTools": {
+    "tools/freeze.py": "bbcd8fee454aee287081e335009510146ca8641524317622e38893dee683a1ce",
+    "tools/plan.py": "74c1b8ef8f4a08fe7d1ae2812be2a5c80a3dc650be72dad077b46079f9c0e026",
+    "tools/progress.py": "159f69f5e970e9cfb8bab90350dfadcef5de0c915e5518464274a3f2a9e20e7e",
+    "tools/review_windows.py": "34b14dc23724ef90632fbbba150baa3f99debe509fa6861bd5e1c867b2590b8f",
+    "tools/test_progress.py": "3942b04565f09a9b5b03caff2d6b150017c6d3ab6d116a5d21d920dd91dd0bb4"
+  },
+  "machine": "Linux x86_64",
+  "modules": {
+    "bing": {
+      "compileReportSha256": "20de51c48be37bf3eceb3acb787930aa2ad62c7fd444e7383aef503fbbd166ed",
+      "files": 22,
+      "sources": "e4c3d7c3eec24964f608f00dc744e0bf8d0800789c520af50708f0b09e566311",
+      "startingHead": "bbd3c3ba27b17634b7ccd4752c5f48ddc1929c63"
+    },
+    "cheese-role-pack": {
+      "compileReportSha256": "70a579f5b4937367a607720a835ac87fec01d149bce7ec2895db919743530198",
+      "files": 142,
+      "sources": "54d941d003175f3d92a58896c9069195d6a2522d27392e16900ba9edc55864b2",
+      "startingHead": "198f52e88a5c587b584cf9fef8bf9a682210e470"
+    },
+    "fengliang": {
+      "compileReportSha256": "ed23b4f69cb03317d8049cfd7a6c257b3613d965f60fee9598d3d3f1bae76af0",
+      "files": 158,
+      "sources": "87c6f7457d1e33ac8c2e9839c413160ef73e84822aa41963ac2bc50e7b1e35f9",
+      "startingHead": "7ea5ca643a0a216e27bd841922fea01e8a362719"
+    },
+    "habi-role-port": {
+      "compileReportSha256": "9882aaba6786e7d54e885495945e4ca3ab8e02085034be2b2c44eb0fe3ee634c",
+      "files": 115,
+      "sources": "326d0168a691a61f6377903a3f586cfd6d3d2d8c263b12cbd66f158d70f6948a",
+      "startingHead": "f88b8a2183f7541038f37ecac2c0d67a61be670d"
+    },
+    "habitrain-core": {
+      "compileReportSha256": "92b5b7ad9b68dfde96518c65719a0dda215a384bcb5eed95cdf8a31d672629a9",
+      "files": 1727,
+      "isolatedHead": "bf7e84a47288584300e11f1265c0c34ecc9380be",
+      "sources": "4906841b5484ec87de5c087016941c903b7ed831ad5e8b44756615ef9eaf332a",
+      "startingHead": "b7de8f28ca39a2a903a4a398ada5e6f238ccebf6"
+    },
+    "habitrain-lottery": {
+      "compileReportSha256": "3fabfb977cedc7f4433565f98b4d6d98a9fd9e0d817608149d9477dfd65a5c13",
+      "files": 581,
+      "sources": "fffa88ba5aaaf01dc8a6a0666d7d759aa3a7faa6b38f9a2688fe66904fc53df9",
+      "startingHead": "c5821c1f37f0c52e203eca5c68a3eb313e0e2ddf"
+    },
+    "habitrain-skins": {
+      "compileReportSha256": "335eaf0d4907c067c5924714495192239c1a9ac0b94be7e379df03f8abb199c8",
+      "files": 328,
+      "sources": "b4bc0e3cc5c322df2865b885a30c153dfc2d5a4152130e4e5f90884e0b647a73",
+      "startingHead": "dc66c2dd9a287b52672b29ae429e642ef78b3857"
+    },
+    "legion": {
+      "compileReportSha256": "10ac3fb4cc0aa51fe1a47c342386289211f2662daf2438e23279e95304e1ee88",
+      "files": 69,
+      "sources": "93aa9eaa1339d841f0ff72449820390eeb1cf6a699900eb9c97eba818f283e13",
+      "startingHead": "566ac512cf06a5cd986d95f58c762524e9d0d15b"
+    },
+    "morpheus": {
+      "compileReportSha256": "e724c1281db788c3438e9e0faf98528414778c058db8a9a675adc15b0d561c83",
+      "files": 81,
+      "sources": "d2f861a281d0d3cac23647bef5ffa4476d7f2738707b923bb4184dd2ce04f68f",
+      "startingHead": "d522a0c89ce8554537d5783ea2f43b4a8999be5b"
+    },
+    "paths-role": {
+      "compileReportSha256": "adda2e41c377d98db57d76bcdb1392fdcb90b3fe7e6be0062a5fe301a86343cd",
+      "files": 266,
+      "sources": "e7d406736fd0631c36b623c6aa2596d0ef3b9ca7264e73959dd7fe7bbd7a5865",
+      "startingHead": "70cd2e14575daea6c025bd0d6cee02a8f89ca0a8"
+    },
+    "pifu-mod": {
+      "compileReportSha256": "c9a8c43d9accfb3ee02d5d497908db9eb946029714933fbab2cc1a340dbcbea8",
+      "files": 2556,
+      "sources": "944ef2ec185a51936360de26e06ff387cd7246e0e8473dfa5c7d8d0c9f503bb8",
+      "startingHead": "856258e81e4fd02cdbb1e4b03f618c7645c9f518"
+    },
+    "projektred": {
+      "compileReportSha256": "01bce70c7f8c989788ac5ccf1c8ebca50ab716777ba676dbf52343a0f28f827e",
+      "files": 60,
+      "sources": "87ab9773957c7fd759cc313fbb532cb33540713cad9377e1974befce1a2e54f2",
+      "startingHead": "e249e7356b2210e36c9025b34ef349eb0d2f8e3d"
+    },
+    "qihai": {
+      "compileReportSha256": "9844c9d55c2bfb457de09a89bc2fc5d6b8f3e1fdcacfd78cdaa5fb9fc26221a3",
+      "files": 341,
+      "sources": "68575f491d398803d4d8eb0cd879442636232fc22e829444adb742f26009bd85",
+      "startingHead": "27c7ec2f8466f295e1ff0383d9f6633ff1658f2f"
+    },
+    "star-rail-express": {
+      "compileReportSha256": "c98376d8cf4f5044a92fd218bf90a91c02f20bb39fa4550b708c33b5f6a944e2",
+      "files": 4971,
+      "isolatedHead": "561f06bf5c55748637d330a1237d2e8de6cf8524",
+      "sources": "fad449237c625424b31113c74934b1e6ded5e8c5b1379d75aea2beaf2b95dfb1",
+      "startingHead": "346966e39e4ccda52cecf8c8a40afdece043b091"
+    },
+    "timegap": {
+      "compileReportSha256": "d740ed32ee2e88fc60943a80a8453aeb8d6855886fbffb8e32164a226a51386e",
+      "files": 62,
+      "sources": "f411454d4ee0671099bfc091bb5051eb1c4ddbab94029a1eabc0497ea451da75",
+      "startingHead": "6f89d3512877252737cedcb5cae6fa302bfda77b"
+    },
+    "train-double-kghua": {
+      "compileReportSha256": "05abecf516c429d5f6d45f952fadf1057e8dcc634b2b697ffef74d48337168fa",
+      "files": 978,
+      "sources": "9c2fbc785e0cd578c36d2c8466496b2b3798a17ab03119de0ad5ea2fa4ebc791",
+      "startingHead": "f4f7b349908fbcb789ca9444ec79ba82cc119c24"
+    },
+    "tulpa-addon": {
+      "compileReportSha256": "2e1068b99bcc7505317a7bb1bdeb14610e4a3d37c00d51caf76435ed0df445fc",
+      "files": 61,
+      "sources": "13802384b0a166556200b19bfa908da84ac9cc318d1c933adcbad891c3330889",
+      "startingHead": "7208ac407a92fe0e78ef5d15318519ea730bdb03"
+    },
+    "vanilla-override": {
+      "compileReportSha256": "24cec58fbb91722d33801abe3bfc8dbdeff116357844bfc5a2f72b0447e47e3d",
+      "files": 144,
+      "sources": "44901e28c4acd6ce4b84f8bf1c6053d1e0d9c5504a7e0d2030c2b51f7325a5f4",
+      "startingHead": "958fe81e93d39f14a0fc2116f9570b54c76c5cbe"
+    },
+    "wofen": {
+      "compileReportSha256": "7123a1bf09ef0392500b60562a4010ae98bd0e7b6e75dfc72eb6aefd0ec82c2e",
+      "files": 153,
+      "sources": "2ee1eacbfc6bf95dd0964715b5368b6aecfcbff8060d2cf1664186bca2d350a1",
+      "startingHead": "2c48935abd4eb2f957f272f46727aef6deb24d61"
+    },
+    "xiaoyu": {
+      "compileReportSha256": "ec5545da8ebc7630cabf725275798c0ecddaf16c16db205c3bc0b22b8d7d437e",
+      "files": 323,
+      "sources": "d7c8c101c5560ca542f44b5b97ac615410593ccb617eca3f31a36e96850fb1bc",
+      "startingHead": "09d90b8bb3bc7d5e02236d0b40bd94b5f390c5a2"
+    }
+  },
+  "oldNew": {
+    "Paths-Role-1.1.0.jar": {
+      "new": "a51746b3283ebfca69dedfceda7e7682a37d72f6184d30e1aebf2f7bb89c7a30",
+      "old": "b7ab42c3046fd5bee05c7941c39e443f0fafb6df4e3e58372ff52d195cc6bfa1"
+    },
+    "habitrain_core-2.2.0.jar": {
+      "new": "77100cdcd8eadadad7c488b4a1f769e386f44ea0e2695fdef3cf6375ad73d1b5",
+      "old": "c7412512f9419dc39b18d0d5ff6ebd50a0a03e1e0c5885bc1a2241fe5c51ffab"
+    },
+    "star_rail_express-5.1.0.jar": {
+      "new": "e4e9128db026d22e588c0749b6eaa58d0ea93f2dcd1595922d36d7214bfedcaa",
+      "old": "83dc41f25b1a2107ce4fa8739748e213ef762a047a1236fa0c770fecc3ac5751"
+    }
+  },
+  "order": [
+    "star-rail-express",
+    "habitrain-core",
+    "habi-role-port",
+    "habitrain-lottery",
+    "train-double-kghua",
+    "bing",
+    "cheese-role-pack",
+    "fengliang",
+    "habitrain-skins",
+    "legion",
+    "morpheus",
+    "paths-role",
+    "pifu-mod",
+    "projektred",
+    "qihai",
+    "timegap",
+    "tulpa-addon",
+    "vanilla-override",
+    "wofen",
+    "xiaoyu"
+  ],
+  "otherChecks": {
+    "pifu-mod": [
+      "verifyPifuCrates",
+      "verifyPifuGeometry",
+      "verifyPifuMixins",
+      "verifyPifuResources",
+      "verifyPifuSprites"
+    ],
+    "train-double-kghua": [
+      "configMigrationSelfTest",
+      "connectionScopeSelfTest",
+      "duelRecoverySelfTest",
+      "durableOutboxSelfTest",
+      "gameplayAndAssetsSelfTest",
+      "kcardAuthorizationSelfTest",
+      "mailDeliverySelfTest",
+      "matchQueueAndCabinetSelfTest",
+      "resourceGraphSelfTest",
+      "roundIdsSelfTest",
+      "securityAndProtocolSelfTest",
+      "settlementLedgerFailureSelfTest",
+      "shopQuoteSelfTest",
+      "skinIconExportSelfTest",
+      "skinIconSelfTest",
+      "skinProviderTransactionSelfTest",
+      "skinTransferFailureSelfTest",
+      "worldStorageAndSettlementSelfTest"
+    ]
+  },
+  "qa": {
+    "clientReportDigestsOnHost": {
+      "e": {
+        "plan": "inputs-fr07-e.json",
+        "selected": true,
+        "sha256": "dabeacac0fecc1876c41c2eefcacfa5dfac74748e35e03bac741f57709154427"
+      },
+      "f": {
+        "plan": "inputs-fr07-f.json",
+        "selected": false,
+        "sha256": "e63dde2601aec9206fbe2ea32458e04ca6a7960d647f057031041891bd5af5e1"
+      },
+      "fc": {
+        "plan": "inputs-fr07-fc.json",
+        "selected": false,
+        "sha256": "faa3d3f5571ab41c2aa9026194fd3290ca480f0ad948d106ccdde44cd59aefe7"
+      },
+      "ff": {
+        "plan": "inputs-fr07-ff.json",
+        "selected": false,
+        "sha256": "00ef4a66cbda9891ebde977ab09d345c56e245afc4d68b6f05d661ccf805aece"
+      },
+      "ff-v2": {
+        "plan": "inputs-fr07-ff.json",
+        "selected": true,
+        "sha256": "00ef4a66cbda9891ebde977ab09d345c56e245afc4d68b6f05d661ccf805aece"
+      },
+      "fs": {
+        "plan": "inputs-fr07-fs.json",
+        "selected": false,
+        "sha256": "56eaa39eba8ec8958474d9ad6e12f9bf46fed6b44a3f8dbb299338708b28a2fe"
+      },
+      "fs-v2": {
+        "plan": "inputs-fr07-fs.json",
+        "selected": true,
+        "sha256": "56eaa39eba8ec8958474d9ad6e12f9bf46fed6b44a3f8dbb299338708b28a2fe"
+      },
+      "g1": {
+        "plan": "inputs-fr07-g1.json",
+        "selected": false,
+        "sha256": "07d6ac4a9bbd732844e1655918d353f7b6c73eb3affd52ce0c65397019cc4a02"
+      },
+      "gu": {
+        "plan": "inputs-fr07-gu.json",
+        "selected": false,
+        "sha256": "42376ea4ace3c93b00a984002417b84c2744a04dd262b1ccfcc8fd1858af6d7c"
+      },
+      "gu-v2": {
+        "plan": "inputs-fr07-gu.json",
+        "selected": true,
+        "sha256": "55bae238710be9e1fc7f689b0f1362a810a8c78bf8ae719ecf76e5b3389f8c40"
+      },
+      "gx": {
+        "plan": "inputs-fr07-gx.json",
+        "selected": false,
+        "sha256": "862acf6afe074efc787aaeeb6c9f6342b435e5b17c102b4658f065d39f8d34f8"
+      },
+      "he": {
+        "plan": "inputs-fr07-he.json",
+        "selected": true,
+        "sha256": "7a14e0e437dc7da1ae25b14c3bb04c6d541f3338bf8f907b83eae28a341a77d2"
+      }
+    },
+    "closeout": {
+      "full7/build/closeout/acceptance.json": "a4d73fb39e96ecd0bb93209e483f40c311db03fb6bc0ecad185f96813284a482",
+      "logs/h01-07b.log": "b3ab3fc0c9058198e61b3ad9030c8239c1c34b1f6069dfbd40b63c53b213155b"
+    },
+    "componentReports": {
+      "budget-fr07-inputs.json": "a2b772421a421e36ff71efe1ee902999f43fa31f70557207b5e27dc382fba7df",
+      "budget-fr07.json": "76e130117d8209c398b3d3fbf726f2c132fd58d435758526d0de2d6c6799a280",
+      "migration-fr07.json": "916eb043979a33ec9329e0daf5fdf08c993a87dd3182da28c4a0f4c9824e3fa9",
+      "paths-fr07.json": "b3c4691567c24a2ccf1ea5db8c77848f63cff294cb691c1ef3e2e85ace822ff8",
+      "perf-fr07-01.json": "1be348f0ede6583cacb3a10546968e3b4ed3cc37000caa5b51d4092e1a194a83",
+      "perf-fr07-02.json": "408bb1b24190a620c3f19474c118439e038ce01ac40a1745e1b1a2dd6d84a6b3",
+      "perf-fr07-03.json": "217254af1af910b3f019aa0023589d3681579e1c4ea80c76f68a6e2f3ee9f429",
+      "perf-fr07-04.json": "57f8b1ad1f1fba76d02899920dafe5ef0c71983031b05f51a0cb5a87a8b255bd",
+      "perf-fr07-05.json": "074c7a4f73195e62a94c5486918fd3130ba4688f1a58c6f291c2b80c86aeb329",
+      "perf-fr07-06.json": "5ed82ee15ac69c03d68f43e39596acf687fa96ca699f752b03d20e44c6d48318",
+      "perf-fr07-07.json": "d7bc5ca8f57045b2a81f3ffc263be3ae14fdb4fadeeb85b05da9b3b59610531f",
+      "reactions-fr07.json": "149c4714df283d4db7dfc24346ebcc5e4f9bb9f12a28c4f9f9b03c2706570243",
+      "skin-fr07.json": "38287c4c957e1a4e92c7bcff33e7864ac8b73c48abef4352002597c170071fb5",
+      "timegap-source-fr07.json": "a7fc093a3f7ddf60027825361d19bc853d6a1ca64cb7f2f8ce03b43a6922aaf1",
+      "timing-fr07.json": "2385ed52f3f78b0501c13e4db6ca016f6411ca7c62c59659d596640981d96628",
+      "upstream-delta-fr07.json": "df8f833db28b628167a4735ade315a55aef49f74725cc681dbf96131851810e9"
+    },
+    "fixtureTests": {
+      "arena07s-challenge.log": "9c38e9e3274f1b3f584b3d4adf505b6d3ecda5427b5ec98d1963bdf4db02d4fb",
+      "fr07-g03-tests.log": "9b0442f08e14cbc6db9046c9faf94ce3076f74cf244f1b3817c3ebda2e7da127",
+      "fr07-paths-aligned.log": "01c2a237b7b72a9c0c291f5fb01506bb6b74a2d1985c56eef0ce7d48451d8c4d",
+      "fr07-paths-aligned2.log": "5a5b2b3fdea51d2cd939999470af4f9221bb7ce561bb1feeb428732554efb5f7",
+      "fr07-paths-runtime193a.log": "bce543ee2b238bb0a51b329bd0cfa97bcbdc87c3bbeb13ad8b058012b90c0b0a",
+      "fr07-paths-runtime193b.log": "c29be23f226956f18e433717f34c38ce7c253bb63a1a517a67fa974ca5e0e9ae",
+      "frame07f-challenge.log": "b909680093487617fb1226d478b6eff82d37af6760a412eeff9b9b719c3c2276",
+      "offline07u-challenge.log": "dc9b67fe989fd5e8d6ba05cbf375ef88aa2c7c12bd3c7a3d8e4abc131fc5fad9",
+      "timegap-proposal.log": "ae8561a974069e410b0c7204903ef5c6eb7a91875a22de73aefa36ffd5737a48",
+      "timegap-proposal2.log": "c98f3b91ce783cfa8167752e8be5843c7d3b18d9118736c9ad58d4b6d4373655",
+      "timegap-restored2.log": "968fad7fc1f5318a26db0d2c0e01f3f39bb08822a75c5de5602f29e936c9cb2c",
+      "trial07e-pair.log": "1d7e9dd86c8170fed058252b920af9c70c44e7bf22cb0d402e6aab7b71174838"
+    },
+    "inputPlans": {
+      "inputs-fr07-e.json": "9f7af4a787a9aff115004239cb1e6a11af087e4e6523f06d5c416d5e415d2b02",
+      "inputs-fr07-f.json": "cbb0a1bc8f4f850bcc6d3ae0ec12d8b761da7d5e15125896e6a325f026270045",
+      "inputs-fr07-fc.json": "4a4ac774e3fe93abd55f9f331bfd8331b82b1f19e4d2cb40bb09be029351754e",
+      "inputs-fr07-fd.json": "73947b3a7c3bc78e2d473f0345f7a1c63c77c3851ad59023c7e49dcd1db48dba",
+      "inputs-fr07-fe.json": "d46f90a809729321751516e2256799aaac1fe9b1a8dcad0819abfb4926f8dffe",
+      "inputs-fr07-ff.json": "8f78b015a20c448fc8955df649eb7a43e53ed95c2cc3decc4a1fa460613bfb17",
+      "inputs-fr07-fr.json": "1d14f8270d74845623295be083bd4b84dee68bc6e1ddb580452d633e06d96a52",
+      "inputs-fr07-fs.json": "a7cb2415c55a8b077ac1794850f098e7fe05f586b129a5659a4cedce335cf747",
+      "inputs-fr07-g.json": "f9b300be1814e0e79064dca58d4a8b51038b0e14f6cb2982f1e18550794551be",
+      "inputs-fr07-g1.json": "d9da01110c3b342b5eb91501c3b6b03af6ee8cae344b50b9e40abb7e86c35a33",
+      "inputs-fr07-gc.json": "fa14aa98121715a69c93870c2e45d097b7d6aec8b1b837538d11d9c9d1a64271",
+      "inputs-fr07-gd.json": "801ce9e278b2a48ec489e7ee0cbefb70478b6e04b3ce78c25bd395a0d1b3cf32",
+      "inputs-fr07-ge.json": "40ae0114e0d3bce059dc3f54572cf4d9887ae2fe06ab938c05687b51dc1d6798",
+      "inputs-fr07-gf.json": "0b5f226c1aa7292ec0a08c514e6709a52c8348f31337c55eb635bc85f8e7605e",
+      "inputs-fr07-gr.json": "a1aaf91799a89792834ff0f98fcb5558e3c012c429adc1911a0f8b87de26fa42",
+      "inputs-fr07-gs.json": "95bd0737653f9e78e064994557893b0a65974bc24b8b19969cb1894c8fb8aab4",
+      "inputs-fr07-gu.json": "bf350a73d62fa298aa535121c2240b7f3b1320cd6f9fd06cb5588cffdcd825a8",
+      "inputs-fr07-gx.json": "216302c4a9ca03db15c6859d5c0dd1b6e2880767a56db122aabd569e76687dd8",
+      "inputs-fr07-h.json": "99c410d76b3acde65b70b17dd7503fc6731bfdfe811b5e3eeadfe70124a96c69",
+      "inputs-fr07-he.json": "ba08aeb749756ecbe6817b04affd935a3166ee757d72303c9abf48ce7b010741"
+    },
+    "launcher": {
+      "client.py": "f20d8ec8ce7b4f90aee3852e94900567a8530ad2b5e4c1368a0e19316a4a2cf0",
+      "evidence.py": "755a9f05247d2b0169863f572635fb9f2757a7d972c78844687ff1492c62c65a",
+      "missing_role.py": "7f2895660a6c7a81d66924e9f38d84cfb70de58a69de61c3d4a992c8daf79fb3",
+      "pair.py": "1264ef4ccecf34e892cd4823226ff76e2944b91a114605c08e785b56c16ea811",
+      "recovery.py": "73c31cfcf9b2da3af99b673766751665782923a2669702bfeb50879367a1e150",
+      "server.py": "dd26459bfd4f60c70e9722f249ff68a2bd31019f95cee808ca193f5925411f9c",
+      "stage.py": "6e7cd4b3b162b2395b2d3e7a5caa39c30a183ab37c9765b2b1612bb38c0e80b6",
+      "test_evidence.py": "df209d19a30fd11b1b8bd2a4146904271d12f598735c60262fca2adf4100736f",
+      "test_recovery.py": "ce44d258b1ea19e41ca0b25f94f4bdb35dbe8f178009427c0b91f05e1c33dda5",
+      "test_verify_inputs.py": "0abf30239aadc0fab2168bfd14d5f407d21f6c0ddd9450f96762cf1c15d7bbf3",
+      "verify_inputs.py": "ae5a10b7675061a805d1454891b1ec39e7f52d27cd2f714b5c9163801a2e8e8f"
+    },
+    "nonReleaseJars": {
+      "a04-old07.jar": "3c92064df47ba6384a444457f408c6caa7823a2f796a4895566ebd3278b6c410",
+      "a04.jar": "e6b94ec4f3bb1f13c49417723c253bbc95207796b25a7036908d4bff2bfafd1a",
+      "a07-proof.jar": "04ab465ad5500e0bee38ba4daf6f31f1434d00065cd916085415b2858392c6f6",
+      "a07b-proof.jar": "4e461e9e4e134da4066b8a8f1d44ded01a949d81afe1de4122c6b6f5ded8607e",
+      "a07d-proof.jar": "da505440b76a9bd6626199bf96a83b807a90ab58aa25d225e71723084e6c7df6",
+      "arena07s-challenge.jar": "b2c160207a31c1ed079af54da7a937f2f9f350a342ee237fa5dbdaa366b40a40",
+      "b07-author.jar": "d790e70e5eb8fce5bb9dabd7b0171156910e695d46d1fd8199e28bc52124c557",
+      "cf07-challenge.jar": "f151a757cfbb1702f44b5fe7289ef3e3e67cb766267ad1f72f2394aae9a299f6",
+      "drain07r-challenge.jar": "343f7594ffee8b0ca5ef396d09444574b32e96df9e3a15203e59ab4f70acce2c",
+      "f7qa-challenge.jar": "ff3363ff03dfadb91320636280aa95b5703acc94083b8587130adf0a5f8c5648",
+      "f7qa-pair.jar": "b83a90021a00fac2aa0a957dd7a77ea3fef3ac97fc2183c4d3f4385e2cb6584a",
+      "f7qa-reverse.jar": "354e927302454654c3e539b8c827632e1f67b1f4c30df3c050fd7888f15c15b1",
+      "f7qa-round.jar": "989d1ce695a0f1b4c86660074ead2cf8e351408fc8b826fe0a6ceef07bd6b016",
+      "f7qa-shop.jar": "12fdf9047955fe22bfe4844c70b34e2227706b3fb74eb7877ab5e1783b73723f",
+      "f7qa-views.jar": "b69f2430d51ade9f53693a20383d290f6dcc8f4b39bc51b593c60094fa733818",
+      "f7qa-vote.jar": "03908f7fae297265114c593cb99f7b534dd009f1e4cc8062abdc50a631a3145b",
+      "f7qa-world.jar": "4d1af19ff26feec44920720431546cf61639e7d03c722a9a8df4bfd00580a985",
+      "fa07.jar": "04ab465ad5500e0bee38ba4daf6f31f1434d00065cd916085415b2858392c6f6",
+      "fa07b.jar": "4e461e9e4e134da4066b8a8f1d44ded01a949d81afe1de4122c6b6f5ded8607e",
+      "fa07d.jar": "da505440b76a9bd6626199bf96a83b807a90ab58aa25d225e71723084e6c7df6",
+      "frame07f-challenge.jar": "0fb3c0fee266a946a61533a8ce82445b2ba3551272f0331b16ed2397323ba7a3",
+      "gb07.jar": "d790e70e5eb8fce5bb9dabd7b0171156910e695d46d1fd8199e28bc52124c557",
+      "offline07u-challenge.jar": "f4a559705c9365086c1accb179303625594cc044034bebe80087ff531e948630",
+      "travel07-challenge.jar": "303621d904944c705442a2bcda46347300338722e993d94e48cabd445ad5e749",
+      "travel07b-challenge.jar": "3dd0a24c0134f76cae32cb202fae7136fdb65933d7077c211fea0d7ba2956916",
+      "travel07c-challenge.jar": "74ac03acfb41c5d5a051db97303305601d15bb1c3ede5d9241fdc9add18b44bd",
+      "travel07d-challenge.jar": "c57cfea7ef80b372f5018aaabca5cdbd8459b2d0c5169b2756552469cccfaf69",
+      "trial07e-challenge.jar": "a694ba194268fb87c26fba9ec9fc79965ee1b7330575bf44ba9abc2de6105c00",
+      "trial07e-pair.jar": "6e33589712100e9d05b05a712f9a854a5c1e0974ac49e5c5b6177cd094402344",
+      "z07.jar": "ec5451f470ee0565cc59d731feb4e211f799d681e6849f2fd07af7f47f35a76a",
+      "z07b.jar": "759048f5dc2925427a2baf84686b5dbf71a050c791ae34b9ea80faff447c9236",
+      "z07d.jar": "27948b8420576dbcc84a00e2940697f8285870a9924892792dad58d54b8e8391"
+    },
+    "performanceDecision": "review",
+    "releaseEligible": false,
+    "roleReviews": {
+      "f-proof07d/frozen-probes.json": "b33c91ee6ec080f2ac46a1da527a17c820dc82943219f9aad7d8dcf201171cf2",
+      "f-proof07d/headers.json": "9ddbafa101cbc9bbfc8c4b37f0ee3ea0c7bbf87b333d50b10c41a55611f1abfe",
+      "f-proof07d/role-check.json": "f808afec8711ae01eaf7b8b2b5efd9b243eed11335c53fce834aaf72373e67c2",
+      "f-proof07d/source.sha256": "b0875d4f08b9d4b02ba422c61e1bb57da54b97af9c7cfa2452b246839ba3cd0c",
+      "f-proof07d/with-probes.json": "3cb4de6ad6d302a1059c6b835a6b0f4e68bc8a61ebd12235ce636b1a79d4e112"
+    }
+  },
+  "releaseApproved": false,
+  "reports": {
+    "SHA256SUMS": "51234ce0aac00a62e353a4b9fa1f8e2b9958c39a79c3e6af1929c1619fcd1905",
+    "api-consumers.json": "c85e53564d95222a5e68fe7653b66317e41919e99f3aaf45fda243f0e496c2e8",
+    "api-impact.json": "570cb34d7fee2f23895c1809379dc6e9ce4b31d24ae9fadd2e8bf3fb8b49f79f",
+    "mixin-inventory.json": "f762d6ef5dee912c90ec9912415700170e9805e8f05ad34b66058bf66c26962d",
+    "release-plan.json": "243abb4c0f161ec5c305fcbca0dd6f81b7fb59bdbf0339fd17efb0dde5ead49f",
+    "role-boundaries.json": "ee5818a9c6e181eac20b11c58d9f3938bc1ff23a4f028016b60f3483051cf0bc",
+    "role-inventory.json": "32c097132b341bea024e460f00fb79f8d0911d16415fe698ac0ab88ee903a773"
+  },
+  "scope": "20-isolated",
+  "settlement": {
+    "apples": [
+      60,
+      0
+    ],
+    "bounty": 100,
+    "progress": [
+      3,
+      1
+    ],
+    "recordSha256": "471a66f2399fa541522d1fa2ae0ff24325825d0778bc76d3450cf7c14f919b28",
+    "tick": 47,
+    "trace": "death, bounty, allow, before, finalize, end, core, stats, settled, settled, store, complete"
+  },
+  "shared": {
+    "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+    "TACZ-Refabricated-1.21.1-0.7.0-forge1.1.8-hotfix.jar": "75f7570de3f3982679b5f47e7fcd299252c0fd9bd584021a4f968c056ca47c6a",
+    "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+    "automodpack-mc1.21.1-fabric-4.0.6.jar": "0c636c2788dc1828691a4289cbcbe58a38534e4a53d08cb2d2f334facab0d3cb",
+    "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+    "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+    "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+    "lambdynamiclights-api-4.8.10+1.21.1.jar": "94e955443ce3817f798c74cbbbb4973e7b55c8b6dec12808b9378e74376b2eb9",
+    "mae-1.1.1.jar": "4c756f8197b201c5f90850d68b88f1c3414fceb827f53138ab4c1472b06b4d12",
+    "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+    "simplebedrockmodel-fabric-2.3.0.1+mc1.21.1.jar": "8e5a006c01636565a80c8563655370c0a8776523e999a46a9ef8a26d8e80b21c",
+    "sodium-fabric-0.8.12+mc1.21.1.jar": "9ad11a616d1ca759867de8a5bbafcde5ab50b68dbd674110c7b90aeea251b793",
+    "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+    "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+    "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+  },
+  "tests": {
+    "alone": {
+      "cases": [
+        "builtinskillgametest.cancelledinfectiondoesnotstartcooldown",
+        "builtinskillgametest.candlebearercanmarklivingplayersduringsafetime",
+        "builtinskillgametest.coindebitprotectskilleronlywhileruleapplies",
+        "builtinskillgametest.coinprotectioncheckspayerbeforeeithersidechanges",
+        "builtinskillgametest.componentguardsrejectcreativeplayers",
+        "builtinskillgametest.draggingblocksmodeswitchuntilrelease",
+        "builtinskillgametest.emptyredpacketandarealightusedifferentconditions",
+        "builtinskillgametest.fakeknifecannothitandneedlestopsatfifteenblocks",
+        "builtinskillgametest.fakerevolvershowstracerbutcannothurt",
+        "builtinskillgametest.frenzyshotsignoreshieldsbutnormalbountiesdonot",
+        "builtinskillgametest.insanetoggleonlyreportsstatechanges",
+        "builtinskillgametest.onlythecurrenthereticisexecutedthroughshields",
+        "builtinskillgametest.patrollercooldownonlystartsonownshot",
+        "builtinskillgametest.portablestoragechecksdepositbutreportscompletedwithdrawal",
+        "builtinskillgametest.protectionrequirescurrentroleandpayment",
+        "builtinskillgametest.purchasesrequirepaymentandmaterials",
+        "builtinskillgametest.rewindingcannotbuyanotheranchor",
+        "builtinskillgametest.superlooseendusesselectedabilitycooldown",
+        "builtinskillgametest.togglesrequireastatechange",
+        "builtinskillgametest.traitorshopanddreamcooldown",
+        "componentsyncgametest.absentpayloadandoptionalchannelreleasewithoutsending",
+        "componentsyncgametest.brokenstatisticscannotblocksync",
+        "componentsyncgametest.enteringactivebroadcastsworldstateonceandpreservesrolevisibility",
+        "componentsyncgametest.requiredchannelusesnativedisconnecttiming",
+        "componentsyncgametest.sendsoncewithoriginalbytesandrecipient",
+        "initializationgametest.gamblerkeepsassignmentanddrawsonstart",
+        "initializationgametest.restartduringconfirmation",
+        "initializationgametest.restartduringmodifierassignment",
+        "initializationgametest.restartduringroleassignment",
+        "initializationgametest.rollbacksurvivesmodecleanupfailure",
+        "initializationgametest.specialmodesstopafterfirstassignment",
+        "lifecyclegametest.aborteddraftsandordinarymode",
+        "lifecyclegametest.callbackscannotoutlivetheirround",
+        "lifecyclegametest.canceleachstarttask",
+        "lifecyclegametest.catalogisreadonly",
+        "lifecyclegametest.draftcallbackscannotcommitintothenextround",
+        "lifecyclegametest.faileddraftcommitreleasessession",
+        "lifecyclegametest.failedendstillcleansandpreservesthefirsterror",
+        "lifecyclegametest.failedinitializationdropsonlyitsowntasks",
+        "lifecyclegametest.failedreplaycannotrepeatsettlement",
+        "lifecyclegametest.failedstartsreleaseroster",
+        "lifecyclegametest.invalidrecallkeepsbalanceandcooldown",
+        "lifecyclegametest.musicresetdistinguishesexcludedlisteners",
+        "lifecyclegametest.nearestsurvivoratsettlement",
+        "lifecyclegametest.onlytheowningworldcaninitializeonce",
+        "lifecyclegametest.patchedwinnersdrivestats",
+        "lifecyclegametest.playerleavesduringfade",
+        "lifecyclegametest.roleassignment",
+        "lifecyclegametest.rolechangesandreassignment",
+        "lifecyclegametest.rollbackduringinitialization",
+        "lifecyclegametest.settlementanddrafts",
+        "lifecyclegametest.settlementcannotreenterorrepeatstop",
+        "lifecyclegametest.singercleanupbaseline",
+        "lifecyclegametest.skillevents",
+        "lifecyclegametest.staleskilltargetcannotspendcharge",
+        "lifecyclegametest.stoppingfrommodeinitializationcannotreactivatetheround",
+        "lifecyclegametest.targetedskillchargesonce",
+        "lifecyclegametest.unrankedresultsexcludespectatorsandabortedrounds",
+        "mapeditregressiongametest.blankmapclearsoldgeometryandprotectssavedfile",
+        "mapeditregressiongametest.editedleasecannotpublishanemptyindexfornewtemplate",
+        "mapeditregressiongametest.fillandcloneinvalidateoncepercommand",
+        "mapeditregressiongametest.lateeditretriestheownedstartwithoutpublishingstalepoints",
+        "mapeditregressiongametest.partialresetrejectsstalepointsandincludesnewvent",
+        "mapeditregressiongametest.roomsitemsandsettingsroundtrip",
+        "mapeditregressiongametest.setblocksurvivessamemapreload",
+        "mapeditregressiongametest.stalepartialonlyretriesforitsoriginalstart",
+        "mapresetperformancegametest.coldwarmandcrosschunkoffsetresetparity",
+        "mapresetperformancegametest.continuousmapswitchingboundscachepeakbytes",
+        "mapresetperformancegametest.mapeditinvalidatestemplateandmidresetcancelallowscleanretry",
+        "mapresetperformancegametest.partialresetloadsunloadedchunksincrementallywithoutsyncburst",
+        "mapresetperformancegametest.thirtytwosectioncoldvswarmbenchmark",
+        "offergametest.grantrollbackreentryandreplay",
+        "offergametest.invalidandlegacycatalogs",
+        "offergametest.reorderedpotionandsoundoffers",
+        "offergametest.restorelegacypriceandbalancesnapshot",
+        "offergametest.sameroundreconnectandcatalogboundary",
+        "offergametest.vanillaremovalbeforedisconnectkeepslivebalance",
+        "refactorgametest.cuckoovetoisfinal",
+        "refactorgametest.directconfirmationveto",
+        "refactorgametest.disconnectcheckshandlerloginandservergeneration",
+        "refactorgametest.disconnectrunsonserverandcannotfollowplayertonextround",
+        "refactorgametest.repeatednativestartsafterfailure",
+        "refactorgametest.singerlastoffer",
+        "rolerecoverygametest.puppeteerretainsprogressacrosstemporaryrole",
+        "rolerecoverygametest.revivalwithrolechange",
+        "rolerecoverygametest.rolemappingandsnapshotrecovery",
+        "rolerecoverygametest.rolespecificdefaultsontransfer",
+        "rolerecoverygametest.samerolerevival",
+        "rolerecoverygametest.sameuuidrejoin",
+        "rolevisibilitygametest.assignmentsownvisibilityandrollback",
+        "rolevisibilitygametest.inspectionexpiresanddoesnotfollowreconnect",
+        "rolevisibilitygametest.modecontrolsclientdataandresults",
+        "rolevisibilitygametest.oldsavescannotresumehalfaround",
+        "rolevisibilitygametest.viewsarereplacedperrecipient",
+        "s3gameplayandnetworkgametest.firstrewardfollowsvanillasectionreentryorder",
+        "s3gameplayandnetworkgametest.interactionblockskipsemptynarrowsspatialandhandlesmidtickexpansion",
+        "s3gameplayandnetworkgametest.sametickrolechangereflectedimmediatelyingameworldcomponent",
+        "s3gameplayandnetworkgametest.spectatorcannottriggerpassthrough",
+        "s3gameplayandnetworkgametest.syncedeffectservicesyncsonchangeavoidssteadyspamandresyncsnewspectatortracker",
+        "s6multiroundretentiongametest.tenconsecutiveroundspreservetaskequivalenceandleavezerocrossroundretention",
+        "skillexecutiongametest.failedcastsneverspendorannounce",
+        "skillexecutiongametest.onlyunhandledmaydelegate",
+        "skillexecutiongametest.restrictionsseparatepossessionandoneshotfailure",
+        "startownershipgametest.latetimeoutdoesnottakenewrequest",
+        "startownershipgametest.previousroundplayercallback",
+        "startownershipgametest.rollbackwiththrowingdisposer",
+        "winneridentitygametest.legacypublisherrespectsveto",
+        "winneridentitygametest.roundtripandlegacycredit",
+        "winresolutiongametest.recordandtaskfailuresreleasethesession",
+        "winresolutiongametest.recursivestopsandthrowinggate"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "logSha256": "377b1fc6af770277d2a182bcd6b94b7e92962296a73f328f071a96ef9627740a",
+      "reportSha256": "88d4d5624b6146ee0d1d0aadf92cfede26cab7338b213de8b81729f5c0697ce3",
+      "skipped": 0,
+      "total": 110
+    },
+    "core": {
+      "cases": [
+        "builtinskillgametest.cancelledinfectiondoesnotstartcooldown",
+        "builtinskillgametest.candlebearercanmarklivingplayersduringsafetime",
+        "builtinskillgametest.coindebitprotectskilleronlywhileruleapplies",
+        "builtinskillgametest.coinprotectioncheckspayerbeforeeithersidechanges",
+        "builtinskillgametest.componentguardsrejectcreativeplayers",
+        "builtinskillgametest.draggingblocksmodeswitchuntilrelease",
+        "builtinskillgametest.emptyredpacketandarealightusedifferentconditions",
+        "builtinskillgametest.fakeknifecannothitandneedlestopsatfifteenblocks",
+        "builtinskillgametest.fakerevolvershowstracerbutcannothurt",
+        "builtinskillgametest.frenzyshotsignoreshieldsbutnormalbountiesdonot",
+        "builtinskillgametest.insanetoggleonlyreportsstatechanges",
+        "builtinskillgametest.onlythecurrenthereticisexecutedthroughshields",
+        "builtinskillgametest.patrollercooldownonlystartsonownshot",
+        "builtinskillgametest.portablestoragechecksdepositbutreportscompletedwithdrawal",
+        "builtinskillgametest.protectionrequirescurrentroleandpayment",
+        "builtinskillgametest.purchasesrequirepaymentandmaterials",
+        "builtinskillgametest.rewindingcannotbuyanotheranchor",
+        "builtinskillgametest.superlooseendusesselectedabilitycooldown",
+        "builtinskillgametest.togglesrequireastatechange",
+        "builtinskillgametest.traitorshopanddreamcooldown",
+        "componentsyncgametest.absentpayloadandoptionalchannelreleasewithoutsending",
+        "componentsyncgametest.brokenstatisticscannotblocksync",
+        "componentsyncgametest.enteringactivebroadcastsworldstateonceandpreservesrolevisibility",
+        "componentsyncgametest.requiredchannelusesnativedisconnecttiming",
+        "componentsyncgametest.sendsoncewithoriginalbytesandrecipient",
+        "corerestareagametest.cancelbetweenrefreshticksrevokesrepairflight",
+        "corerestareagametest.closedconnectioncannotconsumewhiledisconnectqueued",
+        "corerestareagametest.disconnectbeforeremovalwaitsfornewconnection",
+        "corerestareagametest.fastreconnectcannotinheritrepairprivileges",
+        "corerestareagametest.missingmarkercapacitypreventsgrantandinventoryloss",
+        "corerestareagametest.onlytaggedcreativeisrevokedwithoutsnapshot",
+        "corerestareagametest.reconnectduringmatchdefersoriginalinventoryuntillobby",
+        "corerestareagametest.repeateddisconnectcannotconsumedeferredinventory",
+        "corerestareagametest.restingciviliancannotpreventkillerwin",
+        "corerestareagametest.stopbeforeremovalwaitsfornewconnection",
+        "corevoteprobe.rejoinpublishesonecompletesnapshot",
+        "corevoteprobe.stalefailureafterreplacement",
+        "corevoteprobe.voteandcommandrace",
+        "corevoteprobe.votecanceltasks",
+        "corevoteprobe.votecoldresetprogressmonotonicandcancelretry",
+        "corevoteprobe.voteendbeforefirsttick",
+        "corevoteprobe.voteexception",
+        "corevoteprobe.votefinalizefailurebeforeendevent",
+        "corevoteprobe.voteinsufficient",
+        "corevoteprobe.votelateinitializationfailure",
+        "corevoteprobe.votelatejoinafterabort",
+        "corevoteprobe.voteleaveduringfade",
+        "corevoteprobe.votemaps",
+        "corevoteprobe.voteresolvedmapabortsonce",
+        "corevoteprobe.votestopduringfade",
+        "corevoteprobe.votetwicethenstart",
+        "initializationgametest.gamblerkeepsassignmentanddrawsonstart",
+        "initializationgametest.restartduringconfirmation",
+        "initializationgametest.restartduringmodifierassignment",
+        "initializationgametest.restartduringroleassignment",
+        "initializationgametest.rollbacksurvivesmodecleanupfailure",
+        "initializationgametest.specialmodesstopafterfirstassignment",
+        "lifecyclegametest.aborteddraftsandordinarymode",
+        "lifecyclegametest.callbackscannotoutlivetheirround",
+        "lifecyclegametest.canceleachstarttask",
+        "lifecyclegametest.catalogisreadonly",
+        "lifecyclegametest.draftcallbackscannotcommitintothenextround",
+        "lifecyclegametest.faileddraftcommitreleasessession",
+        "lifecyclegametest.failedendstillcleansandpreservesthefirsterror",
+        "lifecyclegametest.failedinitializationdropsonlyitsowntasks",
+        "lifecyclegametest.failedreplaycannotrepeatsettlement",
+        "lifecyclegametest.failedstartsreleaseroster",
+        "lifecyclegametest.invalidrecallkeepsbalanceandcooldown",
+        "lifecyclegametest.musicresetdistinguishesexcludedlisteners",
+        "lifecyclegametest.nearestsurvivoratsettlement",
+        "lifecyclegametest.onlytheowningworldcaninitializeonce",
+        "lifecyclegametest.patchedwinnersdrivestats",
+        "lifecyclegametest.playerleavesduringfade",
+        "lifecyclegametest.roleassignment",
+        "lifecyclegametest.rolechangesandreassignment",
+        "lifecyclegametest.rollbackduringinitialization",
+        "lifecyclegametest.settlementanddrafts",
+        "lifecyclegametest.settlementcannotreenterorrepeatstop",
+        "lifecyclegametest.singercleanupbaseline",
+        "lifecyclegametest.skillevents",
+        "lifecyclegametest.staleskilltargetcannotspendcharge",
+        "lifecyclegametest.stoppingfrommodeinitializationcannotreactivatetheround",
+        "lifecyclegametest.targetedskillchargesonce",
+        "lifecyclegametest.unrankedresultsexcludespectatorsandabortedrounds",
+        "mapeditregressiongametest.blankmapclearsoldgeometryandprotectssavedfile",
+        "mapeditregressiongametest.editedleasecannotpublishanemptyindexfornewtemplate",
+        "mapeditregressiongametest.fillandcloneinvalidateoncepercommand",
+        "mapeditregressiongametest.lateeditretriestheownedstartwithoutpublishingstalepoints",
+        "mapeditregressiongametest.partialresetrejectsstalepointsandincludesnewvent",
+        "mapeditregressiongametest.roomsitemsandsettingsroundtrip",
+        "mapeditregressiongametest.setblocksurvivessamemapreload",
+        "mapeditregressiongametest.stalepartialonlyretriesforitsoriginalstart",
+        "mapresetperformancegametest.coldwarmandcrosschunkoffsetresetparity",
+        "mapresetperformancegametest.continuousmapswitchingboundscachepeakbytes",
+        "mapresetperformancegametest.mapeditinvalidatestemplateandmidresetcancelallowscleanretry",
+        "mapresetperformancegametest.partialresetloadsunloadedchunksincrementallywithoutsyncburst",
+        "mapresetperformancegametest.thirtytwosectioncoldvswarmbenchmark",
+        "offergametest.grantrollbackreentryandreplay",
+        "offergametest.invalidandlegacycatalogs",
+        "offergametest.reorderedpotionandsoundoffers",
+        "offergametest.restorelegacypriceandbalancesnapshot",
+        "offergametest.sameroundreconnectandcatalogboundary",
+        "offergametest.vanillaremovalbeforedisconnectkeepslivebalance",
+        "refactorgametest.cuckoovetoisfinal",
+        "refactorgametest.directconfirmationveto",
+        "refactorgametest.disconnectcheckshandlerloginandservergeneration",
+        "refactorgametest.disconnectrunsonserverandcannotfollowplayertonextround",
+        "refactorgametest.repeatednativestartsafterfailure",
+        "refactorgametest.singerlastoffer",
+        "rolerecoverygametest.puppeteerretainsprogressacrosstemporaryrole",
+        "rolerecoverygametest.revivalwithrolechange",
+        "rolerecoverygametest.rolemappingandsnapshotrecovery",
+        "rolerecoverygametest.rolespecificdefaultsontransfer",
+        "rolerecoverygametest.samerolerevival",
+        "rolerecoverygametest.sameuuidrejoin",
+        "roletestergametest.soloround",
+        "rolevisibilitygametest.assignmentsownvisibilityandrollback",
+        "rolevisibilitygametest.inspectionexpiresanddoesnotfollowreconnect",
+        "rolevisibilitygametest.modecontrolsclientdataandresults",
+        "rolevisibilitygametest.oldsavescannotresumehalfaround",
+        "rolevisibilitygametest.viewsarereplacedperrecipient",
+        "s3gameplayandnetworkgametest.firstrewardfollowsvanillasectionreentryorder",
+        "s3gameplayandnetworkgametest.interactionblockskipsemptynarrowsspatialandhandlesmidtickexpansion",
+        "s3gameplayandnetworkgametest.sametickrolechangereflectedimmediatelyingameworldcomponent",
+        "s3gameplayandnetworkgametest.spectatorcannottriggerpassthrough",
+        "s3gameplayandnetworkgametest.syncedeffectservicesyncsonchangeavoidssteadyspamandresyncsnewspectatortracker",
+        "s6multiroundretentiongametest.tenconsecutiveroundspreservetaskequivalenceandleavezerocrossroundretention",
+        "skillexecutiongametest.failedcastsneverspendorannounce",
+        "skillexecutiongametest.onlyunhandledmaydelegate",
+        "skillexecutiongametest.restrictionsseparatepossessionandoneshotfailure",
+        "startownershipgametest.latetimeoutdoesnottakenewrequest",
+        "startownershipgametest.previousroundplayercallback",
+        "startownershipgametest.rollbackwiththrowingdisposer",
+        "winneridentitygametest.legacypublisherrespectsveto",
+        "winneridentitygametest.roundtripandlegacycredit",
+        "winresolutiongametest.recordandtaskfailuresreleasethesession",
+        "winresolutiongametest.recursivestopsandthrowinggate"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "logSha256": "800a3603236f98bc295889f306d3835236cfe5419e74a801ff92e9db27f4d134",
+      "reportSha256": "1dcdc10c0d852d995572eedc2d274bdd64b2f0fa38d8e87f6b6b6300783ebdc8",
+      "skipped": 0,
+      "total": 137
+    },
+    "lottery": {
+      "cases": [
+        "builtinskillgametest.cancelledinfectiondoesnotstartcooldown",
+        "builtinskillgametest.candlebearercanmarklivingplayersduringsafetime",
+        "builtinskillgametest.coindebitprotectskilleronlywhileruleapplies",
+        "builtinskillgametest.coinprotectioncheckspayerbeforeeithersidechanges",
+        "builtinskillgametest.componentguardsrejectcreativeplayers",
+        "builtinskillgametest.draggingblocksmodeswitchuntilrelease",
+        "builtinskillgametest.emptyredpacketandarealightusedifferentconditions",
+        "builtinskillgametest.fakeknifecannothitandneedlestopsatfifteenblocks",
+        "builtinskillgametest.fakerevolvershowstracerbutcannothurt",
+        "builtinskillgametest.frenzyshotsignoreshieldsbutnormalbountiesdonot",
+        "builtinskillgametest.insanetoggleonlyreportsstatechanges",
+        "builtinskillgametest.onlythecurrenthereticisexecutedthroughshields",
+        "builtinskillgametest.patrollercooldownonlystartsonownshot",
+        "builtinskillgametest.portablestoragechecksdepositbutreportscompletedwithdrawal",
+        "builtinskillgametest.protectionrequirescurrentroleandpayment",
+        "builtinskillgametest.purchasesrequirepaymentandmaterials",
+        "builtinskillgametest.rewindingcannotbuyanotheranchor",
+        "builtinskillgametest.superlooseendusesselectedabilitycooldown",
+        "builtinskillgametest.togglesrequireastatechange",
+        "builtinskillgametest.traitorshopanddreamcooldown",
+        "componentsyncgametest.absentpayloadandoptionalchannelreleasewithoutsending",
+        "componentsyncgametest.brokenstatisticscannotblocksync",
+        "componentsyncgametest.enteringactivebroadcastsworldstateonceandpreservesrolevisibility",
+        "componentsyncgametest.requiredchannelusesnativedisconnecttiming",
+        "componentsyncgametest.sendsoncewithoriginalbytesandrecipient",
+        "initializationgametest.gamblerkeepsassignmentanddrawsonstart",
+        "initializationgametest.restartduringconfirmation",
+        "initializationgametest.restartduringmodifierassignment",
+        "initializationgametest.restartduringroleassignment",
+        "initializationgametest.rollbacksurvivesmodecleanupfailure",
+        "initializationgametest.specialmodesstopafterfirstassignment",
+        "lifecyclegametest.aborteddraftsandordinarymode",
+        "lifecyclegametest.callbackscannotoutlivetheirround",
+        "lifecyclegametest.canceleachstarttask",
+        "lifecyclegametest.catalogisreadonly",
+        "lifecyclegametest.draftcallbackscannotcommitintothenextround",
+        "lifecyclegametest.faileddraftcommitreleasessession",
+        "lifecyclegametest.failedendstillcleansandpreservesthefirsterror",
+        "lifecyclegametest.failedinitializationdropsonlyitsowntasks",
+        "lifecyclegametest.failedreplaycannotrepeatsettlement",
+        "lifecyclegametest.failedstartsreleaseroster",
+        "lifecyclegametest.invalidrecallkeepsbalanceandcooldown",
+        "lifecyclegametest.musicresetdistinguishesexcludedlisteners",
+        "lifecyclegametest.nearestsurvivoratsettlement",
+        "lifecyclegametest.onlytheowningworldcaninitializeonce",
+        "lifecyclegametest.patchedwinnersdrivestats",
+        "lifecyclegametest.playerleavesduringfade",
+        "lifecyclegametest.roleassignment",
+        "lifecyclegametest.rolechangesandreassignment",
+        "lifecyclegametest.rollbackduringinitialization",
+        "lifecyclegametest.settlementanddrafts",
+        "lifecyclegametest.settlementcannotreenterorrepeatstop",
+        "lifecyclegametest.singercleanupbaseline",
+        "lifecyclegametest.skillevents",
+        "lifecyclegametest.staleskilltargetcannotspendcharge",
+        "lifecyclegametest.stoppingfrommodeinitializationcannotreactivatetheround",
+        "lifecyclegametest.targetedskillchargesonce",
+        "lifecyclegametest.unrankedresultsexcludespectatorsandabortedrounds",
+        "mapeditregressiongametest.blankmapclearsoldgeometryandprotectssavedfile",
+        "mapeditregressiongametest.editedleasecannotpublishanemptyindexfornewtemplate",
+        "mapeditregressiongametest.fillandcloneinvalidateoncepercommand",
+        "mapeditregressiongametest.lateeditretriestheownedstartwithoutpublishingstalepoints",
+        "mapeditregressiongametest.partialresetrejectsstalepointsandincludesnewvent",
+        "mapeditregressiongametest.roomsitemsandsettingsroundtrip",
+        "mapeditregressiongametest.setblocksurvivessamemapreload",
+        "mapeditregressiongametest.stalepartialonlyretriesforitsoriginalstart",
+        "mapresetperformancegametest.coldwarmandcrosschunkoffsetresetparity",
+        "mapresetperformancegametest.continuousmapswitchingboundscachepeakbytes",
+        "mapresetperformancegametest.mapeditinvalidatestemplateandmidresetcancelallowscleanretry",
+        "mapresetperformancegametest.partialresetloadsunloadedchunksincrementallywithoutsyncburst",
+        "mapresetperformancegametest.thirtytwosectioncoldvswarmbenchmark",
+        "offergametest.grantrollbackreentryandreplay",
+        "offergametest.invalidandlegacycatalogs",
+        "offergametest.reorderedpotionandsoundoffers",
+        "offergametest.restorelegacypriceandbalancesnapshot",
+        "offergametest.sameroundreconnectandcatalogboundary",
+        "offergametest.vanillaremovalbeforedisconnectkeepslivebalance",
+        "refactorgametest.cuckoovetoisfinal",
+        "refactorgametest.directconfirmationveto",
+        "refactorgametest.disconnectcheckshandlerloginandservergeneration",
+        "refactorgametest.disconnectrunsonserverandcannotfollowplayertonextround",
+        "refactorgametest.repeatednativestartsafterfailure",
+        "refactorgametest.singerlastoffer",
+        "rolerecoverygametest.puppeteerretainsprogressacrosstemporaryrole",
+        "rolerecoverygametest.revivalwithrolechange",
+        "rolerecoverygametest.rolemappingandsnapshotrecovery",
+        "rolerecoverygametest.rolespecificdefaultsontransfer",
+        "rolerecoverygametest.samerolerevival",
+        "rolerecoverygametest.sameuuidrejoin",
+        "rolevisibilitygametest.assignmentsownvisibilityandrollback",
+        "rolevisibilitygametest.inspectionexpiresanddoesnotfollowreconnect",
+        "rolevisibilitygametest.modecontrolsclientdataandresults",
+        "rolevisibilitygametest.oldsavescannotresumehalfaround",
+        "rolevisibilitygametest.viewsarereplacedperrecipient",
+        "s3gameplayandnetworkgametest.firstrewardfollowsvanillasectionreentryorder",
+        "s3gameplayandnetworkgametest.interactionblockskipsemptynarrowsspatialandhandlesmidtickexpansion",
+        "s3gameplayandnetworkgametest.sametickrolechangereflectedimmediatelyingameworldcomponent",
+        "s3gameplayandnetworkgametest.spectatorcannottriggerpassthrough",
+        "s3gameplayandnetworkgametest.syncedeffectservicesyncsonchangeavoidssteadyspamandresyncsnewspectatortracker",
+        "s6multiroundretentiongametest.tenconsecutiveroundspreservetaskequivalenceandleavezerocrossroundretention",
+        "skillexecutiongametest.failedcastsneverspendorannounce",
+        "skillexecutiongametest.onlyunhandledmaydelegate",
+        "skillexecutiongametest.restrictionsseparatepossessionandoneshotfailure",
+        "startownershipgametest.latetimeoutdoesnottakenewrequest",
+        "startownershipgametest.previousroundplayercallback",
+        "startownershipgametest.rollbackwiththrowingdisposer",
+        "winneridentitygametest.legacypublisherrespectsveto",
+        "winneridentitygametest.roundtripandlegacycredit",
+        "winresolutiongametest.recordandtaskfailuresreleasethesession",
+        "winresolutiongametest.recursivestopsandthrowinggate"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "logSha256": "b94805ee54e0090b0d11bb1b3af715c1f0053df902baf93c5f2e89b6d5fe62b4",
+      "reportSha256": "1c5dd97f365c7c393a5047f016f32647db26944dfd23175014a1d1bfbe1b3758",
+      "skipped": 0,
+      "total": 110
+    },
+    "settlement": {
+      "cases": [
+        "settlementgametest.killandtimeoutonsametick"
+      ],
+      "errors": 0,
+      "failures": 0,
+      "logSha256": "44fb93153f37d454ee1058477dc752349f12a624dc410a7c5700c286e1084462",
+      "reportSha256": "67848da133ab047e78da7591750670efc1e1f6b5767ac410aff770fba7f98c8c",
+      "skipped": 0,
+      "total": 1
+    }
+  },
+  "upstreamFreezeSha256": "896a634b3a647cecaeecdaa9df8d55761d2afc9f2b87e26d55f379ca16430d21",
+  "workspace": {
+    "capturedInputs": "48737a4cdf7c71800f5de945218d8b5b6620ea047ca84d80301dda1285de5c47",
+    "experimentalHarness": {
+      "verification/closeout/all.init.gradle": "146ebe96743c788dc7df6e4da24f03900a06272314a4f45a1d426fc9d3f6fa3a",
+      "verification/closeout/client/java/WorkspaceRound.java": "5f6ce558373c203f96d4c1cd43492f272323b822af11baf626c8b7256bd4ce7e",
+      "verification/closeout/closeout_checks.py": "ef7aed5b16e5a8ff9c147f6d0b3d65261fa25deef79a4ddfe963c98dbf7845c5",
+      "verification/closeout/pair/java/PairServer.java": "3310fe5f8667da50ab6a0c6c6196421a1654b2545123775fe2770d26995176c3",
+      "verification/closeout/run.py": "ffe0c990b4f01dcd16b454d1baf79478cfbb0ddb5122d612f2066f762624d066",
+      "verification/closeout/server/java/RoundProbe.java": "23d1634512147a1fafef7ff1f4a3eecd2322befb1c1e6d32066f6fff76b12e6c",
+      "verification/closeout/server/java/WorkspaceGameTest.java": "5bde2a9fc233f9b7af295e27768b99c199addcc93dfbdf11c827e9a047068a37",
+      "verification/closeout/test_closeout_checks.py": "0b9824fcb30858f654607c983971e8e0b1eaa65284fb547b874a504e16c7d7d4",
+      "verification/sre-refactor/challenge/java/test/challenge/ChallengeClient.java": "bb7e1f39927cdb6f38d44fda449138af0299b6f1039e25573437d796d54e0da4",
+      "verification/sre-refactor/challenge/java/test/challenge/ChallengeServer.java": "d87bff1139924a6179fbc5994c1dc6b22510136d7af0754cce5201a35aaf6814",
+      "verification/sre-refactor/challenge/java/test/challenge/HudFrames.java": "7f22c9e630b538ed46e46b554591fceaa2d82b0aa32f908a098b9f361237d0db",
+      "verification/sre-refactor/challenge/java/test/challenge/ObserverTrial.java": "54d7a6cccc037a791cdfa6d0666259eb38e9715d20b689fca762fa0290d2c691",
+      "verification/sre-refactor/challenge/java/test/challenge/SupportTrial.java": "5afb3228bfce518c96c56c347b6cf7418070210804b8ee8c6ea2c2a6fab8522f",
+      "verification/sre-refactor/challenge/java/test/challenge/mixin/HudAudit.java": "2f84db2ed52fedc09487f6817d00b2d6cb8d23a362a0bfdb49ce6d8e489a0e00",
+      "verification/sre-refactor/challenge/resources/challenge.audit.json": "8b611b25d111dfd16a5f42aa3b36685289b3f10c2500a14bf1eb988c07374fcc",
+      "verification/sre-refactor/launcher/client.py": "f20d8ec8ce7b4f90aee3852e94900567a8530ad2b5e4c1368a0e19316a4a2cf0",
+      "verification/sre-refactor/launcher/evidence.py": "bbad5b057985ccb8959516071b55a2b15948675187d8b0b492c3d276e475d7a4",
+      "verification/sre-refactor/launcher/test_evidence.py": "00d4f93f4819e5e451f39c8eed7e07d7a5f8523f14ce98ddc85f73aadb7ea19d"
+    },
+    "files": 256,
+    "liveHarness": {
+      ".trellis/spec/star-rail-express/client/huds-commands-and-keybinds.md": "36f55ff5867f91b34e8551130681da3c2df85bc4e4ed316b6628c300a374bd29",
+      "verification/closeout/all.init.gradle": "146ebe96743c788dc7df6e4da24f03900a06272314a4f45a1d426fc9d3f6fa3a",
+      "verification/closeout/client/java/WorkspaceRound.java": "5f6ce558373c203f96d4c1cd43492f272323b822af11baf626c8b7256bd4ce7e",
+      "verification/closeout/closeout_checks.py": "ef7aed5b16e5a8ff9c147f6d0b3d65261fa25deef79a4ddfe963c98dbf7845c5",
+      "verification/closeout/pair/java/PairServer.java": "3310fe5f8667da50ab6a0c6c6196421a1654b2545123775fe2770d26995176c3",
+      "verification/closeout/run.py": "ffe0c990b4f01dcd16b454d1baf79478cfbb0ddb5122d612f2066f762624d066",
+      "verification/closeout/server/java/RoundProbe.java": "23d1634512147a1fafef7ff1f4a3eecd2322befb1c1e6d32066f6fff76b12e6c",
+      "verification/closeout/server/java/WorkspaceGameTest.java": "5bde2a9fc233f9b7af295e27768b99c199addcc93dfbdf11c827e9a047068a37",
+      "verification/closeout/test_closeout_checks.py": "0b9824fcb30858f654607c983971e8e0b1eaa65284fb547b874a504e16c7d7d4",
+      "verification/performance/README.md": "b3ee1240f3f7aa3b7cbac6bac94ece7e8ca8ef30724c18fee2fe8a7dd330b0e4",
+      "verification/performance/run.py": "6c96ad120d0ab432b1a13d01757097f22b9f2319ea7dd45542d8a93b0d7e9776",
+      "verification/performance/test_view_budget.py": "d833b475a5de9aa3017362a09a5665119a9077298826684f8577fedb922e5f61",
+      "verification/performance/test_view_report.py": "caa7a261533eda2d877d4b83c86593c767e04079b9c3a8bbfa9077b86439d6d4",
+      "verification/performance/test_views.py": "51256b27a4950822400dc314454bc27e7b51fe74741cbeb6be055e70a7920e9f",
+      "verification/performance/view_budget.py": "d59395d41f27621a2b291e97b7c6bdb306465b4bacd4961a14b7c9b10208987e",
+      "verification/performance/view_report.py": "870b7bd0a0c71c34ca3928022916b75ee313dc1a676a58c9ee5a08b34f18c967",
+      "verification/performance/views.py": "297ab35d819aed5fb0f5209e485c22f14c2c56e8fec789bb1172da955ace692a",
+      "verification/performance/views/java/RoleViewBenchmark.java": "56a2b1401b0034ee8fe5c7553d3e2ddb5d15c7b5ea277933a16f3e66b74f5615",
+      "verification/probe-a/src/main/java/probe/a/Observer.java": "ae8da423a0a1d59503e1e69d3b94508ca45f4dfc5dad75860983c1ae6ae2c0ca",
+      "verification/probe-a/src/main/resources/assets/probe_a/sre_roles/watch.json": "38049b40a37bbaef4168d5622d88787fcb41a952ccd067da7504f129c9a272c5",
+      "verification/probe-a/src/main/resources/fabric.mod.json": "e2bda14895d9ab0e1a5bbec68dee7526b2de96682552acef5bd8a2da48a77cc3",
+      "verification/sre-refactor/README.md": "70ce111c22f8d1bded78aac7ec303ffa70becd487e05f1550dc85bd0d0166be7",
+      "verification/sre-refactor/challenge/java/test/challenge/ChallengeClient.java": "bb7e1f39927cdb6f38d44fda449138af0299b6f1039e25573437d796d54e0da4",
+      "verification/sre-refactor/challenge/java/test/challenge/ChallengeServer.java": "d87bff1139924a6179fbc5994c1dc6b22510136d7af0754cce5201a35aaf6814",
+      "verification/sre-refactor/challenge/java/test/challenge/HudFrames.java": "7f22c9e630b538ed46e46b554591fceaa2d82b0aa32f908a098b9f361237d0db",
+      "verification/sre-refactor/challenge/java/test/challenge/ObserverTrial.java": "54d7a6cccc037a791cdfa6d0666259eb38e9715d20b689fca762fa0290d2c691",
+      "verification/sre-refactor/challenge/java/test/challenge/SupportTrial.java": "5afb3228bfce518c96c56c347b6cf7418070210804b8ee8c6ea2c2a6fab8522f",
+      "verification/sre-refactor/challenge/java/test/challenge/mixin/HudAudit.java": "2f84db2ed52fedc09487f6817d00b2d6cb8d23a362a0bfdb49ce6d8e489a0e00",
+      "verification/sre-refactor/challenge/resources/challenge.audit.json": "8b611b25d111dfd16a5f42aa3b36685289b3f10c2500a14bf1eb988c07374fcc",
+      "verification/sre-refactor/launcher/client.py": "f20d8ec8ce7b4f90aee3852e94900567a8530ad2b5e4c1368a0e19316a4a2cf0",
+      "verification/sre-refactor/launcher/evidence.py": "755a9f05247d2b0169863f572635fb9f2757a7d972c78844687ff1492c62c65a",
+      "verification/sre-refactor/launcher/recovery.py": "73c31cfcf9b2da3af99b673766751665782923a2669702bfeb50879367a1e150",
+      "verification/sre-refactor/launcher/test_evidence.py": "df209d19a30fd11b1b8bd2a4146904271d12f598735c60262fca2adf4100736f",
+      "verification/sre-refactor/launcher/test_recovery.py": "ce44d258b1ea19e41ca0b25f94f4bdb35dbe8f178009427c0b91f05e1c33dda5",
+      "verification/sre-refactor/launcher/test_verify_inputs.py": "0abf30239aadc0fab2168bfd14d5f407d21f6c0ddd9450f96762cf1c15d7bbf3",
+      "verification/sre-refactor/launcher/verify_inputs.py": "ae5a10b7675061a805d1454891b1ec39e7f52d27cd2f714b5c9163801a2e8e8f",
+      "verification/sre-refactor/migration/java/MigrationGameTest.java": "2c52c6b95480b7938ed16251c9283af70d82835e1b5cb458adf88728d63ca1f1",
+      "verification/sre-refactor/migration/java/TimegapTrial.java": "f496ea475a3c90e7dca14832c975717732aad4f4249d30c5b4816171720d70fc",
+      "verification/sre-refactor/migration/prepare_proposal.py": "f73398412910a7cf619844d54d8940eddbcab7cc5a2d545d82f220b5e262aa10",
+      "verification/sre-refactor/migration/prepare_rewind.py": "c321f05a7599a35b49111d71d90a196a28d14f12c268259e25b192231cf44c68",
+      "verification/sre-refactor/migration/reactions.py": "fda0cd8e71b53477bae28cd5f92da3bea1fad578dc3fbc35807d30515504aad0",
+      "verification/sre-refactor/migration/reactions/java/TimegapReactionTest.java": "99f1d1339ccb6d3a18c4fc4d722dd709663d0875038f12dd25f1cb08ed6ad4fc",
+      "verification/sre-refactor/migration/reactions/resources/fabric.mod.json": "329d02c62f192ea8c2d0719f935b691e4d74578227a96e0df9df4152d507edef",
+      "verification/sre-refactor/migration/resources/fabric.mod.json": "05dbc10e36961e1fb79f769100514699eb98d4cc3d0f1cbfda181d9066ec4335",
+      "verification/sre-refactor/migration/test_prepare_rewind.py": "d7904b1065dbd203ee4eb966dffb5dfbfa5557f699bdcb5ba3824280c4ab3f8f",
+      "verification/sre-refactor/migration/test_reactions.py": "f479bee7695aa756028a2a973d99a8fde2612ccb3436ff99d6d92547c8d303ac",
+      "verification/sre-refactor/migration/test_trial.py": "4454339a4fc0cb53158b58d8f33b074113801a8a12edd5e2befc2759f9c2357c",
+      "verification/sre-refactor/migration/timegap-keep-source.patch": "a1612bcaac69efab56e1eb17969e97249d2355267fc3ba740ce95196c355e203",
+      "verification/sre-refactor/migration/timegap-proposal.patch": "141d920f16662ca12f08fd1cc0a67f72727c273459347c41873ac235f11890da",
+      "verification/sre-refactor/migration/trial.py": "f93c85c57cb96079c05e703d8e34829de85d73bdc826493b9e4ff145ce9eea40"
+    },
+    "startingHead": "22be31f08366223324fa14b0b30455ba6f7231a2"
+  },
+  "workspaceScripts": {
+    ".github/workflows/build-all.yml": "c0e07f2fda8c7622c38d47586feeaeb43994317a0daebccb9491cee83b5521c3",
+    "scripts/audit_api_consumers.py": "7ca76e65f919cf7a2501a8a1ec29c84e66acf78c0099b1a2b00d0920eab2c7fc",
+    "scripts/build_order.py": "596e5363bbddc93be62db793ede6d62b8dfd7e0fce564d6820719110a0182a71",
+    "scripts/check-upgrade-hotspots.py": "525b9003d06f5ebdf206b738f893578d50525c66d501e5c634aeb3563ddaca3d",
+    "scripts/check_l1_l2.py": "69af0bb290ee2a37cf078c303f4bbb62e381742d329874da9cff179c019f6f21",
+    "scripts/check_mixin_ratchet.py": "d5f0305edebf99a0471d0bf783608197413037e9a4760dcf9bf460639f537bdd",
+    "scripts/purge_loom_cache.py": "6d972a03f1212e8dd925857bb4574006677e4cc2ec83dbbd8f68c6cc4654340a",
+    "scripts/release-scope.json": "1b9e2330797137555ebee60ae9495a9f65304b78d9bf9f7cce1fb0dce8b8a8c9",
+    "scripts/release.py": "f7c96beeb4e7716000aa04bea83da7fece6711a5a69d3c57426dbaf22f804294",
+    "scripts/release_plan.py": "3dce2a5cd5e6d237b43ce7205e136313a3168113030a82ff5ce13c24eb861786",
+    "scripts/review_release.py": "cedca349b43826e8a5e39c7d8899bc59e28527734fcadf44764565e6a35ff81c",
+    "scripts/role_boundaries.py": "500576468f8a53b9a4e9e236e1dc258de1f5c619af9a0176cbf0d4dde7f072e8",
+    "scripts/role_edges.json": "09b3b40ac75dc58d2a0578028eb369174f30521990f4b96263da7af41d888f32",
+    "scripts/sync_geckolib.py": "56ea53b2edd8e437ffd781a7cd4967ab6b29c0764530100cd2f9cf8018ead774",
+    "scripts/test_api_consumers.py": "0283edfb56da0f7d88c9aa19191496deac6331cf3d3ffa137345def13a1a48d5",
+    "scripts/test_check_l1_l2.py": "4d42dd06114954644e44b7ab9ff6869c1f4c397dcdb9ad630bbef08105082885",
+    "scripts/test_content_audit.py": "da48ec96001b6b86a0e6e31a6977a726405c5eab9226bf0b7f16cf608e2ef54c",
+    "scripts/test_phase0.py": "88202bcef965c4a03bec60ba5fc5803d6d32035a231a04946a00650583c5d7cf",
+    "scripts/test_release.py": "3a65e962073dd192fe7b22e70880ebd0461335f5621770b4258d68b9dc7b98ae",
+    "scripts/test_release_scope.py": "9d8bf3f8cd0881ccb9a518cafce796efa7fbbb2cf4bb0338ac08496b6a612b5d",
+    "scripts/test_review_release.py": "546ee59b59f18e309b688d5ea9980a38bce75ac3477b95bb336cfd3e6faafb26",
+    "scripts/test_role_boundaries.py": "b2f9c94dee6cf24646bb7e959bccb6666a8e0ac471c48f8bfee17ffedbcadab2",
+    "scripts/test_verify_workspace.py": "07b7fa80ce1c6e457723b5e28fa5fdaa970211b1a30562eb9952b8ad142fc9da",
+    "scripts/verify-dist.py": "6cfffe1701c60538353e03d7a87254c049a4eddf0ffb49984e2c777efeff1911",
+    "scripts/verify_workspace.py": "30ee7d12e5e2b77fd2b38c705cbb09c1c06980dc5bad7475c158c3f32d2f1f96"
+  },
+  "xmlTotals": {
+    "build": 3682,
+    "errors": 0,
+    "failed": 0,
+    "sceneRerun": 2,
+    "skipped": 0
+  }
+}

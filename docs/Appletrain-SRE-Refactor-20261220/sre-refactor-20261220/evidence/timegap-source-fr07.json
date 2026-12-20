@@ -1,0 +1,238 @@
+{
+  "combination": "FR07-896a634b3a64",
+  "comparison": {
+    "changedVsFR07": [],
+    "compileClasses": {
+      "compileJava": {
+        "fabric-loader": {
+          "0.18.2": {
+            "matched": 748,
+            "unshared": 1,
+            "unsharedMatched": 1
+          },
+          "0.19.3": {
+            "matched": 747,
+            "unshared": 16,
+            "unsharedMatched": 0
+          }
+        },
+        "sponge-mixin": {
+          "0.16.5+mixin.0.8.7": {
+            "matched": 1007,
+            "unshared": 1,
+            "unsharedMatched": 1
+          },
+          "0.17.3+mixin.0.8.7": {
+            "matched": 1006,
+            "unshared": 22,
+            "unsharedMatched": 0
+          }
+        }
+      },
+      "compileRoleV3Boundary": {
+        "fabric-loader": {
+          "0.18.2": {
+            "matched": 748,
+            "unshared": 1,
+            "unsharedMatched": 1
+          },
+          "0.19.3": {
+            "matched": 747,
+            "unshared": 16,
+            "unsharedMatched": 0
+          }
+        },
+        "sponge-mixin": {
+          "0.16.5+mixin.0.8.7": {
+            "matched": 1007,
+            "unshared": 1,
+            "unsharedMatched": 1
+          },
+          "0.17.3+mixin.0.8.7": {
+            "matched": 1006,
+            "unshared": 22,
+            "unsharedMatched": 0
+          }
+        }
+      },
+      "compileTestJava": {
+        "fabric-loader": {
+          "0.18.2": {
+            "matched": 748,
+            "unshared": 1,
+            "unsharedMatched": 1
+          },
+          "0.19.3": {
+            "matched": 747,
+            "unshared": 16,
+            "unsharedMatched": 0
+          }
+        },
+        "sponge-mixin": {
+          "0.16.5+mixin.0.8.7": {
+            "matched": 1007,
+            "unshared": 1,
+            "unsharedMatched": 1
+          },
+          "0.17.3+mixin.0.8.7": {
+            "matched": 1006,
+            "unshared": 22,
+            "unsharedMatched": 0
+          }
+        }
+      }
+    },
+    "compileReport": "d740ed32ee2e88fc60943a80a8453aeb8d6855886fbffb8e32164a226a51386e",
+    "dev": "851209ae3b5502fee0be67a1b66f5f59c8605d21f74c67eb8a292785dba469e9",
+    "inputs": 62,
+    "log": "968fad7fc1f5318a26db0d2c0e01f3f39bb08822a75c5de5602f29e936c9cb2c",
+    "main": "441abf6998da59ab2d520abd917b9a38b121d8c5979fdd91a1f9b699374a5dc7",
+    "manifest": {
+      "Fabric-Loader-Version": "0.18.2",
+      "Fabric-Mixin-Version": "0.16.5+mixin.0.8.7"
+    },
+    "runtimeLoader": null,
+    "source": "f411454d4ee0671099bfc091bb5051eb1c4ddbab94029a1eabc0497ea451da75",
+    "tests": {
+      "roleV3BoundaryTest": 3
+    },
+    "xml": {
+      "roleV3BoundaryTest/TEST-appletrain.verification.roles.ProductionBoundaryTest.xml": "724f6a88de67ce36b34b92ddb0c2dfa05bc7519b800fd72055175d4a0be6b33d"
+    }
+  },
+  "delta": {
+    "build.gradle": {
+      "captured": "c83087bbe6b4e6df66073bcc8e825e022b6332cc5b5f9c722d100d7c77621acc",
+      "committed": "4abc30e3dab93124134d20ac5615ed4ac6b610f70b98823829ec8a8f38a7632c"
+    },
+    "gradle.properties": {
+      "captured": "813fa84318ba255b91e67c50d535aace71dbc486369b3dbba4e48ab52832c856",
+      "committed": "9f285ea1fb9448a04e0575de91688f9b21edac4207ce58f573f54393fbd6c361"
+    },
+    "gradlew": {
+      "captured": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89",
+      "committed": null
+    },
+    "src/main/java/org/agmas/timegap/RoleProvider.java": {
+      "captured": "0de635336c84b8136aab096adedca7f156dd8796342aded61f46eef39380c25c",
+      "committed": null
+    },
+    "src/main/java/org/agmas/timegap/TimeGap.java": {
+      "captured": "71de78459b0357b4978383e96d76331e97686cecaa14e24284ee9efdab8d05eb",
+      "committed": "c8e7244cfc84b54ef8b896bb2af9fc2ebdb978fd717be97415167051bf3c6ed7"
+    },
+    "src/main/java/org/agmas/timegap/TimeGapClient.java": {
+      "captured": "061cffa12f50f087c5766ecb3aa45e7a0dcc11f6e3280f3d9fcf06c4c541456f",
+      "committed": "3c7f8386745e57d9d70929a228c40a4179ede6bfd9d275bdc17da5550b7b71f9"
+    },
+    "src/main/java/org/agmas/timegap/content/entity/AnchorReflectEntity.java": {
+      "captured": "456e9703b62426a70f30061f2e7022797703d6d64655f2afd10b4de81b3c73a9",
+      "committed": "20c4d09c3b89eed5deab47c836096135318bcd4d2903259cf476a9ad4414d76f"
+    },
+    "src/main/java/org/agmas/timegap/content/entity/VendelaKnifeEntity.java": {
+      "captured": "1b305f1235f933616aedf9376f181f52d22ab9d9fe89aa506ad1882f71eff1d9",
+      "committed": "a99c3f1c90c0783d9a6f6013f6ce5bf5ea71655b50b31ff7f3ee8ea77cee27f5"
+    },
+    "src/main/java/org/agmas/timegap/content/entity/VendelaProjectionEntity.java": {
+      "captured": "daeea8b0d48bc49d1675766d7242b60e04375a5169731b5d072ad7fafae4db2b",
+      "committed": "974660c9108f8364d222075bd324b5813acd9e6d9255a828ad151778381fad5e"
+    },
+    "src/main/java/org/agmas/timegap/content/item/VendelaKnifeItem.java": {
+      "captured": "8d9ba381200edcf5b9d4b4c900394276ed795607fa84e9f7731f934a5c1ead0a",
+      "committed": "cdd95fea65b1ed7fe3d4089d4050ae35b2caa129033c2ae04661d2690bb4c3e5"
+    },
+    "src/main/java/org/agmas/timegap/game/roles/innocence/TimeSlotRole.java": {
+      "captured": "9d8481447148c07e25f89bd072c2ff9f4a3652cc7d9304cb7ae1ac8a0c6d7735",
+      "committed": "6cb51e204460b83701a52fcaa9f8b81fb9a8e525124e70204777294b304474a4"
+    },
+    "src/main/java/org/agmas/timegap/game/roles/killer/VendelaRole.java": {
+      "captured": "f0ff5dbf75969b42e33eccf67805cbb78b120f200d47efca1d06fd816c9d460c",
+      "committed": "395506a0ac663295efb5d769839cabfa3d4acbf89ca728d1bfa2b9d2caa06ea4"
+    },
+    "src/main/java/org/agmas/timegap/logic/AnchorReflectHandler.java": {
+      "captured": "3094c24f6e1ab683233be983ac1e674a6cb72d71212c6ac7a778735db981656d",
+      "committed": "b9686c8d7e12518dcc498bab88d7e5d3ed36d0394790ec2327e9f678e9771d83"
+    },
+    "src/main/java/org/agmas/timegap/logic/VendelaCheck.java": {
+      "captured": "535c4211f42eec172f4c13bf13b20046250f470d7b6463bce57a42e5494445b7",
+      "committed": "9300302f71dcaec417e5f233705a3de0a9468f6c417e6c491906bcd4a82a783b"
+    },
+    "src/main/java/org/agmas/timegap/logic/VendelaKnifeHandler.java": {
+      "captured": "c0aae364a420d8f8d4c70a16eb4cf1dec855bfe44dfc893d5d6b4712d99551c1",
+      "committed": "4cbf598a4dc7acf0d07f219ad317ad16c2e7ec2ff22e4795e9dde6f43d395bc4"
+    },
+    "src/main/java/org/agmas/timegap/logic/VendelaProjectionHandler.java": {
+      "captured": "536a136c7e1bbcc81db355c3eae32af6411820a17a5390f25ff570a80a663417",
+      "committed": "9b97d69be6277916998700020ae2c178d3c566248b759d4cbf9a80deecd22129"
+    },
+    "src/main/java/org/agmas/timegap/mixin/PlayerBodyInteractMixin.java": {
+      "captured": null,
+      "committed": "c166140f55bfc58f4e3f483c1357027c59f4189bc36f089d2bdc030b3292c17a"
+    },
+    "src/main/java/org/agmas/timegap/mixin/ThrowingKnifeGuardMixin.java": {
+      "captured": null,
+      "committed": "a3aa130626f7de220a8385a5c47abb5232e4e82da5f6d50d29c160b7a441f46a"
+    },
+    "src/main/java/org/agmas/timegap/mixin/VendelaKnifeCooldownMixin.java": {
+      "captured": null,
+      "committed": "0ce2b2b89de14d41447ce9a79265365d3b2f9f05ab10ba7319f13b4a34a94b06"
+    },
+    "src/main/java/org/agmas/timegap/mixin/client/PlayerBodyGlowMixin.java": {
+      "captured": null,
+      "committed": "f9f754ed87caf88b5ef59f2a27ebf2a316f473a6bc700757f814afd2b5393f44"
+    },
+    "src/main/java/org/agmas/timegap/mixin/client/VendelaKnifeDropMixin.java": {
+      "captured": null,
+      "committed": "e134288942927436b129736971f2bda01ac3a6545e5285d0569c2f299407f83b"
+    },
+    "src/main/java/org/agmas/timegap/shop/TimeGapShopHandler.java": {
+      "captured": "a1f5383e5b940b3326a4057b8c20f054f5c5715a2c7daf66392c2d07fe8a1141",
+      "committed": "f37ea54138f96853920664f2692cea50bf6a6457e896555c4ecdb2fbb6f42750"
+    },
+    "src/main/resources/assets/timegap/lang/en_us.json": {
+      "captured": "220a6a6f1f1ab17d9a9bd486bd1555bb10687436e6352ebbfe8933828a99a55f",
+      "committed": "2a6533750fbb1543561f8c894b17ec9d6bfea16c92b2d60f83820b3ec335c5f9"
+    },
+    "src/main/resources/assets/timegap/lang/zh_cn.json": {
+      "captured": "b646cb9618e1c0c1a0587626695503709dcec6a5008833ea5b7cacb7a0986f01",
+      "committed": "5036a8403ae5a95be1f770074c88005875f013375aa59117da2464f08eff635a"
+    },
+    "src/main/resources/assets/timegap/sre_roles/time_slot.json": {
+      "captured": "bcaa9e1f262379f390c3c1eed43f26da906b7563bab09fe94955116f4ad89c5b",
+      "committed": null
+    },
+    "src/main/resources/assets/timegap/sre_roles/vendela.json": {
+      "captured": "589b287572d6d5ac1ab7da4565a02d0ac04662192ab6c96d65d8c220f3b84010",
+      "committed": null
+    },
+    "src/main/resources/data/timegap/sre_roles/time_slot.json": {
+      "captured": "56529e68715716f10449c7706993d5bd8a7014d3bd943668a7d126c9cfbb527e",
+      "committed": null
+    },
+    "src/main/resources/data/timegap/sre_roles/vendela.json": {
+      "captured": "48a5dc69c944c8c77eb23cf2e96d7bd6e31b26b42a88b3d727e392e3a5f3a139",
+      "committed": null
+    },
+    "src/main/resources/fabric.mod.json": {
+      "captured": "ca5c704139d67fa8088a5ea16c9ab6e6f6ef61f4a8df6aebf55d0217ce5ff259",
+      "committed": "e0311806aa8b499ca51685bccba43f66c444996fac4aa8b6a1682ae7b0c6c7d9"
+    },
+    "src/main/resources/timegap.mixins.json": {
+      "captured": null,
+      "committed": "96f01a93ee63f07360ef7fd7048b2e834ffe48fb48e1e44a6aa29e2f254f670b"
+    }
+  },
+  "module": "timegap",
+  "originalTrackedFiles": 62,
+  "priorTree": "f411454d4ee0671099bfc091bb5051eb1c4ddbab94029a1eabc0497ea451da75",
+  "reconstructedFiles": 62,
+  "releaseApproved": false,
+  "resolvedFromHeadAlone": false,
+  "reverseVerified": true,
+  "sourcePatchBytes": 61586,
+  "sourcePatchSha256": "4e4d3ed066a6a68bf34a2050cb6876f7ddce930f12ad5e180d3ebd1da59d5651",
+  "startRevision": "6f89d3512877252737cedcb5cae6fa302bfda77b",
+  "technicalOnly": true,
+  "wrapperSha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+  "wrapperSource": "star-rail-express@346966e39e4ccda52cecf8c8a40afdece043b091:gradle/wrapper/gradle-wrapper.jar"
+}

@@ -1,0 +1,13 @@
+﻿输入,核对内容,组合编号,提交或版本,摘要,来源,可恢复位置,差异,复核
+根仓,清单和证据,A-BASE20-1220,22be31f08366223324fa14b0b30455ba6f7231a2,de6ea3de1a4e9135e541e555fa232a568d5dfa1996455825a98385b86e28401d,@workspace,base/,17 处已有差异,Audit
+L1,清单和证据,A-BASE20-1220,346966e39e4ccda52cecf8c8a40afdece043b091,6f6da4a110808f892fa81effc58a580b710d0cedb91e1e283c5d18db8a2f103b,star-rail-express,base/mods/star-rail-express,51 处已有差异,Audit
+L2,清单和证据,A-BASE20-1220,b7de8f28ca39a2a903a4a398ada5e6f238ccebf6,6a9489e830e1ff38727f1a24e06ddd50e239a7881762518e230c427e65f08922,habitrain-core,base/mods/habitrain-core,18 处已有差异,Audit
+实际下游,清单和证据,A-BASE20-1220,18 项,c17805ae55a80c12566f1bad5eec66aab533527c4f14e711ccc3261d37965dba,baseline.json,base/mods,含 timegap 独立 wrapper 摘要,Audit
+第三方包,清单和证据,A-BASE20-1220,15 个包,a3d17515a053d5930481748cfb631732217131f015993c26ccf3734101c6577a,baseline.json,base/shared-libs,含 pifu 本地回退输入,Audit
+JDK 和映射,清单和证据,A-BASE20-1220,OpenJDK 21.0.12,,Mojang 1.21.1,仓库 wrapper,Gradle 9.6.1 / Loom 1.17.13,Audit
+客户端加载,清单和证据,A-BASE20-1220,测试服客户端,aa8ac67e4fd3f74e8662bfb9e2d29a898439c4ca2357781f142dca20cf7da35d,测试服隔离副本,fixtures/CLASSIC/client,撤装后集成客户端投票开局、结算、返回大厅通过,Audit
+专服加载,清单和证据,A-BASE20-1220,CLASSIC 1.21.1,d9a4efaf05431326884c223d279af07440486d9d7e741d5f302ab7c19c76cd15,pilot-registry.json,测试服隔离副本,装卸角色 194 → 193,Audit 核对记录
+世界和配置,清单和证据,A-BASE20-1220,GameTest seed 0,,一次性世界,隔离副本重建,专服使用独立平坦世界,Audit
+交易检查点,清单和证据,A-BASE20-1220,不操作真实账本,,仅测试数据,隔离副本重建,见 H04 恢复记录,待复核
+性能环境,清单和证据,A-BASE20-1220,Java 21,,同机配对,verification/performance,见 H03 样本,待复核
+例外与缺口,清单和证据,A-BASE20-1220,原始失败与缺口,,review-AB.md,logs/before1.xml 和 before2.xml,三个原始失败，旧 19 项校验，未跟踪 wrapper,Audit

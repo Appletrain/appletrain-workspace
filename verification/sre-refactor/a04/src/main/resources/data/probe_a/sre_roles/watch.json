@@ -1,0 +1,14 @@
+{
+  "faction": "starrailexpress:civilian",
+  "spawn": {"max_count": 1},
+  "skills": [{"slot": "primary_g", "handler": "probe_a:mark", "cooldown_ticks": 200, "initial_charges": -1}],
+  "win_predicate": "probe_a:progress",
+  "components": {
+    "starrailexpress:shop_catalog": {
+      "entries": [
+        {"item": "minecraft:clock", "cost": 100, "max_purchases": 1},
+        {"item": "minecraft:clock", "cost": 500, "max_purchases": 1}
+      ]
+    }
+  }
+}

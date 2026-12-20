@@ -53,6 +53,7 @@ PHASE_BUDGETS: Dict[str, Tuple[int, int, int, int]] = {
     "projektred": (10, 10, 10, 0),
     "legion": (6, 6, 6, 0),
     "morpheus": (8, 8, 8, 0),
+    "timegap": (0, 0, 0, 0),
 }
 
 # GitHub 仓库名到规范 id 的兼容映射（用于独立非 manifest 目录结构回退）
@@ -103,6 +104,7 @@ L3_L4_IDS = {
     "projektred",
     "legion",
     "morpheus",
+    "timegap",
 }
 
 QUADRANT_C_PROTECTED_VANILLA_TARGETS = {

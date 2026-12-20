@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "test.challenge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["StateAudit", "WireAudit", "HudAudit"],
+  "server": ["SendAudit"],
+  "injectors": {"defaultRequire": 1}
+}

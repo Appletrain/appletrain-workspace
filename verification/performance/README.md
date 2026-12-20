@@ -1,5 +1,44 @@
 # Appletrain 性能复测
 
+## 两个工作区的角色视图对照
+
+`views.py` 在输出目录中分别复制、准备两个已完整构建的工作区所需输入，沿用 closeout 的开发包顺序，使用同一份专服 GameTest。请指定新的输出目录和预先同步的离线 Gradle 缓存。Windows 可将 `python3` 换为 `python`。旧、新对应清单和第三方库须一致。短测可只传旧版，另给 `--new` 时两组均跑正例。短测附带无授权和漏失效两项反例，所有原始记录仅保存在本机。
+
+```bash
+python3 -B -m unittest verification.performance.test_views
+python3 -B verification/performance/views.py --old build/old --out build/views-smoke --smoke
+python3 -B verification/performance/views.py --old build/old --new build/new --out build/views-pairs --players 20 40 --pairs 3 --warmup 600 --ticks 6000
+```
+
+按人数交替旧新、新旧、旧新。每个专服 JVM 通过 `jdk.net.hosts.file` 只解析测试目录内的 localhost 映射，预期第三方在线探测会失败。它不修改系统配置，也不限制直接用 IP 建连。复核 `plan.json` 与各次 `launch.json`、`roster.csv`、`world.txt`、`loaded.txt`，确保同人数下只有受审版本差异。角色和站位在预热前固定。
+
+每 20 tick 轮换授权、授权失效和无权观察，每次查询可见性并解码实际角色同步包。校验器先检查权限、失效与回包时点，再生成配对差和离散度。每轮 `ticks.csv` 的包数来自本地连接写出回调，字节数限定为 CCA 负载及其角色视图子集。`gc.csv` 保存采样窗前后各收集器累计读数。完整批次生成 `comparison.json`，其中 5% 只触发调查。
+
+### 按游戏时钟对齐并复算
+
+新批次在创建参赛者前等待，使采样起点的世界时间除以 20 余 1。这样每四 tick 的权限扫描不会因不同的启动时刻与角色失效重合。脚本核对两种时钟的起止值，并在每种人数下核对每个窗口逐 tick 的权限调用次数摘要。发现差异会停止汇总。使用 `--long-warmup` 单独诊断预热 3,600 tick 的情况，该批原始样本单列。
+
+完整批次另传 `--old-manifest` 和 `--new-manifest`，分别指向独立留存的主包目录或构建清单。以下命令从 CSV、XML、运行类路径摘要和两份安装清单重新核对一个完整批次，输出不包含玩家、世界文件或绝对路径。输出路径须为空。
+
+```bash
+python3 -B verification/performance/view_report.py build/views-pairs --old-manifest build/old-pins --new-manifest build/new/build/verification/SHA256SUMS --out build/views-review.json
+```
+
+### 隔离预算和同版本对照
+
+下列命令适用于 [H03 的 06、07 两批](../../docs/Appletrain-SRE-Refactor-20261220/sre-refactor-20261220/evidence/H03.md)。在同一台机器按顺序运行。清单应独立于输入目录的 `dist`，测量时不要并行启动其他构建。更换输入或复跑请使用新的输出目录。
+
+```bash
+python3 -B -m unittest discover -s verification/performance
+python3 -B verification/performance/views.py --old build/old --new build/new --old-manifest build/old-pins --new-manifest build/new/build/verification/SHA256SUMS --out build/controls --pairs 8 --repeat-controls --isolation-budget
+python3 -B verification/performance/views.py --old build/old --new build/new --old-manifest build/old-pins --new-manifest build/new/build/verification/SHA256SUMS --out build/trial --pairs 8 --isolation-budget
+python3 -B verification/performance/view_budget.py --control build/controls --trial build/trial --old-manifest build/old-pins --new-manifest build/new/build/verification/SHA256SUMS --out build/budget.json
+```
+
+两种人数各自比较 8 个新旧配对。对照另含 2 个旧旧和 2 个新新配对。四对的相对变化绝对值中位数超过 5% 时该指标待审，噪声可接受而新旧变化中位数退化超过 5% 时失败。按原始精度比较 p95、p99、主线程和 JVM 的每 tick 分配字节、角色视图包数和字节。权限错误必须为零。结果脚本会重新核对两个输入、每个窗口与原始记录。退出码 0 表示隔离通过，2 代表结果待审，1 包含不通过或证据不完整。报告不会授权发布。
+
+## 皮肤、客户端与其他专项
+
 按 [性能方案](../../docs/performance-plan.md) 复测。首轮数据和取舍见 [2026-12-19 记录](../../docs/performance-20261219/README.md)。
 
 使用 Java 21、Python 3.10+、完整工作区、已准备好的离线依赖及按层构建的 19 个模组。先在基线工作区保留 `dist/`、`shared-libs/` 和 Core 的同版本 `build/devlibs/*-dev.jar`。候选中执行 `./build-all.sh --offline` 或 `.\build-all.ps1 -GradleArgs '--offline'`。下面命令从根目录执行，Windows 可将 `python3` 换为 `python`。

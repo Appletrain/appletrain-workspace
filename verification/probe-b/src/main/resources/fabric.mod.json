@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "probe_b",
+  "version": "1.0.0",
+  "name": "Support (isolated verification)",
+  "environment": "*",
+  "entrypoints": {
+    "sre:role_bootstrap": ["org.appletrain.verification.support.Support"],
+    "sre:role_client_bootstrap": ["org.appletrain.verification.support.client.SupportClient"]
+  },
+  "depends": {
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabricloader": ">=0.18.2",
+    "fabric-api": ">=0.116.13",
+    "starrailexpress": "5.1.0",
+    "habitrain_core": "2.2.0"
+  },
+  "custom": {
+    "appletrain:verification": true
+  }
+}

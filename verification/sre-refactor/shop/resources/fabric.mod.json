@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_shop_test",
+  "version": "1.0.0",
+  "entrypoints": {
+    "main": ["test.shop.ShopSignals"],
+    "server": ["test.shop.ShopServer"],
+    "client": ["test.shop.ShopClient"],
+    "fabric-gametest": ["test.shop.ShopServer"]
+  }
+}

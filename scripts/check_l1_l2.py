@@ -19,6 +19,10 @@ from check_mixin_ratchet import JAVA_TRIVIA, extract_mixin_targets
 from verify_workspace import ROLE_RESOURCE, check_artifact, declarations
 
 CORE = "habitrain-core"
+DISCONNECT_OWNER = {
+    SRE: "io/wifi/starrailexpress/game/ServerDisconnect",
+    CORE: "com/habitrain/core/internal/ServerDisconnect",
+}
 BASELINE = Path(__file__).with_name("l1_l2_baseline.json")
 SRE_PACKAGES = ("io.wifi.", "org.agmas.", "pro.fazeclan.river.stupid_express.", "net.exmo.")
 CORE_PACKAGE = "com.habitrain.core."
@@ -79,6 +83,9 @@ def source_edges(module, filename, source, errors):
         return " "
 
     code = JAVA_TRIVIA.sub(strip, source)
+    if filename != DISCONNECT_OWNER[module] + ".java" and re.search(
+            r"\bServerPlayConnectionEvents\s*\.\s*DISCONNECT\b", code):
+        errors.append(f"{filename}: use ServerDisconnect for server-thread cleanup")
     if module == SRE:
         if re.search(r"\bcom\s*\.\s*habitrain\s*\.\s*core\s*\.", code) or any(
                 value.replace("/", ".").startswith(CORE_PACKAGE) for value in literals):
@@ -184,6 +191,17 @@ def host_calls(pool):
                 yield owner, pool[method] + pool[desc]
 
 
+def raw_disconnect(pool):
+    """Include fully qualified and static imports, plus aliases of the Fabric event."""
+    for item in pool:
+        if isinstance(item, tuple) and item[0] == 9:
+            owner = pool[pool[item[1]][1]]
+            _, name, _ = pool[item[2]]
+            if owner == "net/fabricmc/fabric/api/networking/v1/ServerPlayConnectionEvents" and pool[name] == "DISCONNECT":
+                return True
+    return False
+
+
 def direct_relation_fields(pool):
     """Catch a mutable collection even when the caller writes through a local alias."""
     for item in pool:
@@ -266,6 +284,8 @@ def binary_report(modules, errors, *, built_only, strict):
             for source in sorted(classes[name]):
                 pool = constant_pool(archive.read(source + ".class"))
                 targets, _ = references(pool)
+                if source != DISCONNECT_OWNER[name] and raw_disconnect(pool):
+                    errors.append(f"{source} bypasses ServerDisconnect. Use the server-thread wrapper.")
                 if name == CORE:
                     for field in direct_relation_fields(pool):
                         errors.append(f"{source} accesses native relation storage {field}. Use RoleRelations.")

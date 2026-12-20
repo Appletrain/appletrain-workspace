@@ -1,0 +1,646 @@
+{
+  "inputs": {
+    "0dae5543bca718fa6414f0d7874d9200c6568ea318ca5b38332eb577ddb7c6d9": {
+      "asm-9.9.jar": "03d99a74ad1ee5c71334ef67437f4ef4fe3488caa7c96d8645abc73c8e2017d4",
+      "asm-analysis-9.9.jar": "6a15d28e8bd29ba4fd5bca4baf9b50e8fba2d7b51fbf78cfa0c875a7214c678b",
+      "asm-commons-9.9.jar": "db2f6f26150bbe7c126606b4a1151836bcc22a1e05a423b3585698bece995ff8",
+      "asm-tree-9.9.jar": "42178f3775c9c63f9e5e1446747d29b4eca4d91bd6e75e5c43cfa372a47d38c6",
+      "asm-util-9.9.jar": "3842e13cfe324ee9ab7cdc4914be9943541ead397c17e26daf0b8a755bede717",
+      "authlib-6.0.54.jar": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b",
+      "brigadier-1.3.10.jar": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+      "commons-io-2.15.1.jar": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154",
+      "commons-lang3-3.14.0.jar": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c",
+      "datafixerupper-8.0.16.jar": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d",
+      "fabric-loader-0.18.2.jar": "3ab7f6b1732170394e77c9f31f8b598928f8766546f9849482431ddbd21f1acd",
+      "failureaccess-1.0.1.jar": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26",
+      "fastutil-8.5.12.jar": "b5543ee08d062d551cf0a5c9bc0fb70588b0382079029ba48941fa9c9be8a5d4",
+      "gson-2.10.1.jar": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+      "guava-32.1.2-jre.jar": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce",
+      "intermediary-1.21.1-v2.jar": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+      "jna-5.14.0.jar": "34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6",
+      "jna-platform-5.14.0.jar": "ae4caceb3840730c2537f9b7fb55a01baba580286b4122951488bcee558c2449",
+      "joml-1.10.5.jar": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a",
+      "jopt-simple-5.0.4.jar": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28",
+      "log4j-api-2.22.1.jar": "5d7beae7ff15d8516d6517121d7f12a79a6ac180df64b5fcec55d5be21056e53",
+      "log4j-core-2.22.1.jar": "46dccecac556623d8e2ce8648496824a82951d139062a4e61148aff1a25ed18d",
+      "log4j-slf4j2-impl-2.22.1.jar": "1920cd69d8682c7ef249bb407a3d0685723aa1785867cf4c53258da6bf14da97",
+      "logging-1.2.7.jar": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c",
+      "lz4-java-1.8.0.jar": "d74a3334fb35195009b338a951f918203d6bbca3d1d359033dc33edd1cadc9ef",
+      "mixinextras-fabric-0.5.0.jar": "5f3f1313f8b3683c370a63c447c3722c5bc35e9bd16ad32e860ad9c786a60749",
+      "netty-buffer-4.1.97.Final.jar": "a4393f5b395486cc74d0325c9b41311abb9513ba0fd7ef8cf46e9345c3bffbea",
+      "netty-codec-4.1.97.Final.jar": "bcc96737a0f912fcf031cf8c45ebda352a90a40437db0832caad3d5a63618b38",
+      "netty-common-4.1.97.Final.jar": "a8aca0c8e9347acc75c885ecc749195d9775369aa520b9276f2d1128210a6c17",
+      "netty-handler-4.1.97.Final.jar": "bd4771d19149cbc9c7464ed2d58035d79cdfed7adb59d38718b0d8e7a3dcc2de",
+      "netty-resolver-4.1.97.Final.jar": "38a018c6d9fb2cb11b72881354782b45080bbd20b9a0ad6cde28b80d431ed0b1",
+      "netty-transport-4.1.97.Final.jar": "197fd2d6c6b4afe677d9e95bf2e36b49a0bcabdfce0583683fb73f29a3f5a407",
+      "netty-transport-classes-epoll-4.1.97.Final.jar": "ee65fa17fe65f18fd22269f92bddad85bfb3a263cf65eba01e116a2f30b86ff5",
+      "netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar": "93b5fe8f3829dcb5e033d8d40d59159366ff4cf8266c903bbd6a4aeed9e59bac",
+      "netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar": "1e83fc9f82e5415cdbb688c6a5c6bbbd7d198e9fdd6fdf64b3dc5d54dd1acfd0",
+      "netty-transport-native-unix-common-4.1.97.Final.jar": "412fe140257c2dda5a5e15bee911298bd61928d03ee6be4db588e82c196c5dc6",
+      "oshi-core-6.4.10.jar": "fef001a7a13515c273f30915915580782afbc45273cc07aa15994e51563ef310",
+      "server-1.21.1.jar": "c301de10f575027d13eac18c7f34409d60648cf56a35d566aa1f530ff617840a",
+      "slf4j-api-2.0.9.jar": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c",
+      "sponge-mixin-0.16.5+mixin.0.8.7.jar": "bf65996f6edd93ba4061a175e2c814205c1ba694357a1e5a336c7ba5078ca376",
+      "tiny-mappings-parser-0.3.0+build.17.jar": "ab91038c4b1bff9b0999eb6959e012cd0e0bf116401ebab37001ec325d877ba6",
+      "tiny-remapper-0.14.0.jar": "0a86f606ca086bd7f90cededa884d23d014696a7d97a8bedc159f9efc5e6026a"
+    },
+    "150affa013cb501541448185cdabf290c151f07bdb0e698e9e582c4f1f3b7021": {
+      "modmenu.json": "ed4ad3dcb8da2ef9a1d398b2120a3182e7074c360fb9b08e42d4e9f0061fcab0",
+      "npcai-server.json": "9c1e8d97614a5d36fa5713d80035f7964e848d5e160c7134eda03e440a7706cf",
+      "starrailexpress.json": "7a7d3c6ff569e5998efe4169f6af7fedd43bee57193ea8e84e2a79bd28e0c5a6",
+      "voicechat/voicechat-server.properties": "7ba39a8f93d50f3d98d76e7d5838877042467cedd870d434d894d63b73629fb0"
+    },
+    "28267ce2adc5e1dbaea5a9a43afcb34539fa737170af4ab8f5e05e4f9c8709cf": {
+      "npcai-server.json": "9c1e8d97614a5d36fa5713d80035f7964e848d5e160c7134eda03e440a7706cf",
+      "starrailexpress.json": "7a7d3c6ff569e5998efe4169f6af7fedd43bee57193ea8e84e2a79bd28e0c5a6",
+      "voicechat/voicechat-server.properties": "7ba39a8f93d50f3d98d76e7d5838877042467cedd870d434d894d63b73629fb0"
+    },
+    "530e2cdd5dd738dc3789a353b0ab16c9421baffee757f96eac00b72f9c3023bc": {
+      "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+      "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+      "b06-author.jar": "d790e70e5eb8fce5bb9dabd7b0171156910e695d46d1fd8199e28bc52124c557",
+      "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+      "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+      "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+      "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+      "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+      "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+      "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+      "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+      "fabric-gametest-api-v1-2.0.5+6fc22b9919.jar": "8d7efad10a5ed4c5eec43f134f9e441f0d09ca6c442ee67f16ee18b054a5f6b4",
+      "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+      "habitrain_core-2.2.0.jar": "14d94c8c33906205110821d480b4b0f804f48d811e840fe1a3d80d19a043c19e",
+      "hp06c-challenge.jar": "ff3363ff03dfadb91320636280aa95b5703acc94083b8587130adf0a5f8c5648",
+      "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+      "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+      "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+      "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+      "star_rail_express-5.1.0.jar": "68d4fd16c97d5fb1c55017e42bac6c0870e344fdf22b472cc38adbda23a52709",
+      "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+      "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+    },
+    "55f313289fa1b913a9eec2a45fdf81695eb41140974605fd01e0154e96d7594d": {
+      "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+      "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+      "b06-author.jar": "d790e70e5eb8fce5bb9dabd7b0171156910e695d46d1fd8199e28bc52124c557",
+      "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+      "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+      "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+      "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+      "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+      "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+      "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+      "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+      "fabric-gametest-api-v1-2.0.5+6fc22b9919.jar": "8d7efad10a5ed4c5eec43f134f9e441f0d09ca6c442ee67f16ee18b054a5f6b4",
+      "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+      "habitrain_core-2.2.0.jar": "14d94c8c33906205110821d480b4b0f804f48d811e840fe1a3d80d19a043c19e",
+      "hp06c-challenge.jar": "ff3363ff03dfadb91320636280aa95b5703acc94083b8587130adf0a5f8c5648",
+      "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+      "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+      "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+      "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+      "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+      "star_rail_express-5.1.0.jar": "68d4fd16c97d5fb1c55017e42bac6c0870e344fdf22b472cc38adbda23a52709",
+      "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+      "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+    },
+    "c5c873e8592a22ae0bf7fb23ce6f1228e9c1cfdd3c8958b7fde49db442dc2a78": {
+      "asm-9.9.jar": "03d99a74ad1ee5c71334ef67437f4ef4fe3488caa7c96d8645abc73c8e2017d4",
+      "asm-analysis-9.9.jar": "6a15d28e8bd29ba4fd5bca4baf9b50e8fba2d7b51fbf78cfa0c875a7214c678b",
+      "asm-commons-9.9.jar": "db2f6f26150bbe7c126606b4a1151836bcc22a1e05a423b3585698bece995ff8",
+      "asm-tree-9.9.jar": "42178f3775c9c63f9e5e1446747d29b4eca4d91bd6e75e5c43cfa372a47d38c6",
+      "asm-util-9.9.jar": "3842e13cfe324ee9ab7cdc4914be9943541ead397c17e26daf0b8a755bede717",
+      "authlib-6.0.54.jar": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b",
+      "blocklist-1.0.10.jar": "830bfd639c8db49236bbd8e45d3a2b8c96c56ff654a10118654958a6235d4c44",
+      "brigadier-1.3.10.jar": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+      "commons-codec-1.16.0.jar": "56595fb20b0b85bc91d0d503dad50bb7f1b9afc0eed5dffa6cbb25929000484d",
+      "commons-compress-1.26.0.jar": "051aceb8bbcc62d0f5b2b8ac72c53767f9c59bfbd050151e65bef6f51c8ed9c9",
+      "commons-io-2.15.1.jar": "a58af12ee1b68cfd2ebb0c27caef164f084381a00ec81a48cc275fd7ea54e154",
+      "commons-lang3-3.14.0.jar": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c",
+      "commons-logging-1.2.jar": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+      "core-3.8.1.jar": "831144d6c417671360ed240c4ebf51147b8b54f2df126f08f71835bdcda3a1f3",
+      "datafixerupper-8.0.16.jar": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d",
+      "fabric-loader-0.18.2.jar": "3ab7f6b1732170394e77c9f31f8b598928f8766546f9849482431ddbd21f1acd",
+      "failureaccess-1.0.1.jar": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26",
+      "fastutil-8.5.12.jar": "b5543ee08d062d551cf0a5c9bc0fb70588b0382079029ba48941fa9c9be8a5d4",
+      "gson-2.10.1.jar": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+      "gson-2.8.1.jar": "4f65e7dca6528d644031c43d159f1614f2ed58db7daf75f1e91a9fc1b57818d4",
+      "guava-32.1.2-jre.jar": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce",
+      "httpclient-4.5.13.jar": "6fe9026a566c6a5001608cf3fc32196641f6c1e5e1986d1037ccdbd5f31ef743",
+      "httpcore-4.4.16.jar": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f",
+      "icu4j-73.2.jar": "29280822f4b0796acef1f79b90b1d0c1edd86c10e876a848e04b8a6298a16bf9",
+      "intermediary-1.21.1-v2.jar": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+      "jankson-1.2.0.jar": "ff8488f5429228020234de3aabc28bf3c99ef725243c91c3307de7b8e9c6dd45",
+      "jna-5.14.0.jar": "34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6",
+      "jna-platform-5.14.0.jar": "ae4caceb3840730c2537f9b7fb55a01baba580286b4122951488bcee558c2449",
+      "joml-1.10.5.jar": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a",
+      "jopt-simple-5.0.4.jar": "df26cc58f235f477db07f753ba5a3ab243ebe5789d9f89ecf68dd62ea9a66c28",
+      "jorbis-0.0.17.jar": "e067f29a3701426b67ed973036949c6e58ca5bb53eef7240b2e71e286d252a9e",
+      "log4j-api-2.22.1.jar": "5d7beae7ff15d8516d6517121d7f12a79a6ac180df64b5fcec55d5be21056e53",
+      "log4j-core-2.22.1.jar": "46dccecac556623d8e2ce8648496824a82951d139062a4e61148aff1a25ed18d",
+      "log4j-slf4j2-impl-2.22.1.jar": "1920cd69d8682c7ef249bb407a3d0685723aa1785867cf4c53258da6bf14da97",
+      "logging-1.2.7.jar": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c",
+      "lwjgl-3.3.3-natives-linux.jar": "e663738c519a06f6d659882fa8e4e09af7f10e921929ee5cc54a7587f62ed4c9",
+      "lwjgl-3.3.3.jar": "dc9c7b2d48e8396d68895f8902ffa01e46253de44dfe927533ff09457ebfeec4",
+      "lwjgl-freetype-3.3.3-natives-linux.jar": "9fc63518a27b8ff1ab78196343710ce28e8000ce88f60be851a2d3db5beab8e9",
+      "lwjgl-freetype-3.3.3.jar": "e1a7ab07106349d9a8a68f6860b7b73b353c502b81e662aca77f931c6fdd3de8",
+      "lwjgl-glfw-3.3.3-natives-linux.jar": "b8306062b17741f34269088751421f1ac21a597bfbbd0c6c61226301cde744b8",
+      "lwjgl-glfw-3.3.3.jar": "bedc757fd2b1b255146db26b74b9cbd1fcf5644b89b47b104fa721c741604259",
+      "lwjgl-jemalloc-3.3.3-natives-linux.jar": "4e4a13d7015d42605bbcf7ef9faead46deac6409e4377a8ed4aea815f14634b3",
+      "lwjgl-jemalloc-3.3.3.jar": "e99e31269e6678a4bfc62ef24c50a481c01cbdd004861ece9a59ba12768c6516",
+      "lwjgl-openal-3.3.3-natives-linux.jar": "9030fed928a71eac2fdf4ce1643cc4ec724d8710e3b437bdce750bdc9e982b2a",
+      "lwjgl-openal-3.3.3.jar": "ae0e82767cacf08921f578fba9d84753ddeb00ceada0510a2b4a882be28fbf95",
+      "lwjgl-opengl-3.3.3-natives-linux.jar": "d823a92c6a2810b5112da304dcc6abcd4cb102706f74f7e934a223cea2051250",
+      "lwjgl-opengl-3.3.3.jar": "5062da750e5f7ec89e27e8b67b7d40fa8c4b16890159e35f828116ce6c8eca1e",
+      "lwjgl-stb-3.3.3-natives-linux.jar": "c4489068ddc6dc44b103071943f801a2d076634d4b74db470927f84a308219e1",
+      "lwjgl-stb-3.3.3.jar": "0cff7aa46ea9d70fcc20857015293ea80fbf21adcac34600c84da9b81a44ca93",
+      "lwjgl-tinyfd-3.3.3-natives-linux.jar": "a076fa05a4d174762eab5852ee72c29d14ab10a5654f27fb00664ef1b52c0c05",
+      "lwjgl-tinyfd-3.3.3.jar": "ee0515054ee19a3f4088426fee9d879eb2ee657b07e5064e4e2c851f6adcf14b",
+      "lz4-java-1.8.0.jar": "d74a3334fb35195009b338a951f918203d6bbca3d1d359033dc33edd1cadc9ef",
+      "minecraft-client.jar": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+      "mixinextras-fabric-0.5.0.jar": "5f3f1313f8b3683c370a63c447c3722c5bc35e9bd16ad32e860ad9c786a60749",
+      "netty-buffer-4.1.97.Final.jar": "a4393f5b395486cc74d0325c9b41311abb9513ba0fd7ef8cf46e9345c3bffbea",
+      "netty-codec-4.1.97.Final.jar": "bcc96737a0f912fcf031cf8c45ebda352a90a40437db0832caad3d5a63618b38",
+      "netty-common-4.1.97.Final.jar": "a8aca0c8e9347acc75c885ecc749195d9775369aa520b9276f2d1128210a6c17",
+      "netty-handler-4.1.97.Final.jar": "bd4771d19149cbc9c7464ed2d58035d79cdfed7adb59d38718b0d8e7a3dcc2de",
+      "netty-resolver-4.1.97.Final.jar": "38a018c6d9fb2cb11b72881354782b45080bbd20b9a0ad6cde28b80d431ed0b1",
+      "netty-transport-4.1.97.Final.jar": "197fd2d6c6b4afe677d9e95bf2e36b49a0bcabdfce0583683fb73f29a3f5a407",
+      "netty-transport-classes-epoll-4.1.97.Final.jar": "ee65fa17fe65f18fd22269f92bddad85bfb3a263cf65eba01e116a2f30b86ff5",
+      "netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar": "93b5fe8f3829dcb5e033d8d40d59159366ff4cf8266c903bbd6a4aeed9e59bac",
+      "netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar": "1e83fc9f82e5415cdbb688c6a5c6bbbd7d198e9fdd6fdf64b3dc5d54dd1acfd0",
+      "netty-transport-native-unix-common-4.1.97.Final.jar": "412fe140257c2dda5a5e15bee911298bd61928d03ee6be4db588e82c196c5dc6",
+      "oshi-core-6.4.10.jar": "fef001a7a13515c273f30915915580782afbc45273cc07aa15994e51563ef310",
+      "patchy-2.2.10.jar": "16d70e7968b45caffc81576268eb000f473fb60bf257182d3447dea8ec919d5a",
+      "slf4j-api-2.0.9.jar": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c",
+      "snakeyaml-1.27.jar": "7e7cce6740ed705bfdfaac7b442c1375d2986d2f2935936a5bd40c14e18fd736",
+      "sponge-mixin-0.16.5+mixin.0.8.7.jar": "bf65996f6edd93ba4061a175e2c814205c1ba694357a1e5a336c7ba5078ca376",
+      "text2speech-1.17.9.jar": "c2a95b499e76fada7dd63e9b0ec797b678d411c2b0ee6f37f4dc674662bfb0af",
+      "tiny-mappings-parser-0.3.0+build.17.jar": "ab91038c4b1bff9b0999eb6959e012cd0e0bf116401ebab37001ec325d877ba6",
+      "tiny-remapper-0.14.0.jar": "0a86f606ca086bd7f90cededa884d23d014696a7d97a8bedc159f9efc5e6026a",
+      "tinypinyin-2.0.3.jar": "083648e8a4412cecaa72d26c11c4116f49ec9c887cc046fabc21458c78c6cbf8",
+      "toml-3.8.1.jar": "3c782b62bc6a1cc49967696a475f10f709ad385784cd9bb4ec882350cc4efbeb",
+      "toml4j-0.7.2.jar": "f5475e63e7e89e5db62223489aec7a56bd303543772077a17c2cb54c19ca3a20"
+    },
+    "cec5aa59af1793f5f04d4a828200aa65888363de6c05e6e3707f00d35dd7df1a": {
+      "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+      "a06-proof.jar": "04ab465ad5500e0bee38ba4daf6f31f1434d00065cd916085415b2858392c6f6",
+      "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+      "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+      "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+      "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+      "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+      "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+      "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+      "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+      "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+      "fabric-gametest-api-v1-2.0.5+6fc22b9919.jar": "8d7efad10a5ed4c5eec43f134f9e441f0d09ca6c442ee67f16ee18b054a5f6b4",
+      "gb06.jar": "d790e70e5eb8fce5bb9dabd7b0171156910e695d46d1fd8199e28bc52124c557",
+      "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+      "habitrain_core-2.2.0.jar": "14d94c8c33906205110821d480b4b0f804f48d811e840fe1a3d80d19a043c19e",
+      "hp06c-challenge.jar": "ff3363ff03dfadb91320636280aa95b5703acc94083b8587130adf0a5f8c5648",
+      "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+      "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+      "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+      "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+      "star_rail_express-5.1.0.jar": "68d4fd16c97d5fb1c55017e42bac6c0870e344fdf22b472cc38adbda23a52709",
+      "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+      "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+    },
+    "efb4b115f6eb3fe7d60b65610c4778aa32ff33d0bd261bbca6d1713675de4a01": {
+      "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+      "a06-proof.jar": "04ab465ad5500e0bee38ba4daf6f31f1434d00065cd916085415b2858392c6f6",
+      "architectury-13.0.11-fabric.jar": "ab17d5c7d8d8c93cc713437ed426f0ff0d6f802a48fff0c579a9bd3aaa833efd",
+      "cardinal-components-base-6.1.3.jar": "4f268048a6f114877601e3175a03503930221f7641a6664f3633e9c7782c7b30",
+      "cardinal-components-entity-6.1.3.jar": "d4fd510ad9c6838edc2f2a575246828ee7a520eaaafd8f484a5db12c50e7f8be",
+      "cardinal-components-scoreboard-6.1.3.jar": "1ab8aa8b43e57de96c0946fa0e410919814289b9ae16da5dd67f308caa04d07c",
+      "cardinal-components-world-6.1.3.jar": "f1633c3033613c8a30b72bc5010ada65d3f551aec791d8f7ccadbf5a2afe1dfc",
+      "cloth-config-fabric-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "datasync-minecraft-1.21.1-fabric-0.10.2.jar": "0f20da726832f7609492dbe636344b6b4efba7d8e5227682f59417d6424db594",
+      "exposure-fabric-1.21.1-1.9.11.jar": "313159f5acd8de36bd79e53f39c7e8d0bb0919f4d5b809b094a46345e1136038",
+      "fabric-api-0.116.13+1.21.1.jar": "adaa7d67d7b5a9dd2d19f3e2139bf3e63480e09c005c77ada014067443741863",
+      "fabric-carpet-1.21-1.4.147+v240613.jar": "079fc8a4e073eb24b010ffcc588e59f93b984143e17d8ef19fbb0b6aff0f19d9",
+      "fabric-gametest-api-v1-2.0.5+6fc22b9919.jar": "8d7efad10a5ed4c5eec43f134f9e441f0d09ca6c442ee67f16ee18b054a5f6b4",
+      "gb06.jar": "d790e70e5eb8fce5bb9dabd7b0171156910e695d46d1fd8199e28bc52124c557",
+      "geckolib-fabric-1.21.1-4.9.2.jar": "eac4cf55e1cb99b22cb91ea87c774d2a670c1711a80f4aff50e6ad56b6c58e7e",
+      "habitrain_core-2.2.0.jar": "14d94c8c33906205110821d480b4b0f804f48d811e840fe1a3d80d19a043c19e",
+      "hp06c-challenge.jar": "ff3363ff03dfadb91320636280aa95b5703acc94083b8587130adf0a5f8c5648",
+      "mixinsquared-fabric-0.3.7-beta.1.jar": "a107966c0ffae89647da33a94b1adbdbb8a2db89642a5853b69e422247638a0b",
+      "modmenu-11.0.3.jar": "a45a12807a29f0e5b23b87cd380fd6fe8589ffe4a665cadce234168a4dabe428",
+      "player-animation-lib-fabric-2.0.4+1.21.1.jar": "86ef8a23a5bc8f86d67ed37f3a93380d3946bad64123b22862ed057e7b624efd",
+      "ratatouille-1.4.3-1.21.1.jar": "6bdfb8ac48d10e395d39738f5d5624d86eb6df4405124fbdcee2920540f2a91a",
+      "sre-lib-1.0.3.jar": "4d544d271cfc507d48179e0b12779ab48a50455268a606c1750fa1c909f15188",
+      "star_rail_express-5.1.0.jar": "68d4fd16c97d5fb1c55017e42bac6c0870e344fdf22b472cc38adbda23a52709",
+      "voicechat-fabric-1.21.1-2.6.18.jar": "cae3bf47d60755c9a44007c93bb79febffac4442b77f779b6fadd5d7c9eceffc",
+      "wathe-1.3.2.jar": "0d5770878b5431c610ac9a48c0b945910c2d28a4517f41c2f9f9f79f9339b241"
+    }
+  },
+  "runs": {
+    "g6b-classic-ab": {
+      "pair_one": {
+        "challenge": {
+          "acceptedFrames": 11,
+          "checkTimes": [],
+          "events": {
+            "bound.target": 1,
+            "triggered.target": 1
+          },
+          "offers": [],
+          "order": [
+            [
+              "client",
+              "probe_a,probe_b"
+            ]
+          ],
+          "reconnects": 1,
+          "sha256": "56949e24d2971968cac6d33fe1d5c9b98e50bbcbde5212d5128c56c8b8e22c39",
+          "snapshots": 8,
+          "steps": [
+            "clean",
+            "mixed_cast",
+            "marked",
+            "expired",
+            "again",
+            "extended",
+            "refreshed",
+            "veto",
+            "won",
+            "cast",
+            "leave",
+            "rejoined",
+            "lost",
+            "death",
+            "dead",
+            "swap_marked",
+            "swap_lost",
+            "swap_clean"
+          ],
+          "wire": {
+            "null": 16,
+            "probe_a:progress": 14
+          }
+        },
+        "inputs": {
+          "config": "150affa013cb501541448185cdabf290c151f07bdb0e698e9e582c4f1f3b7021",
+          "fixture": "5add7eeca86b2e450ed9d09cca19e4f4e4b3299273c80fe3def69361e92975fa",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+          "libraries": "c5c873e8592a22ae0bf7fb23ce6f1228e9c1cfdd3c8958b7fde49db442dc2a78",
+          "mods": "efb4b115f6eb3fe7d60b65610c4778aa32ff33d0bd261bbca6d1713675de4a01",
+          "preset": "CLASSIC"
+        }
+      },
+      "pair_two": {
+        "challenge": {
+          "acceptedFrames": 3,
+          "checkTimes": [],
+          "events": {
+            "bound.owner": 1,
+            "triggered.owner": 1
+          },
+          "offers": [],
+          "order": [
+            [
+              "client",
+              "probe_a,probe_b"
+            ]
+          ],
+          "reconnects": 0,
+          "sha256": "d089beefcc57f3e41daa5d65d8e2e4ae0484356e9f598c73cef429fabf9d294b",
+          "snapshots": 7,
+          "steps": [
+            "clean",
+            "mixed_cast",
+            "marked",
+            "expired",
+            "again",
+            "extended",
+            "refreshed",
+            "veto",
+            "won",
+            "cast",
+            "leave",
+            "rejoined",
+            "lost",
+            "death",
+            "dead",
+            "swap_marked",
+            "swap_lost",
+            "swap_clean"
+          ],
+          "wire": {
+            "null": 14,
+            "probe_a:progress": 2,
+            "probe_b:progress": 3
+          }
+        },
+        "inputs": {
+          "config": "150affa013cb501541448185cdabf290c151f07bdb0e698e9e582c4f1f3b7021",
+          "fixture": "5add7eeca86b2e450ed9d09cca19e4f4e4b3299273c80fe3def69361e92975fa",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+          "libraries": "c5c873e8592a22ae0bf7fb23ce6f1228e9c1cfdd3c8958b7fde49db442dc2a78",
+          "mods": "efb4b115f6eb3fe7d60b65610c4778aa32ff33d0bd261bbca6d1713675de4a01",
+          "preset": "CLASSIC"
+        }
+      },
+      "server": {
+        "challenge": {
+          "acceptedFrames": 0,
+          "checkTimes": [
+            0,
+            99,
+            100,
+            199,
+            200
+          ],
+          "disconnects": [
+            "leave"
+          ],
+          "events": {},
+          "offers": [
+            {
+              "id": "extend",
+              "paid": 0,
+              "price": 500,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 0,
+              "price": 100,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 17,
+              "price": 17,
+              "provider": "probe_b:watch"
+            },
+            {
+              "id": "extend",
+              "paid": 0,
+              "price": 500,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "extend",
+              "paid": 500,
+              "price": 500,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "extend",
+              "paid": 0,
+              "price": 500,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 100,
+              "price": 100,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 17,
+              "price": 17,
+              "provider": "probe_b:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 0,
+              "price": 100,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "extend",
+              "paid": 500,
+              "price": 500,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 100,
+              "price": 100,
+              "provider": "probe_a:watch"
+            },
+            {
+              "id": "refresh",
+              "paid": 0,
+              "price": 100,
+              "provider": "probe_a:watch"
+            }
+          ],
+          "order": [
+            [
+              "server",
+              "probe_a,probe_b"
+            ],
+            [
+              "common",
+              "probe_a,probe_b"
+            ]
+          ],
+          "reconnects": 0,
+          "sent": {
+            "null": 30,
+            "probe_a:progress": 16,
+            "probe_b:progress": 3
+          },
+          "sha256": "1ac02065def29754eff69df9bc0ca024dc3e63cc00eb95e603faf4192e365ff6",
+          "snapshots": 15,
+          "steps": [
+            "clean",
+            "mixed_cast",
+            "marked",
+            "expired",
+            "again",
+            "extended",
+            "refreshed",
+            "veto",
+            "won",
+            "cast",
+            "leave",
+            "rejoined",
+            "lost",
+            "death",
+            "dead",
+            "swap_marked",
+            "swap_lost",
+            "swap_clean"
+          ]
+        },
+        "inputs": {
+          "config": "28267ce2adc5e1dbaea5a9a43afcb34539fa737170af4ab8f5e05e4f9c8709cf",
+          "fixture": "8c1e1a1a45334ecbd8a724e17882c58f55278bcf6d131168bff0cdad8b39e8d7",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+          "libraries": "0dae5543bca718fa6414f0d7874d9200c6568ea318ca5b38332eb577ddb7c6d9",
+          "mods": "cec5aa59af1793f5f04d4a828200aa65888363de6c05e6e3707f00d35dd7df1a",
+          "preset": "CLASSIC"
+        }
+      },
+      "summary": "ce6472abb0e4fb049ed0d875955ed20f56252b46c37f2d02f586e73a6e7bf913",
+      "test": "challengeserver.challenge",
+      "variant": "both_ab",
+      "xml": "9e0db2c0f101e9cdfa6efc407063fbaf8a781a33373b36fa1b085a5523328d81"
+    },
+    "g6b-run": {
+      "pair_one": {
+        "challenge": {
+          "acceptedFrames": 16,
+          "checkTimes": [],
+          "events": {
+            "bound.owner": 8,
+            "bound.target": 1,
+            "triggered.owner": 2
+          },
+          "offers": [],
+          "order": [],
+          "reconnects": 2,
+          "sha256": "97daaef78cfe2d44a2ceb2b0e361afc75ae3398aa6ef6813fb0a010671419322",
+          "snapshots": 9,
+          "steps": [
+            "g_initial",
+            "g_cast",
+            "g_bound",
+            "g_cancelled",
+            "g_spent",
+            "g_timed",
+            "g_expired",
+            "g_other_hit",
+            "g_target_changed",
+            "g_owner_changed",
+            "g_target_dead",
+            "g_owner_dead",
+            "g_owner_leave",
+            "g_rejoined",
+            "g_reverse_target_leave",
+            "g_reverse_rejoined",
+            "g_clean"
+          ],
+          "wire": {
+            "null": 18,
+            "probe_b:progress": 19
+          }
+        },
+        "inputs": {
+          "config": "150affa013cb501541448185cdabf290c151f07bdb0e698e9e582c4f1f3b7021",
+          "fixture": "5add7eeca86b2e450ed9d09cca19e4f4e4b3299273c80fe3def69361e92975fa",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+          "libraries": "c5c873e8592a22ae0bf7fb23ce6f1228e9c1cfdd3c8958b7fde49db442dc2a78",
+          "mods": "55f313289fa1b913a9eec2a45fdf81695eb41140974605fd01e0154e96d7594d",
+          "preset": "CLASSIC"
+        }
+      },
+      "pair_two": {
+        "challenge": {
+          "acceptedFrames": 2,
+          "checkTimes": [],
+          "events": {
+            "bound.owner": 1,
+            "bound.target": 5,
+            "triggered.target": 1
+          },
+          "offers": [],
+          "order": [],
+          "reconnects": 0,
+          "sha256": "70675492c6dba5642f1e1d1430252ec8bb0a51c479bb31c5945d879dc1b12e44",
+          "snapshots": 6,
+          "steps": [
+            "g_initial",
+            "g_cast",
+            "g_bound",
+            "g_cancelled",
+            "g_spent",
+            "g_timed",
+            "g_expired",
+            "g_other_hit",
+            "g_target_changed",
+            "g_owner_changed",
+            "g_target_dead",
+            "g_owner_dead",
+            "g_owner_leave",
+            "g_rejoined",
+            "g_reverse_target_leave",
+            "g_reverse_rejoined",
+            "g_clean"
+          ],
+          "wire": {
+            "null": 12,
+            "probe_b:progress": 3
+          }
+        },
+        "inputs": {
+          "config": "150affa013cb501541448185cdabf290c151f07bdb0e698e9e582c4f1f3b7021",
+          "fixture": "5add7eeca86b2e450ed9d09cca19e4f4e4b3299273c80fe3def69361e92975fa",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+          "libraries": "c5c873e8592a22ae0bf7fb23ce6f1228e9c1cfdd3c8958b7fde49db442dc2a78",
+          "mods": "55f313289fa1b913a9eec2a45fdf81695eb41140974605fd01e0154e96d7594d",
+          "preset": "CLASSIC"
+        }
+      },
+      "server": {
+        "challenge": {
+          "acceptedFrames": 0,
+          "checkTimes": [
+            79,
+            80
+          ],
+          "disconnects": [
+            "g_owner_leave",
+            "g_reverse_target_leave"
+          ],
+          "events": {},
+          "offers": [
+            {
+              "id": "refresh",
+              "paid": 17,
+              "price": 17,
+              "provider": "probe_b:watch"
+            }
+          ],
+          "order": [],
+          "reconnects": 0,
+          "sent": {
+            "null": 30,
+            "probe_b:progress": 22
+          },
+          "sha256": "8e5a2ff1b3965949a9b68fa9fc160e2890541e572a7da4ef916550803d108272",
+          "snapshots": 15,
+          "steps": [
+            "g_initial",
+            "g_cast",
+            "g_bound",
+            "g_cancelled",
+            "g_spent",
+            "g_timed",
+            "g_expired",
+            "g_other_hit",
+            "g_target_changed",
+            "g_owner_changed",
+            "g_target_dead",
+            "g_owner_dead",
+            "g_owner_leave",
+            "g_rejoined",
+            "g_reverse_target_leave",
+            "g_reverse_rejoined",
+            "g_clean"
+          ]
+        },
+        "inputs": {
+          "config": "28267ce2adc5e1dbaea5a9a43afcb34539fa737170af4ab8f5e05e4f9c8709cf",
+          "fixture": "8c1e1a1a45334ecbd8a724e17882c58f55278bcf6d131168bff0cdad8b39e8d7",
+          "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+          "libraries": "0dae5543bca718fa6414f0d7874d9200c6568ea318ca5b38332eb577ddb7c6d9",
+          "mods": "530e2cdd5dd738dc3789a353b0ab16c9421baffee757f96eac00b72f9c3023bc",
+          "preset": "CLASSIC"
+        }
+      },
+      "summary": "71ccecfde0d31e899a2a8600a99b57f620dfd5ad63a876879ee63eac439dd183",
+      "test": "challengeserver.challenge",
+      "variant": "g",
+      "xml": "87c2a553b997d7f56a79d31b0140b3e73956924134917746b7dd29cadcf21dd0"
+    }
+  }
+}

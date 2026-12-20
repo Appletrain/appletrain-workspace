@@ -1,0 +1,42 @@
+// Build an isolated verification mod without starting a local Minecraft client.
+// Supply -PlifecycleClientTest and, for the Core probe, -I .../core.init.gradle.
+gradle.beforeProject { p ->
+    if (p != gradle.rootProject || !p.hasProperty('lifecycleClientTest')) return
+    p.pluginManager.withPlugin('java') {
+        p.afterEvaluate {
+            def suite = p.findProperty('qaSuite') ?: 'world'
+            if (!(suite in ['world', 'vote', 'pair', 'round', 'views', 'shop', 'reverse', 'challenge'])) {
+                throw new GradleException('Unknown QA suite')
+            }
+            def test = p.sourceSets.clienttest
+            if (suite in ['views', 'shop', 'reverse', 'challenge']) {
+                def root = p.file("../../verification/sre-refactor/${suite}")
+                test.java.setSrcDirs([new File(root, 'java')])
+                test.resources.setSrcDirs([new File(root, 'resources')])
+                def core = p.fileTree('../habitrain-core/build/devlibs') {
+                    include '*-dev.jar'
+                }.singleFile
+                test.compileClasspath += p.files(core)
+            }
+            def metadata = test.resources.matching { include 'fabric.mod.json' }.singleFile
+            if (suite == 'vote' && !metadata.text.contains('core_vote_client_probe')) {
+                throw new GradleException('The vote suite requires core.init.gradle')
+            }
+            if (suite in ['round', 'pair'] && !test.java.srcDirs.any { it.path.contains('closeout') }) {
+                throw new GradleException('Full tests require the closeout init scripts')
+            }
+            def raw = p.tasks.register('qaRawJar', Jar) {
+                from(test.output)
+                archiveClassifier.set("qa-${suite}-dev")
+                destinationDirectory.set(p.layout.buildDirectory.dir('verification'))
+            }
+            p.tasks.register('qaRemap', p.ext.remapApiTaskType) {
+                inputFile.set(raw.flatMap { it.archiveFile })
+                archiveClassifier.set("qa-${suite}")
+                destinationDirectory.set(p.layout.buildDirectory.dir('verification'))
+                classpath.from(test.compileClasspath)
+                addNestedDependencies.set(false)
+            }
+        }
+    }
+}

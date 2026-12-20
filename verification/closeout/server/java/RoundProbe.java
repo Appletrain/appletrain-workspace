@@ -62,6 +62,9 @@ final class RoundProbe {
         helper.assertTrue(!vote.equals(current) && MatchStateApi.stage(level) == MatchStage.VOTING, "Reused vote identity");
         helper.assertTrue(gate.load(dim) && MatchStateApi.stage(level) == MatchStage.LOADING
                 && MatchStateApi.round(level).orElseThrow().equals(vote), "Loading changed the round");
+        // The vote adapter owns the hand-off. A direct native confirmation cannot take LOADING.
+        helper.assertTrue(gate.start(dim) && MatchStateApi.stage(level) == MatchStage.STARTING
+                && MatchStateApi.round(level).orElseThrow().equals(vote), "Vote hand-off changed the round");
         current = vote;
     }
 

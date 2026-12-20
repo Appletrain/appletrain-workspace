@@ -41,6 +41,9 @@ jobs:
       - name: Set up official Gradle & cache
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Verify role dependency fixtures
+        run: python3 -B -m unittest discover -s scripts -p 'test_role_boundaries.py'
+
       - name: Download shared vendor libraries (vendor-libs-v1)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -158,6 +161,7 @@ jobs:
                   raise ValueError("Unexpected public subset")
               save(Path("build/verification/release-plan.json"), report)
               from audit_api_consumers import verify
+              from role_boundaries import verify as verify_role_boundaries
               from zipfile import ZipFile
               jars = {}
               for jar in Path("dist").glob("*.jar"):
@@ -173,7 +177,9 @@ jobs:
                   if version != mod["version"]:
                       raise ValueError(f"Unexpected version in {jar}")
                   check_artifact(Path(mod["dir"]) / "src/main/resources", jar)
-              verify(built, {name: pair[1] for name, pair in jars.items()}, isolation=True)
+              artifacts = {name: pair[1] for name, pair in jars.items()}
+              verify_role_boundaries(built, artifacts)
+              verify(built, artifacts, isolation=True)
           Path("dist/.build-plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
           PY
 
@@ -236,6 +242,7 @@ jobs:
           ls -lh dist
 
       - name: Upload build evidence
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: appletrain-public-checks
