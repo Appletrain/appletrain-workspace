@@ -47,10 +47,26 @@
 - **右下角 HUD 避让协同**：SRE 5.0.0 团队版引入 `CommonClientHudRenderer.BOTTOM_RIGHT_HUD_LIFT = 34` 统一抬升右下角角色 HUD；下游绘制右下角 HUD 时注意同步偏移（如 `habitrain-core` 暴怒 HUD 底部已抬至 `guiHeight - 54`）。
 - **颜色值与语言文件**：跨端/API 颜色统一 `int ARGB`（禁 `java.awt.Color`）；新增文本一律用翻译键、优先补全 `zh_cn.json`、UTF-8 无 BOM。
 - **按键绑定**：声明为静态常量、优先复用语义相近按键（避免与 SRE 19 个既有绑定冲突，例如 SRE 5.0.0 已将 `fool_prayer` 改为 `K` 避开 `J` 线索档案）；冷门功能优先用小键盘或 `SREClientCommand`。
+- **玩家提示分级规范（UI 反馈 / ActionBar / 左下角聊天栏）**：
+  - **纯 UI / 音效反馈（不发聊天）**：玩家正在专属界面内点击且结果肉眼立即可见的开关/状态切换（如车票页切换参与/旁观、简洁模式、衣柜切换），优先走静默 C2S 包（可配 `ClientPlayNetworking.canSend(...)` 兼容旧服回退），禁止 GUI 按钮直接调用会触发 `sendSuccess` 刷屏的 `/指令`。
+  - **ActionBar（`displayClientMessage(msg, true)` / `sendSystemMessage(msg, true)`）**：瞬时操作反馈、校验拦截与界面内点击结果（冷却中、权限/状态受限、背包满、商城购买、邮箱领取、卡券使用、观战限制/解限），单行覆盖不堆叠、不弹出左下角聊天框。
+  - **左下角聊天栏（`sendSystemMessage(msg)` / `displayClientMessage(msg, false)`）**：仅保留需事后翻看、含可点击链接、或异步离页到达的重要消息（如死因、占卜师线索、未兑现退卡、新邮件到达、持久化异常告警、关服预警、玩家手敲 `/指令` 的返回值）。
+  - **严禁双发与每局重复提醒**：禁止对同一条提示同时调用 `sendSystemMessage(msg)` 与 `displayClientMessage(msg, true)`；周期性告知类提示（如录屏隐私提示、管理员 `/nr_free_cam` 提示）应按连接会话去重（每连只提示一次，并在 `DISCONNECT` / `SERVER_STOPPED` 清理），赛后长段文字复盘与观战实时事件流由 `SREConfig` 开关控制且默认关闭。
 
 ---
 
-## 5. Windows / Linux 跨平台开发注意
+## 5. 时刻 / 技能时间回溯与掉落物红线（统一走 L1 `MatchCheckpointApi`）
+
+- **禁止手写“只存背包不存掉落物”的回溯**：任何保存并恢复玩家背包的“xx时刻”或回溯技能（亡命时刻、希望时刻、假世真界、倒走表及未来新增时刻），**必须**调用 L1 `io.wifi.starrailexpress.contract.match.MatchCheckpointApi`（默认开启 `worldItems` + `containers` + `clearPlayerCursorAndCrafting`）。时间原则铁律：**时刻开始时已存在的地面 `ItemEntity` 必须完整回溯（含 `Owner`/`Thrower`/`Age`/`PickupDelay`/1.21 组件），时刻/技能过程中新产生的所有地面 `ItemEntity` 必须彻底清除**。
+- **`OnPlayerDeath.EVENT` 晚于掉枪的时序陷阱**：`GameMode.killPlayer` 在第 461 行触发 `OnPlayerDeath.EVENT`，之后才发放击杀赏金与执行第 489–499 行 `victim.drop(...)` 死亡掉枪。**严禁**在 `OnPlayerDeath.EVENT` 回调里同步调用 `MatchCheckpointApi.restore(...)`，必须改挂 `PlayerEliminationEvents.AFTER_KILL`、调用 `MatchCheckpointApi.restoreAfterCurrentTick(...)` 或延后到 `serverTick` 提交；到期处死主角时也必须**先 `killPlayer` 再 `restore`**。
+- **实体 NBT 还原必须剥离 `UUID`**：对 `ItemEntity` / `PlayerBodyEntity` 调用 `saveWithoutId(tag)` 会把原 `UUID` 写进 NBT；恢复前若不移除 `"UUID"`，当原实体逃出局部扫描区未被 `discard()` 时，`level.addFreshEntity` 会因 `UUID already exists` 静默丢实体（统一交给 `MatchCheckpointApi` 处理）。
+- **关闭容器前先清鼠标与 2×2 合成格**：直接调用 `player.closeContainer()` 会把鼠标携带物（`containerMenu.getCarried()`）和 2×2 合成栏吐回地面形成刷物；回溯必须先调用 `MatchCheckpointApi.clearPlayerTransientSlots(player)`，再还原容器、清理掉落物，最后恢复玩家背包与 `ExtraSlotComponent`。
+- **空间范围避免误伤大厅也避免 `playArea` 漏网**：全图时刻应覆盖“非独占 `readyArea` 的全部维度区域”（允许略微越出 `playArea` 边界的掉落物同样被清理/还原），局部范围回溯（如倒走表）传 `CaptureOptions.withAreaOverride(localBox)`；同时按 `ResourceKey<Level>` 持有检查点，确保触发者断线时仍能正常完成回溯。
+- **自动化拦截**：工作区门禁 `python3 -B scripts/check_rollback_hygiene.py --workspace .`（已接入 `scripts/verify_workspace.py`）会自动拦截未接入 `MatchCheckpointApi` 的背包回溯、手写 `ItemEntity` 还原及 `OnPlayerDeath` 同步回溯。
+
+---
+
+## 6. Windows / Linux 跨平台开发注意
 
 - **Windows 控制台中文乱码**：PowerShell 直接输出中文源码可能受代码页影响，阅读文件请使用 UTF-8 编辑器/工具，勿凭终端乱码判断源码。
 - **Gradle 文件监听与文件锁**：Windows 若遇 watch-fs 报错附加 `--no-watch-fs`；写完缓存文件做原子 `rename` 前必须先 `close()` 文件句柄（Windows 不允许重命名已打开文件）。

@@ -30,6 +30,7 @@ rg "habitrain_|pathsrole:|starrailexpress:" mods/<mod-id>/src/main/
 | --- | --- | :---: | --- |
 | 角色数据与槽位 | `RoleData` / `SimpleRoleData`、`SparseRoleSlotKey` | L1 | 替代新增独立 CCA；只读必用 `getNullable`/`maybePeek` |
 | 技能与被动 HUD | `RoleSkill`、`RolePassive`、`UnifiedSkillHud` | L1 | 自动处理冷却/充能/安全时间/HUD 渲染 |
+| 时刻与技能时间回溯检查点 | `MatchCheckpointApi`、`MatchCheckpointEvents` | L1 | 统一快照与还原地面 `ItemEntity`（全 NBT 保真+新 UUID）、容器、`ExtraSlot`、光标/2×2 合成格与可选尸体，自动触发 `BEFORE_CAPTURE`/`BEFORE_REFUGEE_SNAPSHOT` 并经 L2 桥接至 `MatchRollbackEvents`；禁止各“xx时刻”或角色回溯技能手写重复副本（由 `scripts/check_rollback_hygiene.py` 门禁守护） |
 | 技能目标免疫守卫 | `SkillTargetGuardApi` | L2 | 跨模组统一保护休息区/结界/坐碗目标（`paths-role` 已通过软依赖桥接入） |
 | C2S 通用前提校验 | `C2SValidationGuards`、`C2SRateLimiter` | L2 | 共享限流、存活参与与方块实体可达性校验 |
 | 多源药水效果归属 | `EffectOwnershipApi` | L2 | 避免多角色/任务互相误剥缓慢、隐身等药水效果 |

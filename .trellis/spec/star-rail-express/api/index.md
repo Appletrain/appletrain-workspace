@@ -17,7 +17,7 @@
 - 战斗守卫在结算前返回否决，命中统计与回放订阅结算后事件。角色目标先过 `RoleCatalogBridgeSpi`，客户端判断只用于显示。
 - 新槽位读操作使用 `SafeSparseRoleSlotKey.peek` 或 `getOrDefault`，写操作限服务端主线程。现有 `SparseRoleSlotKey` 新增 `peek(Player)`。
 
-SafeSparseRoleSlotKey.forRegistered 仅用于已注册的玩家绑定槽位，没有通用默认实例。查询用 peek，服务器写入用 getOrCreate。PlayerRuleEvents 提供拾取、目标与体力倍率回调。QuestEvents.TASK_FULFILLED 在服务端确认任务完成时触发。GameLifecycleEvents.ALLOW_STOP 在提交自定义胜利信息前检查，直接停局时胜者 ID 为空。
+SafeSparseRoleSlotKey.forRegistered 仅用于已注册的玩家绑定槽位，没有通用默认实例。查询用 peek，服务器写入用 getOrCreate。PlayerRuleEvents 提供拾取、目标与体力倍率回调。QuestEvents.TASK_FULFILLED 在服务端确认任务完成时触发。GameLifecycleEvents.ALLOW_STOP 在提交自定义胜利信息前检查，直接停局时胜者 ID 为空。MatchCheckpointApi 与 MatchCheckpointEvents（`contract.match`）提供统一的时刻/技能时间回溯检查点，默认覆盖地面 `ItemEntity`（全 NBT 保真 + 剥离 UUID 防冲突）、容器、光标/2×2 合成格与 `ExtraSlotComponent`，并在 L2 `MatchEventBridge` 自动桥接至 `MatchRollbackEvents`。
 
 ## 文档导航
 

@@ -115,6 +115,7 @@ def main():
         ["verify-dist.py", "--strict-drift"],
         ["check-upgrade-hotspots.py", "--all", "--strict"],
         ["check_mixin_ratchet.py", "--workspace", ".", "--strict"],
+        ["check_rollback_hygiene.py", "--workspace", "."],
         ["check_l1_l2.py", "--dist", "--strict-api"],
     ]:
         subprocess.run([sys.executable, "-B", "scripts/" + cmd[0], *cmd[1:]], cwd=root, check=True)

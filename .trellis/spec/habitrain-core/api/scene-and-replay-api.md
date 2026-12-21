@@ -56,7 +56,7 @@
   - 异常隔离遵循 `FailurePolicy`：普通异常与 `AssertionError` 被捕获记录、不阻断后续监听器；`VirtualMachineError | ThreadDeath | LinkageError` 必须继续抛出。
   - **发奖判据红线**：`GameModeRegistry.start/stop` 也会触发 `STARTED` / `ROUND_ENDED`，但此时 `MatchSettlement` 的 `participants`/`winners` 为空且 `winKind == MatchWinKind.NONE`；下游发奖必须核验 `participants` 非空且 `winKind != NONE`，否则仅作逐局状态复位。
 - **`MatchRollbackEvents`**（API 2.4 新增，能力键 `match.rollback`）：
-  - 提供 `SNAPSHOT`、`RESTORE`、`DISCARD` 三个 Fabric 事件，同样遵循异常隔离与致命 `Error` 重抛规则，供下游或扩展模组在时间回溯/状态回滚时协同拍快照与还原。
+  - 提供 `SNAPSHOT`、`RESTORE`、`DISCARD` 三个 Fabric 事件，同样遵循异常隔离与致命 `Error` 重抛规则，供下游或扩展模组在时间回溯/状态回滚时协同拍快照与还原。`MatchEventBridge.registerCheckpointBridge()` 自动将 L1 `MatchCheckpointEvents`（`CAPTURED` / `RESTORED` / `DISCARDED`）桥接至此事件总线，使所有接入 `MatchCheckpointApi` 的时刻与技能（含亡命时刻、希望时刻）自动协同下游账本。
 - **`MatchSettlement` / `MatchWinFaction` / `MatchWinKind`**：
   - `MatchSettlement` 不可变防御拷贝 `participants`/`winners`/`factions`；`factionOf(@Nullable UUID)` 缺省回落 `PASSENGER`，区分未参与者必须调用 `factionOfOrEmpty(UUID)`。
   - `MatchWinFaction`：`PASSENGER | KILLER | NEUTRAL`；`MatchWinKind`：`NONE | INNOCENT | KILLER | CUSTOM | NO_PLAYER | OTHER`（大小写归一统一使用 `Locale.ROOT`）。
