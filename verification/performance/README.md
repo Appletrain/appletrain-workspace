@@ -39,7 +39,7 @@ python3 -B verification/performance/view_budget.py --control build/controls --tr
 
 ## 皮肤、客户端与其他专项
 
-按 [性能方案](../../docs/performance-plan.md) 复测。首轮数据和取舍见 [2026-12-19 记录](../../docs/performance-20261219/README.md)。
+按 [性能方案](../../docs/performance/performance-plan.md) 复测。首轮数据和取舍见 [2026-12-19 记录](../../docs/performance/20261219/README.md)。
 
 使用 Java 21、Python 3.10+、完整工作区、已准备好的离线依赖及按层构建的 19 个模组。先在基线工作区保留 `dist/`、`shared-libs/` 和 Core 的同版本 `build/devlibs/*-dev.jar`。候选中执行 `./build-all.sh --offline` 或 `.\build-all.ps1 -GradleArgs '--offline'`。下面命令从根目录执行，Windows 可将 `python3` 换为 `python`。
 

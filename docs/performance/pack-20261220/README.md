@@ -9,7 +9,7 @@
 ## 影响玩家最大的三段时间
 
 1. **更新阶段**。最近一次日志从检查原整合包、选择测试服到提示重启约 51 秒。11 个文件共 65 MB，下载占 33.26 秒，安装阶段合计 34.29 秒，后者已含下载。启动器未自动重启。这次没有进入游戏。近期测试服两次完整日志为 54.23、62.56 秒，其中 AutoModpack 预启动各占 4.65、5.72 秒，不能把更新那次 51 秒算进每次启动。选择器的 20 秒是无人操作时的倒计时。建议保留文件校验，避免每次启动重复切换包。若玩家经常等到自动继续，可在分发端试 5 秒，并给手动选服留时间。
-2. **模型准备阶段**。工作区版录制中 ModelManager 准备耗时 18.60 秒，最长单项 14.54 秒，应用阶段图集上传约 0.17 秒。JFR 采到 Decocraft 的方块模型旋转、四边形构造和 Yuushya 的碰撞形状生成。Core 的 HabiReloadTimings 只包围监听器计时，不能把内部全部分配记在 Core 名下。同次录制主线程 DataSync 等待约 0.59 秒，联网仍会波动。[先前开发环境记录](../performance-20261219/README.md)使用软件渲染，性能数字不能与这次合并。
+2. **模型准备阶段**。工作区版录制中 ModelManager 准备耗时 18.60 秒，最长单项 14.54 秒，应用阶段图集上传约 0.17 秒。JFR 采到 Decocraft 的方块模型旋转、四边形构造和 Yuushya 的碰撞形状生成。Core 的 HabiReloadTimings 只包围监听器计时，不能把内部全部分配记在 Core 名下。同次录制主线程 DataSync 等待约 0.59 秒，联网仍会波动。[先前开发环境记录](../20261219/README.md)使用软件渲染，性能数字不能与这次合并。
 3. **进入世界及首次使用**。以下两次同设置、同种子、同探针，仅改变 ModernFix 的按需加载。实测中首次查完 660 款皮肤和 375 个方块的默认状态与物品模型从 22 ms 增至 335 ms。这个批量检查集中触发了首次加载，不能直接当成正常游戏的一帧。装饰密集地图和大列表需单独验收。
 
 | 指标 | 原设置 worldbase | 按需加载 worlddyn |
@@ -56,8 +56,8 @@ AutoModpack 当前将 `config/modernfix-mixins.properties`、`config/habitrain_p
 
 ## 源码与发布边界
 
-- **Core** 的 [HabiKineticAtlas](../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiKineticAtlas.java) 和 [HabiTunnelAtlas](../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiTunnelAtlas.java) 现在直接接管绘制完毕的 ARGB 整图，在原数组里转换通道，避免为标题、文本和进服图集再分配一份像素。Linux Java 21 无窗口下用相同测试类路径，分别将改动前后编译的类放在首位，以 ThreadMXBean 读取当前线程分配量，调用两套 `prebakeCpuOnlyForTest`。去掉各自首轮，后三轮合计分配中位数 103.23 → 64.83 MiB，约少 37%。这个量表示每轮产生的临时分配，不能计入常驻内存或显存节省。单测覆盖数组复用、透明度、颜色字节序、共享子图和预乘像素。
-- **Western Cowboy** 的 [SkinIconExporter](../../mods/train-double-kghua/src/main/java/com/cowboymod/client/SkinIconExporter.java) 原先只在待渲染队列为空时才扣除待完成数，因此早完成的图标未计入结算。现在每个连接独立持有一个批次，按实际排队总数倒计，每次客户端回调都结算，离开后丢弃旧批次。保留权限检查、每刻一张、强制重导开关和原有目录指纹规则。两个新进程以本地管理员身份运行，网站桥接关闭。首次 660 项有 636 张符合导出条件，32 秒内导出 636 张并落缓存。再次启动同一目录指纹时跳过 636 张。节省的是进服后的重复工作，普通玩家或启动菜单不承担此项。只有素材变化而目录元数据不变时，仍需显式重导。
+- **Core** 的 [HabiKineticAtlas](../../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiKineticAtlas.java) 和 [HabiTunnelAtlas](../../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiTunnelAtlas.java) 现在直接接管绘制完毕的 ARGB 整图，在原数组里转换通道，避免为标题、文本和进服图集再分配一份像素。Linux Java 21 无窗口下用相同测试类路径，分别将改动前后编译的类放在首位，以 ThreadMXBean 读取当前线程分配量，调用两套 `prebakeCpuOnlyForTest`。去掉各自首轮，后三轮合计分配中位数 103.23 → 64.83 MiB，约少 37%。这个量表示每轮产生的临时分配，不能计入常驻内存或显存节省。单测覆盖数组复用、透明度、颜色字节序、共享子图和预乘像素。
+- **Western Cowboy** 的 [SkinIconExporter](../../../mods/train-double-kghua/src/main/java/com/cowboymod/client/SkinIconExporter.java) 原先只在待渲染队列为空时才扣除待完成数，因此早完成的图标未计入结算。现在每个连接独立持有一个批次，按实际排队总数倒计，每次客户端回调都结算，离开后丢弃旧批次。保留权限检查、每刻一张、强制重导开关和原有目录指纹规则。两个新进程以本地管理员身份运行，网站桥接关闭。首次 660 项有 636 张符合导出条件，32 秒内导出 636 张并落缓存。再次启动同一目录指纹时跳过 636 张。节省的是进服后的重复工作，普通玩家或启动菜单不承担此项。只有素材变化而目录元数据不变时，仍需显式重导。
 - **版本风险**。测试服是 SRE 5.0.0、Core 2.1.2、Lottery 1.2.1，工作区是 5.1.0、2.2.0、1.3.0。同版本号也有不同 JAR。将工作区 19 个成品直接放入副本时，TimeGap 1.0.0 的 VendelaRole 调用旧版 `TMMRoles.registerRole(SRERole)` 产生 `NoSuchMethodError`。需先适配角色注册，再进行双端联调。后续工作区版测试仅在副本里排除 TimeGap。该组包含 Morpheus，且 fengliang 的模组 ID 有变化。不可将工作区成品直接覆盖测试服。
 - **验证**。在 Core、train-double-kghua 模块内依次运行 `./gradlew build publishToMavenLocal --no-daemon`。Core 测试结果为 2,221 项、跳过 5 项、零失败，牛仔的图标批次自测和既有检查通过。工作区 `python3 scripts/verify-dist.py` 通过 19 个成品，`python3 scripts/check-upgrade-hotspots.py` 通过。两次新工作区版窗口打开菜单、进世界并重载成功。两个 JAR 都是本地构建，未部署。
 
@@ -65,7 +65,7 @@ AutoModpack 当前将 `config/modernfix-mixins.properties`、`config/habitrain_p
 
 1. 保留原实例。对同一份版本描述、游戏 JAR、配置、选项、资源包和已选 AutoModpack 目录建隔离副本。将两处启用的 JAR 放在副本的 mods 下，去掉更新器、在副本关闭选服器，不带账号、服务器列表或原存档。对照 [输入指纹](inputs.csv) 的 pack 列，93 个顶层模组，嵌套库另计。只在工作区验证组使用 dev2 或 devop 列。先跑原配置，再只加动态加载，再只改字体扩容，交替复跑，期间暂停构建。不要用隔离副本连正式服。
 2. Windows、i7-14650HX、RTX 4060 Laptop 8 GiB、驱动 621.47、Microsoft Java 25.0.1、Minecraft 1.21.1、Loader 0.19.2。窗口 1280×720，中文，光影关闭，视距 11、模拟 15。按实例崩溃报告复现 G1、紧凑对象头、32 MiB 分区与 5427 MiB 堆上限。该值是测试基准，启动器可能按可用内存动态调整。使用新目录，未清操作系统文件缓存。
-3. 启动采用日志 `Game took`，不含启动器和更新器。参考 [工作区探针](../../verification/performance/client/java/ClientTimingProbe.java) 在独立测试模组中记录 JVM uptime，READY 时触发登车，Station 01 可操作时记 interactive。3 秒后设置视距 8、模拟 5，遍历所有皮肤及六个命名空间各自按 ID 排序的前 70 个方块，记录各模型的实现类、缺失标记。命名空间为 `yuushya`、`decocraft`、`starrailexpress`、`refurbished_furniture`、`mcwfurnitures` 和 `supplementaries`。新建种子 123 的和平超平坦世界，等待玩家就绪且转场结束。在世界内等待 7 秒后触发资源重载，等待完成再遍历，约 9 秒后采集堆。devop 延长到 45 秒以覆盖整次导出。
+3. 启动采用日志 `Game took`，不含启动器和更新器。参考 [工作区探针](../../../verification/performance/client/java/ClientTimingProbe.java) 在独立测试模组中记录 JVM uptime，READY 时触发登车，Station 01 可操作时记 interactive。3 秒后设置视距 8、模拟 5，遍历所有皮肤及六个命名空间各自按 ID 排序的前 70 个方块，记录各模型的实现类、缺失标记。命名空间为 `yuushya`、`decocraft`、`starrailexpress`、`refurbished_furniture`、`mcwfurnitures` 和 `supplementaries`。新建种子 123 的和平超平坦世界，等待玩家就绪且转场结束。在世界内等待 7 秒后触发资源重载，等待完成再遍历，约 9 秒后采集堆。devop 延长到 45 秒以覆盖整次导出。
 4. 用 Windows 进程工作集、峰值工作集和 GPU Process Memory 计数器每约 0.85 秒采一次。菜单取启动完成后第 2 秒到检查模型前，纯菜单轮取第 2–8 秒。世界取转场结束后第 2–7 秒。峰值统计截止首次堆采样。用 `jcmd <pid> GC.heap_info`、`GC.class_histogram`、`GC.heap_info` 读取检查前后堆和存活类。直方图触发 GC，放在计时窗口之后。GC 后列仍有少量新分配。菜单组和世界组的采样阶段不同。
 5. 菜单在检查模型前用 OpenGL 查询 ID 1–16383 中有效纹理的各级宽高，按 RGBA8 等价字节折算并向下取整。不同格式、数组层、压缩、驱动缓存和缓冲对象未校正。专用与共享 GPU 计数器按进程单列。字体对照用 1280×720 窗口的同位置样本，逐像素比较横坐标 [18,840)、纵坐标 [18,330)，避开聊天覆盖。模型记录排序后对照，worldbase、worlddyn、textcontrol、balanced、balanced2、devop、devretry 在菜单与重载后均一致。660 款皮肤无缺失。方块样本包含非物品方块，不代表全部模型都无缺失。
 6. 后续在允许联调的相同地图，分别录制首次转身、打开衣柜、快速翻页、图标导出、回放、切图和重连。关注首见卡顿、缺模、字体分页和重载后基线是否持续抬升。若发现不可接受的首次卡顿或兼容问题，先撤销动态加载复测。当前未连接线上测试服，没有多人地图、光影、长局或泄漏结论。

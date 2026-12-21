@@ -4,8 +4,8 @@
 
 | 分层 | 仓库 | 评审版本 | 重点 |
 |---|---|---|---|
-| L1 | [star-rail-express](../mods/star-rail-express/) | 5.0.0 · `4c43eef` | 地图重置、交互方块、玩家状态、网络、客户端实体 |
-| L2 | [habitrain-core](../mods/habitrain-core/) | 2.1.2 · `a372598` | 任务索引、回放、角色回调、乘员舱单、移动场景 |
+| L1 | [star-rail-express](../../mods/star-rail-express/) | 5.0.0 · `4c43eef` | 地图重置、交互方块、玩家状态、网络、客户端实体 |
+| L2 | [habitrain-core](../../mods/habitrain-core/) | 2.1.2 · `a372598` | 任务索引、回放、角色回调、乘员舱单、移动场景 |
 
 **推进时使用 [Excel 进度表](./l1-l2-progress.xlsx)**。本文保留评审时的证据、建议和初始状态。后续在表内维护负责人、日期、状态、验证记录和阻塞原因，阶段进度按已验收任务数自动计算。源码链接适用于已同步两个子仓库的工作区，行号对应上表版本。
 
@@ -33,7 +33,7 @@
 
 ### 01　P0 · L1 + L2　任务点重复扫描与缓存失效
 
-**L1 的空结果会触发重扫。** [MapScannerManager](../mods/star-rail-express/src/main/java/org/agmas/noellesroles/utils/MapScannerManager.java#L83) 将空任务点集合判作缓存加载失败。[开局监听器](../mods/star-rail-express/src/main/java/org/agmas/noellesroles/utils/MapScanner.java#L40) 在加载或扫描结束后，如果集合为空还会再扫一次。完整重置结束时也会先调用[同一个扫描入口](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java#L97)。
+**L1 的空结果会触发重扫。** [MapScannerManager](../../mods/star-rail-express/src/main/java/org/agmas/noellesroles/utils/MapScannerManager.java#L83) 将空任务点集合判作缓存加载失败。[开局监听器](../../mods/star-rail-express/src/main/java/org/agmas/noellesroles/utils/MapScanner.java#L40) 在加载或扫描结束后，如果集合为空还会再扫一次。完整重置结束时也会先调用[同一个扫描入口](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java#L97)。
 
 | 已有测试日志 | 空结果记录 | 相邻记录对数 |
 |---|---:|---:|
@@ -43,22 +43,22 @@
 
 日志取自 L1 的 `build/<测试目录>/logs/latest.log`，按相邻两行含 `Scanned task points` 且三个计数均为零统计。日志会随本地测试覆盖。空图无法代表正式地图扫描耗时，记录对数也不能直接换算成节省的毫秒数。
 
-**L2 的磁盘缓存可能长期被绕过。** [地图加载回调](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/mixin/MapManagerTaskIndexMixin.java#L13) 在成功加载时使目标维度索引失效。[维度槽位](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CustomTaskBlockScanner.java#L163) 将 `allowDisk` 置为 `false`，存续期间未见恢复路径。[磁盘键](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CustomTaskBlockScanner.java#L416) 使用固定的 `disk-v2`，不能单独证明同名地图内容没有改变。
+**L2 的磁盘缓存可能长期被绕过。** [地图加载回调](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/mixin/MapManagerTaskIndexMixin.java#L13) 在成功加载时使目标维度索引失效。[维度槽位](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CustomTaskBlockScanner.java#L163) 将 `allowDisk` 置为 `false`，存续期间未见恢复路径。[磁盘键](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CustomTaskBlockScanner.java#L416) 使用固定的 `disk-v2`，不能单独证明同名地图内容没有改变。
 
 **改法与验收**　区分未扫描、成功为空和失败。合并同一世界、维度、地图版本、范围和任务定义下的在途请求。先补可靠的地图内容版本或编辑失效信号，再允许复用磁盘缓存。保留 L2 每 Tick 2 ms、最多 8 个区段的分时扫描。分别验证空图、非空图、同名改图、换图失败和开局回滚。对每类索引，同一有效版本冷启动最多完整遍历一次，热命中不再遍历，索引内容与全量扫描一致。
 
 ### 02　P0 · L1　地图模板、区块加载和重置
 
-[完整重置任务构造函数](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java#L52) 在模板未命中时同步调用 [bakeVolume](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ChunkSectionPaletteResetEngine.java#L69)。后续恢复按数量分批，生成模板时仍可能在一个 Tick 内遍历整个区域。局部重置收尾在缺区块时还有成批的同步 `getChunk` 调用。
+[完整重置任务构造函数](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java#L52) 在模板未命中时同步调用 [bakeVolume](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ChunkSectionPaletteResetEngine.java#L69)。后续恢复按数量分批，生成模板时仍可能在一个 Tick 内遍历整个区域。局部重置收尾在缺区块时还有成批的同步 `getChunk` 调用。
 
 - **先减少重复查询。** 捕获与写回的内层方块循环会反复取区块。32 个完整非空气区段共 131,072 个方块位置，代表可能的查询次数，实际磁盘加载次数另计。按目标区块边界拆分并复用区段引用，覆盖偏移跨界的情况。
 - **再控制尖峰。** 模板生成、恢复、状态方块复位分别试用 2～3、3～5、2 ms 的软预算，保留数量上限。共用主线程总预算，超时续做。区块未就绪时限量请求并等待，世界读写仍在主线程执行。
 - **限制长期占用。** 模板缓存保留方块引用数组、方块实体 NBT 和复位点。按估算字节数淘汰闲置模板，保护正在使用的模板，地图编辑后失效。记录命中率与峰值。
-- **验收。** 对比冷启动、再开同图和不同偏移地图的最长 Tick 与总等待时间。方块、方块实体、复位点和清理结果一致。[L2 投票进度](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/map/MapVoteLoadCoordinator.java#L322) 单调推进，取消后无迟到开局，重试可完成。
+- **验收。** 对比冷启动、再开同图和不同偏移地图的最长 Tick 与总等待时间。方块、方块实体、复位点和清理结果一致。[L2 投票进度](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/map/MapVoteLoadCoordinator.java#L322) 单调推进，取消后无迟到开局，重试可完成。
 
 ### 03　P0 · L1　交互方块的范围搜索
 
-[EntityInteractionBlockEntity.tick](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/content/block_entity/EntityInteractionBlockEntity.java#L310) 在整体冷却判断后，先将方块包围盒向各方向扩大 100 格，再收集玩家。候选玩家的[条件判断](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/content/block_entity/EntityInteractionBlockEntity.java#L590) 可能再次统计全场人数或查询范围实体。
+[EntityInteractionBlockEntity.tick](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/content/block_entity/EntityInteractionBlockEntity.java#L310) 在整体冷却判断后，先将方块包围盒向各方向扩大 100 格，再收集玩家。候选玩家的[条件判断](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/content/block_entity/EntityInteractionBlockEntity.java#L590) 可能再次统计全场人数或查询范围实体。
 
 例如 50 个方块每 Tick 都参与检测，每个找到 30 名玩家，20 TPS 时每秒约有 1,000 次初始范围查询、30,000 次候选条件判断。此例用于估算工作量，地图实际密度待测。
 
@@ -68,9 +68,9 @@
 
 ### 04　P0 · L2　先停止无效上传，再减少持续分配
 
-[MatchReplayRecorder](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/replay/MatchReplayRecorder.java#L109) 的完整录制针对 `MURDER` 模式。语音另受服务端配置和 VoiceChat 可用性影响。玩家轨迹通常每 2 Tick 采样，动作和角色变化可触发额外记录。客户端每 Tick 编码摄像机并与上次比较，变化时上传。
+[MatchReplayRecorder](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/replay/MatchReplayRecorder.java#L109) 的完整录制针对 `MURDER` 模式。语音另受服务端配置和 VoiceChat 可用性影响。玩家轨迹通常每 2 Tick 采样，动作和角色变化可触发额外记录。客户端每 Tick 编码摄像机并与上次比较，变化时上传。
 
-**独立容量测试。** 使用 L2 已编译的 [VisualFrames.Camera](../mods/habitrain-core/src/main/java/com/habitrain/core/network/replay/VisualFrames.java#L15) 与 [VisualTape.Builder](../mods/habitrain-core/src/main/java/com/habitrain/core/network/replay/VisualTape.java#L10)，按 20 TPS 模拟 24,000 Tick。每位玩家独立一个流，写入时持续改变偏航角，包含手部状态。每次摄像机编码 64 字节，事件头 7 字节。单流上限 16 MiB，整局视觉录像上限 64 MiB。
+**独立容量测试。** 使用 L2 已编译的 [VisualFrames.Camera](../../mods/habitrain-core/src/main/java/com/habitrain/core/network/replay/VisualFrames.java#L15) 与 [VisualTape.Builder](../../mods/habitrain-core/src/main/java/com/habitrain/core/network/replay/VisualTape.java#L10)，按 20 TPS 模拟 24,000 Tick。每位玩家独立一个流，写入时持续改变偏航角，包含手部状态。每次摄像机编码 64 字节，事件头 7 字节。单流上限 16 MiB，整局视觉录像上限 64 MiB。
 
 | 人数 | 每人每秒写入 | 第 10 分钟 | 第 20 分钟 | 首次触顶 |
 |---:|---:|---:|---:|---|
@@ -80,22 +80,22 @@
 
 测试只写摄像机。静止去重会减少记录，HUD、粒子和世界事件会增加记录。表内为构建器逻辑写入量，网络流量、堆占用、压缩文件大小和正式对局时长需分别测量。
 
-1. **第一阶段处理写满后的上传。** [服务端录制器](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/replay/MatchVisualRecorder.java#L200) 对不可写的流停止接收有效帧，[客户端](../mods/habitrain-core/src/main/java/com/habitrain/core/scene/client/replay/ReplayVisualClient.java#L101) 仍可能继续编码并上传。复用现有停止会话消息，按局和玩家记录永久关闭状态，防止下一 Tick 重新加入。保留末帧和结束标记。验证单流写满不影响其他人，整局写满后不再上传，新局可以重新录制。
-2. **第四阶段处理常态开销。** 记录摄像机、HUD、粒子和世界事件各自的字节数。复用未变的角色及手持物解析结果，减少临时集合和编码缓冲区分配。[语音位置历史](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/replay/MatchVoiceRecorder.java#L479) 已有距离与时间去重，先测长局留存量，再评估分段存储。地图捕获已按时间分片，可继续排查逐区段重复遍历方块实体。
+1. **第一阶段处理写满后的上传。** [服务端录制器](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/replay/MatchVisualRecorder.java#L200) 对不可写的流停止接收有效帧，[客户端](../../mods/habitrain-core/src/main/java/com/habitrain/core/scene/client/replay/ReplayVisualClient.java#L101) 仍可能继续编码并上传。复用现有停止会话消息，按局和玩家记录永久关闭状态，防止下一 Tick 重新加入。保留末帧和结束标记。验证单流写满不影响其他人，整局写满后不再上传，新局可以重新录制。
+2. **第四阶段处理常态开销。** 记录摄像机、HUD、粒子和世界事件各自的字节数。复用未变的角色及手持物解析结果，减少临时集合和编码缓冲区分配。[语音位置历史](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/replay/MatchVoiceRecorder.java#L479) 已有距离与时间去重，先测长局留存量，再评估分段存储。地图捕获已按时间分片，可继续排查逐区段重复遍历方块实体。
 3. **质量约束。** 首轮维持原有采样精度，检查快速转向、动作、复活、断线重连、画面结束和语音时间线。降低采样率或改变协议需单独比较质量与兼容性。
 
 ## 4. 网络、存储和客户端的后续优化
 
 | 编号与优先级 | 当前行为与源码入口 | 建议改动与主要验收点 |
 |---|---|---|
-| 05 · P1 · L1 玩家统计 | [PlayerStatsManager](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/stats/PlayerStatsManager.java#L97) 在统计开启时约每 5 秒处理脏数据。存盘与发送可分别序列化，同一份 JSON 还会通过两个通道更新不同客户端缓存。 | 同一玩家同一版本只生成一次快照，复用给存盘和发送，错峰处理。保留两个接收器的兼容性，检查退出、重连和停服后数据。 |
-| 06 · P1 · L1 状态同步 | [进入 ACTIVE](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/GameUtils.java#L573) 时紧接着调用同步，而 [状态设置器](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SREGameWorldComponent.java#L244) 已调用同步。[语音效果](../mods/star-rail-express/src/main/java/org/agmas/noellesroles/voice/VoiceEffectSync.java#L31) 每 10 Tick 检查 14 种效果，存在时发给其他玩家。 | 先核对回调顺序并消除重复发送，再按效果变化与到期续期同步。40 人各有一种持续效果时该路径理论上为 3,120 次发送/秒。按真实覆盖率复测。保留新追踪补发、跨维度语音、旁观和[角色可见性](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/RoleVisibilityService.java#L94)。 |
-| 07 · P1 · L1 + L2 结算 | [ReplayStorage](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/replay/ReplayStorage.java#L21) 在结算调用链同步写格式化 JSON。L2 同时整理轨迹与事件，部分压缩已在后台执行。 | 分开计时。优先将 L1 不可变快照送入有序后台队列，临时文件写完后原子替换。验证保存回调、快速连局、失败重试和停服落盘，旧局不得覆盖新局。 |
-| 08 · P1 · L2 乘员舱单 | [交互界面](../mods/habitrain-core/src/main/java/com/habitrain/core/client/gui/ApplePassengerManifestScreen.java#L163) 和 Tab 速览渲染时[重建列表](../mods/habitrain-core/src/main/java/com/habitrain/core/client/gui/ApplePassengerManifestView.java#L729)，涉及角色、词条、排序和统计。 | 稳定数据按 Tick 或变更刷新，动画仍逐帧绘制。复活、附身、身份权限撤销时立即清除旧视图。比较 40 人开关 Tab 的 P99 帧时间及每秒重建次数。 |
-| 09 · P1 · L1 实体和镜子 | [血迹检测](../mods/star-rail-express/src/main/java/org/agmas/noellesroles/client/blood/BloodMain.java#L34) 开启时每客户端 Tick 遍历可渲染实体。[镜面](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/client/mirror/MirrorReflection.java#L94) 周期性遍历源区域，每 Tick 更新实体。 | 通过实体或区块进出维护索引，镜面按变化更新并错峰校验。验证视角切换、镜面移除、重连后没有残留副本或漏显示。 |
-| 10 · P2 · L2 移动场景 | [SceneRenderRuntime](../mods/habitrain-core/src/main/java/com/habitrain/core/scene/client/SceneRenderRuntime.java#L1017) 已有网格缓存、视锥裁剪、批绘制和显存配额。 | 先记录总批次、实际绘制批次、裁剪量、网格上传耗时和显存峰值。按瓶颈优化提交列表、透明排序或上传预算，复测多场景与光影兼容。 |
-| 11 · P2 · L1 + L2 角色 Tick | [L1 世界循环](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SREGameWorldComponent.java#L527) 多次查询玩家状态。L2 已有[按维度和 Tick 的角色索引](../mods/habitrain-core/src/main/java/com/habitrain/core/role/behavior/RuntimeHookGates.java#L63)和[回调间隔](../mods/habitrain-core/src/main/java/com/habitrain/core/role/behavior/RoleEventDispatcher.java#L528)。 | 结合 `/habitrain roleapi perf` 的调用次数和上次耗时，再采累计耗时及分位数。只对确认可降频的回调调整间隔。验证同 Tick 换角、死亡、复活和冷却精度。 |
-| 12 · P2 · L1 + L2 分配与 GC | [玩家任务](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SREPlayerTaskComponent.java#L193) 每轮创建临时列表，[场景实例](../mods/habitrain-core/src/main/java/com/habitrain/core/scene/server/SceneInstanceService.java#L200) 在有实例时重复创建维度映射。 | 用 JFR 分配采样排名，按需创建或在明确生命周期内复用。比较分配速率、GC 暂停和连续十局回收后堆占用。避免全局对象池引入跨局引用。 |
+| 05 · P1 · L1 玩家统计 | [PlayerStatsManager](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/stats/PlayerStatsManager.java#L97) 在统计开启时约每 5 秒处理脏数据。存盘与发送可分别序列化，同一份 JSON 还会通过两个通道更新不同客户端缓存。 | 同一玩家同一版本只生成一次快照，复用给存盘和发送，错峰处理。保留两个接收器的兼容性，检查退出、重连和停服后数据。 |
+| 06 · P1 · L1 状态同步 | [进入 ACTIVE](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/GameUtils.java#L573) 时紧接着调用同步，而 [状态设置器](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SREGameWorldComponent.java#L244) 已调用同步。[语音效果](../../mods/star-rail-express/src/main/java/org/agmas/noellesroles/voice/VoiceEffectSync.java#L31) 每 10 Tick 检查 14 种效果，存在时发给其他玩家。 | 先核对回调顺序并消除重复发送，再按效果变化与到期续期同步。40 人各有一种持续效果时该路径理论上为 3,120 次发送/秒。按真实覆盖率复测。保留新追踪补发、跨维度语音、旁观和[角色可见性](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/RoleVisibilityService.java#L94)。 |
+| 07 · P1 · L1 + L2 结算 | [ReplayStorage](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/replay/ReplayStorage.java#L21) 在结算调用链同步写格式化 JSON。L2 同时整理轨迹与事件，部分压缩已在后台执行。 | 分开计时。优先将 L1 不可变快照送入有序后台队列，临时文件写完后原子替换。验证保存回调、快速连局、失败重试和停服落盘，旧局不得覆盖新局。 |
+| 08 · P1 · L2 乘员舱单 | [交互界面](../../mods/habitrain-core/src/main/java/com/habitrain/core/client/gui/ApplePassengerManifestScreen.java#L163) 和 Tab 速览渲染时[重建列表](../../mods/habitrain-core/src/main/java/com/habitrain/core/client/gui/ApplePassengerManifestView.java#L729)，涉及角色、词条、排序和统计。 | 稳定数据按 Tick 或变更刷新，动画仍逐帧绘制。复活、附身、身份权限撤销时立即清除旧视图。比较 40 人开关 Tab 的 P99 帧时间及每秒重建次数。 |
+| 09 · P1 · L1 实体和镜子 | [血迹检测](../../mods/star-rail-express/src/main/java/org/agmas/noellesroles/client/blood/BloodMain.java#L34) 开启时每客户端 Tick 遍历可渲染实体。[镜面](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/client/mirror/MirrorReflection.java#L94) 周期性遍历源区域，每 Tick 更新实体。 | 通过实体或区块进出维护索引，镜面按变化更新并错峰校验。验证视角切换、镜面移除、重连后没有残留副本或漏显示。 |
+| 10 · P2 · L2 移动场景 | [SceneRenderRuntime](../../mods/habitrain-core/src/main/java/com/habitrain/core/scene/client/SceneRenderRuntime.java#L1017) 已有网格缓存、视锥裁剪、批绘制和显存配额。 | 先记录总批次、实际绘制批次、裁剪量、网格上传耗时和显存峰值。按瓶颈优化提交列表、透明排序或上传预算，复测多场景与光影兼容。 |
+| 11 · P2 · L1 + L2 角色 Tick | [L1 世界循环](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SREGameWorldComponent.java#L527) 多次查询玩家状态。L2 已有[按维度和 Tick 的角色索引](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/behavior/RuntimeHookGates.java#L63)和[回调间隔](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/behavior/RoleEventDispatcher.java#L528)。 | 结合 `/habitrain roleapi perf` 的调用次数和上次耗时，再采累计耗时及分位数。只对确认可降频的回调调整间隔。验证同 Tick 换角、死亡、复活和冷却精度。 |
+| 12 · P2 · L1 + L2 分配与 GC | [玩家任务](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SREPlayerTaskComponent.java#L193) 每轮创建临时列表，[场景实例](../../mods/habitrain-core/src/main/java/com/habitrain/core/scene/server/SceneInstanceService.java#L200) 在有实例时重复创建维度映射。 | 用 JFR 分配采样排名，按需创建或在明确生命周期内复用。比较分配速率、GC 暂停和连续十局回收后堆占用。避免全局对象池引入跨局引用。 |
 
 ## 5. 六阶段推进计划
 
@@ -142,7 +142,7 @@
   - **L1 服务端线：** `S1-03`、`S1-04 → S3-02`、`S3-01`（纯 L1 改动），随后联调 `S3-03`。
   - **L2 回放与结算线：** `S1-05 → S4-01`（纯 L2 闭环），再协同 L1 完成 `S4-02`。
   - **客户端线：** `S5-01`、`S5-02`、`S5-03` 彼此独立，可按需穿插并行。
-- **跨层协同约束：** L1（`mods/star-rail-express`）改动后须先发布到本地 Maven 再在 L2（`mods/habitrain-core`）联调验证；涉及跨层 Mixin 变更时执行 [check-upgrade-hotspots.py](../scripts/check-upgrade-hotspots.py) 复核。
+- **跨层协同约束：** L1（`mods/star-rail-express`）改动后须先发布到本地 Maven 再在 L2（`mods/habitrain-core`）联调验证；涉及跨层 Mixin 变更时执行 [check-upgrade-hotspots.py](../../scripts/check-upgrade-hotspots.py) 复核。
 
 ## 6. 如何验收和更新进度
 

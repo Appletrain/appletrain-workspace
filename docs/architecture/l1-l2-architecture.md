@@ -24,7 +24,7 @@
                           └──按需绑定──→ L2 的状态、动作、补丁、客户端服务
 ```
 
-[工作区清单](../workspace.manifest.json) 中 L1 没有工作区上游，L2 只依赖 L1。其余 17 个活跃模组里有 16 个直接声明 L1、15 个直接声明 L2。这里只统计构建图，不能据此推断每个下游都在运行时强制安装 Core。
+[工作区清单](../../workspace.manifest.json) 中 L1 没有工作区上游，L2 只依赖 L1。其余 17 个活跃模组里有 16 个直接声明 L1、15 个直接声明 L2。这里只统计构建图，不能据此推断每个下游都在运行时强制安装 Core。
 
 | 观察点 | L1 · star-rail-express | L2 · habitrain-core |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ L1 的 NoellesRoles 目录有 961 个 main Java 文件，SRE 主目录有 940 �
 
 ### 构建边界
 
-[Core 构建](../mods/habitrain-core/build.gradle) 保留关闭传递依赖的 named `:dev` 包。原生模式、命令、重放渲染和既有客户端适配仍需它。[编译隔离配置](../mods/habitrain-core/gradle/api-sourceset-isolation.gradle) 按 Gradle 组件标识排除完整 SRE，让下列任务只消费 SRE 的 `:api` 与 `:role-api`。其他外部依赖和 Minecraft 的命名不变。接口包只用于编译，游戏运行时装同批主包。
+[Core 构建](../../mods/habitrain-core/build.gradle) 保留关闭传递依赖的 named `:dev` 包。原生模式、命令、重放渲染和既有客户端适配仍需它。[编译隔离配置](../../mods/habitrain-core/gradle/api-sourceset-isolation.gradle) 按 Gradle 组件标识排除完整 SRE，让下列任务只消费 SRE 的 `:api` 与 `:role-api`。其他外部依赖和 Minecraft 的命名不变。接口包只用于编译，游戏运行时装同批主包。
 
 | 编译任务 | Core 源文件数 | 可见的 Core 输出 | 产物 |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ L1 的 NoellesRoles 目录有 961 个 main Java 文件，SRE 主目录有 940 �
 
 新规则放在 `com/habitrain/core/role/rules/` 下即自动隔离。现有换角事务、握手判断、快照版本、角色查询、能力判断及部分具体角色逻辑沿用原路径，按配置列入同一源集。归档任务验证每个规则类在主包中恰好出现一次。集成服和测试仍从同一代码来源装载 Core。
 
-L1 主包没有反向引用 `com.habitrain.core`。Core 的 29 个生产 Mixin 中有 27 个 Minecraft 目标和 2 个语音目标。当前的主要耦合来自普通 Java 调用和宿主装配。Java 的 `public` 修饰符或包名中的 `api` 都不能证明类型和成员已进入[原生导出声明](../mods/star-rail-express/src/roleApi/README.md)。
+L1 主包没有反向引用 `com.habitrain.core`。Core 的 29 个生产 Mixin 中有 27 个 Minecraft 目标和 2 个语音目标。当前的主要耦合来自普通 Java 调用和宿主装配。Java 的 `public` 修饰符或包名中的 `api` 都不能证明类型和成员已进入[原生导出声明](../../mods/star-rail-express/src/roleApi/README.md)。
 
 ## 3. 角色如何进入一局
 
@@ -79,16 +79,16 @@ L1 主包没有反向引用 `com.habitrain.core`。Core 的 29 个生产 Mixin �
 | L2 | `crime_scapegoat`、`flower_girl`、`mike`、`snake_fruit`、`idiot`、`doll_tailor`、`swift_wind`、`mime_killer`、`drone_operator` | 9 |
 | L2 | `sin_pride`、`sin_envy`、`sin_wrath`、`sin_greed`、`sin_gluttony`、`sin_lust`、`sin_sloth` | 7 |
 
-旧迁移方案中的 142 是当时的范围。当前 [BuiltinRoleBootstrap](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/BuiltinRoleBootstrap.java#L44) 有 177 处 `context.bindBehavior` 调用，[CoreRoleExtensionProvider](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/CoreRoleExtensionProvider.java#L52) 有 16 处 `registrar.bind`。这两组计数与基础定义数分别相符。调用次数相符无法证明运行时每个绑定都成功，仍需用目录诊断按 ID 核对。
+旧迁移方案中的 142 是当时的范围。当前 [BuiltinRoleBootstrap](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/BuiltinRoleBootstrap.java#L44) 有 177 处 `context.bindBehavior` 调用，[CoreRoleExtensionProvider](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/CoreRoleExtensionProvider.java#L52) 有 16 处 `registrar.bind`。这两组计数与基础定义数分别相符。调用次数相符无法证明运行时每个绑定都成功，仍需用目录诊断按 ID 核对。
 
 ### 3.2 注册、覆盖、选角
 
-1. **发现与预检。** [RoleHostOrder](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleHostOrder.java) 从声明 `sre:role_bootstrap` 的提供方读取 `sre:role_host`。先处理内置与唯一宿主，再按原顺序处理其他提供方及宿主声明的 `load_last`。无宿主时保留独立运行路径。L1 在构造提供方前保护三组原生缓存，用暂存的编解码器验证资源，拒绝重复 ID 和缺少定义的扩展。
-2. **安装服务。** 无 Core 时 [SRE](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/SRE.java#L104) 直接调用 `RolePacks.bootstrapExtensions(null)`。装 Core 时，[HabiTrainCore](../mods/habitrain-core/src/main/java/com/habitrain/core/HabiTrainCore.java#L83) 安装目录和对局规则，再由 [RoleExtensionServiceImpl](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleExtensionServiceImpl.java#L24) 传入 Host。每个提供方取得一个 Session，按需使用 `RoleBindings` 绑定状态、动作、钩子和覆盖。需要 Core 的提供方应声明依赖。[RoleDiscovery](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleDiscovery.java) 把预检、发布和发布后的通知分开。Core 只撤销自己的绑定。原生注册表发生部分写入时隔离失败项，不对冻结的表强行反注册。
-3. **加载原始目录。** [RoleDataPackReloadListener](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleDataPackReloadListener.java#L69) 支持 replace、merge、disabled。spawn 按字段合并，组件按 ID 整项替换，null 移除组件。角色数据经 Codec 校验，存在无 Java 绑定时使用普通角色的路径。[TMMRoles.ROLES](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/TMMRoles.java#L15) 是指向 RolePacks 当前目录的只读视图，缓存该 Map 不能冻结一局。
-4. **生成有效目录。** [RoleSnapshotCompiler](../mods/habitrain-core/src/main/java/com/habitrain/core/role/snapshot/RoleSnapshotCompiler.java#L63) 固定一次 `RolePackView`，从同一版读取默认值和别名，过滤禁用和被替换的角色，解析别名和替换，叠加 MODIFY。REPLACE 可以保留原 ID，也可发布新 ID 并保留别名。查询时区分原始 ID、当前有效角色和玩家仍持有的对象。使用 `RoleCatalogApi` 和 `RoleCatalogConsumer`，仅诊断原始定义时直接读 L1 目录。
-5. **派角与执行。** L1 的 [RoleSelectionRules](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/RoleSelectionRules.java#L20) 同时读取数据包上限和本局抽出的上限。Core 在角色确认后处理七宗罪互斥和保护。原生 G 技能走 L1 的 SkillExecutionService，Core Action 另有握手、序号、目标、限流和冷却。两个入口可以共享目标判定，每次实际动作只应有一个消费方。
-6. **装配客户端。** [RoleClientAssets](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/client/RoleClientAssets.java#L35) 负责发现 `sre:role_client_bootstrap`、暂存 HUD 和控制器。[RoleClientExtensionRegistry](../mods/habitrain-core/src/main/java/com/habitrain/core/role/client/RoleClientExtensionRegistry.java#L66) 提供 Session 与绑定。客户端仅做预览，服务端仍须校验目标、角色和技能。复用 Fabric 客户端初始化方法的角色提供方实现 `RoleClientBootstrap.Initializer`，仅挂在 `sre:role_client_bootstrap` 下。成功返回且绑定提交之后才记为已加载。普通客户端入口与角色入口重复执行同一适配器会使工作区检查失败。
+1. **发现与预检。** [RoleHostOrder](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleHostOrder.java) 从声明 `sre:role_bootstrap` 的提供方读取 `sre:role_host`。先处理内置与唯一宿主，再按原顺序处理其他提供方及宿主声明的 `load_last`。无宿主时保留独立运行路径。L1 在构造提供方前保护三组原生缓存，用暂存的编解码器验证资源，拒绝重复 ID 和缺少定义的扩展。
+2. **安装服务。** 无 Core 时 [SRE](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/SRE.java#L104) 直接调用 `RolePacks.bootstrapExtensions(null)`。装 Core 时，[HabiTrainCore](../../mods/habitrain-core/src/main/java/com/habitrain/core/HabiTrainCore.java#L83) 安装目录和对局规则，再由 [RoleExtensionServiceImpl](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleExtensionServiceImpl.java#L24) 传入 Host。每个提供方取得一个 Session，按需使用 `RoleBindings` 绑定状态、动作、钩子和覆盖。需要 Core 的提供方应声明依赖。[RoleDiscovery](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleDiscovery.java) 把预检、发布和发布后的通知分开。Core 只撤销自己的绑定。原生注册表发生部分写入时隔离失败项，不对冻结的表强行反注册。
+3. **加载原始目录。** [RoleDataPackReloadListener](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleDataPackReloadListener.java#L69) 支持 replace、merge、disabled。spawn 按字段合并，组件按 ID 整项替换，null 移除组件。角色数据经 Codec 校验，存在无 Java 绑定时使用普通角色的路径。[TMMRoles.ROLES](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/TMMRoles.java#L15) 是指向 RolePacks 当前目录的只读视图，缓存该 Map 不能冻结一局。
+4. **生成有效目录。** [RoleSnapshotCompiler](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/snapshot/RoleSnapshotCompiler.java#L63) 固定一次 `RolePackView`，从同一版读取默认值和别名，过滤禁用和被替换的角色，解析别名和替换，叠加 MODIFY。REPLACE 可以保留原 ID，也可发布新 ID 并保留别名。查询时区分原始 ID、当前有效角色和玩家仍持有的对象。使用 `RoleCatalogApi` 和 `RoleCatalogConsumer`，仅诊断原始定义时直接读 L1 目录。
+5. **派角与执行。** L1 的 [RoleSelectionRules](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/RoleSelectionRules.java#L20) 同时读取数据包上限和本局抽出的上限。Core 在角色确认后处理七宗罪互斥和保护。原生 G 技能走 L1 的 SkillExecutionService，Core Action 另有握手、序号、目标、限流和冷却。两个入口可以共享目标判定，每次实际动作只应有一个消费方。
+6. **装配客户端。** [RoleClientAssets](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/client/RoleClientAssets.java#L35) 负责发现 `sre:role_client_bootstrap`、暂存 HUD 和控制器。[RoleClientExtensionRegistry](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/client/RoleClientExtensionRegistry.java#L66) 提供 Session 与绑定。客户端仅做预览，服务端仍须校验目标、角色和技能。复用 Fabric 客户端初始化方法的角色提供方实现 `RoleClientBootstrap.Initializer`，仅挂在 `sre:role_client_bootstrap` 下。成功返回且绑定提交之后才记为已加载。普通客户端入口与角色入口重复执行同一适配器会使工作区检查失败。
 
 ### 3.3 哪份数据最终生效
 
@@ -103,23 +103,23 @@ L1 主包没有反向引用 `com.habitrain.core`。Core 的 29 个生产 Mixin �
 | 玩家角色 | L1 维护原生映射、分配代次、可见性失效和发布。Core 编排校验、组件、钩子与历史 | 旧 `getRoles()` 返回副本，`roleView()` 是实时只读视图 |
 | 状态存储 | L1 使用 RoleData、稀疏槽和既有 CCA，Core 提供受管状态与持久化 | 每项状态只保留一份权威值，保留现有组件 ID 和存档键 |
 
-**以卖花女为例。** [Core 提供者](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/CoreRoleExtensionProvider.java#L83) 声明赠花回调、30 秒冷却、花束和专属商店。[数据文件](../mods/habitrain-core/src/main/resources/data/habitrain_core/sre_roles/flower_girl.json) 另写 600 tick、两行价格 200 和 150。[HabiRoleShops](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/role/HabiRoleShops.java#L111) 构造带逻辑的商品，[RoleSkills](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleSkills.java#L29) 用 JSON 参数重建技能，[RoleShops](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleShops.java#L14) 按物品类型取第一个尚未匹配的回调。[FlowerGifts](../mods/habitrain-core/src/main/java/com/habitrain/core/role/rules/FlowerGifts.java) 管理静止计时、每位赠花者的护盾下限与高亮。使用服务端测试玩家核对了连续购买、静止 5 秒奖励 50、重复领取与分开撤销。若两种商品复用同一种原版物品并发生重排，匹配可能失去语义。缺匹配会构造普通商品。商品键迁移及同物品、不同 NBT 的重排仍需单独设计。
+**以卖花女为例。** [Core 提供者](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/CoreRoleExtensionProvider.java#L83) 声明赠花回调、30 秒冷却、花束和专属商店。[数据文件](../../mods/habitrain-core/src/main/resources/data/habitrain_core/sre_roles/flower_girl.json) 另写 600 tick、两行价格 200 和 150。[HabiRoleShops](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/role/HabiRoleShops.java#L111) 构造带逻辑的商品，[RoleSkills](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleSkills.java#L29) 用 JSON 参数重建技能，[RoleShops](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RoleShops.java#L14) 按物品类型取第一个尚未匹配的回调。[FlowerGifts](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/rules/FlowerGifts.java) 管理静止计时、每位赠花者的护盾下限与高亮。使用服务端测试玩家核对了连续购买、静止 5 秒奖励 50、重复领取与分开撤销。若两种商品复用同一种原版物品并发生重排，匹配可能失去语义。缺匹配会构造普通商品。商品键迁移及同物品、不同 NBT 的重排仍需单独设计。
 
 ### 3.4 重载、换角与结算
 
-- **重载。** [RolePacks](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RolePacks.java) 在提交线程提供候选目录。[RoleSnapshotManager](../mods/habitrain-core/src/main/java/com/habitrain/core/role/snapshot/RoleSnapshotManager.java) 协调大厅、对局、结算、待激活四个槽。开局冻结清单，局内与结算保留旧版，大厅按最新数据和配置重新编译。应用失败时恢复原生字段、关系、技能和覆盖状态，保留上次成功目录及待重试项。
+- **重载。** [RolePacks](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/registry/RolePacks.java) 在提交线程提供候选目录。[RoleSnapshotManager](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/snapshot/RoleSnapshotManager.java) 协调大厅、对局、结算、待激活四个槽。开局冻结清单，局内与结算保留旧版，大厅按最新数据和配置重新编译。应用失败时恢复原生字段、关系、技能和覆盖状态，保留上次成功目录及待重试项。
 - **同步。** 加入或版本切换时，L1 原生目录包和 Core 快照放进同一原版网络包束。保持已有负载编码。对端仍逐项检查提供方、定义摘要和快照版本。断线只清客户端会话，重连读取服务端当前目录。
-- **换角。** 原生与托管入口共享否决规则。L2 先预检，L1 在 [SRERoleWorldComponent](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SRERoleWorldComponent.java) 中暂存变更并返回一次性 `RoleAssignment`。L2 在提交前完成需要回滚的初始化，成功后由 L1 发布统计与事件。失败只撤销当前玩家的本次写入。过期令牌不能覆盖后来的换角，拒绝不扣费。
-- **结算的顺序是契约。** [GameUtils.finalizeGame](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/GameUtils.java#L968) 控制原生收尾。Core 用 [MatchLifecycleHooks](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/match/MatchLifecycleHooks.java#L30) 调整色欲结算次序，在 AFTER_WIN_STATS 补判后通知 MatchEventBridge。保留 RoleMethodDispatcher.onEndGame 早于 MatchRecordService.recordFinishedMatch。结束时保留结算快照，清理后下一 tick 才允许切到下一局。
+- **换角。** 原生与托管入口共享否决规则。L2 先预检，L1 在 [SRERoleWorldComponent](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/cca/SRERoleWorldComponent.java) 中暂存变更并返回一次性 `RoleAssignment`。L2 在提交前完成需要回滚的初始化，成功后由 L1 发布统计与事件。失败只撤销当前玩家的本次写入。过期令牌不能覆盖后来的换角，拒绝不扣费。
+- **结算的顺序是契约。** [GameUtils.finalizeGame](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/GameUtils.java#L968) 控制原生收尾。Core 用 [MatchLifecycleHooks](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/match/MatchLifecycleHooks.java#L30) 调整色欲结算次序，在 AFTER_WIN_STATS 补判后通知 MatchEventBridge。保留 RoleMethodDispatcher.onEndGame 早于 MatchRecordService.recordFinishedMatch。结束时保留结算快照，清理后下一 tick 才允许切到下一局。
 
 ## 4. 角色以外的分工
 
 | 业务链 | L1 做什么 | L2 做什么 | 修改时保留的条件 |
 | --- | --- | --- | --- |
 | 模式与开局 | 原生 GameMode、地图、玩家确认、派角与 GameUtils | GameModeRegistry 映射经典谋杀和 6 个桥接模式，SREModeStartAdapter 请求原生启动，SingleMatchGate 管预约与释放 | 投票、管理命令和原生开局竞争时只认领一次。失败回滚不能释放新局 |
-| 任务 | SREPlayerTaskComponent 保存原生实例并执行任务 | [CoreTaskGeneration](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CoreTaskGeneration.java#L29) 归并原生和 DLC 权重，TaskRegistry 管扩展，SreTaskMirrors 提供配置映射 | 原生镜像保留 `poolEligible(false)`，只抽一次，成功奖励一次 |
-| 战斗、词条、复活 | 权威伤害和复活入口、倒地和角色可见性、词条状态 | [CoreRoundRules](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/CoreRoundRules.java#L22) 提供局次、隐私、停电与武器策略，休息区、色欲、暴怒等订阅规则 | 复活、重连和跨维度旁观不得绕过服务端过滤。一次分配的撤销不能影响另一次分配 |
-| 经济 | ShopContent、价格投影、余额变更与购买执行 | [RoleCommerceHooks](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/role/RoleCommerceHooks.java#L26) 参与价格、购买限制和行为通知 | 保留折扣顺序、拒绝原因和实际到账数。拒绝、重放、失败不能重复扣款 |
+| 任务 | SREPlayerTaskComponent 保存原生实例并执行任务 | [CoreTaskGeneration](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CoreTaskGeneration.java#L29) 归并原生和 DLC 权重，TaskRegistry 管扩展，SreTaskMirrors 提供配置映射 | 原生镜像保留 `poolEligible(false)`，只抽一次，成功奖励一次 |
+| 战斗、词条、复活 | 权威伤害和复活入口、倒地和角色可见性、词条状态 | [CoreRoundRules](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/CoreRoundRules.java#L22) 提供局次、隐私、停电与武器策略，休息区、色欲、暴怒等订阅规则 | 复活、重连和跨维度旁观不得绕过服务端过滤。一次分配的撤销不能影响另一次分配 |
+| 经济 | ShopContent、价格投影、余额变更与购买执行 | [RoleCommerceHooks](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/role/RoleCommerceHooks.java#L26) 参与价格、购买限制和行为通知 | 保留折扣顺序、拒绝原因和实际到账数。拒绝、重放、失败不能重复扣款 |
 | 战绩和回放 | 原生角色时间线、结算事件、MatchRecordService | 结算对象、MVP、轨迹与声音录制、归档、客户端播放和导出 | 原生战绩与回放媒体可分别失败。录制失败不能中断引擎清局 |
 | 地图与场景 | 原生地图与实体运行、基础界面事件 | 模式地图投票、维修排除、移动场景实例、资源缓存和渲染 | 场景实例、对局令牌和网络连接各自有生命周期，不能用一个全局布尔值代替 |
 | 网络和客户端 | 原生状态包、角色目录、原生 HUD 与视角 | 扩展清单、成员状态、动作确认、档案、背包、标题、回放与动效 | 服务端验证 C2S，客户端旧连接回调丢弃。单机客户端断开不得清理同 JVM 服务端权威对象 |
@@ -143,7 +143,7 @@ L1 主包没有反向引用 `com.habitrain.core`。Core 的 29 个生产 Mixin �
 
 ### 5.2 P0 级可复现问题
 
-**公开签名缺口已修复。** [RolePatch.SpecialMapPatch.map()](../mods/habitrain-core/src/api/java/com/habitrain/core/api/role/v3/definition/RolePatch.java#L65) 的返回类型是 [SRERole.SpecialMapRoleMap](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/SRERole.java#L367)。旧的 SRE `:role-api` 导出了外部类型及 MoodType，缺少这个枚举。Core 的 CompiledModifyOverlay、EffectiveRoleProfile、RoleQuery、RoleCompatibilityProfile 和 RolePatch 均引用它。以下最小消费代码用 JDK 21、`-proc:none` 和修复前三个接口包编译，能复现 `cannot access SpecialMapRoleMap`。
+**公开签名缺口已修复。** [RolePatch.SpecialMapPatch.map()](../../mods/habitrain-core/src/api/java/com/habitrain/core/api/role/v3/definition/RolePatch.java#L65) 的返回类型是 [SRERole.SpecialMapRoleMap](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/SRERole.java#L367)。旧的 SRE `:role-api` 导出了外部类型及 MoodType，缺少这个枚举。Core 的 CompiledModifyOverlay、EffectiveRoleProfile、RoleQuery、RoleCompatibilityProfile 和 RolePatch 均引用它。以下最小消费代码用 JDK 21、`-proc:none` 和修复前三个接口包编译，能复现 `cannot access SpecialMapRoleMap`。
 
 ```java
 import com.habitrain.core.api.role.v3.definition.RolePatch;
@@ -154,31 +154,31 @@ class ApiProbe {
 }
 ```
 
-[L1 原生声明](../mods/star-rail-express/src/roleApi/roles.api#L377) 现已包含枚举、内外两端的 InnerClasses 关系、12 个常量、`values()` 和 `valueOf(String)`。[Core 编译样例](../mods/habitrain-core/src/roleExample/java/example/MinimalRoleMapProbe.java) 覆盖构造补丁、读取枚举和访问常量。保留现有 Java 签名，下游无需引用完整开发包。
+[L1 原生声明](../../mods/star-rail-express/src/roleApi/roles.api#L377) 现已包含枚举、内外两端的 InnerClasses 关系、12 个常量、`values()` 和 `valueOf(String)`。[Core 编译样例](../../mods/habitrain-core/src/roleExample/java/example/MinimalRoleMapProbe.java) 覆盖构造补丁、读取枚举和访问常量。保留现有 Java 签名，下游无需引用完整开发包。
 
 **同版本混包。** 评审时观察到旧 Core 主包 `8e02994541f8` 仍调用 `RoleClientAssets.context(Object)`，而 SRE 主包 `6dedc6cf8740` 已移除该方法。用 javap 检查了调用点和目标方法。迁移过程还曾出现 Core 源码与接口包有 129 个顶层类按新旧包名错位。新 Core 构建 `31e361220a3b` 已使用 Session，两个宿主的静态签名检查通过。该结论只适用于指定组合。发布时以当前 `--dist` 与下游联编结果为准。
 
-**版本识别。** 本次最新源码中 [CoreApi](../mods/habitrain-core/src/api/java/com/habitrain/core/api/CoreApi.java#L78) 与 [Fabric 清单](../mods/habitrain-core/src/main/resources/fabric.mod.json#L30) 对应公开 API 2.5、角色 API 3.0。受管类位于 `api.role.v3`，能力键已有 `role.v3` 和 `role.v3.override`。历史资料曾同时出现 2.0、旧入口、三槽快照和四份 Mixin 清单。当前应按 v3 入口、四个快照槽、三份 Mixin 清单核对。Java 包名迁移会改变二进制类名。同一个 Core 2.2.0 或角色版本 3.0 字符串不能保证新旧包兼容。[v3 接入说明](../mods/habitrain-core/docs/role-registry-v3.md) 明确旧包无转发类，引用旧类型的附属模组需重编并双端同批更新。原配置文件 `config/habitrain_role_v2.json` 保留，不能用配置文件名判断 API 版本。
+**版本识别。** 本次最新源码中 [CoreApi](../../mods/habitrain-core/src/api/java/com/habitrain/core/api/CoreApi.java#L78) 与 [Fabric 清单](../../mods/habitrain-core/src/main/resources/fabric.mod.json#L30) 对应公开 API 2.5、角色 API 3.0。受管类位于 `api.role.v3`，能力键已有 `role.v3` 和 `role.v3.override`。历史资料曾同时出现 2.0、旧入口、三槽快照和四份 Mixin 清单。当前应按 v3 入口、四个快照槽、三份 Mixin 清单核对。Java 包名迁移会改变二进制类名。同一个 Core 2.2.0 或角色版本 3.0 字符串不能保证新旧包兼容。[v3 接入说明](../../mods/habitrain-core/docs/role-registry-v3.md) 明确旧包无转发类，引用旧类型的附属模组需重编并双端同批更新。原配置文件 `config/habitrain_role_v2.json` 保留，不能用配置文件名判断 API 版本。
 
 ### 5.3 已关闭的写入和事务风险
 
 | 原问题 | 当前代码边界 | 回归证据 |
 | --- | --- | --- |
-| Core 直接移除原生角色，旧路径会落下统计或可见性缓存 | [RoleChangeServiceImpl](../mods/habitrain-core/src/main/java/com/habitrain/core/role/change/RoleChangeServiceImpl.java) 使用 L1 提供的暂存、撤销和发布操作 | 原生与托管否决、移除、同 ID 重派、延迟回滚、事件及统计只执行一次 |
-| 提供方失败后两层各自修复同一组缓存 | [ProviderRegistrationTransaction](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/ProviderRegistrationTransaction.java) 处理 Core 声明，L1 处理原生缓存与已写入项隔离 | 缺少 JSON、重复 ID、状态注册异常、原生回调中途失败、提交后的异常和后续提供方 |
-| 配置叠加后又被原生默认值覆盖，重连时两个目录跨版本 | [RoleRuntimeOverlayApplier](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleRuntimeOverlayApplier.java) 按已编译字段激活，L1 与 Core 联合提交，失败还原 | 同局改包和配置、结算延迟激活、首个 setter 异常、重试、恢复、双客户端重连 |
+| Core 直接移除原生角色，旧路径会落下统计或可见性缓存 | [RoleChangeServiceImpl](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/change/RoleChangeServiceImpl.java) 使用 L1 提供的暂存、撤销和发布操作 | 原生与托管否决、移除、同 ID 重派、延迟回滚、事件及统计只执行一次 |
+| 提供方失败后两层各自修复同一组缓存 | [ProviderRegistrationTransaction](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/ProviderRegistrationTransaction.java) 处理 Core 声明，L1 处理原生缓存与已写入项隔离 | 缺少 JSON、重复 ID、状态注册异常、原生回调中途失败、提交后的异常和后续提供方 |
+| 配置叠加后又被原生默认值覆盖，重连时两个目录跨版本 | [RoleRuntimeOverlayApplier](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleRuntimeOverlayApplier.java) 按已编译字段激活，L1 与 Core 联合提交，失败还原 | 同局改包和配置、结算延迟激活、首个 setter 异常、重试、恢复、双客户端重连 |
 | 要求客户端扩展的角色包只声明了 Fabric 普通客户端入口 | 7 个提供方使用 L1 的 `RoleClientBootstrap.Initializer` 接入既有初始化方法 | 各自的发布包检查、两档三进程握手、缺失提供方负例。方法体逐字节不变 |
-| 相同版本的客户端和服务器仍报告角色定义不一致 | [RoleManifestDefinitionCollector](../mods/habitrain-core/src/main/java/com/habitrain/core/role/config/RoleManifestDefinitionCollector.java) 对技能公告使用稳定模式名，对状态重置条件按名称排序 | 三端逐行比较声明。不同公告模式、缺失提供方和不同定义摘要仍会被拒绝 |
+| 相同版本的客户端和服务器仍报告角色定义不一致 | [RoleManifestDefinitionCollector](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/config/RoleManifestDefinitionCollector.java) 对技能公告使用稳定模式名，对状态重置条件按名称排序 | 三端逐行比较声明。不同公告模式、缺失提供方和不同定义摘要仍会被拒绝 |
 | 开发端与正式端将同一状态类型写成两种类名 | L2 通过 Fabric 映射统一 Minecraft 类名，沿用发行端的 `intermediary` 名称。保留数组维数和类型差异 | `moon_duel_view` 的 `CompoundTag` 在两端写作 `net.minecraft.class_2487`。对照修复前的完整发行声明 |
-| 同名地图等长改写，修改时间相同，L2 复用过期扫描结果 | [MapContentVersion](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/MapContentVersion.java) 在核对版本时流式读取 JSON。原有 v2 内容摘要、编辑代次和扫描缓存格式保持不变 | L1 固定修改时间后改写再还原，L2 必须拒绝旧磁盘记录并重新扫描。地图内容不变时仍能复用空结果和非空结果 |
+| 同名地图等长改写，修改时间相同，L2 复用过期扫描结果 | [MapContentVersion](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/MapContentVersion.java) 在核对版本时流式读取 JSON。原有 v2 内容摘要、编辑代次和扫描缓存格式保持不变 | L1 固定修改时间后改写再还原，L2 必须拒绝旧磁盘记录并重新扫描。地图内容不变时仍能复用空结果和非空结果 |
 
 ### 5.4 内容与表现隔离
 
 - 卖花女保留原组件与存档键。死灵转化只在原技能调用点申请复活额度，L1 检查原生角色与实际参局资格。
-- 无人机的投掷种类、原生实体创建和物品行为由 [RoleItemActions](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/role/RoleItemActions.java) 承担。Core 保留投放、耗电和触发规则。
+- 无人机的投掷种类、原生实体创建和物品行为由 [RoleItemActions](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/api/role/RoleItemActions.java) 承担。Core 保留投放、耗电和触发规则。
 - 七宗罪保留强制派角优先、UUID 决胜、仅一个席位、自然色欲 24 人和自然嫉妒至少两名具备杀手能力的条件。回合内保护与互斥仍由 Core 判断。
 - 背包中 15 类原生控件由 L1 提取展示数据，Core 负责布局。点击和判定留在原按钮。停电效果通过 `BlackoutPresentation` 委托，会议屏幕由 `RoleClient` 判断。L1 不再按 Core 的模组 ID 识别宿主。仍有两个已登记的源码标记，分别用于可选 Mixin 兼容判断和地图名称显示。
-- [CoreRoleExtensionProvider](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/CoreRoleExtensionProvider.java#L249) 对 11 个带组件的角色关闭上游自动初始化，保留手动钩子。禁止在搬迁时同时开启两套初始化。现有 Core 组件和持久化 ID 沿用，逐个核对回合清理及重连恢复。
+- [CoreRoleExtensionProvider](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/CoreRoleExtensionProvider.java#L249) 对 11 个带组件的角色关闭上游自动初始化，保留手动钩子。禁止在搬迁时同时开启两套初始化。现有 Core 组件和持久化 ID 沿用，逐个核对回合清理及重连恢复。
 
 ## 6. 分步交付与回退
 
@@ -223,8 +223,8 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 
 - **源码模式** 检查清单依赖方向、版本、入口、角色资源配对、跨层 Mixin、反向引用、直接集合写入和类名字符串。词法分析不能完全识别别名或动态反射。
 - **构建模式** `--built` 使用两个子仓的主包和三份接口包。`--dist` 还核对工作区主包与子仓产物摘要。字节码检查会拒绝从 Core 直接访问原生关系字段，包括通过局部别名使用集合。
-- **判断标准** 普通模式对新增越界关系、输入缺失或不一致返回非零。已知 API 缺口仍打印 API GAP。`--strict-api` 对已有的 Core 接口包到未导出 L1 类型的引用也返回非零，默认检查 dist。包内私有实现也会进入常量池，命中后须定位实际公开签名。JSON 中 `modules` 含角色清单，`binary.references` 可按目标查调用方，`observed` 可同 [审核基线](../scripts/l1_l2_baseline.json) 比较。
-- **更新基线** 只删除已修复关系。新增条目必须逐项说明原因、替代方案和退出条件，不能把新输出整份覆盖旧文件。迁移类名先确认调用职责没变。[完整工作区校验](../scripts/verify_workspace.py) 在生成发布摘要前已调用 `--dist --strict-api`。它要求两仓源码、样例与工作区脚本同批更新。
+- **判断标准** 普通模式对新增越界关系、输入缺失或不一致返回非零。已知 API 缺口仍打印 API GAP。`--strict-api` 对已有的 Core 接口包到未导出 L1 类型的引用也返回非零，默认检查 dist。包内私有实现也会进入常量池，命中后须定位实际公开签名。JSON 中 `modules` 含角色清单，`binary.references` 可按目标查调用方，`observed` 可同 [审核基线](../../scripts/l1_l2_baseline.json) 比较。
+- **更新基线** 只删除已修复关系。新增条目必须逐项说明原因、替代方案和退出条件，不能把新输出整份覆盖旧文件。迁移类名先确认调用职责没变。[完整工作区校验](../../scripts/verify_workspace.py) 在生成发布摘要前已调用 `--dist --strict-api`。它要求两仓源码、样例与工作区脚本同批更新。
 
 ### 第 0 步的历史对照
 
@@ -244,7 +244,7 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 
 ### 编译缺口与兼容范围
 
-同一份 [MinimalRoleMapProbe.java](../mods/habitrain-core/src/roleExample/java/example/MinimalRoleMapProbe.java) 只使用 SRE `:api`、SRE `:role-api` 和 Core `:api`。旧包编译报找不到 `SpecialMapRoleMap`，新包通过。检查使用 JDK 21、禁用注解处理、指定空源码目录，防止其他源码或开发包补齐缺失类型。Core 的 [verifyRoleExample](../mods/habitrain-core/gradle/api-sourceset-isolation.gradle) 另行检查 Loom 重映射后的消费路径，并阻止样例进入主包或接口包。
+同一份 [MinimalRoleMapProbe.java](../../mods/habitrain-core/src/roleExample/java/example/MinimalRoleMapProbe.java) 只使用 SRE `:api`、SRE `:role-api` 和 Core `:api`。旧包编译报找不到 `SpecialMapRoleMap`，新包通过。检查使用 JDK 21、禁用注解处理、指定空源码目录，防止其他源码或开发包补齐缺失类型。Core 的 [verifyRoleExample](../../mods/habitrain-core/gradle/api-sourceset-isolation.gradle) 另行检查 Loom 重映射后的消费路径，并阻止样例进入主包或接口包。
 
 | 对照项 | 修复前 | 修复后 |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 
 第一轮整合服使用 Core `31e361220a3b`。在 PRODUCTION_V5 启动时，`vanilla_override:creeper_primed` 和 `vanilla_override:delayer_mark` 两个处理器未注册，角色目录出现两条 INVALID。独立 SRE 的 87 项游戏测试通过。只更新编译接口无法修复该启动问题，运行时也不应安装接口包。
 
-工作区同期更新了 [ProviderRegistrationTransaction](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/ProviderRegistrationTransaction.java#L247)、[RoleExtensionRegistry](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleExtensionRegistry.java#L470) 和 [RoleExtensionServiceImpl](../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleExtensionServiceImpl.java#L24)。这批独立变更让替换角色在数据校验前绑定行为，并复用绑定的对象。用同一份更新后的 Core 源码分别配旧、新角色接口，生成的主包均为 `b27d8f998845a6c8f2525bbcaefba7e8e5a0bf9a773b058660b37d7deb3990d2`。其通用接口包也与上一批相同。应以整组制品摘要区分这两次验证。
+工作区同期更新了 [ProviderRegistrationTransaction](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/ProviderRegistrationTransaction.java#L247)、[RoleExtensionRegistry](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleExtensionRegistry.java#L470) 和 [RoleExtensionServiceImpl](../../mods/habitrain-core/src/main/java/com/habitrain/core/role/extension/RoleExtensionServiceImpl.java#L24)。这批独立变更让替换角色在数据校验前绑定行为，并复用绑定的对象。用同一份更新后的 Core 源码分别配旧、新角色接口，生成的主包均为 `b27d8f998845a6c8f2525bbcaefba7e8e5a0bf9a773b058660b37d7deb3990d2`。其通用接口包也与上一批相同。应以整组制品摘要区分这两次验证。
 
 ### 联编、制品与测试
 
@@ -275,7 +275,7 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 | 19 模组开发环境专服 | PRODUCTION_V5 目录有 260 个角色，274 次限制检查。CLASSIC 目录有 258 个角色，272 次限制检查。前者仅多 `vanilla_override:creeper` 和 `vanilla_override:delayer`，均可选。两组均验证局内与结算隔离、坏数据及恢复、换角、任务、投票、复活与 NPC 本地重连。 |
 | 图形客户端 | 5 次本地联机和 5 次切回单机，5 次均匹配 260 个角色及同一专服目录摘要 `754e8d586fec`。完成 6 份独立回放，13 类账目各校验 6 次，HUD 和标签检查通过。 |
 
-游戏场景通过 [closeout](../verification/closeout/run.py) 自动执行。生产映射检查使用正式包，行为场景由 Loom 加载开发包。联机使用本地回环，未覆盖外网多人实测。测试设备无可用麦克风，未验证真实语音采集。目录数量不代表同一对局所有角色都可抽取。
+游戏场景通过 [closeout](../../verification/closeout/run.py) 自动执行。生产映射检查使用正式包，行为场景由 Loom 加载开发包。联机使用本地回环，未覆盖外网多人实测。测试设备无可用麦克风，未验证真实语音采集。目录数量不代表同一对局所有角色都可抽取。
 
 ### 复跑与回退
 
@@ -293,12 +293,12 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 | 验证项 | 结果 |
 | --- | --- |
 | L1 `:api` 和 `:role-api`、Core `:api` | 226、447、428 个类型。地图枚举样例通过。公开层没有依赖未导出类型 |
-| [编译隔离探针](../verification/closeout/core/isolation.init.gradle) | 在 API、生产规则和样例三条实际编译路径上，3 个公开查询编译通过。跨入 L1 实现、Core 实现、原始目录、恢复原生关系、直接清空关系的 15 次尝试均被拒绝 |
+| [编译隔离探针](../../verification/closeout/core/isolation.init.gradle) | 在 API、生产规则和样例三条实际编译路径上，3 个公开查询编译通过。跨入 L1 实现、Core 实现、原始目录、恢复原生关系、直接清空关系的 15 次尝试均被拒绝 |
 | Gradle 常规和专项测试 | 19 仓联编时 3,634 项，3,632 项通过，2 项跳过。两层最终复验增加 2 个用例。按模块保留最新 XML 后合计 3,636 项，3,634 项通过，2 项跳过，失败和错误为 0。含未变更任务的缓存结果 |
 | 独立 L1 | 88 项服务端 GameTest 通过。单独的图形客户端完成两次进入世界、暂停、恢复、结束和返回标题页 |
-| [两层事务](../verification/closeout/core/java/RoleCommitGameTest.java) | 两档均验证原生与托管否决、首次派角、换角、同 ID 重派和移除。提交前故障撤销角色与托管状态，旧查验授权保持失效。成功按选项仅记录一次统计、通知和历史 |
+| [两层事务](../../verification/closeout/core/java/RoleCommitGameTest.java) | 两档均验证原生与托管否决、首次派角、换角、同 ID 重派和移除。提交前故障撤销角色与托管状态，旧查验授权保持失效。成功按选项仅记录一次统计、通知和历史 |
 | 注册和重载 | 重复 ID、缺失定义、托管状态失败、原生注册部分写入及发布后异常均未阻断后续提供方。数据包与配置共同变更时，局内与结算仍读取原目录。大厅激活失败可恢复、重试和重连 |
-| [内容回归](../verification/closeout/core/java/RoleContentProbe.java) | 两档均检查卖花女商店、赠花与技能，死灵复活和入池，七宗罪互斥与无人机投放规则 |
+| [内容回归](../../verification/closeout/core/java/RoleContentProbe.java) | 两档均检查卖花女商店、赠花与技能，死灵复活和入池，七宗罪互斥与无人机投放规则 |
 
 注册后的通知或不可逆换角事件发生异常时，记录故障并保留已提交结果。原生注册表已写入的失败项会被隔离。外部提供方自行产生的副作用无法由框架统一撤销。
 
@@ -339,11 +339,11 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 | CLASSIC | ACTIVE 258 | 258 | 272 | 588 | `ba0e079e448f` |
 | PRODUCTION_V5 | ACTIVE 249，OVERRIDDEN 11 | 258 | 274 | 607 | `b4b099949bda` |
 
-原生目录按 `sre role dump` 的记录计数，有效角色按 Core 快照计数，口径不同。两档均无 INVALID 和 PENDING_RELOAD，7 仓的 14 个角色全部 ACTIVE。常驻服、独立整合 GameTest 与相应的集成服目录摘要一致。两档的 [字段对照表](../verification/closeout/server/java/RoleCatalogAudit.java) 与第 4 步改造前相同。逐行比较覆盖六项阵营标记、人数和概率、出生参数、初始金币、入池资格、角色对象、技能 ID、冷却与充能。没有据此推断所有可能的玩法组合都完全等价。
+原生目录按 `sre role dump` 的记录计数，有效角色按 Core 快照计数，口径不同。两档均无 INVALID 和 PENDING_RELOAD，7 仓的 14 个角色全部 ACTIVE。常驻服、独立整合 GameTest 与相应的集成服目录摘要一致。两档的 [字段对照表](../../verification/closeout/server/java/RoleCatalogAudit.java) 与第 4 步改造前相同。逐行比较覆盖六项阵营标记、人数和概率、出生参数、初始金币、入池资格、角色对象、技能 ID、冷却与充能。没有据此推断所有可能的玩法组合都完全等价。
 
 - **编译后兼容性。** 在远端按调用方 JAR、目标类、成员名和描述符去重，对比工作区改动前后的正式包。17 个下游旧包与新包各有 4,027 条跨层方法或字段引用，均能在本批环境中解析。Core 对 L1 的此类引用从 1,486 条变为 1,426 条，没有丢失原有目标、缩小访问级别或改变静态属性。已计入父类和接口继承。该项不覆盖反射、网络语义和旧客户端入口。
 - **远端行为验收。** 在隔离目录用 Java 21 编译测试入口，分别启动独立 L1、两层、Cheese 可选扩展和 19 模组整合。两档均通过目录与运行时对象比对、局内和结算期重载、失败恢复、NPC 本地重连与 2 至 40 个模拟玩家的负载采样。检查用的目录写入器自行创建输出目录，首次在空白世界运行无需预置旧报告。
-- **图形客户端。** 远端虚拟显示环境中的独立 L1 完成两次世界循环。整合服在 PRODUCTION_V5 下完成 5 次联机与 5 次单机切换、5 次目录摘要对照、6 次回放加载和 13 类账本各 6 轮核对。仓库的 [双客户端脚本](../verification/closeout/pair/run.py) 会比对双方必需提供方、所有声明、临时变更、重连及恢复后的快照。每档均确认 11 个必需提供方包含本轮 7 个扩展。临时修改卖花女最低人数后，用同一身份重连第二个客户端，再还原数值，三个进程均按初始、变更、恢复的顺序切换目录。
+- **图形客户端。** 远端虚拟显示环境中的独立 L1 完成两次世界循环。整合服在 PRODUCTION_V5 下完成 5 次联机与 5 次单机切换、5 次目录摘要对照、6 次回放加载和 13 类账本各 6 轮核对。仓库的 [双客户端脚本](../../verification/closeout/pair/run.py) 会比对双方必需提供方、所有声明、临时变更、重连及恢复后的快照。每档均确认 11 个必需提供方包含本轮 7 个扩展。临时修改卖花女最低人数后，用同一身份重连第二个客户端，再还原数值，三个进程均按初始、变更、恢复的顺序切换目录。
 
 ### 开发环境与正式包的连接方向
 
@@ -367,7 +367,7 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 
 ### 地图缓存的正确性和读取成本
 
-[L1 地图版本测试](../mods/star-rail-express/src/test/java/org/agmas/noellesroles/utils/MapScannerCacheTest.java) 和 [L2 任务方块扫描测试](../mods/habitrain-core/src/test/java/com/habitrain/core/game/sre/task/CustomTaskBlockScannerTest.java) 在旧实现中均复现过期结果。新版会读取具名地图 JSON 的实际内容。文件等长、修改时间完全相同的场景已通过，两层仍能复用有效的扫描结果。
+[L1 地图版本测试](../../mods/star-rail-express/src/test/java/org/agmas/noellesroles/utils/MapScannerCacheTest.java) 和 [L2 任务方块扫描测试](../../mods/habitrain-core/src/test/java/com/habitrain/core/game/sre/task/CustomTaskBlockScannerTest.java) 在旧实现中均复现过期结果。新版会读取具名地图 JSON 的实际内容。文件等长、修改时间完全相同的场景已通过，两层仍能复用有效的扫描结果。
 
 测试机在构建和客户端测试结束后，用合成 JSON 反复执行 `MapContentVersion.resolveVersion`。下表计一次版本查询的耗时，单位为微秒，文件系统缓存已预热。旧包在命中元数据缓存时跳过文件内容校验。
 
@@ -379,7 +379,7 @@ python3 -B -m unittest discover -s scripts -p 'test_check_l1_l2.py'
 | 1 MiB | 96 | 4.30 | 457.51 | 503.46 |
 | 4 MiB | 96 | 3.34 | 1,772.05 | 1,850.48 |
 
-[原生重置任务](../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java#L67) 和 [任务方块扫描](../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CustomTaskBlockScanner.java#L467) 在任务执行过程中都可能反复查版本。大文件会增加服务端线程的读取成本，4 MiB 样本单次最高约 5.78 毫秒。实际开局耗时还取决于文件大小、存储和调用频率。若有大地图延迟，应先记录每轮重置与扫描的查询次数，再评估能否合并同一操作内的重复读取。保留发布结果前的最终内容校验。
+[原生重置任务](../../mods/star-rail-express/src/main/java/io/wifi/starrailexpress/game/ServerTaskInfoClasses.java#L67) 和 [任务方块扫描](../../mods/habitrain-core/src/main/java/com/habitrain/core/game/sre/task/CustomTaskBlockScanner.java#L467) 在任务执行过程中都可能反复查版本。大文件会增加服务端线程的读取成本，4 MiB 样本单次最高约 5.78 毫秒。实际开局耗时还取决于文件大小、存储和调用频率。若有大地图延迟，应先记录每轮重置与扫描的查询次数，再评估能否合并同一操作内的重复读取。保留发布结果前的最终内容校验。
 
 ### 切换与验收口径
 

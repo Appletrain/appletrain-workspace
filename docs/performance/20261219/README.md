@@ -1,6 +1,6 @@
 # Appletrain 首轮性能复测 · 2026-12-19
 
-[实施方案](../performance-plan.md) · [复测命令与指标口径](../../verification/performance/README.md) · [版本与 SHA-256](./inputs.json)
+[实施方案](../performance-plan.md) · [复测命令与指标口径](../../../verification/performance/README.md) · [版本与 SHA-256](./inputs.json)
 
 首轮保留 Lottery 标准背包的索引读取和完整战绩索引跳过重写。20/40 人模拟负载下，关闭 JFR 时服务端主线程每刻分配分别下降 17.8% 和 19.0%。Core 按会话统计图集并提供可选的重载诊断。**暂缓发布 Core 改动**，无录制重启的启动 P99 帧间隔存在回退风险。DataSync 启动阻塞仍存在。场景配额维持 256/512 MiB。
 
@@ -41,7 +41,7 @@ Fabric 实际选用 DataSync 0.10.2，Wathe 内嵌 0.9.0，Ratatouille 内嵌 0.
 
 ## 02　背包指纹
 
-在 [SkinStateCoordinator](../../mods/habitrain-lottery/src/main/java/com/habitrain/lottery/bridge/SkinStateCoordinator.java) 中保留每刻检查、身份、狂暴和伪装目标、连续槽号、物品、数量、皮肤与声音字段。标准 36/4/1 分区按索引遍历。背包子类、自定义列表或额外槽位走原版读取。档案失败门禁、变更后重算及离线清理沿用原逻辑。测试在独立 JVM 中用原算法逐刻对照 6,000 次确定性变更，另测 41/43 槽虚拟背包。未在正式窗口双算。另一个独立的全模组 GameTest 核对了换角、余额不足引发的邮件奖励补偿、断开后移除缓存、同一玩家重连以及损坏档案拒绝写入默认值。
+在 [SkinStateCoordinator](../../../mods/habitrain-lottery/src/main/java/com/habitrain/lottery/bridge/SkinStateCoordinator.java) 中保留每刻检查、身份、狂暴和伪装目标、连续槽号、物品、数量、皮肤与声音字段。标准 36/4/1 分区按索引遍历。背包子类、自定义列表或额外槽位走原版读取。档案失败门禁、变更后重算及离线清理沿用原逻辑。测试在独立 JVM 中用原算法逐刻对照 6,000 次确定性变更，另测 41/43 槽虚拟背包。未在正式窗口双算。另一个独立的全模组 GameTest 核对了换角、余额不足引发的邮件奖励补偿、断开后移除缓存、同一玩家重连以及损坏档案拒绝写入默认值。
 
 [24 个独立窗口原值](./ticks.csv) 来自全模组服务端 GameTest，按对交错启用旧路径与索引路径。每组 3 对，20/40 名模拟玩家在 ACTIVE 中预热 600 Tick，再采 6,000 Tick。每人每 100 Tick 交错更改一次物品数量。表格为各轮中位数，箭头左边是旧路径。GameTest 加速执行，窗口仅数秒，MiB/s 随执行速度变化。每刻主线程分配更适合判断此改动。
 
@@ -83,7 +83,7 @@ B 解码占用降低约 27.8%，回访时三个原始资产均已离开解码缓
 
 Core 将会话开始前完成的预热单列为 `Prewarm`，按当时活跃的会话记录 `Atlas`。启用 `-Dhabitrain.perf.reload=true` 可按代次和监听器查看准备、屏障到提交、排队、最长任务及嵌套上传耗时。开发客户端两次定位到 FontManager 的应用任务约 727 和 621 ms，ModelManager 准备墙钟约 4.64 和 5.00 秒，图集上传约 104 和 86 ms。准备可并行，上传已包含在应用内。尚未定位到特定自有模型或纹理，不调整默认画质和资源生命周期。
 
-音乐对照的两个进程都记录了启动和第五轮重载。四个代次各 37 个监听器，最长应用任务均为 FontManager（686–885 ms），最长准备阶段均为 ModelManager（4.44–4.92 秒）。另外，按 [百分位实现](../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiLoadingPerfMonitor.java#L609) 复算第一批无录制重启的 P99，10 次都由第三、第四慢的帧间隔插值得到。对应界面分别显示 22/37 和 28/37 已应用，界面自身绘制 1.6–7.8 ms。该数字是 [已完成的计数](../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiRealProgressTracker.java#L144)，不能直接映射到诊断报告中的监听器序号。
+音乐对照的两个进程都记录了启动和第五轮重载。四个代次各 37 个监听器，最长应用任务均为 FontManager（686–885 ms），最长准备阶段均为 ModelManager（4.44–4.92 秒）。另外，按 [百分位实现](../../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiLoadingPerfMonitor.java#L609) 复算第一批无录制重启的 P99，10 次都由第三、第四慢的帧间隔插值得到。对应界面分别显示 22/37 和 28/37 已应用，界面自身绘制 1.6–7.8 ms。该数字是 [已完成的计数](../../../mods/habitrain-core/src/main/java/com/habitrain/core/client/title/HabiRealProgressTracker.java#L144)，不能直接映射到诊断报告中的监听器序号。
 
 三批共 60 次启动，旧版 30 次进世界报告全部重复列出标题图集，新版 30 次均没有重复。预热由下一段会话单列。Station 00 的同步等待均未达到报告阈值 0.1 ms，本轮未调整预热时序。
 
@@ -101,11 +101,11 @@ Core 将会话开始前完成的预热单列为 `Prewarm`，按当时活跃的�
 | --- | --- |
 | 发行包 | Knot 成功转换 60 个服务端目标类，校验 57 个原生挂钩和 19 个处理器 |
 | 无图形及图形验收 | 两轮各通过 87 项生命周期测试，两档均覆盖有无可选依赖及 2/4/8/12/20/40 人模拟负载 |
-| SRE 十轮清理测试 | [S6MultiRoundRetentionGameTest](../../mods/star-rail-express/src/gametest/java/io/wifi/starrailexpress/game/S6MultiRoundRetentionGameTest.java) 以两名模拟玩家反复触发任务、局末和断线，检查黑暗效果、场景任务、伪装同步和模板缓存。未经过十场完整对局 |
+| SRE 十轮清理测试 | [S6MultiRoundRetentionGameTest](../../../mods/star-rail-express/src/gametest/java/io/wifi/starrailexpress/game/S6MultiRoundRetentionGameTest.java) 以两名模拟玩家反复触发任务、局末和断线，检查黑暗效果、场景任务、伪装同步和模板缓存。未经过十场完整对局 |
 | PRODUCTION_V5 | 260 个角色，274 项拦截检查 |
 | CLASSIC | 258 个角色，272 项拦截检查 |
 | 图形客户端 | 12 次衣柜选择、5 次进入本地多人、5 次切回单机、6 份不同回放进入 READY、13 类账本各核对 6 次 |
 
-首次集成测试遇到巨人化授予来源的随机干扰。调整 [OtakuProbe](../../verification/closeout/shared/java/OtakuProbe.java)，在独立测试开始前清理该修饰符一次，保留两次用例之间的泄漏检查，并增加初始来源断言。另一次远端区块异步加载触发 1 次超时回退，随后两轮保持原有 100 Tick 时限通过。失败记录保存在本机隔离目录。未修改业务端的角色授予、区块加载或超时策略。
+首次集成测试遇到巨人化授予来源的随机干扰。调整 [OtakuProbe](../../../verification/closeout/shared/java/OtakuProbe.java)，在独立测试开始前清理该修饰符一次，保留两次用例之间的泄漏检查，并增加初始来源断言。另一次远端区块异步加载触发 1 次超时回退，随后两轮保持原有 100 Tick 时限通过。失败记录保存在本机隔离目录。未修改业务端的角色授予、区块加载或超时策略。
 
-本轮用本地提交加当前未提交改动进行联调。上线前还需按 [候选发布流程](../../.trellis/spec/guides/release-candidates.md) 锁定版本，完成双端实机、每档两名真人连续两局、语音与音画、十局耐久和局末整组回退演练。若发现错皮肤、重复发放或回放损坏，停止发布。库存快路径可单独回切。整体回退使用已校验的双端兼容组，保留最新存档、交易检查点和待发队列，按原业务键对账。
+本轮用本地提交加当前未提交改动进行联调。上线前还需按 [候选发布流程](../../../.trellis/spec/guides/release-candidates.md) 锁定版本，完成双端实机、每档两名真人连续两局、语音与音画、十局耐久和局末整组回退演练。若发现错皮肤、重复发放或回放损坏，停止发布。库存快路径可单独回切。整体回退使用已校验的双端兼容组，保留最新存档、交易检查点和待发队列，按原业务键对账。

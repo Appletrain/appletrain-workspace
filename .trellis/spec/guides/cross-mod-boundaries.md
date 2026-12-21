@@ -48,7 +48,7 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
 
 - 运行时同步升级或回退 SRE 5.1.0 和 Core 2.2.0。本次下游编译接口已变化，同版本号也须按整组校验和核对。SRE 网络协议标记仍为 5.0.0。
 - 两仓 `src/api/java` 独立编译，主 JAR 含同一套类。`:api` 只供 Loom `modCompileOnly`，清单保留 `Fabric-Loom-Remap: true`。不要另装接口包。SRE 旧版角色类、组件和具体实现仍从完整依赖获取。
-- 改动结算须保留 `GameUtils.finalizeGame` 中 `RoleMethodDispatcher.onEndGame` 先于 `MatchRecordService.recordFinishedMatch` 的直接调用。Lottery 在角色重置前冻结账本，由战绩存储提供者补齐玩家摘要。参见 [Phase 1 验收](../../../docs/phase1/verification.md)。
+- 改动结算须保留 `GameUtils.finalizeGame` 中 `RoleMethodDispatcher.onEndGame` 先于 `MatchRecordService.recordFinishedMatch` 的直接调用。Lottery 在角色重置前冻结账本，由战绩存储提供者补齐玩家摘要。参见 [Phase 1 验收](../../../docs/phases/phase1/verification.md)。
 
 ### Phase 2 兼容边界
 
@@ -76,7 +76,7 @@ L4  habitrain-skins (habitrain_skins, com.mike.habitrainskins:habitrain_skins:1.
    - L4 (`paths-role`) 接入 `habitrain_core` 的 `SkillTargetGuardApi` 时必须通过 `FabricLoader.isModLoaded("habitrain_core")` + 嵌套懒加载类隔离，确保未装 `habitrain_core` 时零 `ClassNotFoundException`。
 2. **SRE 编译边界**
    - Core 使用 SRE `:dev` 的 named 映射。L3 和 L4 禁止引入 SRE `:dev`。新增公开契约写在 `:api`，旧签名依赖见 `python3 -B scripts/audit_api_consumers.py` 的输出。
-   - 修改 SRE 后运行 `./gradlew build publishToMavenLocal --no-daemon` 更新主包和各 classifier，随后按工作区拓扑重建。完整验收见 [第四步本地记录](../../../docs/phase3/verification.md)。
+   - 修改 SRE 后运行 `./gradlew build publishToMavenLocal --no-daemon` 更新主包和各 classifier，随后按工作区拓扑重建。完整验收见 [第四步本地记录](../../../docs/phases/phase3/verification.md)。
 3. **版本升级联动清单**：
    - 修改上游公开 API / 破坏性签名时：
      1. 先在上游更新版本、构建并 `publishToMavenLocal`；

@@ -34,7 +34,7 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
 - External third-party JARs live once in `./shared-libs/` instead of being duplicated across 19 Git repositories.
 - To fetch prebuilt upstream packages from GitHub Packages without building L1-L3 locally, configure `gpr.user` and `gpr.key` (GitHub PAT with `read:packages`) in `~/.gradle/gradle.properties`, or pass `-ConfigureMaven` to `sync.ps1` / `--configure-maven` to `sync.sh` when `gh` is logged in.
 
-For the proposed architecture changes, module evidence, and implementation handoff, see the [architecture review](docs/architecture/README.md) (中文).
+For the proposed architecture changes, module evidence, and implementation handoff, see the [architecture review](docs/architecture/l1-l2-architecture.md) (中文) and the [docs index](docs/README.md).
 
 ## Role extensions
 
@@ -44,7 +44,7 @@ Run `python3 -B scripts/verify_workspace.py` after the build to compare all mani
 
 ## Phase 1 checks
 
-Install SRE 5.1.0 and Core 2.2.0 together. Both main JARs include their public contracts. Use the `:api` classifiers for compilation only. The [Phase 1 verification record](docs/phase1/verification.md) lists the mixed-version checks and rollback pair.
+Install SRE 5.1.0 and Core 2.2.0 together. Both main JARs include their public contracts. Use the `:api` classifiers for compilation only. The [Phase 1 verification record](docs/phases/phase1/verification.md) lists the mixed-version checks and rollback pair.
 
 Both build scripts use `workspace.manifest.json` to order all 19 modules, including same-layer dependencies. After each L1–L3 local publish they invalidate the matching Loom remaps in direct downstream workspaces. To preview the affected directories run `python3 scripts/purge_loom_cache.py --workspace . --dry-run`.
 
@@ -55,4 +55,4 @@ python3 scripts/check_mixin_ratchet.py --workspace . --phase 1 --all
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Use `--report-only` for inventory or `--phase 1 --mod <id>` for a single module. See the [Phase 0 verification record](docs/phase0/verification.md) for the release groups, local baseline and open checks.
+Use `--report-only` for inventory or `--phase 1 --mod <id>` for a single module. See the [Phase 0 verification record](docs/phases/phase0/verification.md) for the release groups, local baseline and open checks.

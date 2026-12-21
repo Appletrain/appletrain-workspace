@@ -139,7 +139,7 @@ Windows PowerShell 可用 `git archive --output=<临时归档文件> <提交>` �
 
 另在独立测试世界把审核时原有的 6 个服务端复现用例加回联合套件，**97 / 97 通过，6.986 s**。其中 6 项与正式测试覆盖有重叠，不计入正式套件数量。修复后休息区胜负为 `KILLERS`，旁观者无红石输出，原版首位玩家获得 10 金币。命令改图后模板未命中旧缓存，旧任务之后的缓存和全扫结果同为 10，新旧两个通风口都已关闭。跨维度问题由正式会话测试和图形客户端覆盖。
 
-从工作区根目录执行。常规 `build` 不启动 GameTest 或图形客户端。以下入口不依赖审核时的临时用例。图形测试要求桌面环境和客户端资产，联合测试加载 Core 的开发包。Windows 对应使用 `.\gradlew.bat`。详见 [联合测试说明](../mods/habitrain-core/verification/lifecycle/README.md)。
+从工作区根目录执行。常规 `build` 不启动 GameTest 或图形客户端。以下入口不依赖审核时的临时用例。图形测试要求桌面环境和客户端资产，联合测试加载 Core 的开发包。Windows 对应使用 `.\gradlew.bat`。详见 [联合测试说明](../../mods/habitrain-core/verification/lifecycle/README.md)。
 
 ```bash
 cd mods/star-rail-express
@@ -220,7 +220,7 @@ cd ../star-rail-express
 | 20 名模拟玩家 | 47.870 → 7.059 | 79.984 → 8.636 | 102.201 → 14.333 |
 | 40 名模拟玩家 | 128.328 → 13.958 | 144.010 → 21.561 | 218.076 → 24.904 |
 
-单位为微秒/批，取三轮中位数。每版每档每轮预热 1,000 批再测 6,000 批。每批 20 个无点击方块、20 个穿过条件、10 个存活人数条件，无触发动作，固定游戏时钟。此项只测条件评估。按第 1.2 节生成基线后在同一 Bash 会话执行，两个版本加载相同的[隔离基准](../mods/star-rail-express/src/gametest/benchmark/interaction.init.gradle)。
+单位为微秒/批，取三轮中位数。每版每档每轮预热 1,000 批再测 6,000 批。每批 20 个无点击方块、20 个穿过条件、10 个存活人数条件，无触发动作，固定游戏时钟。此项只测条件评估。按第 1.2 节生成基线后在同一 Bash 会话执行，两个版本加载相同的[隔离基准](../../mods/star-rail-express/src/gametest/benchmark/interaction.init.gradle)。
 
 ```bash
 bench="$root/mods/star-rail-express/src/gametest/benchmark"
