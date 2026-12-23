@@ -6,7 +6,7 @@
 
 ## 1. 网络层与 C2S 校验矩阵
 
-### 1.1 全部 103 项 `PayloadTypeRegistry` 注册（40 C2S + 63 S2C）
+### 1.1 全部 105 项 `PayloadTypeRegistry` 注册（41 C2S + 64 S2C）
 - **`NetworkRegistrar.init()`（82 项）**：
   - 回放与展板设置：`ReplayPackets`（17）、`ReplayBoardSettingsPackets`（4）。
   - 配置/光影/门控/维修/休息区/转场/自定义方块：`FullConfigSyncPayload`、`TaskConfigPayload`（兼容旧读）、`ConfigUpdatePayload`、`ConfigResultPayload`、`ShaderConfigPayload`、`ShaderReportRequestPayload`、`ShaderInfoPayload`、`MenuGatePayload`、`RepairModeSyncPayload`、`EliminatedRestPromptPayload`、`GameEndTransitionPayload`、`CustomTaskBlockPayload`、`TemperanceStateSyncPayload` 等。
@@ -99,3 +99,7 @@
 **易错点**：不能只看锁回到 `LOBBY`、是否曾到 `ACTIVE`、`CLEANUP(false)` 或按维度去重；初始化后段仍能失败，同一维度可以连续回滚。用 `apiRuntimeRegressionTest` 检查换局隔离，再按 [联合测试说明](../../../../mods/habitrain-core/verification/lifecycle/README.md) 跑 `corevoteprobe.*`，核对等待与迟到连接的发包次数。默认 SRE 测试不加载 Core。
 
 **投票结果与读图失败**　`OptionVoteManager.resolve` 先广播地图结果，后执行 `ModeMapVoteOrchestrator.onMapResolved`。客户端收到结果就开始等待。`loadMap` 失败时还没有 `MapVoteLoadCoordinator`，此时由投票会话发送 `MapVoteLaunchAbortPayload`。`clearSession` 必须成功移除原会话、已有获胜地图、当前预约与原 `VOTING` 快照完全相同。这里只检查服务器和局号会在移交 `LOADING` 后误发中止。先释放投票预约再通知。未决票取消不发开局中止。用 `CoreVoteProbe.voteResolvedMapAbortsOnce` 检查包数，再用 `CoreVoteClientProbe` 检查客户端退出等待和连续重试。
+
+## 双服同步控制面板
+
+专服读取 `config/habitrain_player_sync.json`，默认 OFF。Mod Menu 其他设置中的 `PlayerSyncScreen` 通过 `PlayerSyncPackets.Request/Result` 发起 READ、SAVE、RUN。服务端验证在线连接、OP4、完整菜单授权、限流及配置版本，连接地址和 PKCS12 证书只从本机读取。工作线程通过 TLS 1.3 交换版本目录并传递更新。停服和配置切换取消旧代任务。详见 [双服部署、数据范围与冲突处理](../../../../mods/habitrain-core/docker/player-sync/README.md)。

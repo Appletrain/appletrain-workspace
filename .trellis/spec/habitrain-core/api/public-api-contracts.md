@@ -33,18 +33,18 @@
 
 ---
 
-## 2. `CoreApi` 版本与 17 项能力探测契约
+## 2. `CoreApi` 版本与 19 项能力探测契约
 
 来源：`src/api/java/com/habitrain/core/api/CoreApi.java`，由 `VersionConstantsConsistencyTest` 与 `CoreApi24RollbackAndOwnershipTest` 强守卫：
 
 - **三版本严格分离**：
-  - `CoreApi.API_VERSION = "2.5"`（`major.minor`）：仅同大版本发生向后兼容语义能力新增时递增；必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:api_version`。
+  - `CoreApi.API_VERSION = "2.7"`（`major.minor`）：仅同大版本发生向后兼容语义能力新增时递增；必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:api_version`。
   - `CoreApi.ROLE_API_VERSION = "3.0"`（`major.minor`）：必须精确等于 `fabric.mod.json` 的 `custom.habitrain_core:role_api` 与 `RoleExtensionApi.apiVersion()`。
   - `CoreApi.modVersion()`：读取 `FabricLoader` 中的产物版本（单测或未加载时返回 `"unknown"`）；**严禁**下游拿产物版本号判断 API 能力，仅限诊断输出。
 - **老核心（<= 2.0.10）兼容探针**：`CoreApi` 引入于 `2.0.11`。下游若需兼容老核心，禁止在入口点或静态字段直接引用 `CoreApi`，须先用 `Class.forName("com.habitrain.core.api.CoreApi", false, classLoader)` 做可失败探测，失败走保守分支（`VersionConstantsConsistencyTest` 守卫 Javadoc）。
-- **17 个稳定能力键**（`CoreApi.capabilities()` 只读集合，`capabilityVersions()` 返回实时可用映射；`supports(null)` 及未知键一律 fail-closed 返回 `false`，全部探针外包 `try/catch (Throwable) -> false`）：
-  - **纯公开层契约（6 项，类在即 `true`）**：`match.settlement`、`match.events`、`match.rollback`（2.4 新增）、`menu.inventory`（2.5 新增）、`task.registry`、`gamemode.registry`
-  - **绑定 SPI 实时装配探针（11 项）**：
+- **19 个稳定能力键**（`CoreApi.capabilities()` 只读集合，`capabilityVersions()` 返回实时可用映射；`supports(null)` 及未知键一律 fail-closed 返回 `false`，全部探针外包 `try/catch (Throwable) -> false`）：
+  - **纯公开层契约（7 项，类在即 `true`）**：`match.settlement`、`match.events`、`match.rollback`（2.4 新增）、`menu.inventory`（2.5 新增）、`player.sync`（2.6 新增）、`task.registry`、`gamemode.registry`
+  - **绑定 SPI 实时装配探针（12 项）**：
     - `role.v3`、`role.v3.override` → `RoleSpi.isInstalled()`
     - `role.visibility` → `CoreSpi.isRoleVisibilityInstalled()`
     - `match.state` → `CoreSpi.isSreRuntimeInstalled()`
@@ -53,6 +53,7 @@
     - `vote.option`、`vote.mode_map` → `CoreSpi.isVoteInstalled()`
     - `scene.motion` → `CoreSpi.isSceneMotionInstalled()`（要求 `RUNTIME && ASSETS && CAPTURE && CONFIG` 四桥全装配）
     - `scene.instances` → `CoreSpi.isSceneInstancesInstalled()`
+    - `player.sync.status`（2.7 新增）→ `CoreSpi.isPlayerSyncInstalled()`
     - `effect.ownership`（2.4 新增）→ `CoreSpi.isEffectOwnershipInstalled()`
 - **安全敏感能力须直读探针**：`menu.gate`、`match.rest` 等安全门禁不应只在启动期查一次 `supports(...)`，须每次判定读取装配状态，未装配/异常按 fail-closed 处理。
 - 角色 API 使用 `role.v3`、`role.v3.override`。升级时同步重编所有使用角色类型的模组，服务端和客户端一并更新。
@@ -69,7 +70,7 @@
    - `CoreLifecycleScope.runUnprivileged(Runnable)` 在执行第三方扩展回调（`register`/`registerClient`）时强制压栈令 `CoreLifecycle.isActive() == false`，防止第三方借调用链特权绕过 `freeze()` 或劫持 SPI 槽位。
 2. **唯一公共装配点（`CoreSpiRegistrar.register()`）**：
    - 必须在 `HabiTrainCore#onInitialize()` 的 `CoreLifecycleScope.run(...)` 内执行，且**早于**任何 `GameModeRegistry` / `TaskRegistry` / `RoleExtensionApi` 调用。
-   - 公共端装配 `CoreSpi` 全部公共桥（现共 15 桥含 `EffectOwnershipBridge`，其中 2 桥为客户端独占：`SceneClientBridge`、`MenuGateClientBridge`）与 `RoleSpi` 8 个服务端懒加载工厂；**严禁**在公共端装配客户端槽位（由 `HabiTrainCoreClient` 独占装配，防止专用服加载客户端类或集成服双装）。
+   - 公共端装配 `CoreSpi` 全部公共桥（现共 17 桥含 `PlayerSyncBridge`，其中 2 桥为客户端独占：`SceneClientBridge`、`MenuGateClientBridge`）与 `RoleSpi` 8 个服务端懒加载工厂；**严禁**在公共端装配客户端槽位（由 `HabiTrainCoreClient` 独占装配，防止专用服加载客户端类或集成服双装）。
 3. **`CoreSpi` vs `RoleSpi` 装配失败策略差异**：
    - `CoreSpi.install*` 统一按「判重 → 判 `CoreLifecycle.isActive()` → 判非 null → apply → 置 `AtomicBoolean`」执行，违规只打 `WARN` 忽略、不抛异常。
    - `RoleSpi.Slot#install` 按同序检查，但违规**直接抛 `IllegalStateException`**；`STATE_CLIENT`/`SCREEN_CLIENT` 返回 `Object` 以避免专用服字节码解析 `@Environment(CLIENT)` 类型。
@@ -157,3 +158,9 @@ if (MenuGateApi.isBlocked(player, server)) return;
 if (taskInstance.isSucceeded() && taskInstance.claimCompletion()) grantReward(player);
 GameModeRegistry.start("habitrain_core:sre:murder", level);
 ```
+
+### 双服数据同步扩展
+
+Core 2.6 公开 `PlayerSyncProvider` 和能力键 `player.sync`。数据所有者用 Fabric 的 `habitrain_core:player_sync` 入口提供唯一分组。后台 `discover` 仅查看世界目录并返回 UUID 和修改毫秒数，`reset` 只为有明确重置语义的偏好生成记录。服务端主线程负责离线检查、读取和提交，适配器须拦截未完成的事务、拒绝损坏的账本并清理缓存。跨文件提交需要可恢复的日志。历史对局按比赛 UUID 去重。禁止将远端字符串作为本地文件名或同步全服配置、权限与待执行的结算队列。
+
+Core 2.7 新增 `PlayerSyncApi.snapshot(server)`。先用 `CoreApi.supports("player.sync.status")` 检查装配。仅返回当前专服的只读状态、配置模式、周期、分组开关与当前配置下上次完成的交换结果。无活动实例、集成服或实例错配时返回空，关闭同步返回 OFF。重试保留上次结果，配置切换清空。Western Cowboy 的 WebBridge 在握手后按连接提供 `playerSync.status` 查询与协商心跳，详见 [网站接入](../../../../mods/train-double-kghua/docs/player-sync/README.md)。展示接口不得开放配置写入、立即同步、玩家副本及认证材料。
