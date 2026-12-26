@@ -51,6 +51,7 @@ jobs:
           mkdir -p shared-libs dist
           gh release download vendor-libs-v1 -R Appletrain/appletrain-workspace -D shared-libs --clobber
           python3 scripts/sync_geckolib.py shared-libs
+          python3 scripts/sync_pifu_vendor.py shared-libs
           ls -lh shared-libs
 
       - name: Clone active PUBLIC mod repositories in topological order

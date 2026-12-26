@@ -108,7 +108,9 @@ if ($ConfigureMaven) {
 if (-not $SkipVendor) {
     $sharedDir = Join-Path $RootDir 'shared-libs'
     if (-not (Test-Path -LiteralPath $sharedDir)) { New-Item -ItemType Directory -Path $sharedDir | Out-Null }
-    $existingJars = Get-ChildItem -LiteralPath $sharedDir -Filter '*.jar' | Where-Object { $_.Name -notlike 'geckolib-*.jar' }
+    $existingJars = Get-ChildItem -LiteralPath $sharedDir -Filter '*.jar' | Where-Object {
+        $_.Name -notlike 'geckolib-*.jar' -and $_.Name -notlike 'simplebedrockmodel-*.jar' -and $_.Name -notlike 'mae-*.jar'
+    }
     if (-not $existingJars) {
         $vendorRepo = $Manifest.vendor_release_repo
         $vendorTag = $Manifest.vendor_release_tag
@@ -183,6 +185,8 @@ if (-not $SkipVendor) {
     if (-not $pyCmd) { $pyCmd = Get-Command python3 }
     & $pyCmd.Source (Join-Path $RootDir 'scripts/sync_geckolib.py') $sharedDir
     if ($LASTEXITCODE -ne 0) { throw "Unable to verify shared GeckoLib" }
+    & $pyCmd.Source (Join-Path $RootDir 'scripts/sync_pifu_vendor.py') $sharedDir
+    if ($LASTEXITCODE -ne 0) { throw "Unable to verify shared Pifu vendor dependencies" }
 }
 
 $clonedMods = [System.Collections.Generic.List[string]]::new()

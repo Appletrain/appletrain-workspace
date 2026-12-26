@@ -1,6 +1,7 @@
 """Regression checks for the Phase 0 workspace commands. No Gradle or network required."""
 
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -8,11 +9,13 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 from build_order import build_order
 from check_mixin_ratchet import main as ratchet
 from purge_loom_cache import purge_workspace_loom_caches
 import sync_geckolib
+import sync_pifu_vendor
 
 
 def mod(name, *deps, layer=3, **kwargs):
@@ -123,6 +126,31 @@ class PhaseZeroTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sync_geckolib.sync_geckolib(self.root)
         self.assertEqual(jar.read_bytes(), b"unexpected")
+
+    def test_sync_pifu_vendor_extracts_and_verifies_embedded_jars(self):
+        mae_bytes = b"fake-mae-jar-content"
+        sbm_buf = io.BytesIO()
+        with zipfile.ZipFile(sbm_buf, "w") as z_sbm:
+            z_sbm.writestr(sync_pifu_vendor.MAE_ENTRY, mae_bytes)
+        sbm_bytes = sbm_buf.getvalue()
+        tacz_path = self.root / sync_pifu_vendor.TACZ_JAR
+        with zipfile.ZipFile(tacz_path, "w") as z_tacz:
+            z_tacz.writestr(sync_pifu_vendor.SBM_ENTRY, sbm_bytes)
+
+        sbm_sha = hashlib.sha256(sbm_bytes).hexdigest()
+        mae_sha = hashlib.sha256(mae_bytes).hexdigest()
+        with patch.object(sync_pifu_vendor, "SBM_SHA256", sbm_sha), \
+                patch.object(sync_pifu_vendor, "MAE_SHA256", mae_sha), \
+                contextlib.redirect_stdout(io.StringIO()):
+            sync_pifu_vendor.sync_pifu_vendor(self.root)
+            self.assertEqual((self.root / sync_pifu_vendor.SBM_JAR).read_bytes(), sbm_bytes)
+            self.assertEqual((self.root / sync_pifu_vendor.MAE_JAR).read_bytes(), mae_bytes)
+            # Idempotent on second run and fails without overwriting tampered files.
+            sync_pifu_vendor.sync_pifu_vendor(self.root)
+            (self.root / sync_pifu_vendor.MAE_JAR).write_bytes(b"tampered")
+            with self.assertRaises(ValueError):
+                sync_pifu_vendor.sync_pifu_vendor(self.root)
+            self.assertEqual((self.root / sync_pifu_vendor.MAE_JAR).read_bytes(), b"tampered")
 
     def test_wildcards_cannot_hide_behind_formatting(self):
         self.manifest(mod("bing"))
