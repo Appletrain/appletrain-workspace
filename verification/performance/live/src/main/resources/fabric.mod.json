@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_perf",
+  "version": "1.0.0",
+  "name": "Appletrain Performance Probe (QA only)",
+  "entrypoints": {
+    "main": ["org.appletrain.perf.ServerProbe"],
+    "client": ["org.appletrain.perf.ClientProbe"]
+  },
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": ">=0.18.2",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}

@@ -28,6 +28,8 @@ Unified ASCII/English multi-repo workspace for the `Appletrain` GitHub organizat
    - Windows PowerShell: `.\build-all.ps1`
 3. **Final server JAR outputs** are automatically collected into `./dist/`.
 
+For server and client profiling, see the [QA probe and benchmark instructions](verification/performance/README.md) and [performance review](docs/performance/paired/README.md) (中文).
+
 ## Dependency Resolution (Scheme A: Maven)
 
 - Internal upstream mods (`star_rail_express`, `habitrain_core`, `habitrain_lottery`, `habi_role_port`, `western_cowboy`) are consumed via Maven (`mavenLocal()` first, falling back to `Appletrain` GitHub Packages).

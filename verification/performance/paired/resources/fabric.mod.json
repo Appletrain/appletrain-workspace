@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "appletrain_perf_lab",
+  "version": "1.0.0",
+  "entrypoints": {
+    "main": ["org.appletrain.perf.ServerProbe", "io.wifi.starrailexpress.game.LifecycleGameTest"],
+    "client": ["org.appletrain.perf.ClientProbe", "test.JoinProbe"],
+    "fabric-gametest": ["io.wifi.starrailexpress.game.PairedBenchmark"]
+  }
+}

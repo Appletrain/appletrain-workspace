@@ -1,0 +1,134 @@
+{
+  "b60b5746-19d3-4bff-b507-148e1b57fdac": {
+    "version": "before",
+    "players": 20,
+    "peakTickIndex": 155,
+    "peakEndMs": 7877.688698,
+    "under20ms": 16,
+    "slowServer": 4,
+    "serverOverlaps": 0,
+    "slowClient": 17,
+    "clientOverlaps": 1
+  },
+  "5e88a0dd-f503-4112-a144-2b31c5a4d08c": {
+    "version": "before",
+    "players": 40,
+    "peakTickIndex": 152,
+    "peakEndMs": 7749.882088,
+    "under20ms": 19,
+    "slowServer": 2,
+    "serverOverlaps": 0,
+    "slowClient": 17,
+    "clientOverlaps": 2
+  },
+  "f539e032-8f3c-413e-9fbc-c1d912427b5a": {
+    "version": "before",
+    "players": 20,
+    "peakTickIndex": 72,
+    "peakEndMs": 3718.713837,
+    "under20ms": 19,
+    "slowServer": 1,
+    "serverOverlaps": 0,
+    "slowClient": 19,
+    "clientOverlaps": 1
+  },
+  "77a60c77-83fe-416b-a417-6a3e4664e974": {
+    "version": "before",
+    "players": 40,
+    "peakTickIndex": 417,
+    "peakEndMs": 20970.201288,
+    "under20ms": 19,
+    "slowServer": 6,
+    "serverOverlaps": 0,
+    "slowClient": 36,
+    "clientOverlaps": 1
+  },
+  "4393e13b-471e-46e8-bfd6-f356abe8d536": {
+    "version": "before",
+    "players": 40,
+    "peakTickIndex": 152,
+    "peakEndMs": 7640.243621,
+    "under20ms": 15,
+    "slowServer": 3,
+    "serverOverlaps": 0,
+    "slowClient": 17,
+    "clientOverlaps": 2
+  },
+  "0143277d-7f80-48db-a135-e496d6e9bc60": {
+    "version": "before",
+    "players": 20,
+    "peakTickIndex": 156,
+    "peakEndMs": 7703.770322,
+    "under20ms": 15,
+    "slowServer": 2,
+    "serverOverlaps": 0,
+    "slowClient": 20,
+    "clientOverlaps": 1
+  },
+  "b0861c35-d7ef-47c0-b34c-5ff8ec03a55f": {
+    "version": "after",
+    "players": 20,
+    "peakTickIndex": 155,
+    "peakEndMs": 7711.643504,
+    "under20ms": 26,
+    "slowServer": 3,
+    "serverOverlaps": 0,
+    "slowClient": 15,
+    "clientOverlaps": 0
+  },
+  "d4b7050a-2d5c-421f-9d27-9be5cf60c0f3": {
+    "version": "after",
+    "players": 40,
+    "peakTickIndex": 153,
+    "peakEndMs": 7656.498242,
+    "under20ms": 15,
+    "slowServer": 2,
+    "serverOverlaps": 0,
+    "slowClient": 8,
+    "clientOverlaps": 1
+  },
+  "12d09f2d-5547-4fc7-afba-08476d568754": {
+    "version": "after",
+    "players": 40,
+    "peakTickIndex": 339,
+    "peakEndMs": 16863.059814,
+    "under20ms": 19,
+    "slowServer": 3,
+    "serverOverlaps": 0,
+    "slowClient": 31,
+    "clientOverlaps": 2
+  },
+  "6500a17f-ecb6-4a5c-8228-f03b9ae9237c": {
+    "version": "after",
+    "players": 20,
+    "peakTickIndex": 155,
+    "peakEndMs": 7822.011677,
+    "under20ms": 14,
+    "slowServer": 1,
+    "serverOverlaps": 1,
+    "slowClient": 2,
+    "clientOverlaps": 0
+  },
+  "0bbcc464-2058-46cd-acb9-956f0545038a": {
+    "version": "after",
+    "players": 40,
+    "peakTickIndex": 157,
+    "peakEndMs": 7934.450991,
+    "under20ms": 19,
+    "slowServer": 3,
+    "serverOverlaps": 0,
+    "slowClient": 51,
+    "clientOverlaps": 2
+  },
+  "242f78df-3b77-4280-9694-8aca0ce6f959": {
+    "version": "after",
+    "players": 20,
+    "peakTickIndex": 481,
+    "peakEndMs": 23854.849313,
+    "under20ms": 25,
+    "slowServer": 4,
+    "serverOverlaps": 1,
+    "slowClient": 53,
+    "clientOverlaps": 2
+  }
+}

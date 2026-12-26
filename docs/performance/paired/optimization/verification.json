@@ -1,0 +1,164 @@
+{
+  "functionalChecks": {
+    "after": {
+      "duel": {
+        "allocatedBytes": 1440000,
+        "isolatedReads": 100,
+        "measuredReads": 2000
+      },
+      "hud": {
+        "immediateFlushes": 4329,
+        "managedFlushes": 126,
+        "pixelMatches": 36,
+        "sha256": "456d4feab2f706063ac99b655a186af3a22a015cfcec23bdb70928395778dcd2"
+      },
+      "isolation": {
+        "allocatedBytes": 0,
+        "emptyReads": 100000
+      }
+    },
+    "before": {
+      "duel": {
+        "allocatedBytes": 11858400,
+        "isolatedReads": 100,
+        "measuredReads": 2000
+      },
+      "hud": {
+        "immediateFlushes": 4329,
+        "managedFlushes": 4329,
+        "pixelMatches": 36,
+        "sha256": "456d4feab2f706063ac99b655a186af3a22a015cfcec23bdb70928395778dcd2"
+      },
+      "isolation": {
+        "allocatedBytes": 14400000,
+        "emptyReads": 100000
+      }
+    },
+    "players": 8
+  },
+  "gradleTotals": {
+    "failed": 0,
+    "passed": 2827,
+    "skipped": 2
+  },
+  "modules": {
+    "habitrain-core": {
+      "artifact": {
+        "after": "8f239b201f60679946a76dd963c82b80a75e660f0fd9b2ce79e7b53538bb29f3",
+        "before": "b644c2afec7c9477503d9dda5bcbb9f1a7ee05280c56806d4f44282aefb85f00",
+        "filename": "habitrain_core-2.2.0.jar",
+        "modId": "habitrain_core",
+        "module": "habitrain-core",
+        "version": "2.2.0"
+      },
+      "baselineCommit": "901006747f2a582940a118ad3512465306b7965b",
+      "gradle": {
+        "apiRuntimeRegressionTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 36
+        },
+        "greedPouchTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 8
+        },
+        "headlessClinitTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "replacementRoleBootstrapTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 8
+        },
+        "test": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 2,
+          "skippedTests": [
+            "com.habitrain.core.api.scene.asset.SceneAssetBenchmarkTest",
+            "com.habitrain.core.api.scene.asset.SceneDeltaBenchmarkTest"
+          ],
+          "tests": 2250
+        }
+      }
+    },
+    "qihai": {
+      "artifact": {
+        "after": "5862db554deb8e27f696184ba3dd2e1a02acdb792ef9afa5904a99e236aa24e4",
+        "before": "79b9b102ffa1ecbf5b7a992ce5ffe91647a46bf280a5707e938c5e35edb58553",
+        "filename": "qihai3.4.1.jar",
+        "modId": "qihai",
+        "module": "qihai",
+        "version": "2.3"
+      },
+      "baselineCommit": "9a244ab4c1fa050e8175b2f25b0cb0081089c151",
+      "gradle": {
+        "roleV3BoundaryTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        },
+        "test": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 28
+        }
+      }
+    },
+    "star-rail-express": {
+      "artifact": {
+        "after": "515d8fe5a5ca1fd9a75104d42894557bd7189bfd2ec830c1b9371f37445da208",
+        "before": "91130e98cb1b25f1c3687461b988fc08ccbac9248dd7ebd27eb0ebc53ebb37a1",
+        "filename": "star_rail_express-5.1.0.jar",
+        "modId": "starrailexpress",
+        "module": "star-rail-express",
+        "version": "5.1.0"
+      },
+      "baselineCommit": "b8af8d4ffe90ab0ebcaf490e32e1d155b020a6e0",
+      "gradle": {
+        "headlessClinitTest": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 1
+        },
+        "test": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 494
+        }
+      }
+    }
+  },
+  "pythonPassed": 51,
+  "standaloneIdleBenchmark": {
+    "bytes": {
+      "base": [
+        14400000,
+        14400000,
+        14400000,
+        14400000,
+        14400000
+      ],
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "queriesPerRound": 100000,
+    "warmupRounds": 1
+  }
+}

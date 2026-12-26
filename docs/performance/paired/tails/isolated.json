@@ -1,0 +1,2168 @@
+{
+  "runs": {
+    "old": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          20,
+          40
+        ],
+        "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 30,
+        "sreOnly": false,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+      },
+      "runs": [
+        {
+          "run": "a3fecf90-95ef-4c3d-abd2-af0cf6b32a2b",
+          "server": {
+            "gaps": {
+              "samples": 611,
+              "meanMs": 49.10310471194763,
+              "p50Ms": 50.188967,
+              "p95Ms": 54.141001,
+              "p99Ms": 88.767953,
+              "maxMs": 110.440313,
+              "over50ms": 365,
+              "atLeast100ms": 5
+            },
+            "seconds": 30.001996979,
+            "mainBytesPerSample": 137841.0474631751,
+            "gcCount": 3,
+            "gcCollectionMs": 90,
+            "heapStartMiB": 650.0489120483398,
+            "heapEndMiB": 462.04891204833984,
+            "mspt": {
+              "samples": 611,
+              "meanMs": 2.2303425842880524,
+              "p50Ms": 1.550279,
+              "p95Ms": 4.353944,
+              "p99Ms": 16.508549,
+              "maxMs": 48.074242,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 611,
+              "meanMs": 1.2582576006546644,
+              "p50Ms": 0.831634,
+              "p95Ms": 2.470618,
+              "p99Ms": 7.745255,
+              "maxMs": 54.242168,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 611,
+              "meanMs": 3.4886001849427166,
+              "p50Ms": 2.466272,
+              "p95Ms": 6.76313,
+              "p99Ms": 32.924777,
+              "maxMs": 62.644926,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "tps": 20.365311030051483,
+            "players": [
+              20,
+              20
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1458,
+                "meanMs": 20.58732408984911,
+                "p50Ms": 19.222437,
+                "p95Ms": 28.325496,
+                "p99Ms": 59.055936,
+                "maxMs": 130.18435,
+                "over50ms": 18,
+                "atLeast100ms": 7
+              },
+              "seconds": 30.016318523,
+              "mainBytesPerSample": 440316.5925925926,
+              "gcCount": 1,
+              "gcCollectionMs": 37,
+              "heapStartMiB": 767.0489120483398,
+              "heapEndMiB": 782.0489120483398,
+              "fps": 48.57357836480872,
+              "startOffsetMs": 3
+            }
+          ]
+        },
+        {
+          "run": "534bbaff-2634-4a01-80d4-d0503d0420b4",
+          "server": {
+            "gaps": {
+              "samples": 609,
+              "meanMs": 49.29846258784893,
+              "p50Ms": 50.18074,
+              "p95Ms": 53.843973,
+              "p99Ms": 96.26173,
+              "maxMs": 151.035751,
+              "over50ms": 337,
+              "atLeast100ms": 3
+            },
+            "seconds": 30.022763716,
+            "mainBytesPerSample": 238244.17733990148,
+            "gcCount": 0,
+            "gcCollectionMs": 0,
+            "heapStartMiB": 489.04891204833984,
+            "heapEndMiB": 629.0489120483398,
+            "mspt": {
+              "samples": 609,
+              "meanMs": 3.1559299408866996,
+              "p50Ms": 2.183915,
+              "p95Ms": 5.502398,
+              "p99Ms": 27.507863,
+              "maxMs": 72.425781,
+              "over50ms": 3,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 609,
+              "meanMs": 1.3852374548440065,
+              "p50Ms": 1.030746,
+              "p95Ms": 3.036623,
+              "p99Ms": 6.386351,
+              "maxMs": 25.5507,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 609,
+              "meanMs": 4.541167395730706,
+              "p50Ms": 3.341867,
+              "p95Ms": 7.795644,
+              "p99Ms": 44.974596,
+              "maxMs": 80.824597,
+              "over50ms": 3,
+              "atLeast100ms": 0
+            },
+            "tps": 20.284608231301714,
+            "players": [
+              40,
+              40
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1419,
+                "meanMs": 21.14450540451022,
+                "p50Ms": 19.943091,
+                "p95Ms": 28.732453,
+                "p99Ms": 45.120457,
+                "maxMs": 133.375475,
+                "over50ms": 13,
+                "atLeast100ms": 3
+              },
+              "seconds": 30.004053169,
+              "mainBytesPerSample": 696213.7223396759,
+              "gcCount": 1,
+              "gcCollectionMs": 56,
+              "heapStartMiB": 889.0489120483398,
+              "heapEndMiB": 1053.0489120483398,
+              "fps": 47.29361036681877,
+              "startOffsetMs": 8
+            }
+          ]
+        }
+      ]
+    },
+    "cache": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          20,
+          40
+        ],
+        "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 30,
+        "sreOnly": false,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+      },
+      "runs": [
+        {
+          "run": "dce2ee8a-3fd4-4634-ad1e-37cb96b20577",
+          "server": {
+            "gaps": {
+              "samples": 615,
+              "meanMs": 48.85091842113821,
+              "p50Ms": 50.168699,
+              "p95Ms": 53.26303,
+              "p99Ms": 59.856557,
+              "maxMs": 133.495612,
+              "over50ms": 364,
+              "atLeast100ms": 5
+            },
+            "seconds": 30.043314829,
+            "mainBytesPerSample": 137872.11707317072,
+            "gcCount": 0,
+            "gcCollectionMs": 0,
+            "heapStartMiB": 460.04891204833984,
+            "heapEndMiB": 544.0489120483398,
+            "mspt": {
+              "samples": 615,
+              "meanMs": 2.6649359658536587,
+              "p50Ms": 1.955421,
+              "p95Ms": 4.643233,
+              "p99Ms": 11.981373,
+              "maxMs": 67.854655,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 615,
+              "meanMs": 1.100106430894309,
+              "p50Ms": 0.868344,
+              "p95Ms": 2.420784,
+              "p99Ms": 4.81959,
+              "maxMs": 10.081136,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 615,
+              "meanMs": 3.7650423967479676,
+              "p50Ms": 2.899622,
+              "p95Ms": 6.308905,
+              "p99Ms": 13.162618,
+              "maxMs": 69.139179,
+              "over50ms": 5,
+              "atLeast100ms": 0
+            },
+            "tps": 20.470444206987345,
+            "players": [
+              20,
+              20
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1539,
+                "meanMs": 19.49496830279402,
+                "p50Ms": 18.932052,
+                "p95Ms": 24.376708,
+                "p99Ms": 35.299428,
+                "maxMs": 122.862445,
+                "over50ms": 11,
+                "atLeast100ms": 3
+              },
+              "seconds": 30.002756218,
+              "mainBytesPerSample": 301095.8440545809,
+              "gcCount": 1,
+              "gcCollectionMs": 35,
+              "heapStartMiB": 830.0489120483398,
+              "heapEndMiB": 610.0489120483398,
+              "fps": 51.29528730019427,
+              "startOffsetMs": -3
+            }
+          ]
+        },
+        {
+          "run": "30ffe745-0782-4bd1-b869-4fcd547e59de",
+          "server": {
+            "gaps": {
+              "samples": 611,
+              "meanMs": 49.178304841243865,
+              "p50Ms": 50.060741,
+              "p95Ms": 54.909518,
+              "p99Ms": 61.224043,
+              "maxMs": 233.159515,
+              "over50ms": 321,
+              "atLeast100ms": 2
+            },
+            "seconds": 30.047944258,
+            "mainBytesPerSample": 239409.2176759411,
+            "gcCount": 3,
+            "gcCollectionMs": 49,
+            "heapStartMiB": 517.0489120483398,
+            "heapEndMiB": 443.04891204833984,
+            "mspt": {
+              "samples": 611,
+              "meanMs": 2.6543560409165305,
+              "p50Ms": 1.88162,
+              "p95Ms": 4.979209,
+              "p99Ms": 8.479783,
+              "maxMs": 184.732369,
+              "over50ms": 1,
+              "atLeast100ms": 1
+            },
+            "endCallbacks": {
+              "samples": 611,
+              "meanMs": 1.333473744680851,
+              "p50Ms": 0.936802,
+              "p95Ms": 3.149214,
+              "p99Ms": 7.302531,
+              "maxMs": 24.034821,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 611,
+              "meanMs": 3.987829785597381,
+              "p50Ms": 3.011715,
+              "p95Ms": 7.338905,
+              "p99Ms": 12.28174,
+              "maxMs": 186.798471,
+              "over50ms": 1,
+              "atLeast100ms": 1
+            },
+            "tps": 20.334169777266098,
+            "players": [
+              40,
+              40
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1421,
+                "meanMs": 21.12079675932442,
+                "p50Ms": 19.758908,
+                "p95Ms": 29.576745,
+                "p99Ms": 47.523985,
+                "maxMs": 114.475881,
+                "over50ms": 11,
+                "atLeast100ms": 1
+              },
+              "seconds": 30.012652195,
+              "mainBytesPerSample": 461674.71921182267,
+              "gcCount": 3,
+              "gcCollectionMs": 50,
+              "heapStartMiB": 686.0489120483398,
+              "heapEndMiB": 985.0489120483398,
+              "fps": 47.34669867785738,
+              "startOffsetMs": -16
+            }
+          ]
+        }
+      ]
+    },
+    "hud": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          20,
+          40
+        ],
+        "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 30,
+        "sreOnly": false,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+      },
+      "runs": [
+        {
+          "run": "5804ef0a-55b2-44fc-ae2a-3897123e7f80",
+          "server": {
+            "gaps": {
+              "samples": 612,
+              "meanMs": 49.08600830555555,
+              "p50Ms": 50.181653,
+              "p95Ms": 53.574428,
+              "p99Ms": 60.002757,
+              "maxMs": 107.271679,
+              "over50ms": 353,
+              "atLeast100ms": 2
+            },
+            "seconds": 30.040637083,
+            "mainBytesPerSample": 136837.59477124183,
+            "gcCount": 1,
+            "gcCollectionMs": 31,
+            "heapStartMiB": 575.8650665283203,
+            "heapEndMiB": 470.8650665283203,
+            "mspt": {
+              "samples": 612,
+              "meanMs": 2.2826617467320265,
+              "p50Ms": 1.692258,
+              "p95Ms": 4.246401,
+              "p99Ms": 10.873028,
+              "maxMs": 50.425064,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 612,
+              "meanMs": 1.0763853725490196,
+              "p50Ms": 0.808933,
+              "p95Ms": 2.669747,
+              "p99Ms": 5.478061,
+              "maxMs": 12.033201,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 612,
+              "meanMs": 3.359047119281046,
+              "p50Ms": 2.590631,
+              "p95Ms": 6.328829,
+              "p99Ms": 15.879408,
+              "maxMs": 58.336717,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "tps": 20.372404164035885,
+            "players": [
+              20,
+              20
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1498,
+                "meanMs": 20.03428728037383,
+                "p50Ms": 19.396127,
+                "p95Ms": 27.277375,
+                "p99Ms": 36.855618,
+                "maxMs": 92.811915,
+                "over50ms": 8,
+                "atLeast100ms": 0
+              },
+              "seconds": 30.011362346,
+              "mainBytesPerSample": 384757.4365821095,
+              "gcCount": 3,
+              "gcCollectionMs": 56,
+              "heapStartMiB": 756.0489120483398,
+              "heapEndMiB": 1092.0489120483398,
+              "fps": 49.914428499766444,
+              "startOffsetMs": 29
+            }
+          ]
+        },
+        {
+          "run": "969d2e36-8362-4e2d-9b03-7eb0b0c27b20",
+          "server": {
+            "gaps": {
+              "samples": 607,
+              "meanMs": 49.43591880724876,
+              "p50Ms": 50.117809,
+              "p95Ms": 56.902294,
+              "p99Ms": 94.489779,
+              "maxMs": 136.168109,
+              "over50ms": 328,
+              "atLeast100ms": 6
+            },
+            "seconds": 30.007602716,
+            "mainBytesPerSample": 238316.9686985173,
+            "gcCount": 1,
+            "gcCollectionMs": 34,
+            "heapStartMiB": 552.9457702636719,
+            "heapEndMiB": 558.6246109008789,
+            "mspt": {
+              "samples": 607,
+              "meanMs": 3.1597955453047777,
+              "p50Ms": 2.189528,
+              "p95Ms": 6.167296,
+              "p99Ms": 34.048214,
+              "maxMs": 66.096083,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 607,
+              "meanMs": 1.3882010593080725,
+              "p50Ms": 0.903649,
+              "p95Ms": 3.50654,
+              "p99Ms": 6.838714,
+              "maxMs": 64.980752,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 607,
+              "meanMs": 4.54799660461285,
+              "p50Ms": 3.241144,
+              "p95Ms": 8.627294,
+              "p99Ms": 38.355303,
+              "maxMs": 66.997758,
+              "over50ms": 3,
+              "atLeast100ms": 0
+            },
+            "tps": 20.22820702289386,
+            "players": [
+              40,
+              40
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1420,
+                "meanMs": 21.142107940140843,
+                "p50Ms": 19.786181,
+                "p95Ms": 28.647868,
+                "p99Ms": 55.305157,
+                "maxMs": 150.881845,
+                "over50ms": 17,
+                "atLeast100ms": 2
+              },
+              "seconds": 30.021793275,
+              "mainBytesPerSample": 620992.1802816901,
+              "gcCount": 1,
+              "gcCollectionMs": 43,
+              "heapStartMiB": 801.0489120483398,
+              "heapEndMiB": 927.0489120483398,
+              "fps": 47.298973348886335,
+              "startOffsetMs": 39
+            }
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          20,
+          40
+        ],
+        "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 30,
+        "sreOnly": false,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+      },
+      "runs": [
+        {
+          "run": "379356d6-c6bc-4500-ac6b-6a4cc2ef3acc",
+          "server": {
+            "gaps": {
+              "samples": 603,
+              "meanMs": 49.79396212935323,
+              "p50Ms": 50.148182,
+              "p95Ms": 54.749152,
+              "p99Ms": 90.219876,
+              "maxMs": 419.635377,
+              "over50ms": 341,
+              "atLeast100ms": 3
+            },
+            "seconds": 30.025759164,
+            "mainBytesPerSample": 130658.06965174129,
+            "gcCount": 3,
+            "gcCollectionMs": 422,
+            "heapStartMiB": 770.7054748535156,
+            "heapEndMiB": 470.0,
+            "mspt": {
+              "samples": 603,
+              "meanMs": 2.4048060033167493,
+              "p50Ms": 1.772496,
+              "p95Ms": 4.648087,
+              "p99Ms": 8.528346,
+              "maxMs": 82.115032,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 603,
+              "meanMs": 1.8037444112769487,
+              "p50Ms": 0.830107,
+              "p95Ms": 3.098971,
+              "p99Ms": 6.834374,
+              "maxMs": 370.767481,
+              "over50ms": 1,
+              "atLeast100ms": 1
+            },
+            "work": {
+              "samples": 603,
+              "meanMs": 4.208550414593699,
+              "p50Ms": 2.693232,
+              "p95Ms": 7.216515,
+              "p99Ms": 22.198766,
+              "maxMs": 372.78697,
+              "over50ms": 2,
+              "atLeast100ms": 1
+            },
+            "tps": 20.082756166344637,
+            "players": [
+              20,
+              20
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1411,
+                "meanMs": 21.26790022395464,
+                "p50Ms": 19.796689,
+                "p95Ms": 29.790698,
+                "p99Ms": 57.057963,
+                "maxMs": 129.320201,
+                "over50ms": 18,
+                "atLeast100ms": 3
+              },
+              "seconds": 30.009007216,
+              "mainBytesPerSample": 482965.5166548547,
+              "gcCount": 1,
+              "gcCollectionMs": 105,
+              "heapStartMiB": 731.0489120483398,
+              "heapEndMiB": 929.0303802490234,
+              "fps": 47.01921625876689,
+              "startOffsetMs": 20
+            }
+          ]
+        },
+        {
+          "run": "58214203-275b-46ab-b418-7899fe547c88",
+          "server": {
+            "gaps": {
+              "samples": 612,
+              "meanMs": 49.066446993464055,
+              "p50Ms": 50.132827,
+              "p95Ms": 54.727027,
+              "p99Ms": 76.48994,
+              "maxMs": 154.355713,
+              "over50ms": 343,
+              "atLeast100ms": 4
+            },
+            "seconds": 30.02866556,
+            "mainBytesPerSample": 223337.568627451,
+            "gcCount": 1,
+            "gcCollectionMs": 52,
+            "heapStartMiB": 613.0489120483398,
+            "heapEndMiB": 548.0489120483398,
+            "mspt": {
+              "samples": 612,
+              "meanMs": 3.082062361111111,
+              "p50Ms": 2.274547,
+              "p95Ms": 5.808129,
+              "p99Ms": 20.215784,
+              "maxMs": 99.957823,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 612,
+              "meanMs": 1.3243618366013072,
+              "p50Ms": 0.864428,
+              "p95Ms": 2.676359,
+              "p99Ms": 6.50932,
+              "maxMs": 55.847394,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 612,
+              "meanMs": 4.406424197712418,
+              "p50Ms": 3.273657,
+              "p95Ms": 7.678936,
+              "p99Ms": 29.158031,
+              "maxMs": 107.07261,
+              "over50ms": 4,
+              "atLeast100ms": 1
+            },
+            "tps": 20.380526026944768,
+            "players": [
+              40,
+              40
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1387,
+                "meanMs": 21.632944193222784,
+                "p50Ms": 20.608506,
+                "p95Ms": 29.411242,
+                "p99Ms": 43.568416,
+                "maxMs": 122.282182,
+                "over50ms": 8,
+                "atLeast100ms": 2
+              },
+              "seconds": 30.004893596,
+              "mainBytesPerSample": 710038.3850036049,
+              "gcCount": 1,
+              "gcCollectionMs": 47,
+              "heapStartMiB": 851.0489120483398,
+              "heapEndMiB": 1098.0489120483398,
+              "fps": 46.22579298814455,
+              "startOffsetMs": -18
+            }
+          ]
+        }
+      ]
+    },
+    "all": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          20,
+          40
+        ],
+        "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 30,
+        "sreOnly": false,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+      },
+      "runs": [
+        {
+          "run": "0383972d-92f6-457b-b24e-107f0ae59f2c",
+          "server": {
+            "gaps": {
+              "samples": 610,
+              "meanMs": 49.2407021,
+              "p50Ms": 50.140836,
+              "p95Ms": 54.143605,
+              "p99Ms": 63.887535,
+              "maxMs": 132.757514,
+              "over50ms": 339,
+              "atLeast100ms": 1
+            },
+            "seconds": 30.036828281,
+            "mainBytesPerSample": 131322.89836065573,
+            "gcCount": 0,
+            "gcCollectionMs": 0,
+            "heapStartMiB": 614.0489120483398,
+            "heapEndMiB": 692.0489120483398,
+            "mspt": {
+              "samples": 610,
+              "meanMs": 2.4974542868852456,
+              "p50Ms": 1.923784,
+              "p95Ms": 4.53425,
+              "p99Ms": 8.430574,
+              "maxMs": 84.568674,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 610,
+              "meanMs": 1.1524978311475411,
+              "p50Ms": 0.830261,
+              "p95Ms": 2.749543,
+              "p99Ms": 5.691551,
+              "maxMs": 18.949002,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 610,
+              "meanMs": 3.649952118032787,
+              "p50Ms": 2.86777,
+              "p95Ms": 6.736167,
+              "p99Ms": 17.140376,
+              "maxMs": 85.631571,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "tps": 20.308402548143196,
+            "players": [
+              20,
+              20
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1525,
+                "meanMs": 19.672473081967212,
+                "p50Ms": 19.210118,
+                "p95Ms": 26.779286,
+                "p99Ms": 35.875016,
+                "maxMs": 88.110468,
+                "over50ms": 6,
+                "atLeast100ms": 0
+              },
+              "seconds": 30.00052145,
+              "mainBytesPerSample": 223899.6406557377,
+              "gcCount": 3,
+              "gcCollectionMs": 51,
+              "heapStartMiB": 824.0489120483398,
+              "heapEndMiB": 867.8323135375977,
+              "fps": 50.83244978063539,
+              "startOffsetMs": -19
+            }
+          ]
+        },
+        {
+          "run": "9c93319c-ee8e-4b09-b8fa-b046155eeec4",
+          "server": {
+            "gaps": {
+              "samples": 612,
+              "meanMs": 49.037316980392156,
+              "p50Ms": 50.141835,
+              "p95Ms": 54.17678,
+              "p99Ms": 58.523839,
+              "maxMs": 107.177789,
+              "over50ms": 344,
+              "atLeast100ms": 2
+            },
+            "seconds": 30.010837992,
+            "mainBytesPerSample": 222394.92810457517,
+            "gcCount": 0,
+            "gcCollectionMs": 0,
+            "heapStartMiB": 425.90425872802734,
+            "heapEndMiB": 557.9042587280273,
+            "mspt": {
+              "samples": 612,
+              "meanMs": 2.2057050359477124,
+              "p50Ms": 1.753606,
+              "p95Ms": 4.087167,
+              "p99Ms": 8.05258,
+              "maxMs": 50.691648,
+              "over50ms": 1,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 612,
+              "meanMs": 1.1384787549019608,
+              "p50Ms": 0.854609,
+              "p95Ms": 2.824749,
+              "p99Ms": 5.594823,
+              "maxMs": 10.24161,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 612,
+              "meanMs": 3.344183790849673,
+              "p50Ms": 2.724343,
+              "p95Ms": 6.099297,
+              "p99Ms": 10.060936,
+              "maxMs": 60.048314,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "tps": 20.392632826952084,
+            "players": [
+              40,
+              40
+            ]
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 1463,
+                "meanMs": 20.52192950307587,
+                "p50Ms": 19.747155,
+                "p95Ms": 27.46429,
+                "p99Ms": 37.857138,
+                "maxMs": 87.528662,
+                "over50ms": 6,
+                "atLeast100ms": 0
+              },
+              "seconds": 30.023582863,
+              "mainBytesPerSample": 311203.3192071087,
+              "gcCount": 3,
+              "gcCollectionMs": 64,
+              "heapStartMiB": 1000.0489120483398,
+              "heapEndMiB": 944.0489120483398,
+              "fps": 48.728361524198675,
+              "startOffsetMs": -11
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "cache": {
+      "20": {
+        "server.work.p95Ms": {
+          "baseline": 6.76313,
+          "current": 6.308905,
+          "deltaPct": -6.716195016212911,
+          "baselineRange": [
+            6.76313,
+            6.76313
+          ],
+          "currentRange": [
+            6.308905,
+            6.308905
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 32.924777,
+          "current": 13.162618,
+          "deltaPct": -60.02214988426498,
+          "baselineRange": [
+            32.924777,
+            32.924777
+          ],
+          "currentRange": [
+            13.162618,
+            13.162618
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 88.767953,
+          "current": 59.856557,
+          "deltaPct": -32.5696324212861,
+          "baselineRange": [
+            88.767953,
+            88.767953
+          ],
+          "currentRange": [
+            59.856557,
+            59.856557
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 137841.0474631751,
+          "current": 137872.11707317072,
+          "deltaPct": 0.022540172588225715,
+          "baselineRange": [
+            137841.0474631751,
+            137841.0474631751
+          ],
+          "currentRange": [
+            137872.11707317072,
+            137872.11707317072
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.325496,
+          "current": 24.376708,
+          "deltaPct": -13.940755000371396,
+          "baselineRange": [
+            28.325496,
+            28.325496
+          ],
+          "currentRange": [
+            24.376708,
+            24.376708
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 59.055936,
+          "current": 35.299428,
+          "deltaPct": -40.22712975034381,
+          "baselineRange": [
+            59.055936,
+            59.055936
+          ],
+          "currentRange": [
+            35.299428,
+            35.299428
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 440316.5925925926,
+          "current": 301095.8440545809,
+          "deltaPct": -31.618328920624418,
+          "baselineRange": [
+            440316.5925925926,
+            440316.5925925926
+          ],
+          "currentRange": [
+            301095.8440545809,
+            301095.8440545809
+          ],
+          "investigate": false
+        }
+      },
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 7.795644,
+          "current": 7.338905,
+          "deltaPct": -5.8589001755339325,
+          "baselineRange": [
+            7.795644,
+            7.795644
+          ],
+          "currentRange": [
+            7.338905,
+            7.338905
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 44.974596,
+          "current": 12.28174,
+          "deltaPct": -72.6918280711182,
+          "baselineRange": [
+            44.974596,
+            44.974596
+          ],
+          "currentRange": [
+            12.28174,
+            12.28174
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 96.26173,
+          "current": 61.224043,
+          "deltaPct": -36.39835581596134,
+          "baselineRange": [
+            96.26173,
+            96.26173
+          ],
+          "currentRange": [
+            61.224043,
+            61.224043
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 238244.17733990148,
+          "current": 239409.2176759411,
+          "deltaPct": 0.4890110428081851,
+          "baselineRange": [
+            238244.17733990148,
+            238244.17733990148
+          ],
+          "currentRange": [
+            239409.2176759411,
+            239409.2176759411
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.732453,
+          "current": 29.576745,
+          "deltaPct": 2.9384612584244074,
+          "baselineRange": [
+            28.732453,
+            28.732453
+          ],
+          "currentRange": [
+            29.576745,
+            29.576745
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 45.120457,
+          "current": 47.523985,
+          "deltaPct": 5.326914131211047,
+          "baselineRange": [
+            45.120457,
+            45.120457
+          ],
+          "currentRange": [
+            47.523985,
+            47.523985
+          ],
+          "investigate": true
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 696213.7223396759,
+          "current": 461674.71921182267,
+          "deltaPct": -33.68778804584146,
+          "baselineRange": [
+            696213.7223396759,
+            696213.7223396759
+          ],
+          "currentRange": [
+            461674.71921182267,
+            461674.71921182267
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "hud": {
+      "20": {
+        "server.work.p95Ms": {
+          "baseline": 6.76313,
+          "current": 6.328829,
+          "deltaPct": -6.421597692192826,
+          "baselineRange": [
+            6.76313,
+            6.76313
+          ],
+          "currentRange": [
+            6.328829,
+            6.328829
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 32.924777,
+          "current": 15.879408,
+          "deltaPct": -51.77064373131517,
+          "baselineRange": [
+            32.924777,
+            32.924777
+          ],
+          "currentRange": [
+            15.879408,
+            15.879408
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 88.767953,
+          "current": 60.002757,
+          "deltaPct": -32.40493334345561,
+          "baselineRange": [
+            88.767953,
+            88.767953
+          ],
+          "currentRange": [
+            60.002757,
+            60.002757
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 137841.0474631751,
+          "current": 136837.59477124183,
+          "deltaPct": -0.727978138878671,
+          "baselineRange": [
+            137841.0474631751,
+            137841.0474631751
+          ],
+          "currentRange": [
+            136837.59477124183,
+            136837.59477124183
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.325496,
+          "current": 27.277375,
+          "deltaPct": -3.7002741275916295,
+          "baselineRange": [
+            28.325496,
+            28.325496
+          ],
+          "currentRange": [
+            27.277375,
+            27.277375
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 59.055936,
+          "current": 36.855618,
+          "deltaPct": -37.59201784558965,
+          "baselineRange": [
+            59.055936,
+            59.055936
+          ],
+          "currentRange": [
+            36.855618,
+            36.855618
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 440316.5925925926,
+          "current": 384757.4365821095,
+          "deltaPct": -12.618001897986563,
+          "baselineRange": [
+            440316.5925925926,
+            440316.5925925926
+          ],
+          "currentRange": [
+            384757.4365821095,
+            384757.4365821095
+          ],
+          "investigate": false
+        }
+      },
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 7.795644,
+          "current": 8.627294,
+          "deltaPct": 10.6681372315103,
+          "baselineRange": [
+            7.795644,
+            7.795644
+          ],
+          "currentRange": [
+            8.627294,
+            8.627294
+          ],
+          "investigate": true
+        },
+        "server.work.p99Ms": {
+          "baseline": 44.974596,
+          "current": 38.355303,
+          "deltaPct": -14.717848716195247,
+          "baselineRange": [
+            44.974596,
+            44.974596
+          ],
+          "currentRange": [
+            38.355303,
+            38.355303
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 96.26173,
+          "current": 94.489779,
+          "deltaPct": -1.8407637178347036,
+          "baselineRange": [
+            96.26173,
+            96.26173
+          ],
+          "currentRange": [
+            94.489779,
+            94.489779
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 238244.17733990148,
+          "current": 238316.9686985173,
+          "deltaPct": 0.03055325818601684,
+          "baselineRange": [
+            238244.17733990148,
+            238244.17733990148
+          ],
+          "currentRange": [
+            238316.9686985173,
+            238316.9686985173
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.732453,
+          "current": 28.647868,
+          "deltaPct": -0.29438836983393113,
+          "baselineRange": [
+            28.732453,
+            28.732453
+          ],
+          "currentRange": [
+            28.647868,
+            28.647868
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 45.120457,
+          "current": 55.305157,
+          "deltaPct": 22.572244780233497,
+          "baselineRange": [
+            45.120457,
+            45.120457
+          ],
+          "currentRange": [
+            55.305157,
+            55.305157
+          ],
+          "investigate": true
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 696213.7223396759,
+          "current": 620992.1802816901,
+          "deltaPct": -10.804375099818264,
+          "baselineRange": [
+            696213.7223396759,
+            696213.7223396759
+          ],
+          "currentRange": [
+            620992.1802816901,
+            620992.1802816901
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "queue": {
+      "20": {
+        "server.work.p95Ms": {
+          "baseline": 6.76313,
+          "current": 7.216515,
+          "deltaPct": 6.7037747315222385,
+          "baselineRange": [
+            6.76313,
+            6.76313
+          ],
+          "currentRange": [
+            7.216515,
+            7.216515
+          ],
+          "investigate": true
+        },
+        "server.work.p99Ms": {
+          "baseline": 32.924777,
+          "current": 22.198766,
+          "deltaPct": -32.57732315089028,
+          "baselineRange": [
+            32.924777,
+            32.924777
+          ],
+          "currentRange": [
+            22.198766,
+            22.198766
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 88.767953,
+          "current": 90.219876,
+          "deltaPct": 1.635638708487508,
+          "baselineRange": [
+            88.767953,
+            88.767953
+          ],
+          "currentRange": [
+            90.219876,
+            90.219876
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 137841.0474631751,
+          "current": 130658.06965174129,
+          "deltaPct": -5.211058638648836,
+          "baselineRange": [
+            137841.0474631751,
+            137841.0474631751
+          ],
+          "currentRange": [
+            130658.06965174129,
+            130658.06965174129
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.325496,
+          "current": 29.790698,
+          "deltaPct": 5.172732015001591,
+          "baselineRange": [
+            28.325496,
+            28.325496
+          ],
+          "currentRange": [
+            29.790698,
+            29.790698
+          ],
+          "investigate": true
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 59.055936,
+          "current": 57.057963,
+          "deltaPct": -3.3831874242074567,
+          "baselineRange": [
+            59.055936,
+            59.055936
+          ],
+          "currentRange": [
+            57.057963,
+            57.057963
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 440316.5925925926,
+          "current": 482965.5166548547,
+          "deltaPct": 9.685967955725783,
+          "baselineRange": [
+            440316.5925925926,
+            440316.5925925926
+          ],
+          "currentRange": [
+            482965.5166548547,
+            482965.5166548547
+          ],
+          "investigate": true
+        }
+      },
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 7.795644,
+          "current": 7.678936,
+          "deltaPct": -1.497092478825357,
+          "baselineRange": [
+            7.795644,
+            7.795644
+          ],
+          "currentRange": [
+            7.678936,
+            7.678936
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 44.974596,
+          "current": 29.158031,
+          "deltaPct": -35.16777560380976,
+          "baselineRange": [
+            44.974596,
+            44.974596
+          ],
+          "currentRange": [
+            29.158031,
+            29.158031
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 96.26173,
+          "current": 76.48994,
+          "deltaPct": -20.539616314811703,
+          "baselineRange": [
+            96.26173,
+            96.26173
+          ],
+          "currentRange": [
+            76.48994,
+            76.48994
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 238244.17733990148,
+          "current": 223337.568627451,
+          "deltaPct": -6.2568617117484955,
+          "baselineRange": [
+            238244.17733990148,
+            238244.17733990148
+          ],
+          "currentRange": [
+            223337.568627451,
+            223337.568627451
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.732453,
+          "current": 29.411242,
+          "deltaPct": 2.3624470907513517,
+          "baselineRange": [
+            28.732453,
+            28.732453
+          ],
+          "currentRange": [
+            29.411242,
+            29.411242
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 45.120457,
+          "current": 43.568416,
+          "deltaPct": -3.439772340958347,
+          "baselineRange": [
+            45.120457,
+            45.120457
+          ],
+          "currentRange": [
+            43.568416,
+            43.568416
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 696213.7223396759,
+          "current": 710038.3850036049,
+          "deltaPct": 1.985692355713753,
+          "baselineRange": [
+            696213.7223396759,
+            696213.7223396759
+          ],
+          "currentRange": [
+            710038.3850036049,
+            710038.3850036049
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "all": {
+      "20": {
+        "server.work.p95Ms": {
+          "baseline": 6.76313,
+          "current": 6.736167,
+          "deltaPct": -0.39867635251725764,
+          "baselineRange": [
+            6.76313,
+            6.76313
+          ],
+          "currentRange": [
+            6.736167,
+            6.736167
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 32.924777,
+          "current": 17.140376,
+          "deltaPct": -47.94079850563604,
+          "baselineRange": [
+            32.924777,
+            32.924777
+          ],
+          "currentRange": [
+            17.140376,
+            17.140376
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 88.767953,
+          "current": 63.887535,
+          "deltaPct": -28.028603971525634,
+          "baselineRange": [
+            88.767953,
+            88.767953
+          ],
+          "currentRange": [
+            63.887535,
+            63.887535
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 137841.0474631751,
+          "current": 131322.89836065573,
+          "deltaPct": -4.72874315922529,
+          "baselineRange": [
+            137841.0474631751,
+            137841.0474631751
+          ],
+          "currentRange": [
+            131322.89836065573,
+            131322.89836065573
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.325496,
+          "current": 26.779286,
+          "deltaPct": -5.458721711351499,
+          "baselineRange": [
+            28.325496,
+            28.325496
+          ],
+          "currentRange": [
+            26.779286,
+            26.779286
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 59.055936,
+          "current": 35.875016,
+          "deltaPct": -39.25248090217382,
+          "baselineRange": [
+            59.055936,
+            59.055936
+          ],
+          "currentRange": [
+            35.875016,
+            35.875016
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 440316.5925925926,
+          "current": 223899.6406557377,
+          "deltaPct": -49.15030584302711,
+          "baselineRange": [
+            440316.5925925926,
+            440316.5925925926
+          ],
+          "currentRange": [
+            223899.6406557377,
+            223899.6406557377
+          ],
+          "investigate": false
+        }
+      },
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 7.795644,
+          "current": 6.099297,
+          "deltaPct": -21.760190691109038,
+          "baselineRange": [
+            7.795644,
+            7.795644
+          ],
+          "currentRange": [
+            6.099297,
+            6.099297
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 44.974596,
+          "current": 10.060936,
+          "deltaPct": -77.6297356845629,
+          "baselineRange": [
+            44.974596,
+            44.974596
+          ],
+          "currentRange": [
+            10.060936,
+            10.060936
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 96.26173,
+          "current": 58.523839,
+          "deltaPct": -39.20342071558448,
+          "baselineRange": [
+            96.26173,
+            96.26173
+          ],
+          "currentRange": [
+            58.523839,
+            58.523839
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 238244.17733990148,
+          "current": 222394.92810457517,
+          "deltaPct": -6.6525232273417885,
+          "baselineRange": [
+            238244.17733990148,
+            238244.17733990148
+          ],
+          "currentRange": [
+            222394.92810457517,
+            222394.92810457517
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 28.732453,
+          "current": 27.46429,
+          "deltaPct": -4.413695551855601,
+          "baselineRange": [
+            28.732453,
+            28.732453
+          ],
+          "currentRange": [
+            27.46429,
+            27.46429
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 45.120457,
+          "current": 37.857138,
+          "deltaPct": -16.0976184261609,
+          "baselineRange": [
+            45.120457,
+            45.120457
+          ],
+          "currentRange": [
+            37.857138,
+            37.857138
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 696213.7223396759,
+          "current": 311203.3192071087,
+          "deltaPct": -55.30060537139547,
+          "baselineRange": [
+            696213.7223396759,
+            696213.7223396759
+          ],
+          "currentRange": [
+            311203.3192071087,
+            311203.3192071087
+          ],
+          "investigate": false
+        }
+      }
+    }
+  },
+  "inputs": {
+    "old": {
+      "sre": "2e84672f90c029922bb042c0f1ac6bfefd8d8bc37e7046e8a09040491bec9244",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "99fe094522a3ec5dd3c5993d20224ea4506610f6c301dc33182333c4cfde505b"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "e987f9e2c35313271bd173bb0175dc94f78b1ac26de238c586b65987fd541459"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "cache": {
+      "sre": "2e84672f90c029922bb042c0f1ac6bfefd8d8bc37e7046e8a09040491bec9244",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "b58496778736ac2f2439769969784131cd7fc8ae2db2f211fb1349b2c9c091d5"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "e987f9e2c35313271bd173bb0175dc94f78b1ac26de238c586b65987fd541459"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "hud": {
+      "sre": "5099cbb44ffdb9a6bfb22015f139f3151f327e729ee2d81dc63e992dbbbd33eb",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "99fe094522a3ec5dd3c5993d20224ea4506610f6c301dc33182333c4cfde505b"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "e987f9e2c35313271bd173bb0175dc94f78b1ac26de238c586b65987fd541459"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "queue": {
+      "sre": "2e84672f90c029922bb042c0f1ac6bfefd8d8bc37e7046e8a09040491bec9244",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "99fe094522a3ec5dd3c5993d20224ea4506610f6c301dc33182333c4cfde505b"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "4d0380fa0ccb7b859f7afa8065a62525e8736ea24ddbb1276b9bf93cc9fc8120"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "all": {
+      "sre": "5099cbb44ffdb9a6bfb22015f139f3151f327e729ee2d81dc63e992dbbbd33eb",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "b58496778736ac2f2439769969784131cd7fc8ae2db2f211fb1349b2c9c091d5"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "4d0380fa0ccb7b859f7afa8065a62525e8736ea24ddbb1276b9bf93cc9fc8120"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    }
+  },
+  "diagnostics": [
+    {
+      "run": "a3fecf90-95ef-4c3d-abd2-af0cf6b32a2b",
+      "variant": "old",
+      "scenario": "20-1",
+      "server": {
+        "gcPauseMs": 89.529,
+        "slowOverlap": 0,
+        "allocSamples": 12,
+        "execSamples": 62,
+        "queue": 3,
+        "exit": 0,
+        "roster": 0,
+        "under20msGaps": 24,
+        "peakIndex": 527
+      },
+      "client": {
+        "gcPauseMs": 36.729,
+        "slowOverlap": 1,
+        "allocSamples": 489,
+        "execSamples": 168,
+        "cache": 173,
+        "hud": 109,
+        "under20msGaps": 930
+      }
+    },
+    {
+      "run": "534bbaff-2634-4a01-80d4-d0503d0420b4",
+      "variant": "old",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 0.0,
+        "slowOverlap": 0,
+        "allocSamples": 37,
+        "execSamples": 96,
+        "queue": 7,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 18,
+        "peakIndex": 537
+      },
+      "client": {
+        "gcPauseMs": 55.893,
+        "slowOverlap": 1,
+        "allocSamples": 816,
+        "execSamples": 275,
+        "cache": 403,
+        "hud": 116,
+        "under20msGaps": 719
+      }
+    },
+    {
+      "run": "dce2ee8a-3fd4-4634-ad1e-37cb96b20577",
+      "variant": "cache",
+      "scenario": "20-1",
+      "server": {
+        "gcPauseMs": 0.0,
+        "slowOverlap": 0,
+        "allocSamples": 6,
+        "execSamples": 62,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 21,
+        "peakIndex": 64
+      },
+      "client": {
+        "gcPauseMs": 34.908,
+        "slowOverlap": 1,
+        "allocSamples": 321,
+        "execSamples": 172,
+        "cache": 26,
+        "hud": 100,
+        "under20msGaps": 1040
+      }
+    },
+    {
+      "run": "30ffe745-0782-4bd1-b869-4fcd547e59de",
+      "variant": "cache",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 49.249,
+        "slowOverlap": 0,
+        "allocSamples": 42,
+        "execSamples": 67,
+        "queue": 6,
+        "exit": 0,
+        "roster": 2,
+        "under20msGaps": 18,
+        "peakIndex": 152
+      },
+      "client": {
+        "gcPauseMs": 49.552,
+        "slowOverlap": 1,
+        "allocSamples": 498,
+        "execSamples": 200,
+        "cache": 44,
+        "hud": 103,
+        "under20msGaps": 757
+      }
+    },
+    {
+      "run": "5804ef0a-55b2-44fc-ae2a-3897123e7f80",
+      "variant": "hud",
+      "scenario": "20-1",
+      "server": {
+        "gcPauseMs": 31.272,
+        "slowOverlap": 0,
+        "allocSamples": 14,
+        "execSamples": 60,
+        "queue": 0,
+        "exit": 0,
+        "roster": 0,
+        "under20msGaps": 16,
+        "peakIndex": 509
+      },
+      "client": {
+        "gcPauseMs": 56.79,
+        "slowOverlap": 1,
+        "allocSamples": 426,
+        "execSamples": 173,
+        "cache": 193,
+        "hud": 25,
+        "under20msGaps": 880
+      }
+    },
+    {
+      "run": "969d2e36-8362-4e2d-9b03-7eb0b0c27b20",
+      "variant": "hud",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 33.7,
+        "slowOverlap": 0,
+        "allocSamples": 39,
+        "execSamples": 104,
+        "queue": 6,
+        "exit": 1,
+        "roster": 1,
+        "under20msGaps": 23,
+        "peakIndex": 348
+      },
+      "client": {
+        "gcPauseMs": 43.668,
+        "slowOverlap": 1,
+        "allocSamples": 716,
+        "execSamples": 243,
+        "cache": 408,
+        "hud": 19,
+        "under20msGaps": 752
+      }
+    },
+    {
+      "run": "379356d6-c6bc-4500-ac6b-6a4cc2ef3acc",
+      "variant": "queue",
+      "scenario": "20-1",
+      "server": {
+        "gcPauseMs": 421.569,
+        "slowOverlap": 1,
+        "allocSamples": 9,
+        "execSamples": 75,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 19,
+        "peakIndex": 62
+      },
+      "client": {
+        "gcPauseMs": 105.739,
+        "slowOverlap": 1,
+        "allocSamples": 527,
+        "execSamples": 257,
+        "cache": 194,
+        "hud": 99,
+        "under20msGaps": 741
+      }
+    },
+    {
+      "run": "58214203-275b-46ab-b418-7899fe547c88",
+      "variant": "queue",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 52.556,
+        "slowOverlap": 1,
+        "allocSamples": 21,
+        "execSamples": 112,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 19,
+        "peakIndex": 155
+      },
+      "client": {
+        "gcPauseMs": 46.788,
+        "slowOverlap": 1,
+        "allocSamples": 808,
+        "execSamples": 290,
+        "cache": 407,
+        "hud": 145,
+        "under20msGaps": 577
+      }
+    },
+    {
+      "run": "0383972d-92f6-457b-b24e-107f0ae59f2c",
+      "variant": "all",
+      "scenario": "20-1",
+      "server": {
+        "gcPauseMs": 0.0,
+        "slowOverlap": 0,
+        "allocSamples": 5,
+        "execSamples": 69,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 13,
+        "peakIndex": 154
+      },
+      "client": {
+        "gcPauseMs": 49.653,
+        "slowOverlap": 1,
+        "allocSamples": 224,
+        "execSamples": 195,
+        "cache": 14,
+        "hud": 17,
+        "under20msGaps": 984
+      }
+    },
+    {
+      "run": "9c93319c-ee8e-4b09-b8fa-b046155eeec4",
+      "variant": "all",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 0.0,
+        "slowOverlap": 0,
+        "allocSamples": 19,
+        "execSamples": 61,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 14,
+        "peakIndex": 202
+      },
+      "client": {
+        "gcPauseMs": 64.675,
+        "slowOverlap": 1,
+        "allocSamples": 316,
+        "execSamples": 199,
+        "cache": 52,
+        "hud": 19,
+        "under20msGaps": 792
+      }
+    }
+  ]
+}

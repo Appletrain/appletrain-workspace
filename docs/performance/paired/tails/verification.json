@@ -1,0 +1,194 @@
+{
+  "v0": {
+    "duel": {
+      "allocatedBytes": 11858400,
+      "isolatedReads": 100,
+      "measuredReads": 2000
+    },
+    "hud": {
+      "immediateFlushes": 4329,
+      "managedFlushes": 4329,
+      "pixelMatches": 36,
+      "sha256": "456d4feab2f706063ac99b655a186af3a22a015cfcec23bdb70928395778dcd2"
+    },
+    "isolation": {
+      "allocatedBytes": 14400000,
+      "emptyReads": 100000
+    }
+  },
+  "v1": {
+    "duel": {
+      "allocatedBytes": 1440000,
+      "isolatedReads": 100,
+      "measuredReads": 2000
+    },
+    "exit": {
+      "allocatedBytes": 1008000,
+      "cleared": 2,
+      "idleTicks": 2000
+    },
+    "hud": {
+      "immediateFlushes": 4329,
+      "managedFlushes": 126,
+      "meshSubmissions": 675,
+      "pixelMatches": 36,
+      "sha256": "456d4feab2f706063ac99b655a186af3a22a015cfcec23bdb70928395778dcd2"
+    },
+    "isolation": {
+      "allocatedBytes": 0,
+      "emptyReads": 100000
+    },
+    "roster": {
+      "allocatedBytes": 3231360,
+      "reads": 100,
+      "sha256": "9b84cbdacaef4cea15ec88bfc8ad707c4e718d8574f89012d81b85d6d4a74054"
+    }
+  },
+  "v2": {
+    "duel": {
+      "allocatedBytes": 1248000,
+      "isolatedReads": 100,
+      "measuredReads": 2000
+    },
+    "exit": {
+      "allocatedBytes": 0,
+      "cleared": 2,
+      "idleTicks": 2000
+    },
+    "hud": {
+      "immediateFlushes": 4329,
+      "managedFlushes": 126,
+      "meshSubmissions": 99,
+      "pixelMatches": 36,
+      "sha256": "456d4feab2f706063ac99b655a186af3a22a015cfcec23bdb70928395778dcd2"
+    },
+    "isolation": {
+      "allocatedBytes": 0,
+      "emptyReads": 100000
+    },
+    "roster": {
+      "allocatedBytes": 2719360,
+      "reads": 100,
+      "sha256": "9b84cbdacaef4cea15ec88bfc8ad707c4e718d8574f89012d81b85d6d4a74054"
+    }
+  },
+  "mods": {
+    "star-rail-express": {
+      "build": {
+        "module": "star-rail-express",
+        "filename": "star_rail_express-5.1.0.jar",
+        "modId": "starrailexpress",
+        "version": "5.1.0",
+        "before": "515d8fe5a5ca1fd9a75104d42894557bd7189bfd2ec830c1b9371f37445da208",
+        "after": "dd659a5146248c57a9437b6335890e5495cba164c992fbaf73c10404377511c5"
+      },
+      "suites": {
+        "headlessClinitTest": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test": {
+          "tests": 494,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "baseCommit": "b8af8d4ffe90ab0ebcaf490e32e1d155b020a6e0",
+      "changed": [
+        "src/main/java/io/wifi/starrailexpress/client/gui/TrainHudChrome.java",
+        "src/main/java/io/wifi/starrailexpress/content/command/ListRoleInRoundCommand.java"
+      ]
+    },
+    "habitrain-core": {
+      "build": {
+        "module": "habitrain-core",
+        "filename": "habitrain_core-2.2.0.jar",
+        "modId": "habitrain_core",
+        "version": "2.2.0",
+        "before": "8f239b201f60679946a76dd963c82b80a75e660f0fd9b2ce79e7b53538bb29f3",
+        "after": "861fa6732b23ba3ad76379248087037821da28d63431d1b9edddc873f172dc28"
+      },
+      "suites": {
+        "greedPouchTest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "replacementRoleBootstrapTest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "headlessClinitTest": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test": {
+          "tests": 2251,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 2,
+          "skippedCases": [
+            "com.habitrain.core.api.scene.asset.SceneAssetBenchmarkTest",
+            "com.habitrain.core.api.scene.asset.SceneDeltaBenchmarkTest"
+          ]
+        },
+        "apiRuntimeRegressionTest": {
+          "tests": 36,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "baseCommit": "901006747f2a582940a118ad3512465306b7965b",
+      "changed": [
+        "src/main/java/com/habitrain/core/client/role/RoleStateClientCache.java",
+        "src/main/java/com/habitrain/core/client/role/RoleStateClientService.java",
+        "src/test/java/com/habitrain/core/client/role/RoleStateClientApiTest.java"
+      ]
+    },
+    "qihai": {
+      "build": {
+        "module": "qihai",
+        "filename": "qihai3.4.1.jar",
+        "modId": "qihai",
+        "version": "2.3",
+        "before": "5862db554deb8e27f696184ba3dd2e1a02acdb792ef9afa5904a99e236aa24e4",
+        "after": "b33274e104a81608261bba0c2d293ed8d7312eeebb042be00b9be9c843258320"
+      },
+      "suites": {
+        "roleV3BoundaryTest": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "test": {
+          "tests": 28,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "baseCommit": "9a244ab4c1fa050e8175b2f25b0cb0081089c151",
+      "changed": [
+        "src/main/java/io/qihai/content/item/TrainingGroundExitCleanup.java",
+        "src/main/java/io/qihai/content/item/TrainingGroundIsolation.java",
+        "src/main/java/io/qihai/content/item/TrainingGroundZone.java"
+      ]
+    }
+  },
+  "gradle": {
+    "passed": 2828,
+    "failed": 0,
+    "skipped": 2
+  },
+  "performanceTests": 63
+}

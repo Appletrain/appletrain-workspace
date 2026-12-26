@@ -9,6 +9,10 @@ gradle.beforeProject { p ->
             def tests = client ? p.sourceSets.clienttest : p.sourceSets.gametest
             if (client) tests.java.setSrcDirs([new File(source, 'java')])
             else tests.java.setSrcDirs([p.file('src/gametest/java'), new File(source, 'java')])
+            if (p.hasProperty('perfPaired')) {
+                tests.java.srcDir(new File(source, '../live/src/main/java'))
+                tests.java.srcDir(p.file('src/gametest/java'))
+            }
             tests.resources.setSrcDirs([new File(source, 'resources')])
             p.tasks.register('preparePerformance') {
                 dependsOn tests.classesTaskName, 'configureLaunch'

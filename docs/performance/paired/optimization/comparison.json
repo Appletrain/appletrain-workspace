@@ -1,0 +1,202 @@
+{
+  "20": {
+    "server.work.p95Ms": {
+      "baseline": 7.549319,
+      "current": 7.556214,
+      "deltaPct": 0.09133274140356029,
+      "baselineRange": [
+        7.374759,
+        8.998703
+      ],
+      "currentRange": [
+        5.722404,
+        13.159228
+      ],
+      "investigate": false
+    },
+    "server.work.p99Ms": {
+      "baseline": 24.462243,
+      "current": 38.583716,
+      "deltaPct": 57.72762947371588,
+      "baselineRange": [
+        17.484243,
+        36.200091
+      ],
+      "currentRange": [
+        8.754562,
+        42.627219
+      ],
+      "investigate": true
+    },
+    "server.gaps.p99Ms": {
+      "baseline": 88.00957,
+      "current": 90.016047,
+      "deltaPct": 2.2798395674470395,
+      "baselineRange": [
+        69.32441,
+        100.766974
+      ],
+      "currentRange": [
+        59.153492,
+        101.747957
+      ],
+      "investigate": false
+    },
+    "server.mainBytesPerSample": {
+      "baseline": 137329.2176759411,
+      "current": 130994.14634146342,
+      "deltaPct": -4.613054266009642,
+      "baselineRange": [
+        136009.8985270049,
+        137783.6826446281
+      ],
+      "currentRange": [
+        130775.2,
+        132283.89438943894
+      ],
+      "investigate": false
+    },
+    "client.gaps.p95Ms": {
+      "baseline": 31.488443,
+      "current": 28.170537,
+      "deltaPct": -10.536900792459003,
+      "baselineRange": [
+        31.023712,
+        37.33826
+      ],
+      "currentRange": [
+        25.614751,
+        48.866392
+      ],
+      "investigate": false
+    },
+    "client.gaps.p99Ms": {
+      "baseline": 55.197695,
+      "current": 50.274705,
+      "deltaPct": -8.918832570816605,
+      "baselineRange": [
+        53.722929,
+        62.058992
+      ],
+      "currentRange": [
+        32.700057,
+        82.860212
+      ],
+      "investigate": false
+    },
+    "client.mainBytesPerSample": {
+      "baseline": 457486.3120879121,
+      "current": 204724.95652173914,
+      "deltaPct": -55.25003675248791,
+      "baselineRange": [
+        446488.9345531316,
+        486724.56958970235
+      ],
+      "currentRange": [
+        200800.8831168831,
+        231545.37184115523
+      ],
+      "investigate": false
+    }
+  },
+  "40": {
+    "server.work.p95Ms": {
+      "baseline": 8.998511,
+      "current": 9.13753,
+      "deltaPct": 1.5449111525228876,
+      "baselineRange": [
+        6.981972,
+        10.022648
+      ],
+      "currentRange": [
+        7.617334,
+        13.276007
+      ],
+      "investigate": false
+    },
+    "server.work.p99Ms": {
+      "baseline": 21.19656,
+      "current": 17.391109,
+      "deltaPct": -17.953153719282756,
+      "baselineRange": [
+        20.455404,
+        42.58454
+      ],
+      "currentRange": [
+        13.610739,
+        40.833042
+      ],
+      "investigate": false
+    },
+    "server.gaps.p99Ms": {
+      "baseline": 84.364223,
+      "current": 77.400521,
+      "deltaPct": -8.254330748710858,
+      "baselineRange": [
+        77.371083,
+        106.138145
+      ],
+      "currentRange": [
+        66.242067,
+        83.093242
+      ],
+      "investigate": false
+    },
+    "server.mainBytesPerSample": {
+      "baseline": 238597.49668874172,
+      "current": 221770.4302134647,
+      "deltaPct": -7.052490788379274,
+      "baselineRange": [
+        238375.56721311476,
+        239568.53858784895
+      ],
+      "currentRange": [
+        220393.70491803277,
+        222028.11803278688
+      ],
+      "investigate": false
+    },
+    "client.gaps.p95Ms": {
+      "baseline": 33.448867,
+      "current": 36.089652,
+      "deltaPct": 7.894990882650821,
+      "baselineRange": [
+        30.044213,
+        36.424853
+      ],
+      "currentRange": [
+        29.391114,
+        51.174943
+      ],
+      "investigate": true
+    },
+    "client.gaps.p99Ms": {
+      "baseline": 60.555243,
+      "current": 66.540392,
+      "deltaPct": 9.883783308408155,
+      "baselineRange": [
+        53.996062,
+        75.306786
+      ],
+      "currentRange": [
+        39.682794,
+        78.300983
+      ],
+      "investigate": true
+    },
+    "client.mainBytesPerSample": {
+      "baseline": 772730.0152671756,
+      "current": 349518.14301430143,
+      "deltaPct": -54.76840085039875,
+      "baselineRange": [
+        711117.1204644413,
+        774162.3016241299
+      ],
+      "currentRange": [
+        307131.6341829086,
+        370640.31571529247
+      ],
+      "investigate": false
+    }
+  }
+}
