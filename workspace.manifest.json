@@ -68,8 +68,8 @@
       "repo": "Appletrain/Train-double-kghua",
       "branch": "main",
       "mod_id": "western_cowboy",
-      "version": "3.5.2",
-      "maven": "com.kghua.doubletrain:western_cowboy:3.5.2",
+      "version": "3.5.6",
+      "maven": "com.kghua.doubletrain:western_cowboy:3.5.6",
       "depends_on": ["star-rail-express", "habitrain-core", "habitrain-lottery"],
       "notes": "Western Cowboy role & NPC AI addon (GPL-3.0; Appletrain/Train-double-kghua). Scheme A, SRE 5.0.0."
     },
@@ -155,7 +155,7 @@
       "repo": "Appletrain/Bing",
       "branch": "main",
       "mod_id": "b_js",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "depends_on": ["star-rail-express", "habitrain-core"],
       "notes": "Ibuki Suika standalone role addon (GPL-3.0; Appletrain/Bing). Scheme A, SRE 5.0.0."
     },

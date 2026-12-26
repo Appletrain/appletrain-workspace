@@ -33,14 +33,14 @@ All mod repositories live as independent Git repos under `mods/<id>/` (the 19 ac
 | `mods/habitrain-core` | L2 | `habitrain_core` `2.2.0` | Core framework with `:api` classifier, task/role extension API (`2.5` / Role `3.0`), game mode bridge, scene/vote/replay |
 | `mods/habitrain-lottery` | L3 | `habitrain_lottery` `1.3.0` | Lottery & feature extensions (Skin v3 / Player v2 / Daily v2) |
 | `mods/habi-role-port` | L3 | `habi_role_port` `1.1.0` | Ported custom roles addon (`Appletrain/habi-role-port`, `com.habi.roleport:habi_role_port:1.1.0`) |
-| `mods/train-double-kghua` | L3 | `western_cowboy` `3.5.2` | Western Cowboy & NPC AI addon (`Appletrain/Train-double-kghua`) |
+| `mods/train-double-kghua` | L3 | `western_cowboy` `3.5.6` | Western Cowboy & NPC AI addon (`Appletrain/Train-double-kghua`) |
 | `mods/habitrain-skins` | L4 | `habitrain_skins` `1.1.0` | 21 cosmetics + offline workbench |
 | `mods/paths-role` | L4 | `pathsrole` `1.1.0` | 6 roles, `SparseRoleSlotKey`, single-branch `main` |
 | `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |
 | `mods/vanilla-override` | L4 | `vanilla_override` `1.1.0` | Vanilla role overrides & enhancements (`Appletrain/vanilla-override`) |
 | `mods/cheese-role-pack` | L4 | `cheeserolepack` `1.1.0` | Cheese Role Pack (`Appletrain/CheeseRolePack`, branch `master`) |
 | `mods/qihai` | L4 | `qihai` `2.3` | 11 roles, custom firearms, training ground, admin panel (`Appletrain/Train-Military-Technology-Invasion-DLC`, artifact `qihai3.4.1.jar`) |
-| `mods/bing` | L4 | `b_js` `1.0.3` | Ibuki Suika role addon (`Appletrain/Bing`) |
+| `mods/bing` | L4 | `b_js` `1.0.4` | Ibuki Suika role addon (`Appletrain/Bing`) |
 | `mods/fengliang` | L4 | `fengliang` `1.1.0` | FengLiang role & modifier addon (`Appletrain/fengliang`; 12 roles incl. Better Dream + 3 modifiers, L4 leaf build -> `dist/fengliang-1.1.0.jar`) |
 | `mods/xiaoyu` | L4 | `xiaoyu` `1.1.0` | 8 roles, gomoku, tombstone/revive, traitor list, GeckoLib fox model (`Appletrain/xiaoyu-addon`) |
 | `mods/tulpa-addon` | L4 | `tulpaaddon` `1.0.0` | Tulpa & Devil neutral role addon (`Appletrain/TulpaAddon`, artifact `TulpaAddon-1.0.0.jar`) |
