@@ -206,7 +206,7 @@
       "mod_id": "wofen",
       "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core", "habitrain-lottery"],
-      "notes": "Wofen killer role & TaCZ-style weapons addon (MIT; Appletrain/wofen, branch master, private). SRE 5.1.0 and Lottery skin API."
+      "notes": "Wofen killer role & TaCZ-style weapons addon (MIT; Appletrain/wofen, branch master). SRE 5.1.0 and Lottery skin API."
     },
     {
       "id": "projektred",
@@ -218,7 +218,7 @@
       "mod_id": "projektred",
       "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Projekt Red killer role addon with hidden blade & wolf pack (GPL-3.0; Appletrain/projektred, branch master, private). Scheme A, SRE 5.0.0."
+      "notes": "Projekt Red killer role addon with hidden blade & wolf pack (GPL-3.0; Appletrain/projektred, branch master). Scheme A, SRE 5.0.0."
     },
     {
       "id": "legion",
@@ -230,7 +230,7 @@
       "mod_id": "legion",
       "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Legion & Fake Magical Girl role addon (GPL-3.0; Appletrain/legion, branch master, private). Scheme A, SRE 5.0.0."
+      "notes": "Legion & Fake Magical Girl role addon (GPL-3.0; Appletrain/legion, branch master). Scheme A, SRE 5.0.0."
     },
     {
       "id": "morpheus",
@@ -242,7 +242,7 @@
       "mod_id": "morpheus",
       "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "Morpheus dream-puppeteer killer role addon (GPL-3.0; Appletrain/morpheus, branch main, private). Scheme A, SRE 5.0.0."
+      "notes": "Morpheus dream-puppeteer killer role addon (GPL-3.0; Appletrain/morpheus, branch main). Scheme A, SRE 5.0.0."
     },
     {
       "id": "timegap",
@@ -254,7 +254,7 @@
       "mod_id": "timegap",
       "version": "1.0.0",
       "depends_on": ["star-rail-express", "habitrain-core"],
-      "notes": "TimeGap role addon (GPL-3.0; Appletrain/timegap, branch master, private). Adapted to Scheme A, SRE 5.1.0, Habitrain Core 2.2.0, and Role Registry v3."
+      "notes": "TimeGap role addon (GPL-3.0; Appletrain/timegap, branch master). Adapted to Scheme A, SRE 5.1.0, Habitrain Core 2.2.0, and Role Registry v3."
     }
   ]
 }

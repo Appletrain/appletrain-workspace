@@ -1,50 +1,58 @@
-name: Workspace Build All (Public L1-L4)
+name: Appletrain full build and release
 
 on:
   push:
-    branches: [ "main" ]
-    paths-ignore:
-      - "**.md"
-      - ".trellis/**"
+    branches: [main]
   repository_dispatch:
-    types: [ "mod-updated" ]
+    types: [mod-updated]
   workflow_dispatch:
-    inputs:
-      notify_private_l4:
-        description: "Trigger private L4 mod repos via repository_dispatch after release"
-        required: false
-        type: boolean
-        default: true
-
-concurrency:
-  group: appletrain-workspace-build-all
-  cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-public-workspace:
+  visibility:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check that every active mod is public
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/ci_release.py ready
+
+  build:
+    needs: visibility
+    if: needs.visibility.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout workspace
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - name: Check release tooling
+        run: |
+          python3 -B -m unittest discover -s scripts -p 'test_ci_release.py'
+          python3 -B -m unittest discover -s scripts -p 'test_role_boundaries.py'
+
+      - name: Resolve public sources and pin the triggering commit
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: python3 -B scripts/ci_release.py checkout
+
+      - uses: actions/setup-java@v4
         with:
           java-version: "21"
-          distribution: "temurin"
+          distribution: temurin
 
-      - name: Set up official Gradle & cache
-        uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6
 
-      - name: Verify role dependency fixtures
-        run: python3 -B -m unittest discover -s scripts -p 'test_role_boundaries.py'
-
-      - name: Download shared vendor libraries (vendor-libs-v1)
+      - name: Download shared vendor libraries
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -52,258 +60,66 @@ jobs:
           gh release download vendor-libs-v1 -R Appletrain/appletrain-workspace -D shared-libs --clobber
           python3 scripts/sync_geckolib.py shared-libs
           python3 scripts/sync_pifu_vendor.py shared-libs
-          ls -lh shared-libs
 
-      - name: Clone active PUBLIC mod repositories in topological order
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Build every module in dependency order and verify all runtime JARs
         run: |
-          python3 - <<'PY'
-          import json, subprocess, sys
-          from pathlib import Path
-
-          manifest = json.loads(Path("workspace.manifest.json").read_text(encoding="utf-8"))
-          from scripts.build_order import build_order
-          active = build_order(manifest)
-
-          cloned = []
-          skipped_private = []
-
-          for mod in active:
-              repo = mod["repo"]
-              branch = mod.get("branch", "main")
-              mod_dir = Path(mod["dir"])
-
-              # Check repo visibility with public token: private repos return 404 or private=true
-              probe = subprocess.run(
-                  ["gh", "api", f"repos/{repo}", "--jq", ".private"],
-                  capture_output=True, text=True
-              )
-              if probe.returncode != 0 and "HTTP 404" not in probe.stderr:
-                  raise RuntimeError(f"Cannot determine visibility of {repo}: {probe.stderr}")
-              if probe.returncode != 0 or probe.stdout.strip() == "true":
-                  print(f"::notice::Skipping private repo {repo} ({mod['id']}); built in its own private workflow.")
-                  skipped_private.append(mod["id"])
-                  continue
-              if probe.stdout.strip() != "false":
-                  raise RuntimeError(f"Unexpected visibility response for {repo}")
-
-              url = f"https://github.com/{repo}.git"
-              print(f"=== [L{mod['layer']}] Cloning {repo} ({branch}) -> {mod_dir} ===")
-              mod_dir.parent.mkdir(parents=True, exist_ok=True)
-              subprocess.run(
-                  ["git", "clone", "--depth", "1", "--branch", branch, url, str(mod_dir)],
-                  check=True,
-              )
-              sha = subprocess.check_output(
-                  ["git", "-C", str(mod_dir), "rev-parse", "HEAD"], text=True
-              ).strip()
-              subprocess.run(["git", "-C", str(mod_dir), "checkout", "--detach", sha], check=True)
-              cloned.append({
-                  "id": mod["id"],
-                  "dir": mod["dir"],
-                  "layer": mod["layer"],
-                  "repo": repo,
-                  "mod_id": mod["mod_id"],
-                  "version": mod["version"],
-                  "publish": bool(mod.get("maven")),
-                  "sha": sha,
-              })
-
-          Path("dist/.build-plan.json").write_text(
-              json.dumps({"cloned": cloned, "skipped_private": skipped_private}, indent=2),
-              encoding="utf-8",
-          )
-          PY
-
-      - name: Build & publishToMavenLocal in L1-L4 order
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess
-          from pathlib import Path
-
-          plan = json.loads(Path("dist/.build-plan.json").read_text(encoding="utf-8"))
-          built = []
-
-          for mod in plan["cloned"]:
-              mod_id = mod["id"]
-              mod_dir = Path(mod["dir"])
-              layer = mod["layer"]
-
-              subprocess.run(["python3", "scripts/check_mixin_ratchet.py", "--strict", "--mod", mod_id], check=True)
-              print(f"=== [L{layer}] Building & publishing {mod_id} ({mod['repo']}@{mod['sha']}) ===")
-              gradlew = mod_dir / "gradlew"
-              os.chmod(gradlew, 0o755)
-              tasks = ["build", "publishToMavenLocal"] if mod["publish"] else ["build"]
-              subprocess.run(
-                  ["./gradlew", *tasks, "--no-daemon", "-I", str(Path("scripts/compile-isolation.init.gradle").resolve()), "-Ponline"],
-                  cwd=str(mod_dir),
-                  check=True,
-              )
-              if mod["publish"] and layer <= 3:
-                  subprocess.run(["python3", "scripts/purge_loom_cache.py", "--workspace", ".", "--published", mod_id], check=True)
-              built.append(mod)
-
-          plan["built"] = built
-          subprocess.run(["python3", "scripts/check-upgrade-hotspots.py", "--all", "--strict"], check=True)
-          if not plan["skipped_private"]:
-              subprocess.run(["python3", "-B", "scripts/verify_workspace.py"], check=True)
-          else:
-              print("::notice::Public subset only. Full release requires the private workspace checks.")
-              import sys
-              sys.path.insert(0, "scripts")
-              from verify_workspace import check_artifact
-              from release_plan import inventory, read_json, save
-              from build_order import build_order
-              full = build_order(read_json(Path("workspace.manifest.json")))
-              report = inventory(Path("dist"), full, read_json(Path("workspace.presets.json")),
-                                 selected=[mod["id"] for mod in built])
-              if report["scope"] != "subset" or sorted(plan["skipped_private"]) != report["unknown"]:
-                  raise ValueError("Unexpected public subset")
-              save(Path("build/verification/release-plan.json"), report)
-              from audit_api_consumers import verify
-              from role_boundaries import verify as verify_role_boundaries
-              from zipfile import ZipFile
-              jars = {}
-              for jar in Path("dist").glob("*.jar"):
-                  with ZipFile(jar) as z:
-                      metadata = json.loads(z.read("fabric.mod.json"))
-                  if metadata["id"] in jars:
-                      raise ValueError(f"Duplicate mod in {jar}")
-                  jars[metadata["id"]] = (metadata["version"], jar)
-              if set(jars) != {m["mod_id"] for m in built}:
-                  raise ValueError("Public artifact set does not match build plan")
-              for mod in built:
-                  version, jar = jars[mod["mod_id"]]
-                  if version != mod["version"]:
-                      raise ValueError(f"Unexpected version in {jar}")
-                  check_artifact(Path(mod["dir"]) / "src/main/resources", jar)
-              artifacts = {name: pair[1] for name, pair in jars.items()}
-              verify_role_boundaries(built, artifacts)
-              verify(built, artifacts, isolation=True)
-          Path("dist/.build-plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
-          PY
-
-      - name: Package release notes & checksums
-        env:
-          TRIGGER_MOD: ${{ github.event.client_payload.mod_id || '' }}
-          TRIGGER_SHA: ${{ github.event.client_payload.sha || '' }}
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, os
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          plan = json.loads(Path("dist/.build-plan.json").read_text(encoding="utf-8"))
-          dist = Path("dist")
-          jars = sorted(dist.glob("*.jar"))
-          if not jars:
-              raise SystemExit("No release JARs produced in dist/")
-
-          checksums = []
-          for jar in jars:
-              digest = hashlib.sha256(jar.read_bytes()).hexdigest()
-              checksums.append(f"{digest}  {jar.name}")
-          (dist / "SHA256SUMS.txt").write_text("\n".join(checksums) + "\n", encoding="utf-8")
-
-          event = os.environ.get("GITHUB_EVENT_NAME", "unknown")
-          trigger_mod = os.environ.get("TRIGGER_MOD", "")
-          trigger_sha = os.environ.get("TRIGGER_SHA", "")
-          now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-
-          scope = "Public subset only, full release unverified" if plan["skipped_private"] else "Full build, local acceptance pending"
-          lines = [
-              f"**{scope}**",
-              "Automated Plan A topological build (`L1 -> L4`, `publishToMavenLocal`) of public Appletrain mods.",
-              "",
-              f"- **Updated**: `{now}`",
-              f"- **Trigger**: `{event}`" + (f" (`{trigger_mod}@{trigger_sha}`)" if trigger_mod else ""),
-              f"- **Workflow Run**: https://github.com/Appletrain/appletrain-workspace/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}",
-              "",
-              "### Built Modules",
-          ]
-          for mod in plan["built"]:
-              lines.append(f"- **L{mod['layer']} `{mod['id']}`** (`{mod['repo']}@{mod['sha']}`) — `{mod['mod_id']}` `{mod['version']}`")
-
-          if plan.get("skipped_private"):
-              lines.append("")
-              lines.append("### Private L4 Modules (Built in Their Own Private Releases)")
-              for pid in plan["skipped_private"]:
-                  lines.append(f"- `{pid}`")
-
-          lines.append("")
-          lines.append("### Release Artifacts")
-          for jar in jars:
-              size_mb = jar.stat().st_size / (1024 * 1024)
-              lines.append(f"- `{jar.name}` ({size_mb:.2f} MB)")
-
-          Path("release-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-          (dist / ".build-plan.json").unlink(missing_ok=True)
-          PY
-          ls -lh dist
+          python3 -B scripts/ci_release.py build
+          python3 -B scripts/verify_workspace.py
+          python3 -B scripts/ci_release.py package
 
       - name: Upload build evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: appletrain-public-checks
-          path: build/verification/*
+          path: |
+            build/verification/*
+            build/sources.json
           retention-days: 30
 
-      - name: Upload Actions Artifact
+      - name: Upload verified runtime JARs
         uses: actions/upload-artifact@v4
         with:
           name: appletrain-public-dist
-          path: dist/*
+          path: |
+            dist/*.jar
+            dist/Appletrain-mods.zip
+            dist/SHA256SUMS.txt
+            dist/release-notes.md
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 30
 
-      - name: Force-update rolling release tag (latest-build)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -f latest-build
-          git push origin latest-build --force
-
-      - name: Auto-update GitHub Release (latest-build)
-        uses: softprops/action-gh-release@v3
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          tag_name: latest-build
-          name: "Latest Public Build (L1-L4)"
-          body_path: release-notes.md
-          draft: false
-          prerelease: true
-          make_latest: "false"
-          overwrite_files: true
-          files: |
-            dist/*.jar
-            dist/SHA256SUMS.txt
+          name: appletrain-public-dist
+          path: dist
 
-      - name: Notify private L4 repositories (upstream-updated)
-        if: github.event_name != 'workflow_dispatch' || inputs.notify_private_l4 != false
+      - name: Publish a new timestamped release
+        working-directory: dist
         env:
-          CI_TOKEN: ${{ secrets.APPLETRAIN_CI_TOKEN }}
-          TRIGGER_MOD: ${{ github.event.client_payload.mod_id || '' }}
-          TRIGGER_SHA: ${{ github.event.client_payload.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TZ: Asia/Shanghai
         run: |
-          if [ -z "$CI_TOKEN" ]; then
-            echo "::notice::APPLETRAIN_CI_TOKEN secret is not configured; skipping repository_dispatch to private L4 repos."
-            exit 0
+          set -euo pipefail
+          sha256sum --check --strict SHA256SUMS.txt
+          stamp=$(date +%Y%m%d-%H%M%S)
+          tag="build-$stamp-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          title="Appletrain ${stamp:0:4}-${stamp:4:2}-${stamp:6:2} ${stamp:9:2}:${stamp:11:2}:${stamp:13:2} UTC+8 #$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
+          gh release create "$tag" ./*.jar Appletrain-mods.zip SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "$title" --notes-file release-notes.md --latest=false
+          # A slow older build must never replace a newer build as Latest.
+          current=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          if [[ "$current" =~ ^build-[0-9]{8}-[0-9]{6}-([0-9]+)-([0-9]+)$ ]]; then
+            if (( BASH_REMATCH[1] > GITHUB_RUN_NUMBER || (BASH_REMATCH[1] == GITHUB_RUN_NUMBER && BASH_REMATCH[2] >= GITHUB_RUN_ATTEMPT) )); then
+              exit 0
+            fi
           fi
-          for target in \
-            Appletrain/pifu-mod \
-            Appletrain/xiaoyu-addon \
-            Appletrain/TulpaAddon \
-            Appletrain/wofen \
-            Appletrain/projektred \
-            Appletrain/legion \
-            Appletrain/morpheus \
-            Appletrain/timegap; do
-            echo "Dispatching upstream-updated to $target..."
-            curl -fsSL -X POST \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $CI_TOKEN" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/$target/dispatches" \
-              -d "{\"event_type\":\"upstream-updated\",\"client_payload\":{\"source\":\"appletrain-workspace\",\"mod_id\":\"${TRIGGER_MOD}\",\"sha\":\"${TRIGGER_SHA}\"}}" \
-              || echo "::warning::Failed to dispatch upstream-updated to $target (check APPLETRAIN_CI_TOKEN permissions)."
-          done
+          gh release edit "$tag" --latest

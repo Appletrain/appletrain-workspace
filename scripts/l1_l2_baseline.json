@@ -4,16 +4,44 @@
     "io.wifi.ConfigCompact.ui.SettingMenuScreen": [
       "com.habitrain.core.client.HabiTrainCoreClient"
     ],
+    "io.wifi.starrailexpress.api.AreasSettingUtils": [
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettingUtils$StoreableAABB": [
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettingUtils$StoreableVec3": [
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
     "io.wifi.starrailexpress.api.AreasSettings": [
       "com.habitrain.core.client.gui.DecoArt",
       "com.habitrain.core.client.gui.RoleArchiveCatalog",
       "com.habitrain.core.client.gui.RoleArchiveEdgeFx",
       "com.habitrain.core.client.gui.RoleArchiveTabs",
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
       "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel",
       "com.habitrain.core.game.sre.task.MinigameRewardHooks"
     ],
+    "io.wifi.starrailexpress.api.AreasSettings$BackgroundAmbienceSound": [
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettings$FogShape": [
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
     "io.wifi.starrailexpress.api.AreasSettings$MapBlockedBlockSetting": [
-      "com.habitrain.core.client.gui.RoleArchiveTabs"
+      "com.habitrain.core.client.gui.RoleArchiveTabs",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettings$MinecraftWeather": [
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
+    "io.wifi.starrailexpress.api.AreasSettings$VoteResultProcessor": [
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
     ],
     "io.wifi.starrailexpress.api.RoleCatalog": [
       "com.habitrain.core.role.extension.SreRoleCatalog"
@@ -61,6 +89,10 @@
     ],
     "io.wifi.starrailexpress.api.replay.ReplayEventTypes$ItemUsedDetails": [
       "com.habitrain.core.game.sre.match.MvpScoreTracker"
+    ],
+    "io.wifi.starrailexpress.cca.AreasWorldComponent$ScrollAxis": [
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
     ],
     "io.wifi.starrailexpress.cca.AutoStartComponent": [
       "com.habitrain.core.client.gui.TicketInventoryLayer"
@@ -225,14 +257,20 @@
       "com.habitrain.core.client.gui.RoleArchiveSpectatorTarget"
     ],
     "io.wifi.starrailexpress.game.MapContentVersion": [
+      "com.habitrain.core.game.sre.map.ServerMapConfigService",
       "com.habitrain.core.game.sre.mode.RepairModeManager",
       "com.habitrain.core.game.sre.task.CustomTaskBlockScanner"
     ],
     "io.wifi.starrailexpress.game.MapContentVersion$EditListener": [
       "com.habitrain.core.game.sre.task.CustomTaskBlockScanner"
     ],
+    "io.wifi.starrailexpress.game.MapInitialItems": [
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
+    ],
     "io.wifi.starrailexpress.game.MapManager": [
       "com.habitrain.core.game.sre.config.SREIntegration",
+      "com.habitrain.core.game.sre.map.ServerMapConfigService",
       "com.habitrain.core.game.sre.mode.SREModeStartAdapter",
       "com.habitrain.core.vote.MapFileMonitor"
     ],
@@ -251,7 +289,9 @@
       "com.habitrain.core.vote.MapFileMonitor"
     ],
     "io.wifi.starrailexpress.game.data.MapStatusBarType": [
-      "com.habitrain.core.client.gui.RoleArchiveTabs"
+      "com.habitrain.core.client.gui.RoleArchiveTabs",
+      "com.habitrain.core.client.gui.menu.page.OutGameServerMapConfigTab",
+      "com.habitrain.core.game.sre.map.ServerMapConfigModel"
     ],
     "io.wifi.starrailexpress.game.data.ServerMapConfig": [
       "com.habitrain.core.game.sre.config.SREIntegration",
@@ -262,6 +302,9 @@
     ],
     "io.wifi.starrailexpress.network.original.TaskCompletePayload": [
       "com.habitrain.core.task.TaskManager"
+    ],
+    "io.wifi.starrailexpress.rules.ReplayRules": [
+      "com.habitrain.core.game.sre.role.sins.component.LustRestrictionService"
     ],
     "io.wifi.starrailexpress.shop.client.ShopPriceClientCache": [
       "com.habitrain.core.client.gui.RoleArchiveTabs",
@@ -341,6 +384,9 @@
     ],
     "org.agmas.noellesroles.client.utils.InstinctManager": [
       "com.habitrain.core.client.tailor.DollTailorClient"
+    ],
+    "org.agmas.noellesroles.client.widget.VoodooPlayerWidget": [
+      "com.habitrain.core.client.gui.AppleInventoryPlayerStrip"
     ],
     "org.agmas.noellesroles.content.block.scene.DebrisPileBlock": [
       "com.habitrain.core.client.render.TaskOverlayDrawer"
