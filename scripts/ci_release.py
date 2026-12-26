@@ -44,6 +44,20 @@ def ready(modules):
         print("ready=" + ("false" if missing else "true"), file=out)
 
 
+def use_official_gradle_distribution(root):
+    # The Aliyun mirror returns HTTP 403 to GitHub-hosted runners. Preserve
+    # the distribution filename, checksum and original properties formatting.
+    properties = root / "gradle/wrapper/gradle-wrapper.properties"
+    if not properties.is_file() or not properties.resolve().is_relative_to(root.resolve()):
+        return
+    original = properties.read_bytes()
+    updated = re.sub(
+        rb"(?m)^([ \t]*distributionUrl[ \t]*=[ \t]*https\\?://)mirrors\.aliyun\.com/macports/distfiles/gradle/",
+        rb"\1services.gradle.org/distributions/", original)
+    if updated != original:
+        properties.write_bytes(updated)
+
+
 def checkout(modules):
     selected = sha = None
     if os.environ["GITHUB_EVENT_NAME"] == "repository_dispatch":
@@ -61,6 +75,8 @@ def checkout(modules):
             subprocess.run([*git, "merge-base", "--is-ancestor", sha, "HEAD"], check=True)
         subprocess.run([*git, "checkout", "--detach", sha if name == selected else "HEAD"], check=True)
         sources[name] = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            use_official_gradle_distribution(Path(path))
     PLAN.parent.mkdir(exist_ok=True)
     PLAN.write_text(json.dumps(sources, indent=2) + "\n", encoding="utf-8")
 
