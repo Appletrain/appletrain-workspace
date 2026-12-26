@@ -95,13 +95,13 @@
 ### 4.3 `RoundWelcomeHud` 登车报幕
 1. `RoundWelcomeHudMixin` 读取上游本局公布的 `RoleAnnouncementText`，保留亡命徒分支与地图介绍，禁止回查隐藏身份。职责优先使用 `hud.habitrain_core.boarding.goal.<path>` 短译文，带参数的动态目标保留原值。按当前字体排至两行，完整目标仍在角色档案内。旧水印字段只保留 `@Shadow` 兼容声明。
 2. `OptimizedTextRenderer` 会为 `FillAction`、`TextAction` 和 `BlitAction` 记录矩阵。黄铜装饰用 `FakeGuiGraphics.fill`，渐变贴图用 `innerBlit`，避免使用不记录矩阵的 `hLine` 和 `vLine`。原版 `Font` 会将 `alphaInt < 4` 视为不透明，`withAlpha` 返回 `0` 时跳过文字绘制。
-3. `RoundTextRenderer.tick()` 在 `welcomeTime == 200` 触发 `UI_RISER` 后才递减计时。`RoundWelcomeAudio` 只用报幕公布的职业 ID 选择阵营事件，亡命徒模式、缺失或无法解析的职业回退到通用事件。八个事件默认共用预加载的 4 秒钢琴 `round_boarding.ogg`，拦截上游开局钢琴和尾音。重开、结算和断线时停播。
-4. `RoundWelcomeHudRenderer` 在首个递减后以 `199 - welcomeTime + partialTick` 插值。第 0.052、0.70、1.05、1.818 秒依次点亮黄铜扣、揭晓职业、展开职责、显示人数和跳跃规则。第 2.72 秒端钉光晕消退，第 4 秒钢琴结束。报幕内容保持完整亮度到第 5.4 秒，随后文字和黄铜装饰依次淡出，第 6 秒报幕结束。上游 200 tick 与 `OnRoundStartWelcomeTimmer` 维持原样。地图跳跃规则和人数在底栏同时显现，提前预留整行宽度。`RoundWelcomeHudRendererTest` 覆盖音轨解码、延音、揭晓顺序、低动效、长文本与透明度。
+3. `RoundTextRenderer.tick()` 在 `welcomeTime == 200` 触发 `UI_RISER` 后才递减计时。`RoundWelcomeAudio` 只用报幕公布的职业 ID 选择阵营事件，亡命徒模式、缺失或无法解析的职业回退到通用事件。八个事件默认共用预加载的钢琴与弦乐配乐 `round_boarding.ogg`，拦截上游开局钢琴和尾音。重开、结算和断线时停播。
+4. `RoundWelcomeHudRenderer` 在首个递减后以 `199 - welcomeTime + partialTick` 插值。配乐使用四秒版《站台微光》。以撕票为零点，第 0.052 秒票缝和黄铜扣点亮，第 0.70 秒揭晓职业并展开两侧金线，第 1.05 秒介绍职责，第 1.818 秒显示人数和行动规则并展开底线。第 2.72 秒端钉光晕消退，金线随弦乐尾音淡出，第 4 秒配乐结束。报幕内容保持完整亮度到第 5.4 秒，第 6 秒完全退场。低动效模式仅保留透明度变化。上游 200 tick 与 `OnRoundStartWelcomeTimmer` 维持原样。地图跳跃规则和人数在底栏同时显现，提前预留整行宽度。`RoundWelcomeHudRendererTest` 覆盖音轨解码、延音、揭晓顺序、低动效、长文本与透明度。
 
-### 4.4 `GameEndTransitionScreen` 结算配乐
+### 4.4 `GameEndTransitionScreen` 结算动画与配乐
 
 - `GameEndAudio` 按首包公开的 `winStatusName` / `customWinnerId` 选择盖章事件，保留 `last_stop.theme.*` 的八个资源包入口。默认共用 `stamp.ogg`，不读取本地胜负、隐藏身份或画面颜色。
-- 结算屏打开时播放一次 `last_stop.intro`，第 3.75 秒盖章时叠加盖章和弦。若此时没有 MVP 数据，启动 `last_stop.no_mvp`。MVP 开始打字时才启动 `last_stop.mvp`，最早在第 4.65 秒。数据晚到时仅淡出短尾奏，开场和盖章均不重播。双心跳跟随显形后的两次红脉冲。点火前淡出，点燃时停止剩余声音，只播一次短纸火声，余灰阶段留白。
+- 结算屏打开时播放一次 `last_stop.intro`，第 3.75 秒盖章时叠加盖章和弦。若此时没有 MVP 数据，启动 `last_stop.no_mvp`。MVP 开始打字时才启动 `last_stop.mvp`，最早在第 4.65 秒。数据晚到时仅淡出短尾奏，开场和盖章均不重播。《站台微光·到站》使用独立的钢琴与弦乐分轨，首个和弦前金线向路徽合拢。末和弦随 MVP 实际起点延后 4.5 秒，低声心跳衬托人像与星徽的暖光。无 MVP 时星徽在第 4.65 秒单独点亮。低动效模式关闭行进金线、边光和粒子，人像原地淡入。点火前淡出，点燃时停止剩余声音，只播一次短纸火声，余灰阶段留白。
 - 游戏走 `MASTER`。屏幕移除、连接重置或新局开始时停止结算声音。`OnGameFinishedClient` 负责正常交还，不提前切断片尾。`RoundWelcomeHudMixin` 只在结算屏接管音频时拦截 `UI_PIANO_WIN` / `UI_PIANO_LOSE`。仅有环境就绪包时不启动音频。分轨说明见模组内 `tools/last_stop_audio/README.md`。
 
 ---
