@@ -1,0 +1,332 @@
+{
+  "before": [
+    {
+      "run": "b60b5746-19d3-4bff-b507-148e1b57fdac",
+      "players": 20,
+      "server": {
+        "gcPauseMs": 148.851697,
+        "maxPauseMs": 93.306959,
+        "slowOverlappingGc": 2,
+        "total": 10,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 71.161854,
+        "maxPauseMs": 71.161854,
+        "slowOverlappingGc": 1,
+        "total": 471,
+        "stateRead": 170,
+        "hotbar": 115,
+        "jvmCpuLoadMean": 0.3845,
+        "jvmCpuLoadSamples": 29,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 109,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 100,
+          "org.lwjgl.system.JNI.invokePV": 51
+        }
+      }
+    },
+    {
+      "run": "5e88a0dd-f503-4112-a144-2b31c5a4d08c",
+      "players": 40,
+      "server": {
+        "gcPauseMs": 64.717566,
+        "maxPauseMs": 34.245405,
+        "slowOverlappingGc": 0,
+        "total": 47,
+        "actorStack": 6
+      },
+      "client": {
+        "gcPauseMs": 87.960624,
+        "maxPauseMs": 35.589257,
+        "slowOverlappingGc": 2,
+        "total": 808,
+        "stateRead": 397,
+        "hotbar": 108,
+        "jvmCpuLoadMean": 0.3965,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 121,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 97,
+          "org.lwjgl.system.JNI.invokePV": 44
+        }
+      }
+    },
+    {
+      "run": "f539e032-8f3c-413e-9fbc-c1d912427b5a",
+      "players": 20,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 9,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 66.694794,
+        "maxPauseMs": 33.127076,
+        "slowOverlappingGc": 1,
+        "total": 478,
+        "stateRead": 193,
+        "hotbar": 112,
+        "jvmCpuLoadMean": 0.3982,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 116,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 96,
+          "org.lwjgl.system.JNI.invokePV": 50
+        }
+      }
+    },
+    {
+      "run": "77a60c77-83fe-416b-a417-6a3e4664e974",
+      "players": 40,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 42,
+        "actorStack": 5
+      },
+      "client": {
+        "gcPauseMs": 56.416882,
+        "maxPauseMs": 28.764641,
+        "slowOverlappingGc": 1,
+        "total": 827,
+        "stateRead": 392,
+        "hotbar": 106,
+        "jvmCpuLoadMean": 0.3796,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 113,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 84,
+          "org.lwjgl.system.JNI.invokePV": 51
+        }
+      }
+    },
+    {
+      "run": "0143277d-7f80-48db-a135-e496d6e9bc60",
+      "players": 20,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 4,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 39.444261,
+        "maxPauseMs": 39.444261,
+        "slowOverlappingGc": 1,
+        "total": 452,
+        "stateRead": 149,
+        "hotbar": 88,
+        "jvmCpuLoadMean": 0.3885,
+        "jvmCpuLoadSamples": 29,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 119,
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 111,
+          "org.lwjgl.system.JNI.invokePV": 43
+        }
+      }
+    },
+    {
+      "run": "4393e13b-471e-46e8-bfd6-f356abe8d536",
+      "players": 40,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 47,
+        "actorStack": 6
+      },
+      "client": {
+        "gcPauseMs": 128.425954,
+        "maxPauseMs": 68.023812,
+        "slowOverlappingGc": 2,
+        "total": 839,
+        "stateRead": 388,
+        "hotbar": 101,
+        "jvmCpuLoadMean": 0.3846,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 107,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 81,
+          "org.lwjgl.system.JNI.invokePV": 53
+        }
+      }
+    }
+  ],
+  "after": [
+    {
+      "run": "b0861c35-d7ef-47c0-b34c-5ff8ec03a55f",
+      "players": 20,
+      "server": {
+        "gcPauseMs": 111.275457,
+        "maxPauseMs": 56.868325,
+        "slowOverlappingGc": 1,
+        "total": 12,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 169,
+        "stateRead": 16,
+        "hotbar": 10,
+        "jvmCpuLoadMean": 0.3844,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 117,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 82,
+          "org.lwjgl.system.JNI.invokePV": 47
+        }
+      }
+    },
+    {
+      "run": "6500a17f-ecb6-4a5c-8228-f03b9ae9237c",
+      "players": 20,
+      "server": {
+        "gcPauseMs": 86.469359,
+        "maxPauseMs": 66.575367,
+        "slowOverlappingGc": 1,
+        "total": 11,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 172,
+        "stateRead": 15,
+        "hotbar": 14,
+        "jvmCpuLoadMean": 0.3809,
+        "jvmCpuLoadSamples": 29,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 115,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 101,
+          "org.lwjgl.system.JNI.invokePV": 55
+        }
+      }
+    },
+    {
+      "run": "d4b7050a-2d5c-421f-9d27-9be5cf60c0f3",
+      "players": 40,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 14,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 61.464792,
+        "maxPauseMs": 37.763807,
+        "slowOverlappingGc": 1,
+        "total": 376,
+        "stateRead": 42,
+        "hotbar": 20,
+        "jvmCpuLoadMean": 0.395,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 123,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 106,
+          "org.lwjgl.system.JNI.invokePV": 46
+        }
+      }
+    },
+    {
+      "run": "12d09f2d-5547-4fc7-afba-08476d568754",
+      "players": 40,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 18,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 62.32381,
+        "maxPauseMs": 31.921825,
+        "slowOverlappingGc": 2,
+        "total": 273,
+        "stateRead": 46,
+        "hotbar": 20,
+        "jvmCpuLoadMean": 0.3985,
+        "jvmCpuLoadSamples": 29,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 118,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 82,
+          "org.lwjgl.system.JNI.invokePV": 48
+        }
+      }
+    },
+    {
+      "run": "242f78df-3b77-4280-9694-8aca0ce6f959",
+      "players": 20,
+      "server": {
+        "gcPauseMs": 182.009091,
+        "maxPauseMs": 182.009091,
+        "slowOverlappingGc": 1,
+        "total": 10,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 179.739727,
+        "maxPauseMs": 129.149518,
+        "slowOverlappingGc": 2,
+        "total": 136,
+        "stateRead": 7,
+        "hotbar": 8,
+        "jvmCpuLoadMean": 0.3815,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 106,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 84,
+          "org.lwjgl.system.JNI.invokePV": 51
+        }
+      }
+    },
+    {
+      "run": "0bbcc464-2058-46cd-acb9-956f0545038a",
+      "players": 40,
+      "server": {
+        "gcPauseMs": 0.0,
+        "maxPauseMs": 0.0,
+        "slowOverlappingGc": 0,
+        "total": 21,
+        "actorStack": 0
+      },
+      "client": {
+        "gcPauseMs": 95.252841,
+        "maxPauseMs": 57.855696,
+        "slowOverlappingGc": 2,
+        "total": 193,
+        "stateRead": 23,
+        "hotbar": 7,
+        "jvmCpuLoadMean": 0.3968,
+        "jvmCpuLoadSamples": 30,
+        "nativeSampleLeaders": {
+          "org.lwjgl.opengl.GL11C.nglDrawElements": 116,
+          "org.lwjgl.opengl.GL30C.glBlitFramebuffer": 75,
+          "org.lwjgl.system.JNI.invokePV": 51
+        }
+      }
+    }
+  ],
+  "changedJars": [
+    "habitrain_core-2.2.0-dev.jar",
+    "qihai-2.3-dev.jar"
+  ],
+  "versionOverrides": {
+    "bing": [
+      "1.0.3",
+      "1.0.4"
+    ],
+    "train-double-kghua": [
+      "3.5.2",
+      "3.5.6"
+    ]
+  }
+}

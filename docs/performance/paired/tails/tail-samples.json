@@ -1,0 +1,2419 @@
+{
+  "0143277d-7f80-48db-a135-e496d6e9bc60/client": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 8
+        },
+        "native": {
+          "graphics": 7,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 63,
+      "sampledEvents": 40,
+      "samples": {
+        "java": {
+          "duel": 5,
+          "hotbar": 1,
+          "other": 16
+        },
+        "native": {
+          "graphics": 26,
+          "hotbar": 2,
+          "other": 1,
+          "present": 4
+        }
+      }
+    }
+  },
+  "0143277d-7f80-48db-a135-e496d6e9bc60/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 2,
+          "other": 3,
+          "roster": 2
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 7,
+          "other": 10,
+          "roster": 2
+        }
+      }
+    }
+  },
+  "0383972d-92f6-457b-b24e-107f0ae59f2c/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "other": 13
+        },
+        "native": {
+          "graphics": 3,
+          "other": 2
+        }
+      }
+    },
+    "5": {
+      "events": 77,
+      "sampledEvents": 35,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 27
+        },
+        "native": {
+          "graphics": 17,
+          "other": 4,
+          "present": 1
+        }
+      }
+    }
+  },
+  "0383972d-92f6-457b-b24e-107f0ae59f2c/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 3,
+      "samples": {
+        "java": {
+          "chunks": 3,
+          "other": 2
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 11
+        }
+      }
+    }
+  },
+  "07cbcd8c-fac7-4b53-8f49-64a3b0105ef8/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "other": 15
+        },
+        "native": {
+          "graphics": 4,
+          "other": 2
+        }
+      }
+    },
+    "5": {
+      "events": 78,
+      "sampledEvents": 41,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 31
+        },
+        "native": {
+          "graphics": 20,
+          "other": 3,
+          "present": 1
+        }
+      }
+    }
+  },
+  "07cbcd8c-fac7-4b53-8f49-64a3b0105ef8/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 6,
+          "roster": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 10,
+          "other": 13,
+          "roster": 1
+        }
+      }
+    }
+  },
+  "0bbcc464-2058-46cd-acb9-956f0545038a/client": {
+    "1": {
+      "events": 10,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "other": 8,
+          "roleRegistry": 1,
+          "training": 1
+        },
+        "native": {
+          "graphics": 5,
+          "other": 1,
+          "present": 2
+        }
+      }
+    },
+    "5": {
+      "events": 46,
+      "sampledEvents": 34,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 34,
+          "roleRegistry": 1,
+          "training": 1
+        },
+        "native": {
+          "graphics": 13,
+          "other": 4,
+          "present": 4
+        }
+      }
+    }
+  },
+  "0bbcc464-2058-46cd-acb9-956f0545038a/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "other": 4
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "other": 11
+        }
+      }
+    }
+  },
+  "1190ec48-37b5-49b7-9a05-b75084495c51/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "other": 9,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 10,
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 74,
+      "sampledEvents": 39,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "other": 22,
+          "roleRegistry": 3
+        },
+        "native": {
+          "graphics": 19,
+          "other": 4,
+          "present": 3
+        }
+      }
+    }
+  },
+  "1190ec48-37b5-49b7-9a05-b75084495c51/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 5
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 20,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "other": 18
+        }
+      }
+    }
+  },
+  "12d09f2d-5547-4fc7-afba-08476d568754/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "other": 17
+        },
+        "native": {
+          "graphics": 4,
+          "present": 2
+        }
+      }
+    },
+    "5": {
+      "events": 67,
+      "sampledEvents": 52,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 52,
+          "roleRegistry": 3
+        },
+        "native": {
+          "graphics": 23,
+          "hotbar": 2,
+          "other": 2,
+          "present": 3
+        }
+      }
+    }
+  },
+  "12d09f2d-5547-4fc7-afba-08476d568754/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "duel": 1,
+          "other": 9,
+          "roster": 2
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 21,
+      "samples": {
+        "java": {
+          "chunks": 10,
+          "duel": 1,
+          "other": 26,
+          "roster": 2
+        }
+      }
+    }
+  },
+  "16a65ada-1c77-42cc-9c26-f8d3b3bdd7ba/client": {
+    "1": {
+      "events": 12,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 23,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 4,
+          "present": 5
+        }
+      }
+    },
+    "5": {
+      "events": 60,
+      "sampledEvents": 54,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "graphics": 1,
+          "other": 56,
+          "roleRegistry": 3
+        },
+        "native": {
+          "graphics": 26,
+          "other": 2,
+          "present": 8
+        }
+      }
+    }
+  },
+  "16a65ada-1c77-42cc-9c26-f8d3b3bdd7ba/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "chunks": 10,
+          "other": 9,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 22,
+      "samples": {
+        "java": {
+          "chunks": 17,
+          "other": 17,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "242f78df-3b77-4280-9694-8aca0ce6f959/client": {
+    "1": {
+      "events": 12,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "other": 19
+        },
+        "native": {
+          "graphics": 8,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 56,
+      "sampledEvents": 44,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 48,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 17,
+          "other": 4,
+          "present": 3
+        }
+      }
+    }
+  },
+  "242f78df-3b77-4280-9694-8aca0ce6f959/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "other": 8,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 18,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "other": 23,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "30ffe745-0782-4bd1-b869-4fcd547e59de/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 15
+        },
+        "native": {
+          "graphics": 5,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 72,
+      "sampledEvents": 38,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "other": 32
+        },
+        "native": {
+          "graphics": 11,
+          "present": 4
+        }
+      }
+    }
+  },
+  "30ffe745-0782-4bd1-b869-4fcd547e59de/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 3,
+          "other": 3,
+          "roster": 1,
+          "safe": 2
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 8,
+          "roster": 1,
+          "safe": 2
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "379356d6-c6bc-4500-ac6b-6a4cc2ef3acc/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 14,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 16
+        },
+        "native": {
+          "graphics": 5,
+          "hotbar": 1,
+          "present": 3
+        }
+      }
+    },
+    "5": {
+      "events": 71,
+      "sampledEvents": 44,
+      "samples": {
+        "java": {
+          "duel": 5,
+          "hotbar": 1,
+          "other": 34
+        },
+        "native": {
+          "graphics": 16,
+          "hotbar": 1,
+          "other": 4,
+          "present": 5
+        }
+      }
+    }
+  },
+  "379356d6-c6bc-4500-ac6b-6a4cc2ef3acc/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 5
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 11
+        }
+      }
+    }
+  },
+  "437becf7-26e7-4b70-bc17-5f5231eac8fc/client": {
+    "1": {
+      "events": 26,
+      "sampledEvents": 23,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 34
+        },
+        "native": {
+          "graphics": 11,
+          "other": 2,
+          "present": 4
+        }
+      }
+    },
+    "5": {
+      "events": 127,
+      "sampledEvents": 85,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "hotbar": 1,
+          "other": 84
+        },
+        "native": {
+          "graphics": 41,
+          "other": 2,
+          "present": 9
+        }
+      }
+    }
+  },
+  "437becf7-26e7-4b70-bc17-5f5231eac8fc/server": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "duel": 1,
+          "other": 4,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 61,
+      "sampledEvents": 34,
+      "samples": {
+        "java": {
+          "chunks": 15,
+          "duel": 1,
+          "other": 27,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "4393e13b-471e-46e8-bfd6-f356abe8d536/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "other": 11
+        },
+        "native": {
+          "graphics": 2,
+          "hotbar": 1,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 66,
+      "sampledEvents": 40,
+      "samples": {
+        "java": {
+          "duel": 3,
+          "hotbar": 1,
+          "other": 26,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 16,
+          "hotbar": 2,
+          "present": 5
+        }
+      }
+    }
+  },
+  "4393e13b-471e-46e8-bfd6-f356abe8d536/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "chunks": 7,
+          "other": 10,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 17,
+      "samples": {
+        "java": {
+          "chunks": 11,
+          "other": 16,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "4cb5d7d7-fa3f-4689-9980-45d304a5c87c/client": {
+    "1": {
+      "events": 27,
+      "sampledEvents": 25,
+      "samples": {
+        "java": {
+          "hotbar": 1,
+          "other": 22,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 23,
+          "present": 4
+        }
+      }
+    },
+    "5": {
+      "events": 133,
+      "sampledEvents": 88,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "hotbar": 1,
+          "other": 62,
+          "roleRegistry": 4
+        },
+        "native": {
+          "graphics": 50,
+          "hotbar": 1,
+          "present": 11
+        }
+      }
+    }
+  },
+  "4cb5d7d7-fa3f-4689-9980-45d304a5c87c/server": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "chunks": 10,
+          "duel": 1,
+          "other": 15,
+          "roster": 2,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 61,
+      "sampledEvents": 38,
+      "samples": {
+        "java": {
+          "chunks": 22,
+          "duel": 1,
+          "other": 33,
+          "roster": 2,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "534bbaff-2634-4a01-80d4-d0503d0420b4/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "duel": 4,
+          "graphics": 1,
+          "hotbar": 3,
+          "other": 12,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 7,
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 71,
+      "sampledEvents": 42,
+      "samples": {
+        "java": {
+          "duel": 9,
+          "graphics": 2,
+          "hotbar": 3,
+          "other": 28,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 16,
+          "other": 1,
+          "present": 1
+        }
+      }
+    }
+  },
+  "534bbaff-2634-4a01-80d4-d0503d0420b4/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "other": 8,
+          "training": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 17,
+      "samples": {
+        "java": {
+          "chunks": 14,
+          "other": 16,
+          "training": 1
+        }
+      }
+    }
+  },
+  "5804ef0a-55b2-44fc-ae2a-3897123e7f80/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "other": 5,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 5,
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 75,
+      "sampledEvents": 38,
+      "samples": {
+        "java": {
+          "other": 15,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 19,
+          "other": 3,
+          "present": 3
+        }
+      }
+    }
+  },
+  "5804ef0a-55b2-44fc-ae2a-3897123e7f80/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "other": 4
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 8,
+          "other": 8
+        }
+      }
+    }
+  },
+  "58214203-275b-46ab-b418-7899fe547c88/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 10
+        },
+        "native": {
+          "graphics": 7,
+          "other": 1,
+          "present": 2
+        }
+      }
+    },
+    "5": {
+      "events": 70,
+      "sampledEvents": 44,
+      "samples": {
+        "java": {
+          "duel": 5,
+          "graphics": 1,
+          "other": 29,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 22,
+          "hotbar": 1,
+          "other": 2,
+          "present": 4
+        }
+      }
+    }
+  },
+  "58214203-275b-46ab-b418-7899fe547c88/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 7,
+          "duel": 3,
+          "other": 4
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 19,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "duel": 4,
+          "other": 15
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "59954308-9fb8-4219-b978-047beff0568a/client": {
+    "1": {
+      "events": 17,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "other": 11
+        },
+        "native": {
+          "graphics": 4,
+          "other": 1,
+          "present": 2
+        }
+      }
+    },
+    "5": {
+      "events": 81,
+      "sampledEvents": 47,
+      "samples": {
+        "java": {
+          "other": 25
+        },
+        "native": {
+          "graphics": 24,
+          "other": 2,
+          "present": 7
+        }
+      }
+    }
+  },
+  "59954308-9fb8-4219-b978-047beff0568a/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 4,
+          "roster": 1,
+          "training": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "other": 7,
+          "roster": 1,
+          "training": 1
+        }
+      }
+    }
+  },
+  "5a50bf4e-1c5f-42ea-93cd-a55773d79ec0/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "graphics": 1,
+          "other": 6
+        },
+        "native": {
+          "graphics": 7,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 75,
+      "sampledEvents": 46,
+      "samples": {
+        "java": {
+          "duel": 4,
+          "graphics": 1,
+          "other": 28,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 16,
+          "other": 1,
+          "present": 4
+        }
+      }
+    }
+  },
+  "5a50bf4e-1c5f-42ea-93cd-a55773d79ec0/server": {
+    "1": {
+      "events": 6,
+      "sampledEvents": 1,
+      "samples": {
+        "java": {
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 30,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 10
+        }
+      }
+    }
+  },
+  "5e88a0dd-f503-4112-a144-2b31c5a4d08c/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 10
+        },
+        "native": {
+          "graphics": 3,
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 69,
+      "sampledEvents": 41,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "other": 33,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 14,
+          "other": 1,
+          "present": 4
+        }
+      }
+    }
+  },
+  "5e88a0dd-f503-4112-a144-2b31c5a4d08c/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 5
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "other": 10
+        }
+      }
+    }
+  },
+  "6500a17f-ecb6-4a5c-8228-f03b9ae9237c/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "other": 7
+        },
+        "native": {
+          "graphics": 5,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 77,
+      "sampledEvents": 43,
+      "samples": {
+        "java": {
+          "other": 22
+        },
+        "native": {
+          "graphics": 21,
+          "hotbar": 1,
+          "present": 8
+        }
+      }
+    }
+  },
+  "6500a17f-ecb6-4a5c-8228-f03b9ae9237c/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "other": 2
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "other": 5
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "6feacc6d-7275-4266-baf1-d377f015c0c5/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "other": 16
+        },
+        "native": {
+          "graphics": 3,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 67,
+      "sampledEvents": 44,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 32
+        },
+        "native": {
+          "graphics": 17,
+          "present": 5
+        }
+      }
+    }
+  },
+  "6feacc6d-7275-4266-baf1-d377f015c0c5/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "other": 5,
+          "roster": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 25,
+      "samples": {
+        "java": {
+          "chunks": 16,
+          "duel": 1,
+          "other": 22,
+          "roster": 1
+        }
+      }
+    }
+  },
+  "7432cadc-5813-45d5-bf1d-fb8703112833/client": {
+    "1": {
+      "events": 28,
+      "sampledEvents": 19,
+      "samples": {
+        "java": {
+          "hotbar": 1,
+          "other": 20,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 12,
+          "other": 1,
+          "present": 3
+        }
+      }
+    },
+    "5": {
+      "events": 138,
+      "sampledEvents": 71,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "hotbar": 2,
+          "other": 49,
+          "roleRegistry": 3
+        },
+        "native": {
+          "graphics": 35,
+          "other": 4,
+          "present": 10
+        }
+      }
+    }
+  },
+  "7432cadc-5813-45d5-bf1d-fb8703112833/server": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "chunks": 10,
+          "duel": 1,
+          "other": 10,
+          "roster": 1,
+          "safe": 1
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 62,
+      "sampledEvents": 29,
+      "samples": {
+        "java": {
+          "chunks": 15,
+          "duel": 2,
+          "other": 24,
+          "roster": 1,
+          "safe": 1
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "77a60c77-83fe-416b-a417-6a3e4664e974/client": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "graphics": 1,
+          "other": 14
+        },
+        "native": {
+          "graphics": 9
+        }
+      }
+    },
+    "5": {
+      "events": 65,
+      "sampledEvents": 42,
+      "samples": {
+        "java": {
+          "duel": 7,
+          "graphics": 1,
+          "hotbar": 1,
+          "other": 30,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 28,
+          "other": 2,
+          "present": 1
+        }
+      }
+    }
+  },
+  "77a60c77-83fe-416b-a417-6a3e4664e974/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 13,
+          "duel": 1,
+          "other": 6
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 14,
+      "samples": {
+        "java": {
+          "chunks": 14,
+          "duel": 1,
+          "other": 13
+        }
+      }
+    }
+  },
+  "969d2e36-8362-4e2d-9b03-7eb0b0c27b20/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "graphics": 1,
+          "other": 13,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 3,
+          "other": 2,
+          "present": 3
+        }
+      }
+    },
+    "5": {
+      "events": 71,
+      "sampledEvents": 48,
+      "samples": {
+        "java": {
+          "duel": 5,
+          "graphics": 1,
+          "other": 26,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 21,
+          "other": 3,
+          "present": 9
+        }
+      }
+    }
+  },
+  "969d2e36-8362-4e2d-9b03-7eb0b0c27b20/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 8,
+          "duel": 1,
+          "other": 4,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 16,
+      "samples": {
+        "java": {
+          "chunks": 11,
+          "duel": 2,
+          "other": 14,
+          "roster": 1,
+          "safe": 1
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "97f62918-f4f7-47a5-b01c-9ffefe469cf3/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "other": 9
+        },
+        "native": {
+          "graphics": 4,
+          "present": 2
+        }
+      }
+    },
+    "5": {
+      "events": 79,
+      "sampledEvents": 43,
+      "samples": {
+        "java": {
+          "other": 24
+        },
+        "native": {
+          "graphics": 25,
+          "hotbar": 1,
+          "other": 1,
+          "present": 4
+        }
+      }
+    }
+  },
+  "97f62918-f4f7-47a5-b01c-9ffefe469cf3/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 3,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 3
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 2,
+          "other": 10
+        }
+      }
+    }
+  },
+  "9c93319c-ee8e-4b09-b8fa-b046155eeec4/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 8,
+      "samples": {
+        "java": {
+          "other": 6
+        },
+        "native": {
+          "graphics": 3,
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 74,
+      "sampledEvents": 39,
+      "samples": {
+        "java": {
+          "other": 25
+        },
+        "native": {
+          "graphics": 16,
+          "other": 2,
+          "present": 3
+        }
+      }
+    }
+  },
+  "9c93319c-ee8e-4b09-b8fa-b046155eeec4/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 3,
+      "samples": {
+        "java": {
+          "other": 5
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 8,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 9
+        }
+      }
+    }
+  },
+  "a276791a-e760-4e5b-833d-9cd6d37e7de8/client": {
+    "1": {
+      "events": 11,
+      "sampledEvents": 8,
+      "samples": {
+        "java": {
+          "other": 10
+        },
+        "native": {
+          "graphics": 4,
+          "other": 1,
+          "present": 2
+        }
+      }
+    },
+    "5": {
+      "events": 55,
+      "sampledEvents": 35,
+      "samples": {
+        "java": {
+          "other": 30
+        },
+        "native": {
+          "graphics": 16,
+          "other": 2,
+          "present": 4
+        }
+      }
+    }
+  },
+  "a276791a-e760-4e5b-833d-9cd6d37e7de8/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 7,
+          "duel": 1,
+          "other": 1,
+          "roster": 1
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "duel": 1,
+          "other": 10,
+          "roster": 1
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "a3fecf90-95ef-4c3d-abd2-af0cf6b32a2b/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "hotbar": 1,
+          "other": 8
+        },
+        "native": {
+          "graphics": 10,
+          "other": 1,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 73,
+      "sampledEvents": 36,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "hotbar": 1,
+          "other": 18
+        },
+        "native": {
+          "graphics": 19,
+          "other": 3,
+          "present": 6
+        }
+      }
+    }
+  },
+  "a3fecf90-95ef-4c3d-abd2-af0cf6b32a2b/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "other": 2
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "chunks": 8,
+          "other": 7
+        }
+      }
+    }
+  },
+  "a7c9d830-6803-488f-9d0d-dd5f2d90bb5a/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "hotbar": 1,
+          "other": 9
+        },
+        "native": {
+          "graphics": 8,
+          "other": 1,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 75,
+      "sampledEvents": 49,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "hotbar": 1,
+          "other": 30
+        },
+        "native": {
+          "graphics": 23,
+          "other": 1,
+          "present": 5
+        }
+      }
+    }
+  },
+  "a7c9d830-6803-488f-9d0d-dd5f2d90bb5a/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 5
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "chunks": 2,
+          "other": 10
+        }
+      }
+    }
+  },
+  "aa3c41a1-8396-4395-94d0-31ddee9bd3ea/client": {
+    "1": {
+      "events": 28,
+      "sampledEvents": 23,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "graphics": 1,
+          "other": 26,
+          "roleRegistry": 2
+        },
+        "native": {
+          "graphics": 13,
+          "present": 6
+        }
+      }
+    },
+    "5": {
+      "events": 138,
+      "sampledEvents": 85,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "graphics": 1,
+          "hotbar": 1,
+          "other": 61,
+          "roleRegistry": 3
+        },
+        "native": {
+          "graphics": 44,
+          "other": 1,
+          "present": 11
+        }
+      }
+    }
+  },
+  "aa3c41a1-8396-4395-94d0-31ddee9bd3ea/server": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "chunks": 17,
+          "other": 9,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 61,
+      "sampledEvents": 25,
+      "samples": {
+        "java": {
+          "chunks": 17,
+          "other": 24,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "af2a8d01-b8a6-408b-9fa3-5b5e08c72d50/client": {
+    "1": {
+      "events": 28,
+      "sampledEvents": 22,
+      "samples": {
+        "java": {
+          "graphics": 1,
+          "other": 16,
+          "roleRegistry": 4
+        },
+        "native": {
+          "graphics": 11,
+          "other": 2,
+          "present": 3
+        }
+      }
+    },
+    "5": {
+      "events": 140,
+      "sampledEvents": 88,
+      "samples": {
+        "java": {
+          "graphics": 2,
+          "other": 55,
+          "roleRegistry": 5
+        },
+        "native": {
+          "graphics": 37,
+          "other": 4,
+          "present": 12
+        }
+      }
+    }
+  },
+  "af2a8d01-b8a6-408b-9fa3-5b5e08c72d50/server": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "chunks": 11,
+          "duel": 1,
+          "other": 9,
+          "safe": 2
+        }
+      }
+    },
+    "5": {
+      "events": 62,
+      "sampledEvents": 28,
+      "samples": {
+        "java": {
+          "chunks": 16,
+          "duel": 1,
+          "other": 24,
+          "safe": 2
+        }
+      }
+    }
+  },
+  "b0861c35-d7ef-47c0-b34c-5ff8ec03a55f/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 19
+        },
+        "native": {
+          "graphics": 5
+        }
+      }
+    },
+    "5": {
+      "events": 74,
+      "sampledEvents": 39,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 28
+        },
+        "native": {
+          "graphics": 17,
+          "other": 2,
+          "present": 6
+        }
+      }
+    }
+  },
+  "b0861c35-d7ef-47c0-b34c-5ff8ec03a55f/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "other": 9,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 13,
+          "other": 11,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "b60b5746-19d3-4bff-b507-148e1b57fdac/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "graphics": 1,
+          "hotbar": 1,
+          "other": 10,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 7,
+          "other": 1,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 69,
+      "sampledEvents": 43,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "graphics": 1,
+          "hotbar": 1,
+          "other": 39,
+          "roleRegistry": 4
+        },
+        "native": {
+          "graphics": 21,
+          "other": 1,
+          "present": 4
+        }
+      }
+    }
+  },
+  "b60b5746-19d3-4bff-b507-148e1b57fdac/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "chunks": 12,
+          "duel": 1,
+          "other": 6,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 16,
+      "samples": {
+        "java": {
+          "chunks": 14,
+          "duel": 1,
+          "other": 13,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "ba7af074-792f-4034-aaee-7e78635d703f/client": {
+    "1": {
+      "events": 14,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "other": 13,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 4,
+          "other": 1
+        }
+      }
+    },
+    "5": {
+      "events": 68,
+      "sampledEvents": 42,
+      "samples": {
+        "java": {
+          "other": 40,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 21,
+          "other": 2,
+          "present": 1
+        }
+      }
+    }
+  },
+  "ba7af074-792f-4034-aaee-7e78635d703f/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "other": 6,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 23,
+      "samples": {
+        "java": {
+          "chunks": 22,
+          "other": 18,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "becc533a-b1e0-4b0b-81d8-dd2d20f9cae3/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "other": 11
+        },
+        "native": {
+          "graphics": 6,
+          "other": 1,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 76,
+      "sampledEvents": 42,
+      "samples": {
+        "java": {
+          "duel": 3,
+          "other": 22,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 25,
+          "other": 2,
+          "present": 4
+        }
+      }
+    }
+  },
+  "becc533a-b1e0-4b0b-81d8-dd2d20f9cae3/server": {
+    "1": {
+      "events": 6,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 5,
+          "duel": 1,
+          "other": 6,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 30,
+      "sampledEvents": 16,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "duel": 2,
+          "other": 13,
+          "safe": 1
+        },
+        "native": {
+          "other": 1
+        }
+      }
+    }
+  },
+  "d4b7050a-2d5c-421f-9d27-9be5cf60c0f3/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 6
+        },
+        "native": {
+          "graphics": 4,
+          "other": 1,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 71,
+      "sampledEvents": 42,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "other": 27
+        },
+        "native": {
+          "graphics": 18,
+          "other": 1,
+          "present": 3
+        }
+      }
+    }
+  },
+  "d4b7050a-2d5c-421f-9d27-9be5cf60c0f3/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 3,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 12,
+          "roleRegistry": 1,
+          "roster": 1,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "d66e8c69-bf4d-4512-acbd-fd44eb68ef32/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 9,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 6,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 5,
+          "present": 3
+        }
+      }
+    },
+    "5": {
+      "events": 75,
+      "sampledEvents": 45,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 24,
+          "roleRegistry": 5
+        },
+        "native": {
+          "graphics": 22,
+          "other": 1,
+          "present": 8
+        }
+      }
+    }
+  },
+  "d66e8c69-bf4d-4512-acbd-fd44eb68ef32/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 2,
+          "other": 7
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "chunks": 2,
+          "other": 11,
+          "training": 1
+        }
+      }
+    }
+  },
+  "d783a59d-7084-4c5d-a243-bad217e96589/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 13,
+      "samples": {
+        "java": {
+          "other": 4
+        },
+        "native": {
+          "graphics": 9,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 80,
+      "sampledEvents": 37,
+      "samples": {
+        "java": {
+          "other": 11,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 20,
+          "other": 2,
+          "present": 6
+        }
+      }
+    }
+  },
+  "d783a59d-7084-4c5d-a243-bad217e96589/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 4,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 3
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 4,
+          "other": 11
+        }
+      }
+    }
+  },
+  "dce2ee8a-3fd4-4634-ad1e-37cb96b20577/client": {
+    "1": {
+      "events": 16,
+      "sampledEvents": 10,
+      "samples": {
+        "java": {
+          "other": 4
+        },
+        "native": {
+          "graphics": 5,
+          "other": 2,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 77,
+      "sampledEvents": 32,
+      "samples": {
+        "java": {
+          "hotbar": 1,
+          "other": 15
+        },
+        "native": {
+          "graphics": 16,
+          "other": 3,
+          "present": 3
+        }
+      }
+    }
+  },
+  "dce2ee8a-3fd4-4634-ad1e-37cb96b20577/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 3,
+      "samples": {
+        "java": {
+          "chunks": 1,
+          "other": 4
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 7,
+      "samples": {
+        "java": {
+          "chunks": 2,
+          "other": 7
+        }
+      }
+    }
+  },
+  "de7562f2-1e9d-46b2-ae54-d38b6de16a63/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 11,
+      "samples": {
+        "java": {
+          "other": 8
+        },
+        "native": {
+          "graphics": 5,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 75,
+      "sampledEvents": 49,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "other": 29,
+          "roleRegistry": 2,
+          "training": 1
+        },
+        "native": {
+          "graphics": 23,
+          "other": 1,
+          "present": 3
+        }
+      }
+    }
+  },
+  "de7562f2-1e9d-46b2-ae54-d38b6de16a63/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 6,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "other": 4,
+          "roster": 1
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 17,
+      "samples": {
+        "java": {
+          "chunks": 11,
+          "other": 13,
+          "roster": 1
+        }
+      }
+    }
+  },
+  "e766d374-28c4-46ba-957e-c9d5b6a8fea0/client": {
+    "1": {
+      "events": 28,
+      "sampledEvents": 24,
+      "samples": {
+        "java": {
+          "hotbar": 1,
+          "other": 29,
+          "roleRegistry": 1
+        },
+        "native": {
+          "graphics": 20,
+          "other": 2,
+          "present": 4
+        }
+      }
+    },
+    "5": {
+      "events": 136,
+      "sampledEvents": 91,
+      "samples": {
+        "java": {
+          "duel": 2,
+          "graphics": 1,
+          "hotbar": 1,
+          "other": 74,
+          "roleRegistry": 3
+        },
+        "native": {
+          "graphics": 58,
+          "hotbar": 1,
+          "other": 3,
+          "present": 9
+        }
+      }
+    }
+  },
+  "e766d374-28c4-46ba-957e-c9d5b6a8fea0/server": {
+    "1": {
+      "events": 13,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "chunks": 16,
+          "duel": 2,
+          "other": 12,
+          "roster": 2,
+          "safe": 1
+        }
+      }
+    },
+    "5": {
+      "events": 61,
+      "sampledEvents": 39,
+      "samples": {
+        "java": {
+          "chunks": 25,
+          "duel": 3,
+          "other": 33,
+          "roster": 2,
+          "safe": 1
+        }
+      }
+    }
+  },
+  "f539e032-8f3c-413e-9fbc-c1d912427b5a/client": {
+    "1": {
+      "events": 15,
+      "sampledEvents": 12,
+      "samples": {
+        "java": {
+          "duel": 1,
+          "other": 11
+        },
+        "native": {
+          "graphics": 8,
+          "present": 1
+        }
+      }
+    },
+    "5": {
+      "events": 72,
+      "sampledEvents": 46,
+      "samples": {
+        "java": {
+          "duel": 3,
+          "hotbar": 1,
+          "other": 27
+        },
+        "native": {
+          "graphics": 25,
+          "hotbar": 1,
+          "other": 2,
+          "present": 3
+        }
+      }
+    }
+  },
+  "f539e032-8f3c-413e-9fbc-c1d912427b5a/server": {
+    "1": {
+      "events": 7,
+      "sampledEvents": 5,
+      "samples": {
+        "java": {
+          "chunks": 6,
+          "duel": 1,
+          "other": 4
+        }
+      }
+    },
+    "5": {
+      "events": 31,
+      "sampledEvents": 15,
+      "samples": {
+        "java": {
+          "chunks": 9,
+          "duel": 1,
+          "other": 11
+        }
+      }
+    }
+  }
+}

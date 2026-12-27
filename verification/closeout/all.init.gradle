@@ -5,9 +5,11 @@ gradle.beforeProject { p ->
         def server = p.hasProperty('lifecycleGameTest')
         def client = p.hasProperty('lifecycleClientTest')
         if (server == client) throw new GradleException('Choose one lifecycle test')
-        def workspace = p.file('../..')
+        def workspace = p.hasProperty('perfPaired') ? p.file(p.property('perfWorkspace')) : p.file('../..')
         def base = new File(workspace, 'verification/closeout')
-        def manifest = new groovy.json.JsonSlurper().parse(new File(workspace,'workspace.manifest.json'))
+        def manifestFile = p.hasProperty('perfPaired') ? p.file(p.property('perfManifest')) :
+                new File(workspace, 'workspace.manifest.json')
+        def manifest = new groovy.json.JsonSlurper().parse(manifestFile)
         def cheeseOnly = server && p.hasProperty('cheeseOnly')
         def coreOnly = server && p.hasProperty('coreOnly')
         if (coreOnly && cheeseOnly) throw new GradleException('Select one test composition')
@@ -19,11 +21,11 @@ gradle.beforeProject { p ->
                 include "*-${mod.version}-dev.jar"
             }.singleFile
         }
-        jars << p.fileTree(p.file('../habitrain-core/.gradle/loom-cache/remapped_mods')) {
+        jars << p.fileTree(new File(workspace, 'mods/habitrain-core/.gradle/loom-cache/remapped_mods')) {
             include '**/player-animation-lib-fabric-*-2.0.4+1.21.1.jar'
         }.singleFile
         if (!cheeseOnly && !coreOnly) {
-            jars << p.fileTree(p.file('../paths-role/.gradle/loom-cache/remapped_mods')) {
+            jars << p.fileTree(new File(workspace, 'mods/paths-role/.gradle/loom-cache/remapped_mods')) {
                 include '**/geckolib-fabric-1.21.1-*-4.9.2.jar'
             }.singleFile
         }

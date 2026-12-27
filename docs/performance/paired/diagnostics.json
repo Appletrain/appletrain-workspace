@@ -1,0 +1,901 @@
+{
+  "hudVisible": {
+    "fixture": {
+      "arch": "x86_64",
+      "hideHud": false,
+      "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+      "jfr": true,
+      "linked": true,
+      "modules": [
+        "starrailexpress"
+      ],
+      "os": "Linux",
+      "players": [
+        40
+      ],
+      "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+      "profile": "PRODUCTION_V5",
+      "repeats": 1,
+      "seconds": 25,
+      "sreOnly": true,
+      "vm": [
+        "-Xmx3G",
+        "-Dmax.bg.threads=3"
+      ],
+      "warmup": 20,
+      "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+    },
+    "concurrentBuilds": false,
+    "client": {
+      "fps": 44.31607133444324,
+      "gaps": {
+        "atLeast100ms": 3,
+        "maxMs": 126.711616,
+        "meanMs": 22.56517714427412,
+        "over50ms": 7,
+        "p50Ms": 21.327877,
+        "p95Ms": 31.412879,
+        "p99Ms": 39.987722,
+        "samples": 1109
+      },
+      "gcCollectionMs": 64,
+      "gcCount": 3,
+      "heapEndMiB": 716.9339828491211,
+      "heapStartMiB": 720.0489120483398,
+      "mainBytesPerSample": 324701.7709648332,
+      "seconds": 25.024781453,
+      "startOffsetMs": -39
+    },
+    "samples": {
+      "run": "5cd20a1d-d249-4214-8752-7130474b238c",
+      "client": {
+        "pauses": {
+          "longestMs": 40.667724,
+          "pauseIntervals": 3,
+          "totalMs": 63.453473,
+          "slowWindows": 7,
+          "windowsOverlappingPause": 1,
+          "windowsOverlappingPauseOver1ms": 1,
+          "maxOverlapMs": 40.667724
+        },
+        "workspace": {
+          "executionSamples": {
+            "total": 103,
+            "outside": 76,
+            "top": {
+              "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 4,
+              "io.wifi.utils.client.betterrender.OptimizedTextRenderer$DisableScissorAction.execute": 2,
+              "io.wifi.starrailexpress.api.registry.RoleAssets.key": 1,
+              "io.wifi.starrailexpress.cca.SRERoleWorldComponent.getPublicSkinRole": 1,
+              "io.wifi.starrailexpress.cca.SRERoleWorldComponent.isRole": 1,
+              "io.wifi.starrailexpress.client.SREClient.lambda$onInitializeClient$40": 1
+            }
+          },
+          "allocationBytes": {
+            "total": 360447056,
+            "outside": 159426824,
+            "top": {
+              "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 112984592,
+              "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 32190160,
+              "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbarSelection": 9431840,
+              "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 7335416,
+              "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushCache": 5545920,
+              "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedFills": 5239960
+            }
+          },
+          "allocationSamples": {
+            "total": 241,
+            "outside": 107,
+            "top": {
+              "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 75,
+              "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 22,
+              "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbarSelection": 7,
+              "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushCache": 5,
+              "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 4,
+              "io.wifi.starrailexpress.client.gui.RoleNameRenderer.renderHud": 3
+            }
+          }
+        },
+        "hotbarObjectSamples": {
+          "[B": 32,
+          "java.lang.String": 23,
+          "com.mojang.blaze3d.vertex.BufferBuilder": 5,
+          "com.mojang.blaze3d.vertex.MeshData$DrawState": 5,
+          "com.mojang.blaze3d.vertex.ByteBufferBuilder$Result": 3,
+          "it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap$KeyIterator": 3,
+          "com.mojang.blaze3d.vertex.MeshData": 2,
+          "java.nio.DirectByteBuffer": 1,
+          "org.joml.Matrix4f": 1
+        },
+        "preWindow": []
+      },
+      "server": {
+        "pauses": {
+          "longestMs": 57.695622,
+          "pauseIntervals": 1,
+          "totalMs": 57.695622,
+          "slowWindows": 4,
+          "windowsOverlappingPause": 1,
+          "windowsOverlappingPauseOver1ms": 1,
+          "maxOverlapMs": 57.695622
+        },
+        "workspace": {
+          "executionSamples": {
+            "total": 69,
+            "outside": 54,
+            "top": {
+              "io.wifi.starrailexpress.cca.SRERoleDataPlayerComponent.peekSlot": 2,
+              "io.wifi.starrailexpress.stats.PlayerStatsManager.saveLocalAsync": 2,
+              "io.wifi.starrailexpress.cca.SREGameTimeComponent.getTime": 1,
+              "io.wifi.starrailexpress.cca.SREGameWorldComponent.isRunning": 1,
+              "io.wifi.starrailexpress.game.ShopRound.account": 1,
+              "io.wifi.starrailexpress.rules.CollisionRules$TrackedRuleList.matchesCacheable": 1
+            }
+          },
+          "allocationBytes": {
+            "total": 100031616,
+            "outside": 57904528,
+            "top": {
+              "org.agmas.noellesroles.utils.RoleUtils.getRoleType": 25594920,
+              "io.wifi.starrailexpress.util.PlayerStatsSerializer.toJson": 16532168
+            }
+          },
+          "allocationSamples": {
+            "total": 10,
+            "outside": 8,
+            "top": {
+              "io.wifi.starrailexpress.util.PlayerStatsSerializer.toJson": 1,
+              "org.agmas.noellesroles.utils.RoleUtils.getRoleType": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "hudHidden": {
+    "fixture": {
+      "arch": "x86_64",
+      "hideHud": true,
+      "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+      "jfr": true,
+      "linked": true,
+      "modules": [
+        "starrailexpress"
+      ],
+      "os": "Linux",
+      "players": [
+        40
+      ],
+      "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+      "profile": "PRODUCTION_V5",
+      "repeats": 1,
+      "seconds": 25,
+      "sreOnly": true,
+      "vm": [
+        "-Xmx3G",
+        "-Dmax.bg.threads=3"
+      ],
+      "warmup": 20,
+      "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+    },
+    "concurrentBuilds": true,
+    "client": {
+      "fps": 41.502623351294396,
+      "gaps": {
+        "atLeast100ms": 11,
+        "maxMs": 221.174469,
+        "meanMs": 24.094862426782274,
+        "over50ms": 37,
+        "p50Ms": 19.742985,
+        "p95Ms": 43.918455,
+        "p99Ms": 110.99016,
+        "samples": 1038
+      },
+      "gcCollectionMs": 105,
+      "gcCount": 3,
+      "heapEndMiB": 664.0489120483398,
+      "heapStartMiB": 805.0489120483398,
+      "mainBytesPerSample": 177316.33911368015,
+      "seconds": 25.010467199,
+      "startOffsetMs": 10
+    },
+    "samples": {
+      "run": "23cae47a-1990-49d6-b85b-9c5fc52e5a68",
+      "client": {
+        "pauses": {
+          "longestMs": 88.425514,
+          "pauseIntervals": 3,
+          "totalMs": 105.117735,
+          "slowWindows": 37,
+          "windowsOverlappingPause": 1,
+          "windowsOverlappingPauseOver1ms": 1,
+          "maxOverlapMs": 88.425514
+        },
+        "workspace": {
+          "executionSamples": {
+            "total": 139,
+            "outside": 114,
+            "top": {
+              "io.wifi.ConfigCompact.ConfigClassHandler.instance": 1,
+              "io.wifi.starrailexpress.cca.SREPlayerMoodComponent.clientTick": 1,
+              "io.wifi.starrailexpress.client.AFKRenderer.renderAFKEffects": 1,
+              "io.wifi.starrailexpress.client.SREClient.lambda$onInitializeClient$33": 1,
+              "io.wifi.starrailexpress.client.SREClient.lambda$onInitializeClient$90": 1,
+              "io.wifi.starrailexpress.client.SansRenderer.initPostProcessor": 1
+            }
+          },
+          "allocationBytes": {
+            "total": 183891144,
+            "outside": 180886368,
+            "top": {
+              "io.wifi.starrailexpress.api.RoleSkill.getSelectableDefinitions": 2095992,
+              "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 908784
+            }
+          },
+          "allocationSamples": {
+            "total": 86,
+            "outside": 84,
+            "top": {
+              "io.wifi.starrailexpress.api.RoleSkill.getSelectableDefinitions": 1,
+              "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 1
+            }
+          }
+        },
+        "preWindow": []
+      },
+      "server": {
+        "pauses": {
+          "longestMs": 0.0,
+          "pauseIntervals": 0,
+          "totalMs": 0.0,
+          "slowWindows": 13,
+          "windowsOverlappingPause": 0,
+          "windowsOverlappingPauseOver1ms": 0,
+          "maxOverlapMs": 0.0
+        },
+        "workspace": {
+          "executionSamples": {
+            "total": 118,
+            "outside": 98,
+            "top": {
+              "io.wifi.starrailexpress.cca.SRERoleDataPlayerComponent.peekSlot": 2,
+              "org.agmas.noellesroles.game.wallbreak.WallBreakSavedData.get": 2,
+              "io.wifi.starrailexpress.api.registry.RolePacks.definition": 1,
+              "io.wifi.starrailexpress.cca.MurderTimeEventComponent.tick": 1,
+              "io.wifi.starrailexpress.cca.SREPlayerNunchuckComponent.serverTick": 1,
+              "io.wifi.starrailexpress.cca.SREPlayerShopComponent.sync": 1
+            }
+          },
+          "allocationBytes": {
+            "total": 72661712,
+            "outside": 61284920,
+            "top": {
+              "io.wifi.starrailexpress.api.GameMode.tickServerSafeTimeChecker": 11376792
+            }
+          },
+          "allocationSamples": {
+            "total": 6,
+            "outside": 5,
+            "top": {
+              "io.wifi.starrailexpress.api.GameMode.tickServerSafeTimeChecker": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "workspace": {
+    "samples": [
+      {
+        "run": "b60b5746-19d3-4bff-b507-148e1b57fdac",
+        "client": {
+          "pauses": {
+            "longestMs": 71.161854,
+            "pauseIntervals": 1,
+            "totalMs": 71.161854,
+            "slowWindows": 17,
+            "windowsOverlappingPause": 1,
+            "windowsOverlappingPauseOver1ms": 1,
+            "maxOverlapMs": 71.161854
+          },
+          "workspace": {
+            "executionSamples": {
+              "total": 249,
+              "outside": 81,
+              "top": {
+                "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 40,
+                "com.habitrain.core.client.role.RoleStateClientService.read": 24,
+                "com.habitrain.core.role.extension.RoleExtensionRegistry.declarationFingerprint": 6,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 4,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 4,
+                "org.agmas.noellesroles.client.hud.MurderTimeHud.lambda$register$1": 4
+              }
+            },
+            "allocationBytes": {
+              "total": 624630872,
+              "outside": 47472344,
+              "top": {
+                "com.habitrain.core.client.role.RoleStateClientService.read": 220721872,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 142660424,
+                "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 75170584,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 45056024,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbarSelection": 16767880,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushCache": 9758632
+              }
+            },
+            "allocationSamples": {
+              "total": 471,
+              "outside": 33,
+              "top": {
+                "com.habitrain.core.client.role.RoleStateClientService.read": 170,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 102,
+                "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 56,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 37,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbarSelection": 13,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushCache": 8
+              }
+            }
+          },
+          "selectedAllocationCallers": {
+            "com.habitrain.core.client.role.RoleStateClientService.read <- com.habi.roleport.role.component.moon_duel.MoonDuelWorldComponent.get": 170
+          },
+          "hotbarObjectSamples": {
+            "[B": 33,
+            "java.lang.String": 33,
+            "com.mojang.blaze3d.vertex.BufferBuilder": 6,
+            "com.mojang.blaze3d.vertex.ByteBufferBuilder$Result": 6,
+            "it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap$KeyIterator": 5,
+            "com.mojang.blaze3d.vertex.MeshData": 3,
+            "java.nio.DirectByteBuffer": 3,
+            "java.util.HashMap$Node": 3,
+            "org.joml.Matrix4f": 3,
+            "com.mojang.blaze3d.vertex.MeshData$DrawState": 2,
+            "java.lang.Integer": 2,
+            "[I": 1,
+            "net.minecraft.client.gui.Font$StringRenderOutput": 1,
+            "net.minecraft.client.gui.font.FontSet$$Lambda.*": 1
+          },
+          "preWindow": [
+            {
+              "phase": "BOOT_LOADING",
+              "frames": 224,
+              "gapP95Ms": 181.9,
+              "gapMaxMs": 1324.2,
+              "longTaskMs": 1948.7,
+              "longTaskType": "SimpleReloadInstance"
+            },
+            {
+              "phase": "LOADING",
+              "frames": 74,
+              "gapP95Ms": 398.1,
+              "gapMaxMs": 2162.0,
+              "longTaskMs": 1717.0,
+              "longTaskType": "PacketUtils"
+            }
+          ]
+        },
+        "server": {
+          "pauses": {
+            "longestMs": 93.306959,
+            "pauseIntervals": 3,
+            "totalMs": 148.851697,
+            "slowWindows": 8,
+            "windowsOverlappingPause": 2,
+            "windowsOverlappingPauseOver1ms": 2,
+            "maxOverlapMs": 93.306959
+          },
+          "workspace": {
+            "executionSamples": {
+              "total": 76,
+              "outside": 43,
+              "top": {
+                "com.cowboymod.warden.WardenSoundLedger.tick": 2,
+                "io.wifi.starrailexpress.util.PlayerStatsSerializer.toJson": 2,
+                "com.fengliang.BetterDreamGearTracker.lambda$register$0": 1,
+                "com.habitrain.core.role.behavior.RoleEventDispatcher.dispatchServerTickAll": 1,
+                "com.habitrain.core.role.behavior.RoleHookRegistry.allEntries": 1,
+                "com.habitrain.core.role.behavior.RuntimeHookGates.refreshActiveRoles": 1
+              }
+            },
+            "allocationBytes": {
+              "total": 89995128,
+              "outside": 25389712,
+              "top": {
+                "com.cowboymod.warden.WardenRuntime.isWarden": 40588792,
+                "com.habitrain.core.game.sre.role.idiot.IdiotService.removeEggs": 18113600,
+                "com.habitrain.lottery.backpack.ActiveCardForces.snapshot": 5903024
+              }
+            },
+            "allocationSamples": {
+              "total": 10,
+              "outside": 6,
+              "top": {
+                "com.habitrain.core.game.sre.role.idiot.IdiotService.removeEggs": 2,
+                "com.cowboymod.warden.WardenRuntime.isWarden": 1,
+                "com.habitrain.lottery.backpack.ActiveCardForces.snapshot": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "run": "5e88a0dd-f503-4112-a144-2b31c5a4d08c",
+        "client": {
+          "pauses": {
+            "longestMs": 35.589257,
+            "pauseIntervals": 5,
+            "totalMs": 87.960624,
+            "slowWindows": 17,
+            "windowsOverlappingPause": 2,
+            "windowsOverlappingPauseOver1ms": 2,
+            "maxOverlapMs": 35.589257
+          },
+          "workspace": {
+            "executionSamples": {
+              "total": 223,
+              "outside": 76,
+              "top": {
+                "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 33,
+                "com.habitrain.core.client.role.RoleStateClientService.read": 16,
+                "com.habitrain.core.role.extension.RoleExtensionRegistry.declarationFingerprint": 16,
+                "io.wifi.starrailexpress.cca.SREPlayerMoodComponent.getMood": 4,
+                "org.agmas.pathsrole.client.ShrineDonationBoxTextRenderer.scan": 4,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 3
+              }
+            },
+            "allocationBytes": {
+              "total": 980075104,
+              "outside": 62148040,
+              "top": {
+                "com.habitrain.core.client.role.RoleStateClientService.read": 477605280,
+                "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 158729056,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 110454648,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 37345360,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbarSelection": 17492376,
+                "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 16767680
+              }
+            },
+            "allocationSamples": {
+              "total": 808,
+              "outside": 54,
+              "top": {
+                "com.habitrain.core.client.role.RoleStateClientService.read": 397,
+                "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 125,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbar": 94,
+                "io.wifi.utils.client.betterrender.OptimizedTextRenderer.flushBatchedText": 30,
+                "io.wifi.starrailexpress.client.gui.TrainHudChrome.renderTrainHotbarSelection": 14,
+                "com.habitrain.core.network.RoleStateSyncPayload.encoded": 12
+              }
+            }
+          },
+          "selectedAllocationCallers": {
+            "com.habitrain.core.client.role.RoleStateClientService.read <- com.habi.roleport.role.component.moon_duel.MoonDuelWorldComponent.get": 397
+          },
+          "hotbarObjectSamples": {
+            "[B": 38,
+            "java.lang.String": 26,
+            "com.mojang.blaze3d.vertex.BufferBuilder": 5,
+            "it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap$KeyIterator": 5,
+            "com.mojang.blaze3d.vertex.MeshData$DrawState": 4,
+            "com.mojang.blaze3d.vertex.MeshData": 3,
+            "java.nio.DirectByteBuffer": 3,
+            "java.util.HashMap$Node": 3,
+            "[I": 2,
+            "com.mojang.blaze3d.vertex.ByteBufferBuilder$Result": 2,
+            "java.lang.Integer": 2,
+            "net.minecraft.client.gui.Font$StringRenderOutput": 1
+          },
+          "preWindow": [
+            {
+              "phase": "BOOT_LOADING",
+              "frames": 135,
+              "gapP95Ms": 167.1,
+              "gapMaxMs": 949.1,
+              "longTaskMs": 849.7,
+              "longTaskType": "SimpleReloadInstance"
+            },
+            {
+              "phase": "LOADING",
+              "frames": 91,
+              "gapP95Ms": 170.3,
+              "gapMaxMs": 2086.4,
+              "longTaskMs": 1629.7,
+              "longTaskType": "PacketUtils"
+            }
+          ]
+        },
+        "server": {
+          "pauses": {
+            "longestMs": 34.245405,
+            "pauseIntervals": 3,
+            "totalMs": 64.717566,
+            "slowWindows": 4,
+            "windowsOverlappingPause": 0,
+            "windowsOverlappingPauseOver1ms": 0,
+            "maxOverlapMs": 0.0
+          },
+          "workspace": {
+            "executionSamples": {
+              "total": 75,
+              "outside": 45,
+              "top": {
+                "com.habitrain.core.game.sre.match.ServerMatchContext.tick": 2,
+                "com.habitrain.core.game.sre.replay.ReplayArchiveService$State.tick": 2,
+                "com.habitrain.core.role.state.StateSlotKey.hashCode": 2,
+                "com.fengliang.PerformerProvider.isAssigned": 1,
+                "com.habitrain.core.ModTickHandler.lambda$register$0": 1,
+                "com.habitrain.core.api.role.v3.RoleSnapshot.canonicalizeId": 1
+              }
+            },
+            "allocationBytes": {
+              "total": 148967072,
+              "outside": 80489584,
+              "top": {
+                "io.qihai.content.item.TrainingGroundIsolation$$Lambda.*.get": 21626000,
+                "org.agmas.morpheus.cca.MorpheusComponents.getWaltz": 9429136,
+                "com.cowboymod.warden.WardenRuntime.isWarden": 5239952,
+                "io.wifi.starrailexpress.cca.SREPlayerNunchuckComponent.serverTick": 5239912,
+                "com.habitrain.core.game.sre.match.ServerMatchContext.tick": 4191992,
+                "com.habitrain.core.game.sre.role.idiot.IdiotService.removeEggs": 4191984
+              }
+            },
+            "allocationSamples": {
+              "total": 47,
+              "outside": 26,
+              "top": {
+                "io.qihai.content.item.TrainingGroundIsolation$$Lambda.*.get": 6,
+                "com.habi.roleport.voice.HabiRolePortVoicePlugin.refreshSnapshot": 2,
+                "org.agmas.morpheus.cca.MorpheusComponents.getWaltz": 2,
+                "com.cowboymod.warden.WardenRuntime.isWarden": 1,
+                "com.habitrain.core.game.sre.match.ServerMatchContext.tick": 1,
+                "com.habitrain.core.game.sre.mode.KnifeDurabilityToggleService.applyToPlayer": 1
+              }
+            }
+          },
+          "selectedAllocationCallers": {
+            "io.qihai.content.item.TrainingGroundIsolation$$Lambda.*.get <- io.qihai.content.item.TrainingGroundIsolation.currentActor": 6
+          }
+        }
+      }
+    ],
+    "versionOverrides": {
+      "bing": [
+        "1.0.3",
+        "1.0.4"
+      ],
+      "train-double-kghua": [
+        "3.5.2",
+        "3.5.6"
+      ]
+    },
+    "sreClasses": "2e84672f90c029922bb042c0f1ac6bfefd8d8bc37e7046e8a09040491bec9244",
+    "sreResources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+    "modJars": [
+      {
+        "name": "habitrain_core-2.2.0-dev.jar",
+        "sha256": "99fe094522a3ec5dd3c5993d20224ea4506610f6c301dc33182333c4cfde505b"
+      },
+      {
+        "name": "habitrain_lottery-1.3.0-dev.jar",
+        "sha256": "a4ace80143b7cb69bc25c7aabd87d5d65389217ba255a6d13ba9ed19a3dc93c0"
+      },
+      {
+        "name": "habi_role_port-1.1.0-dev.jar",
+        "sha256": "41291d7f816361cbc5293612c58cf8b1b00006febda4fe9b831e474ad054b7bb"
+      },
+      {
+        "name": "western_cowboy-3.5.6-dev.jar",
+        "sha256": "a03b75e25c0842aadf20a624f4512d80476e8c5f7201ad9a506c5f39e5506c76"
+      },
+      {
+        "name": "habitrain_skins-1.1.0-dev.jar",
+        "sha256": "59b44878bfb90c155aa45523895b63d5dcdb405221cb9e3cbe2bfc4b8db073fa"
+      },
+      {
+        "name": "pifu-1.21.1-1.0.0-dev.jar",
+        "sha256": "4d6b8461f63369d9674b74741396ae0b7d003ae9b0c09e2fbc08a5563b3a4315"
+      },
+      {
+        "name": "vanilla_override-1.1.0-dev.jar",
+        "sha256": "2e2d90ac03655a611e1d331e7cf0a9d35f4ea74357ef0ab2fbc256329bcdc44c"
+      },
+      {
+        "name": "CheeseRolePack-1.1.0-dev.jar",
+        "sha256": "590b48f0d88030a5a189f5c19a24bba7508855c41854ea537a046a4954fcb0b5"
+      },
+      {
+        "name": "Paths-Role-1.1.0-dev.jar",
+        "sha256": "27c13e21eaf890d4f94a6d961d89a707f9dc3d8812ae6ab76e1c287c5f733f97"
+      },
+      {
+        "name": "qihai-2.3-dev.jar",
+        "sha256": "e987f9e2c35313271bd173bb0175dc94f78b1ac26de238c586b65987fd541459"
+      },
+      {
+        "name": "Bing-1.0.4-dev.jar",
+        "sha256": "a33bfb08cb3f83653850a5153004b75e3729ffba3192471af6b69ae00a5bae66"
+      },
+      {
+        "name": "fengliang-1.1.0-dev.jar",
+        "sha256": "0ba79b166cd9de799ae0e967802c5c9fef329b93f189b8e61c9462a19cda93eb"
+      },
+      {
+        "name": "xiaoyu-1.1.0-dev.jar",
+        "sha256": "04fa4cfad1e5fd3c06986bd7291ac2b21bbe82678b1ad6d1f3369e8f27d7d453"
+      },
+      {
+        "name": "TulpaAddon-1.0.0-dev.jar",
+        "sha256": "f100d9e3c709f10beea8adbb5e5f0c9f2c420126776b591b12fbf17ca5637bc9"
+      },
+      {
+        "name": "Wofen-1.0.0-dev.jar",
+        "sha256": "fa2a05e801ebab76da88810b0e91d08eefed0350f3718de6314ae6103dea6bde"
+      },
+      {
+        "name": "ProjektRed-1.0.0-dev.jar",
+        "sha256": "8a7749ddc74d5672aeab4aa598a88a458a215d47f3030630319b5fed90ce8faa"
+      },
+      {
+        "name": "Legion-1.0.0-dev.jar",
+        "sha256": "b22d97007c7afe1129d7fa77945616964f45777a4aecd7bb932d9ede3e6c3f9a"
+      },
+      {
+        "name": "Morpheus-1.0.0-dev.jar",
+        "sha256": "592f1e38ffd7beaa0173aa2751884ae5bba71b8fc9edc358fe59aae33b113b15"
+      },
+      {
+        "name": "TimeGap-1.0.0-dev.jar",
+        "sha256": "2dc0d3eff0bd400edc727d149968d5cf349105ec0e2a8f1fddd0ae76cd797926"
+      }
+    ]
+  },
+  "workspaceHidden": {
+    "fixture": {
+      "arch": "x86_64",
+      "hideHud": true,
+      "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+      "jfr": true,
+      "linked": true,
+      "modules": [
+        "starrailexpress",
+        "habitrain_core",
+        "habitrain_lottery",
+        "habi_role_port",
+        "western_cowboy",
+        "habitrain_skins",
+        "pifu",
+        "vanilla_override",
+        "cheeserolepack",
+        "pathsrole",
+        "qihai",
+        "b_js",
+        "fengliang",
+        "xiaoyu",
+        "tulpaaddon",
+        "wofen",
+        "projektred",
+        "legion",
+        "morpheus",
+        "timegap"
+      ],
+      "os": "Linux",
+      "players": [
+        40
+      ],
+      "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+      "profile": "PRODUCTION_V5",
+      "repeats": 1,
+      "seconds": 30,
+      "sreOnly": false,
+      "vm": [
+        "-Xmx3G",
+        "-Dmax.bg.threads=3"
+      ],
+      "warmup": 20,
+      "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+    },
+    "row": {
+      "clients": [
+        {
+          "fps": 51.14067116288738,
+          "gaps": {
+            "atLeast100ms": 2,
+            "maxMs": 140.052588,
+            "meanMs": 19.553908411074918,
+            "over50ms": 18,
+            "p50Ms": 18.166084,
+            "p95Ms": 27.549016,
+            "p99Ms": 56.122909,
+            "samples": 1535
+          },
+          "gcCollectionMs": 45,
+          "gcCount": 1,
+          "heapEndMiB": 896.0489120483398,
+          "heapStartMiB": 696.0489120483398,
+          "mainBytesPerSample": 516322.3296416938,
+          "seconds": 30.015249411,
+          "startOffsetMs": 1
+        }
+      ],
+      "run": "7e3243d8-1615-44ba-bb62-3423105e6dbf",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 25.960052,
+          "meanMs": 1.4764045328947368,
+          "over50ms": 0,
+          "p50Ms": 0.991742,
+          "p95Ms": 4.154991,
+          "p99Ms": 7.296727,
+          "samples": 608
+        },
+        "gaps": {
+          "atLeast100ms": 4,
+          "maxMs": 139.733902,
+          "meanMs": 49.35248596710526,
+          "over50ms": 332,
+          "p50Ms": 50.227102,
+          "p95Ms": 56.535244,
+          "p99Ms": 94.056883,
+          "samples": 608
+        },
+        "gcCollectionMs": 0,
+        "gcCount": 0,
+        "heapEndMiB": 625.0489120483398,
+        "heapStartMiB": 485.04891204833984,
+        "mainBytesPerSample": 240123.67105263157,
+        "mspt": {
+          "atLeast100ms": 0,
+          "maxMs": 90.485987,
+          "meanMs": 3.5003691842105265,
+          "over50ms": 3,
+          "p50Ms": 2.328454,
+          "p95Ms": 6.756459,
+          "p99Ms": 36.269502,
+          "samples": 608
+        },
+        "players": [
+          40,
+          40
+        ],
+        "seconds": 30.006311468,
+        "tps": 20.262403816223696,
+        "work": {
+          "atLeast100ms": 0,
+          "maxMs": 92.26305,
+          "meanMs": 4.976773717105263,
+          "over50ms": 4,
+          "p50Ms": 3.481842,
+          "p95Ms": 9.224231,
+          "p99Ms": 43.312817,
+          "samples": 608
+        }
+      }
+    },
+    "samples": {
+      "run": "7e3243d8-1615-44ba-bb62-3423105e6dbf",
+      "client": {
+        "pauses": {
+          "longestMs": 45.009221,
+          "pauseIntervals": 1,
+          "totalMs": 45.009221,
+          "slowWindows": 18,
+          "windowsOverlappingPause": 1,
+          "windowsOverlappingPauseOver1ms": 1,
+          "maxOverlapMs": 45.009221
+        },
+        "workspace": {
+          "executionSamples": {
+            "total": 263,
+            "outside": 79,
+            "top": {
+              "com.habitrain.core.client.role.RoleStateClientService.read": 44,
+              "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 42,
+              "com.habitrain.core.role.extension.RoleExtensionRegistry.declarationFingerprint": 14,
+              "org.agmas.pathsrole.client.ShrineDonationBoxTextRenderer.scan": 6,
+              "com.habi.roleport.role.component.moon_duel.MoonDuelWorldComponent.readFromNbt": 3,
+              "io.wifi.starrailexpress.cca.SRERoleWorldComponent.isRole": 3
+            }
+          },
+          "allocationBytes": {
+            "total": 793201680,
+            "outside": 41919016,
+            "top": {
+              "com.habitrain.core.client.role.RoleStateClientService.read": 513606576,
+              "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 172342112,
+              "com.habitrain.core.network.RoleStateSyncPayload.encoded": 14671264,
+              "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 10479888,
+              "com.pifu.client.render.helper.HatAnchorHelper.readAnchor": 7697856,
+              "com.habitrain.core.api.role.v3.RoleKey.of": 4191976
+            }
+          },
+          "allocationSamples": {
+            "total": 627,
+            "outside": 30,
+            "top": {
+              "com.habitrain.core.client.role.RoleStateClientService.read": 422,
+              "com.habitrain.core.scene.client.replay.ReplayExportClient.drawWorld": 126,
+              "com.habitrain.core.network.RoleStateSyncPayload.encoded": 11,
+              "org.agmas.noellesroles.client.ClientDisguiseSkinSync.collectInputs": 7,
+              "com.pifu.client.render.helper.HatAnchorHelper.readAnchor": 6,
+              "com.habitrain.core.api.role.v3.RoleKey.of": 4
+            }
+          }
+        },
+        "selectedAllocationCallers": {
+          "com.habitrain.core.client.role.RoleStateClientService.read <- com.habi.roleport.role.component.moon_duel.MoonDuelWorldComponent.get": 422
+        },
+        "preWindow": [
+          {
+            "phase": "BOOT_LOADING",
+            "frames": 190,
+            "gapP95Ms": 124.3,
+            "gapMaxMs": 949.6,
+            "longTaskMs": 863.0,
+            "longTaskType": "SimpleReloadInstance"
+          },
+          {
+            "phase": "LOADING",
+            "frames": 73,
+            "gapP95Ms": 557.6,
+            "gapMaxMs": 1706.0,
+            "longTaskMs": 1412.9,
+            "longTaskType": "PacketUtils"
+          }
+        ]
+      },
+      "server": {
+        "pauses": {
+          "longestMs": 0.0,
+          "pauseIntervals": 0,
+          "totalMs": 0.0,
+          "slowWindows": 5,
+          "windowsOverlappingPause": 0,
+          "windowsOverlappingPauseOver1ms": 0,
+          "maxOverlapMs": 0.0
+        },
+        "workspace": {
+          "executionSamples": {
+            "total": 111,
+            "outside": 68,
+            "top": {
+              "io.wifi.starrailexpress.util.CollisionRuntimeCache.computeTeamCacheKey": 5,
+              "com.habitrain.core.game.sre.role.idiot.IdiotService.isEgg": 2,
+              "io.wifi.starrailexpress.PlayerJoinUtils.tick": 2,
+              "io.wifi.starrailexpress.cca.SREPlayerNunchuckComponent.serverTick": 2,
+              "io.wifi.starrailexpress.stats.PlayerStatsManager.sendSnapshot": 2,
+              "io.wifi.starrailexpress.util.PlayerStatsSerializer.toJson": 2
+            }
+          },
+          "allocationBytes": {
+            "total": 143495440,
+            "outside": 86945856,
+            "top": {
+              "io.qihai.content.item.TrainingGroundIsolation$$Lambda.*.get": 16767648,
+              "com.habi.roleport.voice.HabiRolePortVoicePlugin.refreshSnapshot": 6283128,
+              "io.wifi.starrailexpress.api.RoleVisibilityService.tick": 6282088,
+              "io.wifi.starrailexpress.stats.PlayerStatsManager.sendSnapshot": 6266328,
+              "org.agmas.morpheus.cca.MorpheusComponents.getWaltz": 5235072,
+              "com.habitrain.lottery.daily.config.DailyTaskConfig.activeFor": 4191992
+            }
+          },
+          "allocationSamples": {
+            "total": 38,
+            "outside": 21,
+            "top": {
+              "io.qihai.content.item.TrainingGroundIsolation$$Lambda.*.get": 5,
+              "com.habi.roleport.voice.HabiRolePortVoicePlugin.refreshSnapshot": 2,
+              "io.wifi.starrailexpress.api.RoleVisibilityService.tick": 2,
+              "com.habitrain.lottery.daily.config.DailyTaskConfig.activeFor": 1,
+              "com.habitrain.lottery.storage.SkinTypeKeys.writeKeys": 1,
+              "io.qihai.content.item.TrainingGroundExitCleanup.tick": 1
+            }
+          }
+        },
+        "selectedAllocationCallers": {
+          "io.qihai.content.item.TrainingGroundIsolation$$Lambda.*.get <- io.qihai.content.item.TrainingGroundIsolation.currentActor": 5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,517 @@
+{
+  "fixture": {
+    "arch": "x86_64",
+    "hideHud": false,
+    "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+    "jfr": true,
+    "linked": true,
+    "modules": [
+      "starrailexpress",
+      "habitrain_core",
+      "habitrain_lottery",
+      "habi_role_port",
+      "western_cowboy",
+      "habitrain_skins",
+      "pifu",
+      "vanilla_override",
+      "cheeserolepack",
+      "pathsrole",
+      "qihai",
+      "b_js",
+      "fengliang",
+      "xiaoyu",
+      "tulpaaddon",
+      "wofen",
+      "projektred",
+      "legion",
+      "morpheus",
+      "timegap"
+    ],
+    "os": "Linux",
+    "players": [
+      20,
+      40
+    ],
+    "probe": "057d1d4355c0dc17509d5af96c1433ce109dd431429cce841cbace9d2248036e",
+    "profile": "PRODUCTION_V5",
+    "repeats": 3,
+    "seconds": 30,
+    "sreOnly": false,
+    "vm": [
+      "-Xmx3G",
+      "-Dmax.bg.threads=3"
+    ],
+    "warmup": 20,
+    "workload": "27a9abeb48cfd0195496655c3b7cfa74410a4a5a7efa1b59e226453b73ad5b28"
+  },
+  "runs": [
+    {
+      "clients": [
+        {
+          "fps": 49.05243794423812,
+          "gaps": {
+            "atLeast100ms": 2,
+            "maxMs": 111.64781,
+            "meanMs": 20.386346569293476,
+            "over50ms": 15,
+            "p50Ms": 19.333853,
+            "p95Ms": 28.170537,
+            "p99Ms": 50.274705,
+            "samples": 1472
+          },
+          "gcCollectionMs": 0,
+          "gcCount": 0,
+          "heapEndMiB": 1012.0489120483398,
+          "heapStartMiB": 712.0489120483398,
+          "mainBytesPerSample": 204724.95652173914,
+          "seconds": 30.00870215,
+          "startOffsetMs": 2
+        }
+      ],
+      "run": "b0861c35-d7ef-47c0-b34c-5ff8ec03a55f",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 11.021715,
+          "meanMs": 1.1678124130081302,
+          "over50ms": 0,
+          "p50Ms": 0.821559,
+          "p95Ms": 2.933372,
+          "p99Ms": 6.145996,
+          "samples": 615
+        },
+        "gaps": {
+          "atLeast100ms": 3,
+          "maxMs": 121.445258,
+          "meanMs": 48.847101575609756,
+          "over50ms": 342,
+          "p50Ms": 50.151903,
+          "p95Ms": 55.330909,
+          "p99Ms": 90.016047,
+          "samples": 615
+        },
+        "gcCollectionMs": 111,
+        "gcCount": 3,
+        "heapEndMiB": 476.04891204833984,
+        "heapStartMiB": 499.04891204833984,
+        "mainBytesPerSample": 130994.14634146342,
+        "mspt": {
+          "atLeast100ms": 0,
+          "maxMs": 72.685967,
+          "meanMs": 2.797911021138211,
+          "over50ms": 3,
+          "p50Ms": 1.78221,
+          "p95Ms": 5.239734,
+          "p99Ms": 32.939359,
+          "samples": 615
+        },
+        "players": [
+          20,
+          20
+        ],
+        "seconds": 30.040967469,
+        "tps": 20.472043739424617,
+        "work": {
+          "atLeast100ms": 0,
+          "maxMs": 73.466501,
+          "meanMs": 3.965723434146341,
+          "over50ms": 3,
+          "p50Ms": 2.709956,
+          "p95Ms": 7.556214,
+          "p99Ms": 38.583716,
+          "samples": 615
+        }
+      }
+    },
+    {
+      "clients": [
+        {
+          "fps": 47.27767926679233,
+          "gaps": {
+            "atLeast100ms": 4,
+            "maxMs": 128.108518,
+            "meanMs": 21.151630441860462,
+            "over50ms": 8,
+            "p50Ms": 19.967524,
+            "p95Ms": 29.391114,
+            "p99Ms": 39.682794,
+            "samples": 1419
+          },
+          "gcCollectionMs": 62,
+          "gcCount": 3,
+          "heapEndMiB": 1042.0,
+          "heapStartMiB": 1035.0,
+          "mainBytesPerSample": 370640.31571529247,
+          "seconds": 30.014163597,
+          "startOffsetMs": 7
+        }
+      ],
+      "run": "d4b7050a-2d5c-421f-9d27-9be5cf60c0f3",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 10.988813,
+          "meanMs": 1.2032204475409836,
+          "over50ms": 0,
+          "p50Ms": 0.875645,
+          "p95Ms": 3.033313,
+          "p99Ms": 5.978291,
+          "samples": 610
+        },
+        "gaps": {
+          "atLeast100ms": 3,
+          "maxMs": 123.832497,
+          "meanMs": 49.18202539836066,
+          "over50ms": 333,
+          "p50Ms": 50.141214,
+          "p95Ms": 54.962046,
+          "p99Ms": 66.242067,
+          "samples": 610
+        },
+        "gcCollectionMs": 0,
+        "gcCount": 0,
+        "heapEndMiB": 613.0489120483398,
+        "heapStartMiB": 481.04891204833984,
+        "mainBytesPerSample": 222028.11803278688,
+        "mspt": {
+          "atLeast100ms": 0,
+          "maxMs": 63.74375,
+          "meanMs": 2.572693555737705,
+          "over50ms": 1,
+          "p50Ms": 1.986341,
+          "p95Ms": 5.22072,
+          "p99Ms": 8.914491,
+          "samples": 610
+        },
+        "players": [
+          40,
+          40
+        ],
+        "seconds": 30.001035493,
+        "tps": 20.332631523412864,
+        "work": {
+          "atLeast100ms": 0,
+          "maxMs": 66.109321,
+          "meanMs": 3.7759140032786886,
+          "over50ms": 2,
+          "p50Ms": 3.044859,
+          "p95Ms": 7.617334,
+          "p99Ms": 13.610739,
+          "samples": 610
+        }
+      }
+    },
+    {
+      "clients": [
+        {
+          "fps": 44.461357528553954,
+          "gaps": {
+            "atLeast100ms": 2,
+            "maxMs": 122.986532,
+            "meanMs": 22.49144100824588,
+            "over50ms": 31,
+            "p50Ms": 20.357438,
+            "p95Ms": 36.089652,
+            "p99Ms": 66.540392,
+            "samples": 1334
+          },
+          "gcCollectionMs": 63,
+          "gcCount": 3,
+          "heapEndMiB": 987.971809387207,
+          "heapStartMiB": 638.0489120483398,
+          "mainBytesPerSample": 307131.6341829086,
+          "seconds": 30.003582305,
+          "startOffsetMs": 20
+        }
+      ],
+      "run": "12d09f2d-5547-4fc7-afba-08476d568754",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 38.822768,
+          "meanMs": 1.6964945024630542,
+          "over50ms": 0,
+          "p50Ms": 0.988493,
+          "p95Ms": 5.201405,
+          "p99Ms": 10.757588,
+          "samples": 609
+        },
+        "gaps": {
+          "atLeast100ms": 3,
+          "maxMs": 158.894743,
+          "meanMs": 49.34016917898194,
+          "over50ms": 309,
+          "p50Ms": 50.031063,
+          "p95Ms": 56.128349,
+          "p99Ms": 83.093242,
+          "samples": 609
+        },
+        "gcCollectionMs": 0,
+        "gcCount": 0,
+        "heapEndMiB": 618.0,
+        "heapStartMiB": 488.0,
+        "mainBytesPerSample": 221770.4302134647,
+        "mspt": {
+          "atLeast100ms": 0,
+          "maxMs": 92.578176,
+          "meanMs": 3.5062134942528735,
+          "over50ms": 2,
+          "p50Ms": 2.155484,
+          "p95Ms": 8.26411,
+          "p99Ms": 28.465242,
+          "samples": 609
+        },
+        "players": [
+          40,
+          40
+        ],
+        "seconds": 30.04816303,
+        "tps": 20.26746192078285,
+        "work": {
+          "atLeast100ms": 1,
+          "maxMs": 104.31722,
+          "meanMs": 5.202707996715928,
+          "over50ms": 3,
+          "p50Ms": 3.329692,
+          "p95Ms": 13.276007,
+          "p99Ms": 40.833042,
+          "samples": 609
+        }
+      }
+    },
+    {
+      "clients": [
+        {
+          "fps": 51.33229908674918,
+          "gaps": {
+            "atLeast100ms": 0,
+            "maxMs": 77.496854,
+            "meanMs": 19.480911975324677,
+            "over50ms": 2,
+            "p50Ms": 18.994043,
+            "p95Ms": 25.614751,
+            "p99Ms": 32.700057,
+            "samples": 1540
+          },
+          "gcCollectionMs": 0,
+          "gcCount": 0,
+          "heapEndMiB": 1031.0489120483398,
+          "heapStartMiB": 729.0489120483398,
+          "mainBytesPerSample": 200800.8831168831,
+          "seconds": 30.000604442,
+          "startOffsetMs": -1
+        }
+      ],
+      "run": "6500a17f-ecb6-4a5c-8228-f03b9ae9237c",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 9.991542,
+          "meanMs": 1.0887908983606556,
+          "over50ms": 0,
+          "p50Ms": 0.824828,
+          "p95Ms": 2.862864,
+          "p99Ms": 4.860465,
+          "samples": 610
+        },
+        "gaps": {
+          "atLeast100ms": 1,
+          "maxMs": 178.76348,
+          "meanMs": 49.25994200983606,
+          "over50ms": 351,
+          "p50Ms": 50.185831,
+          "p95Ms": 53.643489,
+          "p99Ms": 59.153492,
+          "samples": 610
+        },
+        "gcCollectionMs": 87,
+        "gcCount": 3,
+        "heapEndMiB": 461.04891204833984,
+        "heapStartMiB": 820.0489120483398,
+        "mainBytesPerSample": 130775.2,
+        "mspt": {
+          "atLeast100ms": 1,
+          "maxMs": 128.354185,
+          "meanMs": 2.168245850819672,
+          "over50ms": 1,
+          "p50Ms": 1.634025,
+          "p95Ms": 3.852799,
+          "p99Ms": 6.081034,
+          "samples": 610
+        },
+        "players": [
+          20,
+          20
+        ],
+        "seconds": 30.048564626,
+        "tps": 20.300470508071715,
+        "work": {
+          "atLeast100ms": 1,
+          "maxMs": 131.10241,
+          "meanMs": 3.2570367491803283,
+          "over50ms": 1,
+          "p50Ms": 2.538053,
+          "p95Ms": 5.722404,
+          "p99Ms": 8.754562,
+          "samples": 610
+        }
+      }
+    },
+    {
+      "clients": [
+        {
+          "fps": 30.279885916594424,
+          "gaps": {
+            "atLeast100ms": 3,
+            "maxMs": 127.436701,
+            "meanMs": 33.02522350165017,
+            "over50ms": 51,
+            "p50Ms": 30.844658,
+            "p95Ms": 51.174943,
+            "p99Ms": 78.300983,
+            "samples": 909
+          },
+          "gcCollectionMs": 95,
+          "gcCount": 3,
+          "heapEndMiB": 841.0489120483398,
+          "heapStartMiB": 728.0489120483398,
+          "mainBytesPerSample": 349518.14301430143,
+          "seconds": 30.019928163,
+          "startOffsetMs": 122
+        }
+      ],
+      "run": "0bbcc464-2058-46cd-acb9-956f0545038a",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 9.503585,
+          "meanMs": 1.4265379704918033,
+          "over50ms": 0,
+          "p50Ms": 0.951936,
+          "p95Ms": 3.765652,
+          "p99Ms": 6.084936,
+          "samples": 610
+        },
+        "gaps": {
+          "atLeast100ms": 3,
+          "maxMs": 126.640786,
+          "meanMs": 49.276042213114756,
+          "over50ms": 353,
+          "p50Ms": 50.20076,
+          "p95Ms": 55.690497,
+          "p99Ms": 77.400521,
+          "samples": 610
+        },
+        "gcCollectionMs": 0,
+        "gcCount": 0,
+        "heapEndMiB": 613.0489120483398,
+        "heapStartMiB": 483.04891204833984,
+        "mainBytesPerSample": 220393.70491803277,
+        "mspt": {
+          "atLeast100ms": 0,
+          "maxMs": 72.577102,
+          "meanMs": 3.1331516,
+          "over50ms": 2,
+          "p50Ms": 2.054711,
+          "p95Ms": 7.285752,
+          "p99Ms": 12.954913,
+          "samples": 610
+        },
+        "players": [
+          40,
+          40
+        ],
+        "seconds": 30.05838575,
+        "tps": 20.29383763564216,
+        "work": {
+          "atLeast100ms": 0,
+          "maxMs": 77.744208,
+          "meanMs": 4.559689570491803,
+          "over50ms": 3,
+          "p50Ms": 3.483862,
+          "p95Ms": 9.13753,
+          "p99Ms": 17.391109,
+          "samples": 610
+        }
+      }
+    },
+    {
+      "clients": [
+        {
+          "fps": 36.910751127862746,
+          "gaps": {
+            "atLeast100ms": 5,
+            "maxMs": 176.155698,
+            "meanMs": 27.092377408844765,
+            "over50ms": 53,
+            "p50Ms": 23.310669,
+            "p95Ms": 48.866392,
+            "p99Ms": 82.860212,
+            "samples": 1108
+          },
+          "gcCollectionMs": 179,
+          "gcCount": 3,
+          "heapEndMiB": 723.0489120483398,
+          "heapStartMiB": 892.0489120483398,
+          "mainBytesPerSample": 231545.37184115523,
+          "seconds": 30.018354169,
+          "startOffsetMs": 106
+        }
+      ],
+      "run": "242f78df-3b77-4280-9694-8aca0ce6f959",
+      "server": {
+        "endCallbacks": {
+          "atLeast100ms": 0,
+          "maxMs": 11.813594,
+          "meanMs": 1.4467959554455445,
+          "over50ms": 0,
+          "p50Ms": 0.858322,
+          "p95Ms": 4.902916,
+          "p99Ms": 9.505097,
+          "samples": 606
+        },
+        "gaps": {
+          "atLeast100ms": 7,
+          "maxMs": 233.346903,
+          "meanMs": 49.56360230858086,
+          "over50ms": 318,
+          "p50Ms": 50.080569,
+          "p95Ms": 58.582128,
+          "p99Ms": 101.747957,
+          "samples": 606
+        },
+        "gcCollectionMs": 182,
+        "gcCount": 1,
+        "heapEndMiB": 420.04891204833984,
+        "heapStartMiB": 605.0489120483398,
+        "mainBytesPerSample": 132283.89438943894,
+        "mspt": {
+          "atLeast100ms": 2,
+          "maxMs": 184.823015,
+          "meanMs": 4.146443128712871,
+          "over50ms": 3,
+          "p50Ms": 2.423554,
+          "p95Ms": 9.101955,
+          "p99Ms": 38.480201,
+          "samples": 606
+        },
+        "players": [
+          20,
+          20
+        ],
+        "seconds": 30.035542999,
+        "tps": 20.176096034627246,
+        "work": {
+          "atLeast100ms": 2,
+          "maxMs": 185.750607,
+          "meanMs": 5.593239084158416,
+          "over50ms": 4,
+          "p50Ms": 3.516869,
+          "p95Ms": 13.159228,
+          "p99Ms": 42.627219,
+          "samples": 606
+        }
+      }
+    }
+  ]
+}

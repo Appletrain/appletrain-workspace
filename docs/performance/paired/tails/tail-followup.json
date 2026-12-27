@@ -1,0 +1,3466 @@
+{
+  "runs": {
+    "v1": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          40
+        ],
+        "probe": "c93886594039d341aa277edd96c69e4d93e74148d62b2f64fa0b59c07e6a90ef",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 60,
+        "sreOnly": false,
+        "steadyPace": false,
+        "threadCpu": true,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "76c368ad6b786db19d3035a886cb76ac0c8f3296e3fd46e4f182c0f23f08c793"
+      },
+      "runs": [
+        {
+          "run": "437becf7-26e7-4b70-bc17-5f5231eac8fc",
+          "server": {
+            "gaps": {
+              "samples": 1219,
+              "meanMs": 49.24627759967186,
+              "p50Ms": 50.120259,
+              "p95Ms": 55.40422,
+              "p99Ms": 85.732706,
+              "maxMs": 146.943383,
+              "over50ms": 670,
+              "atLeast100ms": 6
+            },
+            "seconds": 60.031212394,
+            "mainBytesPerSample": 221389.17145200985,
+            "gcCount": 4,
+            "gcCollectionMs": 101,
+            "heapStartMiB": 601.0489120483398,
+            "heapEndMiB": 432.7200469970703,
+            "mspt": {
+              "samples": 1219,
+              "meanMs": 2.6658610319934373,
+              "p50Ms": 1.803377,
+              "p95Ms": 5.86012,
+              "p99Ms": 20.399609,
+              "maxMs": 90.677194,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 1219,
+              "meanMs": 1.4231019786710417,
+              "p50Ms": 0.846374,
+              "p95Ms": 3.541872,
+              "p99Ms": 6.60736,
+              "maxMs": 63.795315,
+              "over50ms": 2,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 1219,
+              "meanMs": 4.088963010664479,
+              "p50Ms": 2.821974,
+              "p95Ms": 8.734687,
+              "p99Ms": 25.300691,
+              "maxMs": 98.66938,
+              "over50ms": 5,
+              "atLeast100ms": 0
+            },
+            "tps": 20.306103298387434,
+            "players": [
+              40,
+              40
+            ],
+            "threadCpu": {
+              "cpu": {
+                "samples": 1219,
+                "meanMs": 3.4625298990976208,
+                "p50Ms": 2.617045,
+                "p95Ms": 6.583713,
+                "p99Ms": 17.498009,
+                "maxMs": 90.30131,
+                "over50ms": 2,
+                "atLeast100ms": 0
+              },
+              "measuredSpan": {
+                "samples": 1219,
+                "meanMs": 4.059012931091058,
+                "p50Ms": 2.802739,
+                "p95Ms": 8.724817,
+                "p99Ms": 25.279193,
+                "maxMs": 98.655002,
+                "over50ms": 5,
+                "atLeast100ms": 0
+              },
+              "slowest1Pct": {
+                "samples": 13,
+                "meanWallMs": 49.330004230769234,
+                "meanCpuMs": 37.19700376923077,
+                "cpuShare": 0.7540442039133135
+              },
+              "slowest5Pct": {
+                "samples": 61,
+                "meanWallMs": 20.077116901639343,
+                "meanCpuMs": 14.534478327868852,
+                "cpuShare": 0.7239325446514723
+              }
+            }
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 2535,
+                "meanMs": 23.67781410729783,
+                "p50Ms": 21.036972,
+                "p95Ms": 39.19702,
+                "p99Ms": 60.90592,
+                "maxMs": 129.006982,
+                "over50ms": 45,
+                "atLeast100ms": 9
+              },
+              "seconds": 60.023258762,
+              "mainBytesPerSample": 337250.0859960552,
+              "gcCount": 2,
+              "gcCollectionMs": 47,
+              "heapStartMiB": 600.5489273071289,
+              "heapEndMiB": 789.0489120483398,
+              "fps": 42.233628301515644,
+              "threadCpu": {
+                "cpu": {
+                  "samples": 2535,
+                  "meanMs": 8.772686665088758,
+                  "p50Ms": 7.545936,
+                  "p95Ms": 16.951102,
+                  "p99Ms": 27.18193,
+                  "maxMs": 87.720623,
+                  "over50ms": 10,
+                  "atLeast100ms": 0
+                },
+                "measuredSpan": {
+                  "samples": 2535,
+                  "meanMs": 23.67781410729783,
+                  "p50Ms": 21.036972,
+                  "p95Ms": 39.19702,
+                  "p99Ms": 60.90592,
+                  "maxMs": 129.006982,
+                  "over50ms": 45,
+                  "atLeast100ms": 9
+                },
+                "slowest1Pct": {
+                  "samples": 26,
+                  "meanWallMs": 91.58425630769231,
+                  "meanCpuMs": 42.36856276923077,
+                  "cpuShare": 0.46261840710794927
+                },
+                "slowest5Pct": {
+                  "samples": 127,
+                  "meanWallMs": 54.927400094488185,
+                  "meanCpuMs": 23.542664291338582,
+                  "cpuShare": 0.428614211683779
+                }
+              },
+              "startOffsetMs": 73
+            }
+          ]
+        }
+      ]
+    },
+    "hud": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          40
+        ],
+        "probe": "c93886594039d341aa277edd96c69e4d93e74148d62b2f64fa0b59c07e6a90ef",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 60,
+        "sreOnly": false,
+        "steadyPace": false,
+        "threadCpu": true,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "76c368ad6b786db19d3035a886cb76ac0c8f3296e3fd46e4f182c0f23f08c793"
+      },
+      "runs": [
+        {
+          "run": "4cb5d7d7-fa3f-4689-9980-45d304a5c87c",
+          "server": {
+            "gaps": {
+              "samples": 1220,
+              "meanMs": 49.2148313147541,
+              "p50Ms": 50.095406,
+              "p95Ms": 55.34877,
+              "p99Ms": 93.763263,
+              "maxMs": 179.03799,
+              "over50ms": 647,
+              "atLeast100ms": 8
+            },
+            "seconds": 60.042094204,
+            "mainBytesPerSample": 221213.23934426229,
+            "gcCount": 1,
+            "gcCollectionMs": 78,
+            "heapStartMiB": 566.0489120483398,
+            "heapEndMiB": 605.0489120483398,
+            "mspt": {
+              "samples": 1220,
+              "meanMs": 3.487021562295082,
+              "p50Ms": 2.389186,
+              "p95Ms": 6.272774,
+              "p99Ms": 30.061736,
+              "maxMs": 127.079624,
+              "over50ms": 5,
+              "atLeast100ms": 1
+            },
+            "endCallbacks": {
+              "samples": 1220,
+              "meanMs": 1.3336885819672133,
+              "p50Ms": 0.865334,
+              "p95Ms": 3.399068,
+              "p99Ms": 6.525254,
+              "maxMs": 112.312512,
+              "over50ms": 1,
+              "atLeast100ms": 1
+            },
+            "work": {
+              "samples": 1220,
+              "meanMs": 4.8207101442622955,
+              "p50Ms": 3.444685,
+              "p95Ms": 8.666914,
+              "p99Ms": 38.260144,
+              "maxMs": 133.99049,
+              "over50ms": 7,
+              "atLeast100ms": 2
+            },
+            "tps": 20.319078076372687,
+            "players": [
+              40,
+              40
+            ],
+            "threadCpu": {
+              "cpu": {
+                "samples": 1220,
+                "meanMs": 4.14109656557377,
+                "p50Ms": 3.246487,
+                "p95Ms": 6.821139,
+                "p99Ms": 28.880582,
+                "maxMs": 112.807497,
+                "over50ms": 3,
+                "atLeast100ms": 2
+              },
+              "measuredSpan": {
+                "samples": 1220,
+                "meanMs": 4.778418910655738,
+                "p50Ms": 3.423872,
+                "p95Ms": 8.652708,
+                "p99Ms": 38.209558,
+                "maxMs": 133.973895,
+                "over50ms": 7,
+                "atLeast100ms": 2
+              },
+              "slowest1Pct": {
+                "samples": 13,
+                "meanWallMs": 64.579785,
+                "meanCpuMs": 49.19279276923077,
+                "cpuShare": 0.7617367070706533
+              },
+              "slowest5Pct": {
+                "samples": 61,
+                "meanWallMs": 24.20731619672131,
+                "meanCpuMs": 17.501809967213116,
+                "cpuShare": 0.7229967099609165
+              }
+            }
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 2643,
+                "meanMs": 22.70260926825577,
+                "p50Ms": 20.383546,
+                "p95Ms": 34.082237,
+                "p99Ms": 56.063034,
+                "maxMs": 316.567921,
+                "over50ms": 36,
+                "atLeast100ms": 11
+              },
+              "seconds": 60.002996296,
+              "mainBytesPerSample": 303525.3060915626,
+              "gcCount": 1,
+              "gcCollectionMs": 240,
+              "heapStartMiB": 782.0,
+              "heapEndMiB": 796.0,
+              "fps": 44.04780032920108,
+              "threadCpu": {
+                "cpu": {
+                  "samples": 2643,
+                  "meanMs": 8.630582679909194,
+                  "p50Ms": 7.686451,
+                  "p95Ms": 14.527114,
+                  "p99Ms": 27.715598,
+                  "maxMs": 142.094315,
+                  "over50ms": 9,
+                  "atLeast100ms": 1
+                },
+                "measuredSpan": {
+                  "samples": 2643,
+                  "meanMs": 22.70260926825577,
+                  "p50Ms": 20.383546,
+                  "p95Ms": 34.082237,
+                  "p99Ms": 56.063034,
+                  "maxMs": 316.567921,
+                  "over50ms": 36,
+                  "atLeast100ms": 11
+                },
+                "slowest1Pct": {
+                  "samples": 27,
+                  "meanWallMs": 116.33476085185185,
+                  "meanCpuMs": 37.8679002962963,
+                  "cpuShare": 0.3255080426435888
+                },
+                "slowest5Pct": {
+                  "samples": 133,
+                  "meanWallMs": 55.57045576691729,
+                  "meanCpuMs": 20.907459789473684,
+                  "cpuShare": 0.3762333689895792
+                }
+              },
+              "startOffsetMs": -3
+            }
+          ]
+        }
+      ]
+    },
+    "cache": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          40
+        ],
+        "probe": "c93886594039d341aa277edd96c69e4d93e74148d62b2f64fa0b59c07e6a90ef",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 60,
+        "sreOnly": false,
+        "steadyPace": false,
+        "threadCpu": true,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "76c368ad6b786db19d3035a886cb76ac0c8f3296e3fd46e4f182c0f23f08c793"
+      },
+      "runs": [
+        {
+          "run": "aa3c41a1-8396-4395-94d0-31ddee9bd3ea",
+          "server": {
+            "gaps": {
+              "samples": 1204,
+              "meanMs": 49.860363489202655,
+              "p50Ms": 50.13659,
+              "p95Ms": 55.332948,
+              "p99Ms": 89.404179,
+              "maxMs": 426.699069,
+              "over50ms": 676,
+              "atLeast100ms": 11
+            },
+            "seconds": 60.031877641,
+            "mainBytesPerSample": 220905.4485049834,
+            "gcCount": 1,
+            "gcCollectionMs": 35,
+            "heapStartMiB": 705.0,
+            "heapEndMiB": 657.0,
+            "mspt": {
+              "samples": 1204,
+              "meanMs": 2.9137044136212626,
+              "p50Ms": 1.767596,
+              "p95Ms": 4.666634,
+              "p99Ms": 23.661658,
+              "maxMs": 376.560752,
+              "over50ms": 3,
+              "atLeast100ms": 2
+            },
+            "endCallbacks": {
+              "samples": 1204,
+              "meanMs": 1.1604040116279069,
+              "p50Ms": 0.744307,
+              "p95Ms": 3.333129,
+              "p99Ms": 6.862235,
+              "maxMs": 28.00094,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 1204,
+              "meanMs": 4.07410842524917,
+              "p50Ms": 2.626739,
+              "p95Ms": 7.753782,
+              "p99Ms": 27.829869,
+              "maxMs": 380.568758,
+              "over50ms": 5,
+              "atLeast100ms": 2
+            },
+            "tps": 20.056011028009284,
+            "players": [
+              40,
+              40
+            ],
+            "threadCpu": {
+              "cpu": {
+                "samples": 1204,
+                "meanMs": 3.1964832981727573,
+                "p50Ms": 2.48008,
+                "p95Ms": 5.319881,
+                "p99Ms": 16.725053,
+                "maxMs": 58.112514,
+                "over50ms": 3,
+                "atLeast100ms": 0
+              },
+              "measuredSpan": {
+                "samples": 1204,
+                "meanMs": 4.044279967607974,
+                "p50Ms": 2.608522,
+                "p95Ms": 7.73707,
+                "p99Ms": 27.247988,
+                "maxMs": 380.580102,
+                "over50ms": 5,
+                "atLeast100ms": 2
+              },
+              "slowest1Pct": {
+                "samples": 13,
+                "meanWallMs": 78.05793338461538,
+                "meanCpuMs": 33.513722076923074,
+                "cpuShare": 0.42934421427468095
+              },
+              "slowest5Pct": {
+                "samples": 61,
+                "meanWallMs": 25.38810604918033,
+                "meanCpuMs": 13.214037360655738,
+                "cpuShare": 0.520481415000327
+              }
+            }
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 2742,
+                "meanMs": 21.885504474835887,
+                "p50Ms": 19.71975,
+                "p95Ms": 32.053994,
+                "p99Ms": 57.978341,
+                "maxMs": 472.641157,
+                "over50ms": 37,
+                "atLeast100ms": 11
+              },
+              "seconds": 60.01005327,
+              "mainBytesPerSample": 296769.65718453686,
+              "gcCount": 1,
+              "gcCollectionMs": 21,
+              "heapStartMiB": 781.0489120483398,
+              "heapEndMiB": 886.0489120483398,
+              "fps": 45.69234404214019,
+              "threadCpu": {
+                "cpu": {
+                  "samples": 2742,
+                  "meanMs": 7.393064487235595,
+                  "p50Ms": 6.629891,
+                  "p95Ms": 12.024548,
+                  "p99Ms": 21.726707,
+                  "maxMs": 86.276225,
+                  "over50ms": 6,
+                  "atLeast100ms": 0
+                },
+                "measuredSpan": {
+                  "samples": 2742,
+                  "meanMs": 21.885504474835887,
+                  "p50Ms": 19.71975,
+                  "p95Ms": 32.053994,
+                  "p99Ms": 57.978341,
+                  "maxMs": 472.641157,
+                  "over50ms": 37,
+                  "atLeast100ms": 11
+                },
+                "slowest1Pct": {
+                  "samples": 28,
+                  "meanWallMs": 116.7962085,
+                  "meanCpuMs": 34.17383817857143,
+                  "cpuShare": 0.2925937290042376
+                },
+                "slowest5Pct": {
+                  "samples": 138,
+                  "meanWallMs": 54.56459213043478,
+                  "meanCpuMs": 17.927132347826088,
+                  "cpuShare": 0.32854881980922523
+                }
+              },
+              "startOffsetMs": 15
+            }
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          40
+        ],
+        "probe": "c93886594039d341aa277edd96c69e4d93e74148d62b2f64fa0b59c07e6a90ef",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 60,
+        "sreOnly": false,
+        "steadyPace": false,
+        "threadCpu": true,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "76c368ad6b786db19d3035a886cb76ac0c8f3296e3fd46e4f182c0f23f08c793"
+      },
+      "runs": [
+        {
+          "run": "e766d374-28c4-46ba-957e-c9d5b6a8fea0",
+          "server": {
+            "gaps": {
+              "samples": 1212,
+              "meanMs": 49.54717121617161,
+              "p50Ms": 50.081717,
+              "p95Ms": 56.766223,
+              "p99Ms": 92.769486,
+              "maxMs": 370.485056,
+              "over50ms": 646,
+              "atLeast100ms": 9
+            },
+            "seconds": 60.051171514,
+            "mainBytesPerSample": 218935.48514851485,
+            "gcCount": 1,
+            "gcCollectionMs": 28,
+            "heapStartMiB": 477.04891204833984,
+            "heapEndMiB": 532.4948501586914,
+            "mspt": {
+              "samples": 1212,
+              "meanMs": 3.3523905610561053,
+              "p50Ms": 2.20597,
+              "p95Ms": 6.832463,
+              "p99Ms": 29.374831,
+              "maxMs": 164.486389,
+              "over50ms": 4,
+              "atLeast100ms": 2
+            },
+            "endCallbacks": {
+              "samples": 1212,
+              "meanMs": 1.3814637665016503,
+              "p50Ms": 0.843909,
+              "p95Ms": 3.90068,
+              "p99Ms": 8.589002,
+              "maxMs": 47.037372,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 1212,
+              "meanMs": 4.733854327557756,
+              "p50Ms": 3.184672,
+              "p95Ms": 9.48457,
+              "p99Ms": 36.030391,
+              "maxMs": 168.816657,
+              "over50ms": 5,
+              "atLeast100ms": 2
+            },
+            "tps": 20.182786937261348,
+            "players": [
+              40,
+              40
+            ],
+            "threadCpu": {
+              "cpu": {
+                "samples": 1212,
+                "meanMs": 4.132377688943895,
+                "p50Ms": 2.970625,
+                "p95Ms": 8.10796,
+                "p99Ms": 28.277517,
+                "maxMs": 120.118351,
+                "over50ms": 5,
+                "atLeast100ms": 2
+              },
+              "measuredSpan": {
+                "samples": 1212,
+                "meanMs": 4.691375960396039,
+                "p50Ms": 3.160445,
+                "p95Ms": 9.467715,
+                "p99Ms": 36.007254,
+                "maxMs": 168.810784,
+                "over50ms": 5,
+                "atLeast100ms": 2
+              },
+              "slowest1Pct": {
+                "samples": 13,
+                "meanWallMs": 65.76793446153846,
+                "meanCpuMs": 52.583463076923074,
+                "cpuShare": 0.7995304019723205
+              },
+              "slowest5Pct": {
+                "samples": 61,
+                "meanWallMs": 26.366696770491803,
+                "meanCpuMs": 21.557375262295082,
+                "cpuShare": 0.8175986339866791
+              }
+            }
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 2711,
+                "meanMs": 22.134389578384358,
+                "p50Ms": 19.985141,
+                "p95Ms": 32.530174,
+                "p99Ms": 69.834367,
+                "maxMs": 394.641059,
+                "over50ms": 46,
+                "atLeast100ms": 10
+              },
+              "seconds": 60.006330147,
+              "mainBytesPerSample": 311072.92364441167,
+              "gcCount": 1,
+              "gcCollectionMs": 110,
+              "heapStartMiB": 605.0489120483398,
+              "heapEndMiB": 819.0489120483398,
+              "fps": 45.1785668838396,
+              "threadCpu": {
+                "cpu": {
+                  "samples": 2711,
+                  "meanMs": 8.278903002582073,
+                  "p50Ms": 7.178875,
+                  "p95Ms": 12.701749,
+                  "p99Ms": 30.547833,
+                  "maxMs": 381.087418,
+                  "over50ms": 10,
+                  "atLeast100ms": 4
+                },
+                "measuredSpan": {
+                  "samples": 2711,
+                  "meanMs": 22.134389578384358,
+                  "p50Ms": 19.985141,
+                  "p95Ms": 32.530174,
+                  "p99Ms": 69.834367,
+                  "maxMs": 394.641059,
+                  "over50ms": 46,
+                  "atLeast100ms": 10
+                },
+                "slowest1Pct": {
+                  "samples": 28,
+                  "meanWallMs": 112.85358910714285,
+                  "meanCpuMs": 54.57858382142857,
+                  "cpuShare": 0.48362293351265795
+                },
+                "slowest5Pct": {
+                  "samples": 136,
+                  "meanWallMs": 56.658431191176476,
+                  "meanCpuMs": 25.119558345588235,
+                  "cpuShare": 0.4433507567625726
+                }
+              },
+              "startOffsetMs": 7
+            }
+          ]
+        }
+      ]
+    },
+    "noHudChange": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          40
+        ],
+        "probe": "c93886594039d341aa277edd96c69e4d93e74148d62b2f64fa0b59c07e6a90ef",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 60,
+        "sreOnly": false,
+        "steadyPace": false,
+        "threadCpu": true,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "76c368ad6b786db19d3035a886cb76ac0c8f3296e3fd46e4f182c0f23f08c793"
+      },
+      "runs": [
+        {
+          "run": "7432cadc-5813-45d5-bf1d-fb8703112833",
+          "server": {
+            "gaps": {
+              "samples": 1221,
+              "meanMs": 49.14194231613432,
+              "p50Ms": 50.147898,
+              "p95Ms": 54.49346,
+              "p99Ms": 69.583422,
+              "maxMs": 119.309888,
+              "over50ms": 677,
+              "atLeast100ms": 5
+            },
+            "seconds": 60.002311568,
+            "mainBytesPerSample": 218123.3742833743,
+            "gcCount": 3,
+            "gcCollectionMs": 43,
+            "heapStartMiB": 472.04891204833984,
+            "heapEndMiB": 638.0489120483398,
+            "mspt": {
+              "samples": 1221,
+              "meanMs": 2.411057481572482,
+              "p50Ms": 1.809497,
+              "p95Ms": 4.406049,
+              "p99Ms": 13.571124,
+              "maxMs": 65.52501,
+              "over50ms": 3,
+              "atLeast100ms": 0
+            },
+            "endCallbacks": {
+              "samples": 1221,
+              "meanMs": 1.2307592104832104,
+              "p50Ms": 0.820682,
+              "p95Ms": 3.221916,
+              "p99Ms": 6.591809,
+              "maxMs": 28.433031,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 1221,
+              "meanMs": 3.641816692055692,
+              "p50Ms": 2.775996,
+              "p95Ms": 7.032063,
+              "p99Ms": 16.813284,
+              "maxMs": 68.064126,
+              "over50ms": 4,
+              "atLeast100ms": 0
+            },
+            "tps": 20.349216023390255,
+            "players": [
+              40,
+              40
+            ],
+            "threadCpu": {
+              "cpu": {
+                "samples": 1221,
+                "meanMs": 3.13956920966421,
+                "p50Ms": 2.583125,
+                "p95Ms": 5.117215,
+                "p99Ms": 14.115285,
+                "maxMs": 52.949273,
+                "over50ms": 2,
+                "atLeast100ms": 0
+              },
+              "measuredSpan": {
+                "samples": 1221,
+                "meanMs": 3.612532289107289,
+                "p50Ms": 2.755923,
+                "p95Ms": 7.018216,
+                "p99Ms": 16.798471,
+                "maxMs": 68.049772,
+                "over50ms": 4,
+                "atLeast100ms": 0
+              },
+              "slowest1Pct": {
+                "samples": 13,
+                "meanWallMs": 37.70537230769231,
+                "meanCpuMs": 27.980409615384612,
+                "cpuShare": 0.7420801838807545
+              },
+              "slowest5Pct": {
+                "samples": 62,
+                "meanWallMs": 15.471784419354838,
+                "meanCpuMs": 11.167987032258065,
+                "cpuShare": 0.7218292815848167
+              }
+            }
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 2742,
+                "meanMs": 21.8873909055434,
+                "p50Ms": 20.269653,
+                "p95Ms": 32.286823,
+                "p99Ms": 46.626742,
+                "maxMs": 215.129777,
+                "over50ms": 21,
+                "atLeast100ms": 4
+              },
+              "seconds": 60.015225863,
+              "mainBytesPerSample": 306140.5543398979,
+              "gcCount": 1,
+              "gcCollectionMs": 181,
+              "heapStartMiB": 773.0489120483398,
+              "heapEndMiB": 982.0489120483398,
+              "fps": 45.688405909848804,
+              "threadCpu": {
+                "cpu": {
+                  "samples": 2742,
+                  "meanMs": 7.4890498417213704,
+                  "p50Ms": 6.871511,
+                  "p95Ms": 11.597352,
+                  "p99Ms": 20.786099,
+                  "maxMs": 83.030612,
+                  "over50ms": 5,
+                  "atLeast100ms": 0
+                },
+                "measuredSpan": {
+                  "samples": 2742,
+                  "meanMs": 21.8873909055434,
+                  "p50Ms": 20.269653,
+                  "p95Ms": 32.286823,
+                  "p99Ms": 46.626742,
+                  "maxMs": 215.129777,
+                  "over50ms": 21,
+                  "atLeast100ms": 4
+                },
+                "slowest1Pct": {
+                  "samples": 28,
+                  "meanWallMs": 73.91862875000001,
+                  "meanCpuMs": 31.11546925,
+                  "cpuShare": 0.4209421870532197
+                },
+                "slowest5Pct": {
+                  "samples": 138,
+                  "meanWallMs": 44.47249365217391,
+                  "meanCpuMs": 16.58269091304348,
+                  "cpuShare": 0.3728752213163311
+                }
+              },
+              "startOffsetMs": 14
+            }
+          ]
+        }
+      ]
+    },
+    "v2": {
+      "fixture": {
+        "arch": "x86_64",
+        "hideHud": false,
+        "java": "openjdk 21.0.13.1 2026-11-17 LTS",
+        "jfr": true,
+        "linked": true,
+        "modules": [
+          "starrailexpress",
+          "habitrain_core",
+          "habitrain_lottery",
+          "habi_role_port",
+          "western_cowboy",
+          "habitrain_skins",
+          "pifu",
+          "vanilla_override",
+          "cheeserolepack",
+          "pathsrole",
+          "qihai",
+          "b_js",
+          "fengliang",
+          "xiaoyu",
+          "tulpaaddon",
+          "wofen",
+          "projektred",
+          "legion",
+          "morpheus",
+          "timegap"
+        ],
+        "os": "Linux",
+        "players": [
+          40
+        ],
+        "probe": "c93886594039d341aa277edd96c69e4d93e74148d62b2f64fa0b59c07e6a90ef",
+        "profile": "PRODUCTION_V5",
+        "repeats": 1,
+        "seconds": 60,
+        "sreOnly": false,
+        "steadyPace": false,
+        "threadCpu": true,
+        "vm": [
+          "-Xmx3G",
+          "-Dmax.bg.threads=3"
+        ],
+        "warmup": 20,
+        "workload": "76c368ad6b786db19d3035a886cb76ac0c8f3296e3fd46e4f182c0f23f08c793"
+      },
+      "runs": [
+        {
+          "run": "af2a8d01-b8a6-408b-9fa3-5b5e08c72d50",
+          "server": {
+            "gaps": {
+              "samples": 1223,
+              "meanMs": 49.09962856991006,
+              "p50Ms": 50.137758,
+              "p95Ms": 54.380001,
+              "p99Ms": 84.030535,
+              "maxMs": 156.666845,
+              "over50ms": 669,
+              "atLeast100ms": 5
+            },
+            "seconds": 60.048845741,
+            "mainBytesPerSample": 219129.0204415372,
+            "gcCount": 3,
+            "gcCollectionMs": 96,
+            "heapStartMiB": 425.04891204833984,
+            "heapEndMiB": 449.9691696166992,
+            "mspt": {
+              "samples": 1223,
+              "meanMs": 2.899578405560098,
+              "p50Ms": 2.042281,
+              "p95Ms": 5.33674,
+              "p99Ms": 27.623376,
+              "maxMs": 105.369176,
+              "over50ms": 3,
+              "atLeast100ms": 1
+            },
+            "endCallbacks": {
+              "samples": 1223,
+              "meanMs": 1.2033681537203598,
+              "p50Ms": 0.802477,
+              "p95Ms": 2.922617,
+              "p99Ms": 6.217993,
+              "maxMs": 40.316976,
+              "over50ms": 0,
+              "atLeast100ms": 0
+            },
+            "work": {
+              "samples": 1223,
+              "meanMs": 4.102946559280458,
+              "p50Ms": 2.997226,
+              "p95Ms": 7.479978,
+              "p99Ms": 31.512511,
+              "maxMs": 106.26832,
+              "over50ms": 3,
+              "atLeast100ms": 1
+            },
+            "tps": 20.36675284775646,
+            "players": [
+              40,
+              40
+            ],
+            "threadCpu": {
+              "cpu": {
+                "samples": 1223,
+                "meanMs": 3.636417305805397,
+                "p50Ms": 2.814486,
+                "p95Ms": 5.818817,
+                "p99Ms": 23.247671,
+                "maxMs": 101.478773,
+                "over50ms": 3,
+                "atLeast100ms": 1
+              },
+              "measuredSpan": {
+                "samples": 1223,
+                "meanMs": 4.073439537203598,
+                "p50Ms": 2.984104,
+                "p95Ms": 7.460513,
+                "p99Ms": 30.357123,
+                "maxMs": 106.251864,
+                "over50ms": 3,
+                "atLeast100ms": 1
+              },
+              "slowest1Pct": {
+                "samples": 13,
+                "meanWallMs": 49.114674,
+                "meanCpuMs": 43.440263384615385,
+                "cpuShare": 0.8844660840997415
+              },
+              "slowest5Pct": {
+                "samples": 62,
+                "meanWallMs": 19.751214048387094,
+                "meanCpuMs": 16.281022677419354,
+                "cpuShare": 0.8243049079177428
+              }
+            }
+          },
+          "clients": [
+            {
+              "gaps": {
+                "samples": 2793,
+                "meanMs": 21.487088361260295,
+                "p50Ms": 19.9507,
+                "p95Ms": 30.414726,
+                "p99Ms": 49.651128,
+                "maxMs": 139.747157,
+                "over50ms": 26,
+                "atLeast100ms": 5
+              },
+              "seconds": 60.013437793,
+              "mainBytesPerSample": 303153.55818116723,
+              "gcCount": 1,
+              "gcCollectionMs": 49,
+              "heapStartMiB": 782.0489120483398,
+              "heapEndMiB": 1075.0489120483398,
+              "fps": 46.53957684666712,
+              "threadCpu": {
+                "cpu": {
+                  "samples": 2793,
+                  "meanMs": 7.926226174364483,
+                  "p50Ms": 7.260805,
+                  "p95Ms": 12.620944,
+                  "p99Ms": 20.898241,
+                  "maxMs": 58.700361,
+                  "over50ms": 5,
+                  "atLeast100ms": 0
+                },
+                "measuredSpan": {
+                  "samples": 2793,
+                  "meanMs": 21.487088361260295,
+                  "p50Ms": 19.9507,
+                  "p95Ms": 30.414726,
+                  "p99Ms": 49.651128,
+                  "maxMs": 139.747157,
+                  "over50ms": 26,
+                  "atLeast100ms": 5
+                },
+                "slowest1Pct": {
+                  "samples": 28,
+                  "meanWallMs": 75.22155735714286,
+                  "meanCpuMs": 28.14835464285714,
+                  "cpuShare": 0.37420595414173835
+                },
+                "slowest5Pct": {
+                  "samples": 140,
+                  "meanWallMs": 43.98469454285714,
+                  "meanCpuMs": 16.359425892857143,
+                  "cpuShare": 0.37193451183154386
+                }
+              },
+              "startOffsetMs": -33
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "hud": {
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 8.734687,
+          "current": 8.666914,
+          "deltaPct": -0.7759064520571735,
+          "baselineRange": [
+            8.734687,
+            8.734687
+          ],
+          "currentRange": [
+            8.666914,
+            8.666914
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 25.300691,
+          "current": 38.260144,
+          "deltaPct": 51.22173540635706,
+          "baselineRange": [
+            25.300691,
+            25.300691
+          ],
+          "currentRange": [
+            38.260144,
+            38.260144
+          ],
+          "investigate": true
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 85.732706,
+          "current": 93.763263,
+          "deltaPct": 9.366970173553145,
+          "baselineRange": [
+            85.732706,
+            85.732706
+          ],
+          "currentRange": [
+            93.763263,
+            93.763263
+          ],
+          "investigate": true
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 221389.17145200985,
+          "current": 221213.23934426229,
+          "deltaPct": -0.07946735000347038,
+          "baselineRange": [
+            221389.17145200985,
+            221389.17145200985
+          ],
+          "currentRange": [
+            221213.23934426229,
+            221213.23934426229
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 39.19702,
+          "current": 34.082237,
+          "deltaPct": -13.048907799623544,
+          "baselineRange": [
+            39.19702,
+            39.19702
+          ],
+          "currentRange": [
+            34.082237,
+            34.082237
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 60.90592,
+          "current": 56.063034,
+          "deltaPct": -7.951420814265675,
+          "baselineRange": [
+            60.90592,
+            60.90592
+          ],
+          "currentRange": [
+            56.063034,
+            56.063034
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 337250.0859960552,
+          "current": 303525.3060915626,
+          "deltaPct": -9.999932188271432,
+          "baselineRange": [
+            337250.0859960552,
+            337250.0859960552
+          ],
+          "currentRange": [
+            303525.3060915626,
+            303525.3060915626
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "cache": {
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 8.734687,
+          "current": 7.753782,
+          "deltaPct": -11.229995991842623,
+          "baselineRange": [
+            8.734687,
+            8.734687
+          ],
+          "currentRange": [
+            7.753782,
+            7.753782
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 25.300691,
+          "current": 27.829869,
+          "deltaPct": 9.996477961807448,
+          "baselineRange": [
+            25.300691,
+            25.300691
+          ],
+          "currentRange": [
+            27.829869,
+            27.829869
+          ],
+          "investigate": true
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 85.732706,
+          "current": 89.404179,
+          "deltaPct": 4.282464850695367,
+          "baselineRange": [
+            85.732706,
+            85.732706
+          ],
+          "currentRange": [
+            89.404179,
+            89.404179
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 221389.17145200985,
+          "current": 220905.4485049834,
+          "deltaPct": -0.2184944023476354,
+          "baselineRange": [
+            221389.17145200985,
+            221389.17145200985
+          ],
+          "currentRange": [
+            220905.4485049834,
+            220905.4485049834
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 39.19702,
+          "current": 32.053994,
+          "deltaPct": -18.223390451621068,
+          "baselineRange": [
+            39.19702,
+            39.19702
+          ],
+          "currentRange": [
+            32.053994,
+            32.053994
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 60.90592,
+          "current": 57.978341,
+          "deltaPct": -4.80672322165071,
+          "baselineRange": [
+            60.90592,
+            60.90592
+          ],
+          "currentRange": [
+            57.978341,
+            57.978341
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 337250.0859960552,
+          "current": 296769.65718453686,
+          "deltaPct": -12.003089248134946,
+          "baselineRange": [
+            337250.0859960552,
+            337250.0859960552
+          ],
+          "currentRange": [
+            296769.65718453686,
+            296769.65718453686
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "queue": {
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 8.734687,
+          "current": 9.48457,
+          "deltaPct": 8.585115871925364,
+          "baselineRange": [
+            8.734687,
+            8.734687
+          ],
+          "currentRange": [
+            9.48457,
+            9.48457
+          ],
+          "investigate": true
+        },
+        "server.work.p99Ms": {
+          "baseline": 25.300691,
+          "current": 36.030391,
+          "deltaPct": 42.408723145150475,
+          "baselineRange": [
+            25.300691,
+            25.300691
+          ],
+          "currentRange": [
+            36.030391,
+            36.030391
+          ],
+          "investigate": true
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 85.732706,
+          "current": 92.769486,
+          "deltaPct": 8.207812780340795,
+          "baselineRange": [
+            85.732706,
+            85.732706
+          ],
+          "currentRange": [
+            92.769486,
+            92.769486
+          ],
+          "investigate": true
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 221389.17145200985,
+          "current": 218935.48514851485,
+          "deltaPct": -1.1083136033267382,
+          "baselineRange": [
+            221389.17145200985,
+            221389.17145200985
+          ],
+          "currentRange": [
+            218935.48514851485,
+            218935.48514851485
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 39.19702,
+          "current": 32.530174,
+          "deltaPct": -17.008553201238254,
+          "baselineRange": [
+            39.19702,
+            39.19702
+          ],
+          "currentRange": [
+            32.530174,
+            32.530174
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 60.90592,
+          "current": 69.834367,
+          "deltaPct": 14.659407492736332,
+          "baselineRange": [
+            60.90592,
+            60.90592
+          ],
+          "currentRange": [
+            69.834367,
+            69.834367
+          ],
+          "investigate": true
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 337250.0859960552,
+          "current": 311072.92364441167,
+          "deltaPct": -7.761943862617649,
+          "baselineRange": [
+            337250.0859960552,
+            337250.0859960552
+          ],
+          "currentRange": [
+            311072.92364441167,
+            311072.92364441167
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "noHudChange": {
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 8.734687,
+          "current": 7.032063,
+          "deltaPct": -19.49267329212826,
+          "baselineRange": [
+            8.734687,
+            8.734687
+          ],
+          "currentRange": [
+            7.032063,
+            7.032063
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 25.300691,
+          "current": 16.813284,
+          "deltaPct": -33.54614702025332,
+          "baselineRange": [
+            25.300691,
+            25.300691
+          ],
+          "currentRange": [
+            16.813284,
+            16.813284
+          ],
+          "investigate": false
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 85.732706,
+          "current": 69.583422,
+          "deltaPct": -18.836783245824517,
+          "baselineRange": [
+            85.732706,
+            85.732706
+          ],
+          "currentRange": [
+            69.583422,
+            69.583422
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 221389.17145200985,
+          "current": 218123.3742833743,
+          "deltaPct": -1.4751386200221095,
+          "baselineRange": [
+            221389.17145200985,
+            221389.17145200985
+          ],
+          "currentRange": [
+            218123.3742833743,
+            218123.3742833743
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 39.19702,
+          "current": 32.286823,
+          "deltaPct": -17.62939376513828,
+          "baselineRange": [
+            39.19702,
+            39.19702
+          ],
+          "currentRange": [
+            32.286823,
+            32.286823
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 60.90592,
+          "current": 46.626742,
+          "deltaPct": -23.44464708849321,
+          "baselineRange": [
+            60.90592,
+            60.90592
+          ],
+          "currentRange": [
+            46.626742,
+            46.626742
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 337250.0859960552,
+          "current": 306140.5543398979,
+          "deltaPct": -9.224469599252005,
+          "baselineRange": [
+            337250.0859960552,
+            337250.0859960552
+          ],
+          "currentRange": [
+            306140.5543398979,
+            306140.5543398979
+          ],
+          "investigate": false
+        }
+      }
+    },
+    "v2": {
+      "40": {
+        "server.work.p95Ms": {
+          "baseline": 8.734687,
+          "current": 7.479978,
+          "deltaPct": -14.364670422649361,
+          "baselineRange": [
+            8.734687,
+            8.734687
+          ],
+          "currentRange": [
+            7.479978,
+            7.479978
+          ],
+          "investigate": false
+        },
+        "server.work.p99Ms": {
+          "baseline": 25.300691,
+          "current": 31.512511,
+          "deltaPct": 24.551977651519486,
+          "baselineRange": [
+            25.300691,
+            25.300691
+          ],
+          "currentRange": [
+            31.512511,
+            31.512511
+          ],
+          "investigate": true
+        },
+        "server.gaps.p99Ms": {
+          "baseline": 85.732706,
+          "current": 84.030535,
+          "deltaPct": -1.9854394891023142,
+          "baselineRange": [
+            85.732706,
+            85.732706
+          ],
+          "currentRange": [
+            84.030535,
+            84.030535
+          ],
+          "investigate": false
+        },
+        "server.mainBytesPerSample": {
+          "baseline": 221389.17145200985,
+          "current": 219129.0204415372,
+          "deltaPct": -1.0208950129083294,
+          "baselineRange": [
+            221389.17145200985,
+            221389.17145200985
+          ],
+          "currentRange": [
+            219129.0204415372,
+            219129.0204415372
+          ],
+          "investigate": false
+        },
+        "client.gaps.p95Ms": {
+          "baseline": 39.19702,
+          "current": 30.414726,
+          "deltaPct": -22.405514500847257,
+          "baselineRange": [
+            39.19702,
+            39.19702
+          ],
+          "currentRange": [
+            30.414726,
+            30.414726
+          ],
+          "investigate": false
+        },
+        "client.gaps.p99Ms": {
+          "baseline": 60.90592,
+          "current": 49.651128,
+          "deltaPct": -18.4789787265343,
+          "baselineRange": [
+            60.90592,
+            60.90592
+          ],
+          "currentRange": [
+            49.651128,
+            49.651128
+          ],
+          "investigate": false
+        },
+        "client.mainBytesPerSample": {
+          "baseline": 337250.0859960552,
+          "current": 303153.55818116723,
+          "deltaPct": -10.110161340414548,
+          "baselineRange": [
+            337250.0859960552,
+            337250.0859960552
+          ],
+          "currentRange": [
+            303153.55818116723,
+            303153.55818116723
+          ],
+          "investigate": false
+        }
+      }
+    }
+  },
+  "inputs": {
+    "v1": {
+      "sre": "5099cbb44ffdb9a6bfb22015f139f3151f327e729ee2d81dc63e992dbbbd33eb",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "b58496778736ac2f2439769969784131cd7fc8ae2db2f211fb1349b2c9c091d5"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "4d0380fa0ccb7b859f7afa8065a62525e8736ea24ddbb1276b9bf93cc9fc8120"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "hud": {
+      "sre": "a41de597805bcced3181f478c566cef327cc54256d0f5e0d6b78f2e87efc3f93",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "b58496778736ac2f2439769969784131cd7fc8ae2db2f211fb1349b2c9c091d5"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "4d0380fa0ccb7b859f7afa8065a62525e8736ea24ddbb1276b9bf93cc9fc8120"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "cache": {
+      "sre": "5099cbb44ffdb9a6bfb22015f139f3151f327e729ee2d81dc63e992dbbbd33eb",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "8a81fa37b418b256be4c2478ec0afd099fa8c68b6040dfc3827460f56e8c3ef4"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "4d0380fa0ccb7b859f7afa8065a62525e8736ea24ddbb1276b9bf93cc9fc8120"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "queue": {
+      "sre": "5099cbb44ffdb9a6bfb22015f139f3151f327e729ee2d81dc63e992dbbbd33eb",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "b58496778736ac2f2439769969784131cd7fc8ae2db2f211fb1349b2c9c091d5"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "d1a61600b211328f8890e317a9831d9c0be59e99c766c00319bae7bc44baae67"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "noHudChange": {
+      "sre": "5099cbb44ffdb9a6bfb22015f139f3151f327e729ee2d81dc63e992dbbbd33eb",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "8a81fa37b418b256be4c2478ec0afd099fa8c68b6040dfc3827460f56e8c3ef4"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "d1a61600b211328f8890e317a9831d9c0be59e99c766c00319bae7bc44baae67"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    },
+    "v2": {
+      "sre": "a41de597805bcced3181f478c566cef327cc54256d0f5e0d6b78f2e87efc3f93",
+      "resources": "eda38e8338ebf2f1a2ded46d1e0b7be7519fbcd57bda5a9decfde15829146973",
+      "jars": [
+        {
+          "name": "habitrain_core-2.2.0-dev.jar",
+          "sha256": "8a81fa37b418b256be4c2478ec0afd099fa8c68b6040dfc3827460f56e8c3ef4"
+        },
+        {
+          "name": "qihai-2.3-dev.jar",
+          "sha256": "d1a61600b211328f8890e317a9831d9c0be59e99c766c00319bae7bc44baae67"
+        }
+      ],
+      "otherJarListSha256": "c0394f877c74fd8acf4cf4e6b7772aecb1c1c1483ab53be2d86c1a035fafbe46"
+    }
+  },
+  "diagnostics": [
+    {
+      "run": "437becf7-26e7-4b70-bc17-5f5231eac8fc",
+      "variant": "v1",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 101.283,
+        "slowOverlap": 1,
+        "allocSamples": 49,
+        "execSamples": 197,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 35,
+        "peakIndex": 210,
+        "transition": {
+          "index": 153,
+          "offsetMs": 7592.0,
+          "workMs": 91.822189,
+          "cpuMs": 78.88151,
+          "listenerMs": 46.807843,
+          "rank": 2
+        },
+        "slowest": [
+          {
+            "index": 210,
+            "wallMs": 98.66938,
+            "spanMs": 98.655002,
+            "cpuMs": 90.30131
+          },
+          {
+            "index": 153,
+            "wallMs": 91.822189,
+            "spanMs": 91.803284,
+            "cpuMs": 78.88151
+          },
+          {
+            "index": 1004,
+            "wallMs": 65.268727,
+            "spanMs": 65.284118,
+            "cpuMs": 37.343048
+          },
+          {
+            "index": 803,
+            "wallMs": 55.396327,
+            "spanMs": 53.221413,
+            "cpuMs": 38.287867
+          },
+          {
+            "index": 107,
+            "wallMs": 51.980309,
+            "spanMs": 51.973662,
+            "cpuMs": 7.296577
+          },
+          {
+            "index": 1053,
+            "wallMs": 45.684464,
+            "spanMs": 45.669548,
+            "cpuMs": 17.498009
+          },
+          {
+            "index": 1025,
+            "wallMs": 44.489293,
+            "spanMs": 44.503142,
+            "cpuMs": 35.859718
+          },
+          {
+            "index": 329,
+            "wallMs": 44.300491,
+            "spanMs": 43.212642,
+            "cpuMs": 41.63071
+          },
+          {
+            "index": 48,
+            "wallMs": 35.757568,
+            "spanMs": 35.741893,
+            "cpuMs": 29.045348
+          },
+          {
+            "index": 582,
+            "wallMs": 32.265512,
+            "spanMs": 31.402318,
+            "cpuMs": 30.776812
+          },
+          {
+            "index": 762,
+            "wallMs": 29.653871,
+            "spanMs": 28.99261,
+            "cpuMs": 27.653487
+          },
+          {
+            "index": 1026,
+            "wallMs": 25.938952,
+            "spanMs": 25.55123,
+            "cpuMs": 24.718838
+          },
+          {
+            "index": 753,
+            "wallMs": 25.300691,
+            "spanMs": 25.279193,
+            "cpuMs": 24.267815
+          }
+        ]
+      },
+      "client": {
+        "gcPauseMs": 47.015,
+        "slowOverlap": 1,
+        "allocSamples": 573,
+        "execSamples": 477,
+        "cache": 67,
+        "hud": 25,
+        "under20msGaps": 1033,
+        "slowest": [
+          {
+            "index": 2193,
+            "wallMs": 129.006982,
+            "spanMs": 129.006982,
+            "cpuMs": 16.457869
+          },
+          {
+            "index": 545,
+            "wallMs": 123.185083,
+            "spanMs": 123.185083,
+            "cpuMs": 23.727174
+          },
+          {
+            "index": 1994,
+            "wallMs": 119.22927,
+            "spanMs": 119.22927,
+            "cpuMs": 87.720623
+          },
+          {
+            "index": 2053,
+            "wallMs": 117.62512,
+            "spanMs": 117.62512,
+            "cpuMs": 33.178811
+          },
+          {
+            "index": 2135,
+            "wallMs": 113.919447,
+            "spanMs": 113.919447,
+            "cpuMs": 77.608199
+          },
+          {
+            "index": 66,
+            "wallMs": 111.045562,
+            "spanMs": 111.045562,
+            "cpuMs": 23.922396
+          },
+          {
+            "index": 1948,
+            "wallMs": 109.745747,
+            "spanMs": 109.745747,
+            "cpuMs": 70.301561
+          },
+          {
+            "index": 1238,
+            "wallMs": 104.568228,
+            "spanMs": 104.568228,
+            "cpuMs": 80.470996
+          },
+          {
+            "index": 609,
+            "wallMs": 101.436195,
+            "spanMs": 101.436195,
+            "cpuMs": 61.742534
+          },
+          {
+            "index": 2098,
+            "wallMs": 99.43526,
+            "spanMs": 99.43526,
+            "cpuMs": 48.770021
+          },
+          {
+            "index": 1216,
+            "wallMs": 99.282992,
+            "spanMs": 99.282992,
+            "cpuMs": 62.844012
+          },
+          {
+            "index": 1695,
+            "wallMs": 92.749719,
+            "spanMs": 92.749719,
+            "cpuMs": 56.980029
+          },
+          {
+            "index": 1940,
+            "wallMs": 92.488783,
+            "spanMs": 92.488783,
+            "cpuMs": 25.137623
+          },
+          {
+            "index": 2354,
+            "wallMs": 89.906923,
+            "spanMs": 89.906923,
+            "cpuMs": 60.771739
+          },
+          {
+            "index": 1600,
+            "wallMs": 89.472265,
+            "spanMs": 89.472265,
+            "cpuMs": 48.787644
+          },
+          {
+            "index": 360,
+            "wallMs": 85.201968,
+            "spanMs": 85.201968,
+            "cpuMs": 57.024874
+          },
+          {
+            "index": 263,
+            "wallMs": 83.064248,
+            "spanMs": 83.064248,
+            "cpuMs": 30.630603
+          },
+          {
+            "index": 2337,
+            "wallMs": 76.671266,
+            "spanMs": 76.671266,
+            "cpuMs": 21.761536
+          },
+          {
+            "index": 261,
+            "wallMs": 75.996056,
+            "spanMs": 75.996056,
+            "cpuMs": 25.299079
+          },
+          {
+            "index": 10,
+            "wallMs": 75.095384,
+            "spanMs": 75.095384,
+            "cpuMs": 62.416747
+          },
+          {
+            "index": 277,
+            "wallMs": 68.733206,
+            "spanMs": 68.733206,
+            "cpuMs": 33.056097
+          },
+          {
+            "index": 206,
+            "wallMs": 68.288171,
+            "spanMs": 68.288171,
+            "cpuMs": 17.342476
+          },
+          {
+            "index": 279,
+            "wallMs": 65.338683,
+            "spanMs": 65.338683,
+            "cpuMs": 21.561964
+          },
+          {
+            "index": 58,
+            "wallMs": 64.4736,
+            "spanMs": 64.4736,
+            "cpuMs": 25.426135
+          },
+          {
+            "index": 2420,
+            "wallMs": 64.324586,
+            "spanMs": 64.324586,
+            "cpuMs": 20.880404
+          },
+          {
+            "index": 1234,
+            "wallMs": 60.90592,
+            "spanMs": 60.90592,
+            "cpuMs": 7.761486
+          }
+        ]
+      }
+    },
+    {
+      "run": "4cb5d7d7-fa3f-4689-9980-45d304a5c87c",
+      "variant": "hud",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 78.136,
+        "slowOverlap": 1,
+        "allocSamples": 46,
+        "execSamples": 240,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 45,
+        "peakIndex": 163,
+        "transition": {
+          "index": 163,
+          "offsetMs": 8037.0,
+          "workMs": 133.99049,
+          "cpuMs": 101.925419,
+          "listenerMs": 27.887125,
+          "rank": 1
+        },
+        "slowest": [
+          {
+            "index": 163,
+            "wallMs": 133.99049,
+            "spanMs": 133.973895,
+            "cpuMs": 101.925419
+          },
+          {
+            "index": 389,
+            "wallMs": 118.719973,
+            "spanMs": 118.689479,
+            "cpuMs": 112.807497
+          },
+          {
+            "index": 330,
+            "wallMs": 85.351787,
+            "spanMs": 85.342758,
+            "cpuMs": 6.661144
+          },
+          {
+            "index": 461,
+            "wallMs": 65.151541,
+            "spanMs": 65.128536,
+            "cpuMs": 65.048951
+          },
+          {
+            "index": 910,
+            "wallMs": 64.679691,
+            "spanMs": 64.701502,
+            "cpuMs": 44.562203
+          },
+          {
+            "index": 1037,
+            "wallMs": 62.112411,
+            "spanMs": 60.105342,
+            "cpuMs": 44.057728
+          },
+          {
+            "index": 763,
+            "wallMs": 50.280177,
+            "spanMs": 50.26206,
+            "cpuMs": 43.36463
+          },
+          {
+            "index": 743,
+            "wallMs": 49.093315,
+            "spanMs": 47.644033,
+            "cpuMs": 31.752061
+          },
+          {
+            "index": 789,
+            "wallMs": 46.996481,
+            "spanMs": 46.957341,
+            "cpuMs": 38.784201
+          },
+          {
+            "index": 231,
+            "wallMs": 45.229281,
+            "spanMs": 44.241655,
+            "cpuMs": 42.003142
+          },
+          {
+            "index": 179,
+            "wallMs": 44.830005,
+            "spanMs": 42.143565,
+            "cpuMs": 32.630704
+          },
+          {
+            "index": 856,
+            "wallMs": 42.989948,
+            "spanMs": 42.137481,
+            "cpuMs": 40.822193
+          },
+          {
+            "index": 733,
+            "wallMs": 38.260144,
+            "spanMs": 38.209558,
+            "cpuMs": 35.086433
+          }
+        ]
+      },
+      "client": {
+        "gcPauseMs": 239.801,
+        "slowOverlap": 1,
+        "allocSamples": 529,
+        "execSamples": 449,
+        "cache": 80,
+        "hud": 9,
+        "under20msGaps": 1214,
+        "slowest": [
+          {
+            "index": 1034,
+            "wallMs": 316.567921,
+            "spanMs": 316.567921,
+            "cpuMs": 49.388243
+          },
+          {
+            "index": 14,
+            "wallMs": 295.869348,
+            "spanMs": 295.869348,
+            "cpuMs": 71.522879
+          },
+          {
+            "index": 2011,
+            "wallMs": 276.514367,
+            "spanMs": 276.514367,
+            "cpuMs": 20.151273
+          },
+          {
+            "index": 1035,
+            "wallMs": 199.601832,
+            "spanMs": 199.601832,
+            "cpuMs": 20.80956
+          },
+          {
+            "index": 1879,
+            "wallMs": 180.097038,
+            "spanMs": 180.097038,
+            "cpuMs": 142.094315
+          },
+          {
+            "index": 2264,
+            "wallMs": 132.83135,
+            "spanMs": 132.83135,
+            "cpuMs": 57.291164
+          },
+          {
+            "index": 363,
+            "wallMs": 124.082951,
+            "spanMs": 124.082951,
+            "cpuMs": 21.632921
+          },
+          {
+            "index": 361,
+            "wallMs": 114.433849,
+            "spanMs": 114.433849,
+            "cpuMs": 29.403154
+          },
+          {
+            "index": 864,
+            "wallMs": 102.47923,
+            "spanMs": 102.47923,
+            "cpuMs": 73.351646
+          },
+          {
+            "index": 1616,
+            "wallMs": 101.597524,
+            "spanMs": 101.597524,
+            "cpuMs": 54.752202
+          },
+          {
+            "index": 1661,
+            "wallMs": 100.736537,
+            "spanMs": 100.736537,
+            "cpuMs": 59.385854
+          },
+          {
+            "index": 489,
+            "wallMs": 96.197029,
+            "spanMs": 96.197029,
+            "cpuMs": 47.578342
+          },
+          {
+            "index": 384,
+            "wallMs": 89.615928,
+            "spanMs": 89.615928,
+            "cpuMs": 32.945457
+          },
+          {
+            "index": 356,
+            "wallMs": 89.544923,
+            "spanMs": 89.544923,
+            "cpuMs": 14.809037
+          },
+          {
+            "index": 345,
+            "wallMs": 86.947046,
+            "spanMs": 86.947046,
+            "cpuMs": 13.821614
+          },
+          {
+            "index": 351,
+            "wallMs": 79.370743,
+            "spanMs": 79.370743,
+            "cpuMs": 9.499311
+          },
+          {
+            "index": 1643,
+            "wallMs": 79.145842,
+            "spanMs": 79.145842,
+            "cpuMs": 33.182334
+          },
+          {
+            "index": 1389,
+            "wallMs": 78.655026,
+            "spanMs": 78.655026,
+            "cpuMs": 12.387463
+          },
+          {
+            "index": 1911,
+            "wallMs": 75.111677,
+            "spanMs": 75.111677,
+            "cpuMs": 52.016115
+          },
+          {
+            "index": 738,
+            "wallMs": 74.364374,
+            "spanMs": 74.364374,
+            "cpuMs": 31.893836
+          },
+          {
+            "index": 2131,
+            "wallMs": 72.192575,
+            "spanMs": 72.192575,
+            "cpuMs": 55.34783
+          },
+          {
+            "index": 1317,
+            "wallMs": 68.799969,
+            "spanMs": 68.799969,
+            "cpuMs": 10.398646
+          },
+          {
+            "index": 1065,
+            "wallMs": 68.774383,
+            "spanMs": 68.774383,
+            "cpuMs": 53.206616
+          },
+          {
+            "index": 45,
+            "wallMs": 63.174268,
+            "spanMs": 63.174268,
+            "cpuMs": 16.779611
+          },
+          {
+            "index": 1598,
+            "wallMs": 60.069997,
+            "spanMs": 60.069997,
+            "cpuMs": 9.874596
+          },
+          {
+            "index": 1902,
+            "wallMs": 58.199782,
+            "spanMs": 58.199782,
+            "cpuMs": 17.860625
+          },
+          {
+            "index": 396,
+            "wallMs": 56.063034,
+            "spanMs": 56.063034,
+            "cpuMs": 11.048664
+          }
+        ]
+      }
+    },
+    {
+      "run": "aa3c41a1-8396-4395-94d0-31ddee9bd3ea",
+      "variant": "cache",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 35.094,
+        "slowOverlap": 0,
+        "allocSamples": 40,
+        "execSamples": 179,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 35,
+        "peakIndex": 18,
+        "transition": {
+          "index": 155,
+          "offsetMs": 8435.0,
+          "workMs": 114.405972,
+          "cpuMs": 50.831108,
+          "listenerMs": 61.409665,
+          "rank": 2
+        },
+        "slowest": [
+          {
+            "index": 18,
+            "wallMs": 380.568758,
+            "spanMs": 380.580102,
+            "cpuMs": 53.562908
+          },
+          {
+            "index": 155,
+            "wallMs": 114.405972,
+            "spanMs": 114.396802,
+            "cpuMs": 50.831108
+          },
+          {
+            "index": 34,
+            "wallMs": 97.214413,
+            "spanMs": 97.198105,
+            "cpuMs": 3.431165
+          },
+          {
+            "index": 935,
+            "wallMs": 74.765056,
+            "spanMs": 74.869079,
+            "cpuMs": 58.112514
+          },
+          {
+            "index": 1043,
+            "wallMs": 54.170772,
+            "spanMs": 52.529405,
+            "cpuMs": 46.182655
+          },
+          {
+            "index": 1145,
+            "wallMs": 48.976022,
+            "spanMs": 46.349411,
+            "cpuMs": 44.294516
+          },
+          {
+            "index": 1035,
+            "wallMs": 45.649139,
+            "spanMs": 44.204511,
+            "cpuMs": 41.186301
+          },
+          {
+            "index": 1093,
+            "wallMs": 41.953579,
+            "spanMs": 40.657541,
+            "cpuMs": 39.425653
+          },
+          {
+            "index": 1008,
+            "wallMs": 41.3558,
+            "spanMs": 41.307982,
+            "cpuMs": 33.194277
+          },
+          {
+            "index": 85,
+            "wallMs": 38.882653,
+            "spanMs": 38.862125,
+            "cpuMs": 3.13227
+          },
+          {
+            "index": 936,
+            "wallMs": 28.932312,
+            "spanMs": 28.716814,
+            "cpuMs": 28.234045
+          },
+          {
+            "index": 156,
+            "wallMs": 27.842872,
+            "spanMs": 27.833269,
+            "cpuMs": 11.375852
+          },
+          {
+            "index": 353,
+            "wallMs": 27.829869,
+            "spanMs": 27.247988,
+            "cpuMs": 22.715123
+          }
+        ]
+      },
+      "client": {
+        "gcPauseMs": 21.232,
+        "slowOverlap": 0,
+        "allocSamples": 539,
+        "execSamples": 352,
+        "cache": 80,
+        "hud": 29,
+        "under20msGaps": 1470,
+        "slowest": [
+          {
+            "index": 31,
+            "wallMs": 472.641157,
+            "spanMs": 472.641157,
+            "cpuMs": 32.742501
+          },
+          {
+            "index": 44,
+            "wallMs": 345.025339,
+            "spanMs": 345.025339,
+            "cpuMs": 14.013641
+          },
+          {
+            "index": 51,
+            "wallMs": 204.043238,
+            "spanMs": 204.043238,
+            "cpuMs": 10.412781
+          },
+          {
+            "index": 52,
+            "wallMs": 181.814338,
+            "spanMs": 181.814338,
+            "cpuMs": 31.879462
+          },
+          {
+            "index": 16,
+            "wallMs": 164.214304,
+            "spanMs": 164.214304,
+            "cpuMs": 21.726707
+          },
+          {
+            "index": 2422,
+            "wallMs": 132.097975,
+            "spanMs": 132.097975,
+            "cpuMs": 86.276225
+          },
+          {
+            "index": 45,
+            "wallMs": 128.828834,
+            "spanMs": 128.828834,
+            "cpuMs": 28.330145
+          },
+          {
+            "index": 578,
+            "wallMs": 116.682117,
+            "spanMs": 116.682117,
+            "cpuMs": 9.95739
+          },
+          {
+            "index": 2605,
+            "wallMs": 115.607077,
+            "spanMs": 115.607077,
+            "cpuMs": 78.550608
+          },
+          {
+            "index": 2163,
+            "wallMs": 101.269342,
+            "spanMs": 101.269342,
+            "cpuMs": 60.122103
+          },
+          {
+            "index": 2460,
+            "wallMs": 100.792651,
+            "spanMs": 100.792651,
+            "cpuMs": 47.603024
+          },
+          {
+            "index": 2494,
+            "wallMs": 85.278018,
+            "spanMs": 85.278018,
+            "cpuMs": 48.721874
+          },
+          {
+            "index": 2461,
+            "wallMs": 84.21246,
+            "spanMs": 84.21246,
+            "cpuMs": 48.482039
+          },
+          {
+            "index": 2406,
+            "wallMs": 83.542274,
+            "spanMs": 83.542274,
+            "cpuMs": 43.094621
+          },
+          {
+            "index": 2464,
+            "wallMs": 83.287905,
+            "spanMs": 83.287905,
+            "cpuMs": 50.645632
+          },
+          {
+            "index": 760,
+            "wallMs": 83.140478,
+            "spanMs": 83.140478,
+            "cpuMs": 50.499345
+          },
+          {
+            "index": 1627,
+            "wallMs": 75.287603,
+            "spanMs": 75.287603,
+            "cpuMs": 56.80318
+          },
+          {
+            "index": 198,
+            "wallMs": 72.832693,
+            "spanMs": 72.832693,
+            "cpuMs": 16.884032
+          },
+          {
+            "index": 2449,
+            "wallMs": 69.093195,
+            "spanMs": 69.093195,
+            "cpuMs": 16.842197
+          },
+          {
+            "index": 1626,
+            "wallMs": 68.750299,
+            "spanMs": 68.750299,
+            "cpuMs": 29.5433
+          },
+          {
+            "index": 2463,
+            "wallMs": 68.42682,
+            "spanMs": 68.42682,
+            "cpuMs": 43.872111
+          },
+          {
+            "index": 58,
+            "wallMs": 66.072399,
+            "spanMs": 66.072399,
+            "cpuMs": 11.070397
+          },
+          {
+            "index": 42,
+            "wallMs": 64.311322,
+            "spanMs": 64.311322,
+            "cpuMs": 10.366138
+          },
+          {
+            "index": 1241,
+            "wallMs": 63.330443,
+            "spanMs": 63.330443,
+            "cpuMs": 13.361184
+          },
+          {
+            "index": 2666,
+            "wallMs": 61.93756,
+            "spanMs": 61.93756,
+            "cpuMs": 8.226611
+          },
+          {
+            "index": 2423,
+            "wallMs": 61.761576,
+            "spanMs": 61.761576,
+            "cpuMs": 37.707943
+          },
+          {
+            "index": 2462,
+            "wallMs": 58.03408,
+            "spanMs": 58.03408,
+            "cpuMs": 40.665737
+          },
+          {
+            "index": 970,
+            "wallMs": 57.978341,
+            "spanMs": 57.978341,
+            "cpuMs": 8.466541
+          }
+        ]
+      }
+    },
+    {
+      "run": "e766d374-28c4-46ba-957e-c9d5b6a8fea0",
+      "variant": "queue",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 27.284,
+        "slowOverlap": 0,
+        "allocSamples": 33,
+        "execSamples": 246,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 42,
+        "peakIndex": 692,
+        "transition": {
+          "index": 158,
+          "offsetMs": 7686.0,
+          "workMs": 129.322062,
+          "cpuMs": 120.118351,
+          "listenerMs": 36.840401,
+          "rank": 2
+        },
+        "slowest": [
+          {
+            "index": 692,
+            "wallMs": 168.816657,
+            "spanMs": 168.810784,
+            "cpuMs": 110.13098
+          },
+          {
+            "index": 158,
+            "wallMs": 129.322062,
+            "spanMs": 129.306947,
+            "cpuMs": 120.118351
+          },
+          {
+            "index": 1086,
+            "wallMs": 89.645147,
+            "spanMs": 88.069416,
+            "cpuMs": 72.072466
+          },
+          {
+            "index": 179,
+            "wallMs": 78.579906,
+            "spanMs": 76.734486,
+            "cpuMs": 68.908982
+          },
+          {
+            "index": 1060,
+            "wallMs": 63.362939,
+            "spanMs": 63.32168,
+            "cpuMs": 63.323143
+          },
+          {
+            "index": 290,
+            "wallMs": 47.096719,
+            "spanMs": 45.881259,
+            "cpuMs": 40.490777
+          },
+          {
+            "index": 64,
+            "wallMs": 45.060391,
+            "spanMs": 45.105738,
+            "cpuMs": 33.320132
+          },
+          {
+            "index": 138,
+            "wallMs": 44.535348,
+            "spanMs": 42.878005,
+            "cpuMs": 39.458558
+          },
+          {
+            "index": 926,
+            "wallMs": 42.956094,
+            "spanMs": 39.570402,
+            "cpuMs": 29.822044
+          },
+          {
+            "index": 954,
+            "wallMs": 41.876509,
+            "spanMs": 41.855812,
+            "cpuMs": 41.65007
+          },
+          {
+            "index": 78,
+            "wallMs": 40.597086,
+            "spanMs": 38.831422,
+            "cpuMs": 28.277517
+          },
+          {
+            "index": 920,
+            "wallMs": 38.640498,
+            "spanMs": 38.609943,
+            "cpuMs": 23.994069
+          },
+          {
+            "index": 712,
+            "wallMs": 36.030391,
+            "spanMs": 36.007254,
+            "cpuMs": 12.017931
+          }
+        ]
+      },
+      "client": {
+        "gcPauseMs": 110.102,
+        "slowOverlap": 1,
+        "allocSamples": 573,
+        "execSamples": 453,
+        "cache": 72,
+        "hud": 38,
+        "under20msGaps": 1362,
+        "slowest": [
+          {
+            "index": 2396,
+            "wallMs": 394.641059,
+            "spanMs": 394.641059,
+            "cpuMs": 381.087418
+          },
+          {
+            "index": 2313,
+            "wallMs": 221.107623,
+            "spanMs": 221.107623,
+            "cpuMs": 33.838122
+          },
+          {
+            "index": 1598,
+            "wallMs": 181.226773,
+            "spanMs": 181.226773,
+            "cpuMs": 150.817665
+          },
+          {
+            "index": 1965,
+            "wallMs": 165.365874,
+            "spanMs": 165.365874,
+            "cpuMs": 18.43045
+          },
+          {
+            "index": 401,
+            "wallMs": 163.296815,
+            "spanMs": 163.296815,
+            "cpuMs": 121.942266
+          },
+          {
+            "index": 2548,
+            "wallMs": 130.164428,
+            "spanMs": 130.164428,
+            "cpuMs": 107.617775
+          },
+          {
+            "index": 943,
+            "wallMs": 120.422625,
+            "spanMs": 120.422625,
+            "cpuMs": 13.072203
+          },
+          {
+            "index": 2481,
+            "wallMs": 113.523793,
+            "spanMs": 113.523793,
+            "cpuMs": 44.698223
+          },
+          {
+            "index": 583,
+            "wallMs": 110.60664,
+            "spanMs": 110.60664,
+            "cpuMs": 60.9801
+          },
+          {
+            "index": 2564,
+            "wallMs": 104.365317,
+            "spanMs": 104.365317,
+            "cpuMs": 13.162375
+          },
+          {
+            "index": 2441,
+            "wallMs": 99.589653,
+            "spanMs": 99.589653,
+            "cpuMs": 33.46748
+          },
+          {
+            "index": 1365,
+            "wallMs": 92.191121,
+            "spanMs": 92.191121,
+            "cpuMs": 12.763648
+          },
+          {
+            "index": 389,
+            "wallMs": 88.397645,
+            "spanMs": 88.397645,
+            "cpuMs": 48.449816
+          },
+          {
+            "index": 2500,
+            "wallMs": 84.436641,
+            "spanMs": 84.436641,
+            "cpuMs": 39.754194
+          },
+          {
+            "index": 2420,
+            "wallMs": 83.561114,
+            "spanMs": 83.561114,
+            "cpuMs": 10.168804
+          },
+          {
+            "index": 1333,
+            "wallMs": 82.85465,
+            "spanMs": 82.85465,
+            "cpuMs": 56.166318
+          },
+          {
+            "index": 2405,
+            "wallMs": 82.146776,
+            "spanMs": 82.146776,
+            "cpuMs": 11.109527
+          },
+          {
+            "index": 2137,
+            "wallMs": 81.502304,
+            "spanMs": 81.502304,
+            "cpuMs": 48.238787
+          },
+          {
+            "index": 2399,
+            "wallMs": 81.381783,
+            "spanMs": 81.381783,
+            "cpuMs": 58.32694
+          },
+          {
+            "index": 160,
+            "wallMs": 80.359807,
+            "spanMs": 80.359807,
+            "cpuMs": 50.52674
+          },
+          {
+            "index": 2696,
+            "wallMs": 80.147414,
+            "spanMs": 80.147414,
+            "cpuMs": 33.933261
+          },
+          {
+            "index": 2417,
+            "wallMs": 80.054204,
+            "spanMs": 80.054204,
+            "cpuMs": 10.894288
+          },
+          {
+            "index": 2687,
+            "wallMs": 78.122791,
+            "spanMs": 78.122791,
+            "cpuMs": 12.320172
+          },
+          {
+            "index": 2130,
+            "wallMs": 75.465155,
+            "spanMs": 75.465155,
+            "cpuMs": 29.372157
+          },
+          {
+            "index": 2467,
+            "wallMs": 73.875361,
+            "spanMs": 73.875361,
+            "cpuMs": 61.748256
+          },
+          {
+            "index": 2411,
+            "wallMs": 70.811887,
+            "spanMs": 70.811887,
+            "cpuMs": 9.40921
+          },
+          {
+            "index": 400,
+            "wallMs": 70.446875,
+            "spanMs": 70.446875,
+            "cpuMs": 36.999477
+          },
+          {
+            "index": 1923,
+            "wallMs": 69.834367,
+            "spanMs": 69.834367,
+            "cpuMs": 18.904675
+          }
+        ]
+      }
+    },
+    {
+      "run": "7432cadc-5813-45d5-bf1d-fb8703112833",
+      "variant": "noHudChange",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 43.645,
+        "slowOverlap": 0,
+        "allocSamples": 43,
+        "execSamples": 178,
+        "queue": 0,
+        "exit": 0,
+        "roster": 1,
+        "under20msGaps": 32,
+        "peakIndex": 154,
+        "transition": {
+          "index": 154,
+          "offsetMs": 7495.0,
+          "workMs": 68.064126,
+          "cpuMs": 50.522426,
+          "listenerMs": 24.218454,
+          "rank": 1
+        },
+        "slowest": [
+          {
+            "index": 154,
+            "wallMs": 68.064126,
+            "spanMs": 68.049772,
+            "cpuMs": 50.522426
+          },
+          {
+            "index": 690,
+            "wallMs": 66.688484,
+            "spanMs": 66.73731,
+            "cpuMs": 52.949273
+          },
+          {
+            "index": 970,
+            "wallMs": 62.679739,
+            "spanMs": 54.110411,
+            "cpuMs": 49.900038
+          },
+          {
+            "index": 759,
+            "wallMs": 52.325774,
+            "spanMs": 50.980712,
+            "cpuMs": 44.979327
+          },
+          {
+            "index": 52,
+            "wallMs": 43.674501,
+            "spanMs": 41.583253,
+            "cpuMs": 39.137268
+          },
+          {
+            "index": 754,
+            "wallMs": 34.995273,
+            "spanMs": 34.974218,
+            "cpuMs": 28.607076
+          },
+          {
+            "index": 1001,
+            "wallMs": 32.521092,
+            "spanMs": 32.479892,
+            "cpuMs": 25.425782
+          },
+          {
+            "index": 196,
+            "wallMs": 31.464344,
+            "spanMs": 31.450692,
+            "cpuMs": 4.342583
+          },
+          {
+            "index": 155,
+            "wallMs": 29.26369,
+            "spanMs": 29.25335,
+            "cpuMs": 13.722311
+          },
+          {
+            "index": 550,
+            "wallMs": 26.877767,
+            "spanMs": 26.871991,
+            "cpuMs": 26.840449
+          },
+          {
+            "index": 401,
+            "wallMs": 19.471863,
+            "spanMs": 19.412102,
+            "cpuMs": 8.395205
+          },
+          {
+            "index": 549,
+            "wallMs": 17.48326,
+            "spanMs": 17.467666,
+            "cpuMs": 2.390766
+          },
+          {
+            "index": 1083,
+            "wallMs": 16.813284,
+            "spanMs": 16.798471,
+            "cpuMs": 16.532821
+          }
+        ]
+      },
+      "client": {
+        "gcPauseMs": 181.354,
+        "slowOverlap": 1,
+        "allocSamples": 562,
+        "execSamples": 344,
+        "cache": 78,
+        "hud": 44,
+        "under20msGaps": 1279,
+        "slowest": [
+          {
+            "index": 1514,
+            "wallMs": 215.129777,
+            "spanMs": 215.129777,
+            "cpuMs": 21.426774
+          },
+          {
+            "index": 2169,
+            "wallMs": 144.39342,
+            "spanMs": 144.39342,
+            "cpuMs": 77.377203
+          },
+          {
+            "index": 1906,
+            "wallMs": 107.685803,
+            "spanMs": 107.685803,
+            "cpuMs": 13.10751
+          },
+          {
+            "index": 1120,
+            "wallMs": 101.688644,
+            "spanMs": 101.688644,
+            "cpuMs": 82.38644
+          },
+          {
+            "index": 120,
+            "wallMs": 99.010009,
+            "spanMs": 99.010009,
+            "cpuMs": 60.687257
+          },
+          {
+            "index": 2616,
+            "wallMs": 94.790919,
+            "spanMs": 94.790919,
+            "cpuMs": 83.030612
+          },
+          {
+            "index": 1688,
+            "wallMs": 80.788449,
+            "spanMs": 80.788449,
+            "cpuMs": 59.24419
+          },
+          {
+            "index": 586,
+            "wallMs": 78.912506,
+            "spanMs": 78.912506,
+            "cpuMs": 15.574831
+          },
+          {
+            "index": 358,
+            "wallMs": 71.785439,
+            "spanMs": 71.785439,
+            "cpuMs": 48.862474
+          },
+          {
+            "index": 2271,
+            "wallMs": 70.22589,
+            "spanMs": 70.22589,
+            "cpuMs": 13.544432
+          },
+          {
+            "index": 591,
+            "wallMs": 69.062971,
+            "spanMs": 69.062971,
+            "cpuMs": 29.870775
+          },
+          {
+            "index": 1801,
+            "wallMs": 67.845696,
+            "spanMs": 67.845696,
+            "cpuMs": 10.624058
+          },
+          {
+            "index": 2191,
+            "wallMs": 64.057855,
+            "spanMs": 64.057855,
+            "cpuMs": 20.914159
+          },
+          {
+            "index": 1559,
+            "wallMs": 63.323776,
+            "spanMs": 63.323776,
+            "cpuMs": 48.675718
+          },
+          {
+            "index": 1689,
+            "wallMs": 62.573636,
+            "spanMs": 62.573636,
+            "cpuMs": 35.218501
+          },
+          {
+            "index": 1653,
+            "wallMs": 60.947765,
+            "spanMs": 60.947765,
+            "cpuMs": 12.904977
+          },
+          {
+            "index": 1617,
+            "wallMs": 57.641256,
+            "spanMs": 57.641256,
+            "cpuMs": 19.202757
+          },
+          {
+            "index": 2613,
+            "wallMs": 56.771739,
+            "spanMs": 56.771739,
+            "cpuMs": 17.231354
+          },
+          {
+            "index": 1631,
+            "wallMs": 55.61038,
+            "spanMs": 55.61038,
+            "cpuMs": 35.658261
+          },
+          {
+            "index": 1621,
+            "wallMs": 54.086107,
+            "spanMs": 54.086107,
+            "cpuMs": 13.991554
+          },
+          {
+            "index": 592,
+            "wallMs": 51.184773,
+            "spanMs": 51.184773,
+            "cpuMs": 21.713248
+          },
+          {
+            "index": 2192,
+            "wallMs": 49.846099,
+            "spanMs": 49.846099,
+            "cpuMs": 17.619212
+          },
+          {
+            "index": 1620,
+            "wallMs": 49.686453,
+            "spanMs": 49.686453,
+            "cpuMs": 12.819132
+          },
+          {
+            "index": 1560,
+            "wallMs": 49.651362,
+            "spanMs": 49.651362,
+            "cpuMs": 32.164793
+          },
+          {
+            "index": 593,
+            "wallMs": 49.141268,
+            "spanMs": 49.141268,
+            "cpuMs": 12.769589
+          },
+          {
+            "index": 1728,
+            "wallMs": 48.944917,
+            "spanMs": 48.944917,
+            "cpuMs": 14.316639
+          },
+          {
+            "index": 1651,
+            "wallMs": 48.307954,
+            "spanMs": 48.307954,
+            "cpuMs": 8.677772
+          },
+          {
+            "index": 2177,
+            "wallMs": 46.626742,
+            "spanMs": 46.626742,
+            "cpuMs": 31.618917
+          }
+        ]
+      }
+    },
+    {
+      "run": "af2a8d01-b8a6-408b-9fa3-5b5e08c72d50",
+      "variant": "v2",
+      "scenario": "40-1",
+      "server": {
+        "gcPauseMs": 95.604,
+        "slowOverlap": 0,
+        "allocSamples": 29,
+        "execSamples": 174,
+        "queue": 0,
+        "exit": 0,
+        "roster": 0,
+        "under20msGaps": 42,
+        "peakIndex": 119,
+        "transition": {
+          "index": 158,
+          "offsetMs": 7878.0,
+          "workMs": 96.693527,
+          "cpuMs": 94.166891,
+          "listenerMs": 29.300547,
+          "rank": 2
+        },
+        "slowest": [
+          {
+            "index": 119,
+            "wallMs": 106.26832,
+            "spanMs": 106.251864,
+            "cpuMs": 101.478773
+          },
+          {
+            "index": 158,
+            "wallMs": 96.693527,
+            "spanMs": 96.681566,
+            "cpuMs": 94.166891
+          },
+          {
+            "index": 659,
+            "wallMs": 70.97041,
+            "spanMs": 70.933193,
+            "cpuMs": 70.75477
+          },
+          {
+            "index": 936,
+            "wallMs": 46.047119,
+            "spanMs": 46.117097,
+            "cpuMs": 33.435828
+          },
+          {
+            "index": 1053,
+            "wallMs": 42.015541,
+            "spanMs": 42.001695,
+            "cpuMs": 4.800873
+          },
+          {
+            "index": 10,
+            "wallMs": 40.674368,
+            "spanMs": 39.002044,
+            "cpuMs": 35.494167
+          },
+          {
+            "index": 49,
+            "wallMs": 40.036672,
+            "spanMs": 38.990301,
+            "cpuMs": 37.574987
+          },
+          {
+            "index": 115,
+            "wallMs": 39.454065,
+            "spanMs": 37.96562,
+            "cpuMs": 34.051146
+          },
+          {
+            "index": 608,
+            "wallMs": 35.49464,
+            "spanMs": 34.261317,
+            "cpuMs": 32.536532
+          },
+          {
+            "index": 68,
+            "wallMs": 33.750668,
+            "spanMs": 32.919492,
+            "cpuMs": 30.369349
+          },
+          {
+            "index": 792,
+            "wallMs": 32.4222,
+            "spanMs": 31.51377,
+            "cpuMs": 29.837617
+          },
+          {
+            "index": 833,
+            "wallMs": 31.903552,
+            "spanMs": 30.357123,
+            "cpuMs": 28.878833
+          },
+          {
+            "index": 672,
+            "wallMs": 31.512511,
+            "spanMs": 31.49568,
+            "cpuMs": 31.343658
+          }
+        ]
+      },
+      "client": {
+        "gcPauseMs": 49.725,
+        "slowOverlap": 1,
+        "allocSamples": 568,
+        "execSamples": 448,
+        "cache": 66,
+        "hud": 11,
+        "under20msGaps": 1417,
+        "slowest": [
+          {
+            "index": 254,
+            "wallMs": 139.747157,
+            "spanMs": 139.747157,
+            "cpuMs": 33.685893
+          },
+          {
+            "index": 3,
+            "wallMs": 138.668249,
+            "spanMs": 138.668249,
+            "cpuMs": 14.641828
+          },
+          {
+            "index": 2218,
+            "wallMs": 135.08956,
+            "spanMs": 135.08956,
+            "cpuMs": 11.048552
+          },
+          {
+            "index": 1514,
+            "wallMs": 121.438528,
+            "spanMs": 121.438528,
+            "cpuMs": 39.148237
+          },
+          {
+            "index": 1987,
+            "wallMs": 101.331265,
+            "spanMs": 101.331265,
+            "cpuMs": 13.39019
+          },
+          {
+            "index": 1403,
+            "wallMs": 97.41742,
+            "spanMs": 97.41742,
+            "cpuMs": 58.700361
+          },
+          {
+            "index": 139,
+            "wallMs": 97.335872,
+            "spanMs": 97.335872,
+            "cpuMs": 57.484058
+          },
+          {
+            "index": 21,
+            "wallMs": 83.687498,
+            "spanMs": 83.687498,
+            "cpuMs": 47.607751
+          },
+          {
+            "index": 1200,
+            "wallMs": 79.357477,
+            "spanMs": 79.357477,
+            "cpuMs": 12.553709
+          },
+          {
+            "index": 100,
+            "wallMs": 77.179656,
+            "spanMs": 77.179656,
+            "cpuMs": 51.321529
+          },
+          {
+            "index": 1140,
+            "wallMs": 69.531557,
+            "spanMs": 69.531557,
+            "cpuMs": 52.997468
+          },
+          {
+            "index": 247,
+            "wallMs": 68.554892,
+            "spanMs": 68.554892,
+            "cpuMs": 52.178592
+          },
+          {
+            "index": 2148,
+            "wallMs": 67.47828,
+            "spanMs": 67.47828,
+            "cpuMs": 39.633245
+          },
+          {
+            "index": 1897,
+            "wallMs": 66.335733,
+            "spanMs": 66.335733,
+            "cpuMs": 41.19269
+          },
+          {
+            "index": 1085,
+            "wallMs": 66.077021,
+            "spanMs": 66.077021,
+            "cpuMs": 9.18458
+          },
+          {
+            "index": 834,
+            "wallMs": 63.063976,
+            "spanMs": 63.063976,
+            "cpuMs": 38.341604
+          },
+          {
+            "index": 2484,
+            "wallMs": 59.637166,
+            "spanMs": 59.637166,
+            "cpuMs": 7.483803
+          },
+          {
+            "index": 1551,
+            "wallMs": 55.133295,
+            "spanMs": 55.133295,
+            "cpuMs": 15.131043
+          },
+          {
+            "index": 1546,
+            "wallMs": 54.171643,
+            "spanMs": 54.171643,
+            "cpuMs": 9.899872
+          },
+          {
+            "index": 498,
+            "wallMs": 53.787052,
+            "spanMs": 53.787052,
+            "cpuMs": 12.772301
+          },
+          {
+            "index": 2667,
+            "wallMs": 53.648751,
+            "spanMs": 53.648751,
+            "cpuMs": 16.807637
+          },
+          {
+            "index": 1723,
+            "wallMs": 52.932741,
+            "spanMs": 52.932741,
+            "cpuMs": 28.41502
+          },
+          {
+            "index": 1795,
+            "wallMs": 52.096384,
+            "spanMs": 52.096384,
+            "cpuMs": 32.204431
+          },
+          {
+            "index": 98,
+            "wallMs": 51.822995,
+            "spanMs": 51.822995,
+            "cpuMs": 24.899295
+          },
+          {
+            "index": 593,
+            "wallMs": 50.775245,
+            "spanMs": 50.775245,
+            "cpuMs": 22.081025
+          },
+          {
+            "index": 2337,
+            "wallMs": 50.598333,
+            "spanMs": 50.598333,
+            "cpuMs": 16.627046
+          },
+          {
+            "index": 2488,
+            "wallMs": 49.654732,
+            "spanMs": 49.654732,
+            "cpuMs": 10.942155
+          },
+          {
+            "index": 373,
+            "wallMs": 49.651128,
+            "spanMs": 49.651128,
+            "cpuMs": 17.780015
+          }
+        ]
+      }
+    }
+  ]
+}

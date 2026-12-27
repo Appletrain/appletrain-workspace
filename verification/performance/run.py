@@ -21,14 +21,17 @@ VM_DEFAULTS = ('-Xmx3G', '-Dmax.bg.threads=3')
 QUOTAS = {'A': (256, 512), 'B': (128, 512), 'C': (256, 256), 'D': (128, 256)}
 
 
-def prepare(output, client, *, sre=SRE, source=None):
+def prepare(output, client, *, sre=SRE, source=None, paired=False, sre_only=False, online=False):
     cp = output / ('client.args' if client else 'server.args')
     wrapper = 'gradlew.bat' if os.name == 'nt' else './gradlew'
     with (output / 'prepare.log').open('w', encoding='utf-8') as log:
-        subprocess.run([wrapper, 'preparePerformance', '--no-daemon', '--offline',
+        subprocess.run([wrapper, 'preparePerformance', '--no-daemon', '-Ponline' if online else '--offline',
                         '--max-workers=1' if source else '--max-workers=4',
                         '--console=plain', '-PlifecycleClientTest' if client else '-PlifecycleGameTest',
-                        '-I', HERE.parent / 'closeout/all.init.gradle', '-I', HERE / 'perf.init.gradle',
+                        *([] if sre_only else ['-I', HERE.parent / 'closeout/all.init.gradle']),
+                        *(['-PperfPaired', f'-PperfWorkspace={sre.parents[1]}',
+                           f'-PperfManifest={output / "mods.json"}'] if paired else []),
+                        '-I', HERE / 'perf.init.gradle',
                         *([f'-PperfSource={source}'] if source else []),
                         f'-PperfClasspath={cp}'], cwd=sre, stdout=log, stderr=subprocess.STDOUT, check=True)
     return cp
@@ -56,8 +59,8 @@ def manifest(output, cp, args):
     (output / 'inputs.json').write_text(json.dumps(lock, indent=2) + '\n', encoding='utf-8')
 
 
-def run_java(directory, cp, client, vm_args, game_args, recording, preferences=None, restart=False, *,
-             sre=SRE, profile=GAME_PROFILE):
+def java_command(directory, cp, client, vm_args, game_args, recording, preferences=None, restart=False, *,
+                 sre=SRE, profile=GAME_PROFILE):
     side = 'client' if client else 'server'
     config = directory / 'config'
     config.mkdir(exist_ok=restart)
@@ -79,7 +82,14 @@ def run_java(directory, cp, client, vm_args, game_args, recording, preferences=N
     name = 'restart' if restart else 'perf'
     if recording:
         command += [f'-XX:StartFlightRecording=filename={name}.jfr,settings=profile,dumponexit=true']
-    command += ['net.fabricmc.devlaunchinjector.Main', *game_args]
+    return [*command, 'net.fabricmc.devlaunchinjector.Main', *game_args]
+
+
+def run_java(directory, cp, client, vm_args, game_args, recording, preferences=None, restart=False, *,
+             sre=SRE, profile=GAME_PROFILE):
+    command = java_command(directory, cp, client, vm_args, game_args, recording, preferences, restart,
+                           sre=sre, profile=profile)
+    name = 'restart' if restart else 'perf'
     with (directory / ('restart.log' if restart else 'run.log')).open('w', encoding='utf-8') as log:
         subprocess.run(command, cwd=directory, env={**os.environ, 'ALSOFT_DRIVERS': 'null'},
                        stdout=log, stderr=subprocess.STDOUT, timeout=1200, check=True)
