@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.wifi.starrailexpress.game.timing",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["TestClockMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

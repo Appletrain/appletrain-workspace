@@ -21,16 +21,16 @@ def dependency(group, artifact, version):
     return results[0]
 
 
-def classpath():
+def classpath(work=WORK):
     loom = CACHE / "fabric-loom/1.21.1"
     loader = dependency("net.fabricmc", "fabric-loader", "0.18.2")
-    paths = [WORK, loader, dependency("net.fabricmc", "intermediary", "1.21.1")]
+    paths = [work, loader, dependency("net.fabricmc", "intermediary", "1.21.1")]
     with ZipFile(loader) as jar:
         for lib in json.loads(jar.read("fabric-installer.json"))["libraries"]["common"]:
             paths.append(dependency(*lib["name"].split(":")))
     paths.extend(dependency("com.electronwill.night-config", n, "3.8.1") for n in ("core", "toml"))
     paths.append(loom / "minecraft-extracted_server.jar")
-    lib = WORK / "lib"
+    lib = work / "lib"
     lib.mkdir(exist_ok=True)
     with ZipFile(loom / "minecraft-server.jar") as jar:
         for name in jar.namelist():
@@ -53,9 +53,7 @@ def dedicated_mixins(path):
                 yield path.name + "|" + (cfg["package"] + "." + relative).replace(".", "/")
 
 
-def main():
-    subprocess.run([os.sys.executable, "-B", "scripts/verify_workspace.py"], cwd=ROOT, check=True)
-    WORK.mkdir(parents=True, exist_ok=True)
+def server_dependencies():
     artifacts = [
         dependency("net.fabricmc.fabric-api", "fabric-api", "0.116.13+1.21.1"),
         dependency("dev.upcraft.datasync", "datasync-minecraft-1.21.1-fabric", "0.10.2"),
@@ -69,6 +67,13 @@ def main():
         if len(matches) != 1:
             raise ValueError(f"Check shared-libs for {prefix}*.jar: {matches}")
         artifacts.extend(matches)
+    return artifacts
+
+
+def main():
+    subprocess.run([os.sys.executable, "-B", "scripts/verify_workspace.py"], cwd=ROOT, check=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    artifacts = server_dependencies()
     dist = sorted((ROOT / "dist").glob("*.jar"))
     mods = WORK / "mods"
     for previous in (mods, WORK / ".mixin.out"):

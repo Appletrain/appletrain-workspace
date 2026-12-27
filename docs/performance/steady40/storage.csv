@@ -1,0 +1,9 @@
+case,ledger,players,primaries,backups,pending,blank_wallets,days,unchanged_card_counts
+before-network40,lottery,40,40,40,0,40,1,
+before-network40,backpack,40,40,0,0,,,40
+before-fresh40,lottery,320,320,320,0,320,1,
+before-fresh40,backpack,320,320,0,0,,,320
+after-network40,lottery,40,40,40,0,40,1,
+after-network40,backpack,40,40,40,0,,,40
+after-fresh40,lottery,320,320,320,0,320,1,
+after-fresh40,backpack,320,320,320,0,,,320
