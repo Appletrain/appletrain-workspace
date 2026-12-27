@@ -1,0 +1,8 @@
+module,revision,tests,failed,errors,skipped,standalone_self_test_tasks,gradle
+star-rail-express,bff9fb641c1f6d03d9c8f8bb7c7ee60d6f457f67,511,0,0,0,0,passed
+habitrain-core,d74c2f0156ecb92d68fe150abb996599bc0e64d6,2306,0,0,2,0,passed
+habitrain-lottery,712e8072646ed98c37201210016e75d1a1c1c793,696,0,0,0,0,passed
+train-double-kghua,7eef791a897bede5726ee5df92dcc84fba075ad3,0,0,0,0,21,passed
+cheese-role-pack,04a51569ffd0f997ae025360e1743600983b87af,15,0,0,0,0,passed
+qihai,5c30245f0aa23491e0c3b0bf62de94238a86269c,29,0,0,0,0,passed
+timegap,b0d5faecab57c0aac3b35aa214928cca4f1ae51d,2,0,0,0,0,passed

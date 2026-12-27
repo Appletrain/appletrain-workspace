@@ -1,0 +1,22 @@
+// Remap only the GameTest and its helpers. Use the release JARs for the server.
+gradle.beforeProject { p ->
+    if (p != gradle.rootProject) return
+    p.afterEvaluate {
+        def source = p.file(p.property('onlineSource'))
+        def tests = p.sourceSets.gametest
+        tests.java.srcDir(new File(source, 'java'))
+        tests.resources.setSrcDirs([new File(source, 'resources')])
+        def raw = p.tasks.register('onlineFixture', Jar) {
+            archiveClassifier.set('online-raw')
+            manifest.attributes('Fabric-Loom-Remap': 'true')
+            from(tests.output)
+        }
+        p.tasks.register('remapOnlineFixture', p.remapApiTaskType) {
+            inputFile.set(raw.flatMap { it.archiveFile })
+            classpath.from(p.sourceSets.main.output)
+            archiveFileName.set('online-probe.jar')
+            destinationDirectory.set(p.file(p.property('onlineOut')))
+            addNestedDependencies.set(false)
+        }
+    }
+}
