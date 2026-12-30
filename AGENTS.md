@@ -33,7 +33,7 @@ All mod repositories live as independent Git repos under `mods/<id>/` (the 19 ac
 | `mods/habitrain-core` | L2 | `habitrain_core` `2.2.0` | Core framework with `:api` classifier, task/role extension API (`2.5` / Role `3.0`), game mode bridge, scene/vote/replay |
 | `mods/habitrain-lottery` | L3 | `habitrain_lottery` `1.3.0` | Lottery & feature extensions (Skin v3 / Player v2 / Daily v2) |
 | `mods/habi-role-port` | L3 | `habi_role_port` `1.1.0` | Ported custom roles addon (`Appletrain/habi-role-port`, `com.habi.roleport:habi_role_port:1.1.0`) |
-| `mods/train-double-kghua` | L3 | `western_cowboy` `3.5.6` | Western Cowboy & NPC AI addon (`Appletrain/Train-double-kghua`) |
+| `mods/train-double-kghua` | L3 | `western_cowboy` `3.5.7` | Western Cowboy & NPC AI addon (`Appletrain/Train-double-kghua`) |
 | `mods/habitrain-skins` | L4 | `habitrain_skins` `1.1.0` | 21 cosmetics + offline workbench |
 | `mods/paths-role` | L4 | `pathsrole` `1.1.0` | 6 roles, `SparseRoleSlotKey`, single-branch `main` |
 | `mods/pifu-mod` | L4 | `pifu` `1.21.1-1.0.0` | Skin & cosmetic addon (`Appletrain/pifu-mod`) |

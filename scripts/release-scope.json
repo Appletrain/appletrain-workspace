@@ -18,7 +18,7 @@
     {"id": "qihai", "dir": "mods/qihai", "repo": "Appletrain/Train-Military-Technology-Invasion-DLC", "mod_id": "qihai", "version": "2.3"},
     {"id": "star-rail-express", "dir": "mods/star-rail-express", "repo": "Appletrain/star-rail-express", "mod_id": "starrailexpress", "version": "5.1.0"},
     {"id": "timegap", "dir": "mods/timegap", "repo": "Appletrain/timegap", "mod_id": "timegap", "version": "1.0.0"},
-    {"id": "train-double-kghua", "dir": "mods/train-double-kghua", "repo": "Appletrain/Train-double-kghua", "mod_id": "western_cowboy", "version": "3.5.6"},
+    {"id": "train-double-kghua", "dir": "mods/train-double-kghua", "repo": "Appletrain/Train-double-kghua", "mod_id": "western_cowboy", "version": "3.5.7"},
     {"id": "tulpa-addon", "dir": "mods/tulpa-addon", "repo": "Appletrain/TulpaAddon", "mod_id": "tulpaaddon", "version": "1.0.0"},
     {"id": "vanilla-override", "dir": "mods/vanilla-override", "repo": "Appletrain/vanilla-override", "mod_id": "vanilla_override", "version": "1.1.0"},
     {"id": "wofen", "dir": "mods/wofen", "repo": "Appletrain/wofen", "mod_id": "wofen", "version": "1.0.0"},
