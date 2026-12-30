@@ -397,6 +397,9 @@
     "org.agmas.noellesroles.content.block.scene.WaterValveBlock": [
       "com.habitrain.core.client.render.TaskOverlayDrawer"
     ],
+    "org.agmas.noellesroles.content.entity.HurricaneEntity": [
+      "com.habitrain.core.scene.client.replay.RecordedView"
+    ],
     "org.agmas.noellesroles.content.entity.IncendiaryGrenadeEntity": [
       "com.habitrain.core.game.sre.replay.ReplayTelemetry"
     ],
@@ -436,6 +439,20 @@
       "com.habitrain.core.client.gui.PassengerManifestScreenshotSelfTest",
       "com.habitrain.core.client.gui.RoleArchiveCatalog",
       "com.habitrain.core.client.gui.RoleArchiveScreenshotSelfTest"
+    ],
+    "org.agmas.noellesroles.packet.HurricaneBurst": [
+      "com.habitrain.core.game.sre.replay.MatchVisualRecorder",
+      "com.habitrain.core.scene.client.replay.RecordedView"
+    ],
+    "org.agmas.noellesroles.packet.HurricaneBurst$Filter": [
+      "com.habitrain.core.game.sre.replay.MatchVisualRecorder"
+    ],
+    "org.agmas.noellesroles.packet.HurricaneBurst$Point": [
+      "com.habitrain.core.scene.client.replay.RecordedView"
+    ],
+    "org.agmas.noellesroles.packet.HurricaneS2CPacket": [
+      "com.habitrain.core.game.sre.replay.MatchVisualRecorder",
+      "com.habitrain.core.mixin.rest.RestAreaPlayerInfoPacketMixin"
     ],
     "org.agmas.noellesroles.role.ModifierEffects": [
       "com.habitrain.core.task.TaskManager"
