@@ -978,7 +978,7 @@
         "com/cowboymod/warden/WardenRoleExtension -> SPI io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi",
         "com/cowboymod/warden/WardenRoleExtension -> SPI io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi$NativeRole",
         "com/kghua/npcai/match/MatchRecorder -> SPI io/wifi/starrailexpress/contract/record/MatchRecordStorageSpi",
-        "com/kghua/npcai/match/MatchRecorder -> SPI io/wifi/starrailexpress/contract/record/MatchRecordStorageSpi#BEFORE_STORE:Lnet/fabricmc/fabric/api/event/Event;",
+        "com/kghua/npcai/match/MatchRecorder -> SPI io/wifi/starrailexpress/contract/record/MatchRecordStorageSpi#ALLOCATE_ID:Lnet/fabricmc/fabric/api/event/Event;",
         "io/qihai/QihaiMod -> SPI io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi",
         "io/qihai/QihaiMod -> SPI io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi#registerPlayZone:(Lio/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi$PlayZonePredicate;)V",
         "io/qihai/QihaiMod -> SPI io/wifi/starrailexpress/contract/role/RoleCatalogBridgeSpi$PlayZonePredicate",
